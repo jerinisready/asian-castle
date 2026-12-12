@@ -18,6 +18,8 @@ interface MobileNavProps {
   content: HeaderContent['mobileNav']
   reserve: LinkAction
   whatsappHref: string
+  /** Theme toggle for screens where the header has no room for it. */
+  theme?: { label: string; modes: HeaderContent['theme']['modes']; mode: 'auto' | 'day' | 'dark'; onCycle: () => void }
 }
 
 /** Navigation sheet for screens below 1280px (where the capsule nav is hidden). */
@@ -30,6 +32,7 @@ export function MobileNav({
   content,
   reserve,
   whatsappHref,
+  theme,
 }: MobileNavProps) {
   return (
     <Sheet
@@ -46,6 +49,12 @@ export function MobileNav({
             <Icon name={reserve.icon} size="md" tone="accent" />
             <span>{reserve.label}</span>
           </ButtonLink>
+          {theme && (
+            <button type="button" className={cx('type-label-md', styles.themeRow)} onClick={theme.onCycle}>
+              <Icon name={theme.modes[theme.mode].icon} size="md" tone="accent" />
+              <span>{theme.modes[theme.mode].label}</span>
+            </button>
+          )}
           <ButtonLink href={whatsappHref} variant="whatsapp" size="lg" external className={styles.action}>
             <Icon name={content.whatsapp.icon} size="md" />
             <span>{content.whatsapp.label}</span>

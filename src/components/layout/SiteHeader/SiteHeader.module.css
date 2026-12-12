@@ -121,6 +121,16 @@
   background: var(--color-surface-container-high);
 }
 
+.themeButton {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .themeButton {
+    display: flex;
+  }
+}
+
 .cartCount {
   position: absolute;
   top: calc(-1 * var(--space-xs));

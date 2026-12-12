@@ -424,6 +424,7 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-pill);
+  --color-secondary: var(--color-on-primary-container-accent);
   background: var(--color-primary-container);
   color: var(--color-secondary);
 }

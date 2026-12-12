@@ -25,6 +25,22 @@
   --ac-burgundy: #641d2a;
   --ac-ivory: #f1e8df;
 
+  /* New in the day/night palette (approved 12 Dec 2026): two extra brand-derived shades. */
+  --ac-majlis: #4a1520; /* deep burgundy for night cards */
+  --ac-ink: #2b1e1a; /* dark ink for text on ivory */
+  --ac-card: #2a231f; /* night card fill: lifts cards off the page (was 1.11:1) */
+  --ac-button: #7a2435; /* night primary button fill (was 1.57:1 against the page) */
+  --ac-gold-deep: #9a7638; /* gold for lines and large icons on ivory only (3.45:1) */
+}
+
+/*
+ * Night is the default (Majlis: obsidian 60 / deep burgundy 30 / champagne 10). A subtree can force it with
+ * data-theme="dark" (the sky does, so it looks the same in both themes). Day overrides follow below.
+ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
   /* ══ 2. Semantic colour roles ═════════════════════════════════════════ */
 
   /* Surfaces: obsidian → warm charcoal → lifted charcoal (low to high) */
@@ -32,11 +48,11 @@
   --color-surface: var(--ac-obsidian);
   --color-surface-dim: var(--ac-obsidian);
   --color-surface-container-lowest: color-mix(in oklab, var(--ac-obsidian) 78%, black);
-  --color-surface-container-low: color-mix(in oklab, var(--ac-obsidian) 50%, var(--ac-charcoal));
-  --color-surface-container: var(--ac-charcoal);
-  --color-surface-container-high: color-mix(in oklab, var(--ac-charcoal) 93%, var(--ac-ivory));
-  --color-surface-container-highest: color-mix(in oklab, var(--ac-charcoal) 87%, var(--ac-ivory));
-  --color-surface-bright: color-mix(in oklab, var(--ac-charcoal) 82%, var(--ac-ivory));
+  --color-surface-container-low: color-mix(in oklab, var(--ac-obsidian) 75%, var(--ac-majlis));
+  --color-surface-container: color-mix(in oklab, var(--ac-card) 55%, var(--ac-majlis));
+  --color-surface-container-high: color-mix(in oklab, var(--ac-majlis) 90%, var(--ac-champagne));
+  --color-surface-container-highest: color-mix(in oklab, var(--ac-majlis) 80%, var(--ac-champagne));
+  --color-surface-bright: color-mix(in oklab, var(--ac-majlis) 70%, var(--ac-champagne));
   --color-surface-variant: var(--color-surface-container-highest);
 
   /* Text & lines on dark surfaces */
@@ -49,9 +65,12 @@
   /* Primary — Deep Burgundy: interaction (primary buttons, highlights, selection) */
   --color-primary: color-mix(in oklab, var(--ac-burgundy) 40%, var(--ac-ivory));
   --color-on-primary: color-mix(in oklab, var(--ac-burgundy) 70%, black);
-  --color-primary-container: var(--ac-burgundy);
-  --color-primary-container-hover: color-mix(in oklab, var(--ac-burgundy) 88%, var(--ac-ivory));
+  --color-primary-container: var(--ac-button);
+  --color-primary-container-hover: color-mix(in oklab, var(--ac-button) 88%, var(--ac-ivory));
   --color-on-primary-container: var(--ac-ivory);
+  /* Accent colours that stay legible ON the burgundy fill, in both themes. */
+  --color-on-primary-container-accent: var(--ac-champagne);
+  --color-on-primary-container-gold: var(--ac-gold);
 
   /* Secondary — Champagne: accent text, prices, icons */
   --color-secondary: var(--ac-champagne);
@@ -63,6 +82,8 @@
   /* Accent — Antique Gold: used sparingly (see header note) */
   --color-accent: var(--ac-gold);
   --color-on-accent: var(--ac-obsidian);
+  /* Accent as small TEXT (heritage labels). Same gold at night; a deeper gold by day to stay readable (WCAG AA). */
+  --color-accent-text: var(--color-accent);
 
   /* Tertiary — Ivory tint for quiet supporting text */
   --color-tertiary: color-mix(in oklab, var(--ac-ivory) 82%, var(--ac-charcoal));
@@ -81,8 +102,8 @@
 
   /* ══ 3a. Borders ══════════════════════════════════════════════════════ */
   --border-width: 1px;
-  --color-divider: color-mix(in srgb, var(--color-surface-container-highest) 30%, transparent);
-  --color-divider-strong: color-mix(in srgb, var(--color-surface-container-highest) 50%, transparent);
+  --color-divider: color-mix(in srgb, var(--color-on-surface) 14%, transparent);
+  --color-divider-strong: color-mix(in srgb, var(--color-on-surface) 22%, transparent);
   --color-border-accent: color-mix(in srgb, var(--color-accent) 22%, transparent);
   --color-border-accent-strong: color-mix(in srgb, var(--color-accent) 45%, transparent);
   --border-divider: var(--border-width) solid var(--color-divider);
@@ -100,7 +121,9 @@
   --surface-tint: color-mix(in srgb, var(--color-surface-container) 70%, transparent);
   --surface-accent-tint: color-mix(in srgb, var(--color-secondary-container) 50%, transparent);
   --surface-scrim: color-mix(in srgb, var(--color-surface-container-lowest) 70%, transparent);
+}
 
+:root {
   /* ══ 3c. Typography ═══════════════════════════════════════════════════ */
   --font-display: 'Cormorant Garamond', 'EB Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -254,4 +277,63 @@
   --z-toast: 50;
   --z-skip-link: 60;
   --z-content: 10;
+}
+
+/*
+ * Day (Morning ivory: ivory 60 / dark ink 30 / burgundy 10). Set on <html> by the theme hook between sunrise and
+ * sunset (or by the visitor's own choice). Only roles that differ are listed; everything derived follows.
+ */
+[data-theme='day'] {
+  color-scheme: light;
+
+  --color-background: var(--ac-ivory);
+  --color-surface: var(--ac-ivory);
+  --color-surface-dim: var(--ac-ivory);
+  --color-surface-container-lowest: color-mix(in oklab, var(--ac-ivory) 90%, white);
+  --color-surface-container-low: color-mix(in oklab, var(--ac-ivory) 95%, var(--ac-champagne));
+  --color-surface-container: color-mix(in oklab, var(--ac-ivory) 88%, var(--ac-champagne));
+  --color-surface-container-high: color-mix(in oklab, var(--ac-ivory) 80%, var(--ac-champagne));
+  --color-surface-container-highest: color-mix(in oklab, var(--ac-ivory) 72%, var(--ac-champagne));
+  --color-surface-bright: color-mix(in oklab, var(--ac-ivory) 60%, var(--ac-champagne));
+  --color-surface-variant: var(--color-surface-container-highest);
+
+  --color-on-surface: var(--ac-ink);
+  --color-on-surface-variant: color-mix(in oklab, var(--ac-ink) 80%, var(--ac-ivory));
+  --color-on-surface-muted: color-mix(in oklab, var(--ac-ink) 64%, var(--ac-ivory));
+  --color-outline: color-mix(in oklab, var(--ac-ink) 45%, var(--ac-ivory));
+  --color-outline-variant: color-mix(in oklab, var(--ac-ink) 18%, var(--ac-ivory));
+
+  --color-primary: var(--ac-burgundy);
+  --color-on-primary: var(--ac-ivory);
+  --color-primary-container: var(--ac-burgundy);
+  --color-primary-container-hover: color-mix(in oklab, var(--ac-burgundy) 88%, var(--ac-ink));
+  --color-on-primary-container: var(--ac-ivory);
+
+  /* Accent text, prices and icons turn burgundy; gold is only a deeper line colour. */
+  --color-secondary: var(--ac-burgundy);
+  --color-on-secondary: var(--ac-ivory);
+  --color-secondary-container: color-mix(in oklab, var(--ac-champagne) 60%, var(--ac-ivory));
+  --color-on-secondary-container: var(--ac-burgundy);
+  --color-secondary-muted: color-mix(in oklab, var(--ac-burgundy) 75%, var(--ac-ivory));
+  --color-accent: var(--ac-gold-deep);
+  --color-on-accent: var(--ac-ivory);
+  --color-accent-text: color-mix(in oklab, var(--ac-gold-deep) 55%, var(--ac-ink));
+
+  --color-tertiary: color-mix(in oklab, var(--ac-ink) 82%, var(--ac-ivory));
+  --color-on-tertiary: var(--ac-ivory);
+
+  --color-success: color-mix(in oklab, #8fbf8a 45%, var(--ac-ink));
+  --color-warning: var(--ac-burgundy);
+  --color-error: color-mix(in oklab, #e8968f 35%, var(--ac-ink));
+  --color-info: color-mix(in oklab, var(--ac-ink) 70%, #6f8fbf);
+
+  /* Softer shadows on a light page */
+  --elevation-1: 0 1px 2px color-mix(in srgb, var(--ac-ink) 18%, transparent);
+  --elevation-2: 0 4px 12px -2px color-mix(in srgb, var(--ac-ink) 20%, transparent);
+  --elevation-3: 0 10px 24px -6px color-mix(in srgb, var(--ac-ink) 24%, transparent);
+  --elevation-4: 0 18px 36px -10px color-mix(in srgb, var(--ac-ink) 28%, transparent);
+  --elevation-5: 0 28px 56px -14px color-mix(in srgb, var(--ac-ink) 32%, transparent);
+  --elevation-inset: inset 0 2px 4px 0 color-mix(in srgb, var(--ac-ink) 14%, transparent);
+  --shadow-header: 0 4px 24px color-mix(in srgb, var(--ac-ink) 16%, transparent);
+  --shadow-footer: 0 -4px 30px color-mix(in srgb, var(--ac-ink) 16%, transparent);
 }

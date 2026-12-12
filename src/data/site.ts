@@ -89,6 +89,14 @@ export const header: HeaderContent = {
       message: 'Salam Asian Castle I would like to reserve a table',
     },
   },
+  theme: {
+    label: 'Colour theme',
+    modes: {
+      auto: { icon: 'brightness_auto', label: 'Automatic: follows sunrise and sunset in Sharjah' },
+      day: { icon: 'light_mode', label: 'Day colours' },
+      dark: { icon: 'dark_mode', label: 'Night colours' },
+    },
+  },
   sound: { label: 'Background music', playingIcon: 'volume_up', mutedIcon: 'volume_off' },
 }
 

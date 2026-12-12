@@ -22,6 +22,8 @@ interface SiteHeaderProps {
   cartSheetId?: string
   /** Background music state; the toggle renders only when provided. */
   sound?: { playing: boolean; onToggle: () => void }
+  /** Colour theme toggle; renders only when provided. Below 640px it lives in the navigation sheet. */
+  theme?: { mode: 'auto' | 'day' | 'dark'; onCycle: () => void }
 }
 
 /**
@@ -38,6 +40,7 @@ export function SiteHeader({
   onOpenCart,
   cartSheetId,
   sound,
+  theme,
 }: SiteHeaderProps) {
   const [navOpen, setNavOpen] = useState(false)
   const navSheetId = useId()
@@ -79,6 +82,16 @@ export function SiteHeader({
             <span>{content.reserve.label}</span>
             <Icon name={content.reserve.icon} size="sm" tone="accent" />
           </ButtonLink>
+          {theme && (
+            <button
+              type="button"
+              className={cx(styles.iconButton, styles.themeButton)}
+              aria-label={`${content.theme.label}: ${content.theme.modes[theme.mode].label}`}
+              onClick={theme.onCycle}
+            >
+              <Icon name={content.theme.modes[theme.mode].icon} size="xl" tone="accent" />
+            </button>
+          )}
           {sound && (
             <button
               type="button"
@@ -128,6 +141,7 @@ export function SiteHeader({
         activeSectionId={activeId}
         content={content.mobileNav}
         reserve={content.reserve}
+        theme={theme && { ...content.theme, mode: theme.mode, onCycle: theme.onCycle }}
         whatsappHref={whatsappLink(site.whatsappNumber, content.mobileNav.whatsapp.message)}
       />
     </header>

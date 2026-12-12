@@ -15,7 +15,6 @@ html {
   tab-size: 4;
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-height);
-  color-scheme: dark;
 }
 
 body {
@@ -178,4 +177,17 @@ button:disabled,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Slow crossfade when the theme changes mid-visit (sunrise or sunset, or the visitor's choice). Never on first paint. */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition:
+    background-color var(--duration-slower) var(--ease-in-out),
+    color var(--duration-slower) var(--ease-in-out),
+    border-color var(--duration-slower) var(--ease-in-out),
+    fill var(--duration-slower) var(--ease-in-out),
+    stroke var(--duration-slower) var(--ease-in-out) !important;
 }
