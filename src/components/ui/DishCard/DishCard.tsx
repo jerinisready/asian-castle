@@ -3,6 +3,7 @@ import { cx } from '../../../utils/cx'
 import { formatPrice } from '../../../utils/links'
 import { AddButton } from '../AddButton/AddButton'
 import { CoverImage } from '../CoverImage/CoverImage'
+import { FoodPlaceholder } from '../FoodPlaceholder/FoodPlaceholder'
 import { Icon } from '../Icon/Icon'
 import styles from './DishCard.module.css'
 
@@ -31,7 +32,7 @@ export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
           <CoverImage image={dish.image} className={styles.image} />
         ) : (
           <span className={styles.noPhoto} aria-hidden="true">
-            <Icon name="restaurant_menu" size="lg" />
+            <FoodPlaceholder />
           </span>
         )}
         {dish.tag && (

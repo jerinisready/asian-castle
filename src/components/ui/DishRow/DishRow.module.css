@@ -8,13 +8,15 @@
   border-bottom: var(--border-divider);
 }
 
-/* The photo column stays even when a dish has no photo, so names line up down the list. */
+/* Every row has a photo slot; a dish without a photo shows the pot placeholder, so names line up. */
 .photo {
   grid-area: photo;
   width: 3.5rem;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: var(--radius-card);
+  display: grid;
+  place-items: center;
   background: var(--color-surface-container-highest);
 }
 
@@ -33,6 +35,7 @@
 
 .name {
   color: var(--color-on-surface);
+  overflow-wrap: anywhere;
 }
 
 .when {
@@ -49,9 +52,7 @@
 }
 
 .ask {
-  font-size: 0.875em;
-  white-space: normal;
-  max-width: 8rem;
+  color: var(--color-secondary);
 }
 
 .action {

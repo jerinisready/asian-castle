@@ -3,6 +3,7 @@ import { cx } from '../../../utils/cx'
 import { clockLabel, priceNumber } from '../../../utils/menu'
 import { AddButton } from '../AddButton/AddButton'
 import { CoverImage } from '../CoverImage/CoverImage'
+import { FoodPlaceholder } from '../FoodPlaceholder/FoodPlaceholder'
 import styles from './DishRow.module.css'
 
 interface DishRowProps {
@@ -18,21 +19,18 @@ export function DishRow({ dish, later, askLabel, onAdd }: DishRowProps) {
   const onRequest = dish.price === 'ask'
   return (
     <li className={cx(styles.row, later && styles.later)}>
-      {dish.image && (
-        <span className={styles.photo} data-print="hide">
-          <CoverImage image={dish.image} className={styles.image} />
-        </span>
-      )}
+      <span className={styles.photo} data-print="hide">
+        {dish.image ? <CoverImage image={dish.image} className={styles.image} /> : <FoodPlaceholder />}
+      </span>
       <span className={styles.text}>
         <span className={cx('type-headline-sm', styles.name)}>{dish.name}</span>
         <span className={cx('type-label-sm', styles.when)}>
           {later ?? (dish.window ? `${clockLabel(dish.window.from)} – ${clockLabel(dish.window.to)}` : null)}
         </span>
+        {onRequest && <span className={cx('type-label-sm', styles.ask)}>{askLabel}</span>}
       </span>
-      <span className={cx('type-headline-sm', styles.price, onRequest && styles.ask)}>
-        {dish.price === 'ask' ? (
-          askLabel
-        ) : (
+      <span className={cx('type-headline-sm', styles.price)}>
+        {dish.price !== 'ask' && (
           <>
             {priceNumber(dish.price)}
             <span className="sr-only"> AED</span>
