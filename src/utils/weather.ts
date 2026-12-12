@@ -2,9 +2,9 @@
  * Weather provider adapter. The rest of the site only knows the normalised `Weather` type below, so the
  * provider can be swapped by changing this one file.
  *
- * LICENSING — DECISION NEEDED BEFORE LAUNCH: Open-Meteo's free API is for NON-COMMERCIAL use and requires
- * attribution (CC BY 4.0). This is a commercial restaurant site. The owner must choose a paid Open-Meteo key
- * or another source. While the free source is kept, the footer shows the attribution link (data/site.ts).
+ * LICENSING: Open-Meteo's free API is meant for NON-COMMERCIAL use and requires attribution (CC BY 4.0).
+ * This is a commercial site. Decision (owner, 12 Dec 2026): keep the free source and show the attribution link
+ * in the footer (footer.weatherCredit in data/site.ts). Revisit with a paid key if traffic or terms demand it.
  *
  * Privacy: coordinates are fixed (Sharjah, from data/sky.ts). Nothing about the visitor is sent.
  */
