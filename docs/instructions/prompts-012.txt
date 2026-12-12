@@ -1,0 +1,57 @@
+ASIAN CASTLE - PROMPT 012 OF 017: HOMEPAGE TRIM AND HAND-OFFS
+=====================================================================
+Run this in a NEW chat opened in /Users/jerin/code/rnd/asian-castle (the real restaurant website).
+
+BEFORE YOU START
+1. Read CLAUDE.md and invoke the asian-castle-site skill (.claude/skills/asian-castle-site/SKILL.md).
+2. Read docs/instructions/README.txt (shared rules, reference pages, the rule about renaming this file).
+3. Look in docs/instructions/ for files ending in ".txt-implemented". Those prompts are already done; do not redo them.
+4. Depends on: 007 to 011. If a needed earlier prompt is not implemented, tell the user before starting.
+5. Run git status first and respect any uncommitted work by the user.
+
+The product is the REAL Asian Castle restaurant website. Reference pages in docs/instructions/reference/ are samples to
+learn from; never ship them and never build a showcase site.
+---------------------------------------------------------------------
+GOAL
+Give the homepage room to breathe: about six calm moments (roughly 8 phone screens instead of about 18) that each hand the
+guest to the page that does the job. Do not redesign; keep approved visuals and components.
+
+TARGET HOMEPAGE (order and one action each)
+1. Hero over the living sky: one headline, open or closed, two actions (see the menu, reserve or order).
+2. Now serving: a handful of dishes for this hour (from menu data) with prices -> Menu.
+3. Signatures: the pot (SignaturePot) and a few dishes -> Order or Menu.
+4. Kerala meets Arabia: one picture and three short lines, using confirmed facts only -> Our story.
+5. Dine in or take home: two equal doors -> Reserve and Order (delivery partners in small type).
+6. Events strip: "Weddings and celebrations - events of 2,000+ guests" -> Bulk orders and events.
+7. Find us: hours, small map preview, parking (confirmed only) -> Visit. Then the footer.
+
+WHAT TO DO
+- Reuse existing section components and props; compose them with fewer items per section, or show shortened variants through
+  optional props. Move the detail that was cut to its page. Nothing disappears from the site, it moves.
+- Remove duplicated content (the menu section and the chef selections currently show the same dishes).
+- Breathing space: generous vertical rhythm using the existing spacing tokens; one idea per screen; no section may have
+  more than one main action.
+- Keep anchors that still make sense; update the scroll-spy and navigation data.
+- Make a short map of where each old section's content now lives and include it in your report.
+
+IMPORTANT GUIDELINES
+- Needs the earlier page prompts done first, otherwise content would be lost.
+- Do not hide anything that is only available there. Ask the user before removing any whole section.
+- 375/390/768/1440 checks, measure the new total page height at 375 and report it.
+
+ACCEPTANCE
+Old versus new page height at 375; every old section's content is reachable in at most two clicks; no console errors.
+
+---------------------------------------------------------------------
+WHEN YOU FINISH (every step)
+1. Run: npx tsc -b, npm run lint, npm run build. Fix what breaks. Verify the affected sections in the browser at 375, 390,
+   768 and 1440 (the visual-qa skill helps). Fix console errors.
+2. Work on a feature branch, commit with a clear message, then merge with --no-ff into LOCAL main. Do not push and do not open
+   a pull request unless the user asks. Do not add test cases unless the user asks. Never move or rename files in public/.
+3. Report to the user, briefly: changed files with one line each, what you verified, decisions you made, and anything that
+   still needs the client (content, assets, approvals, unconfirmed facts).
+4. LAST STEP, only when the work is really finished and merged into local main: rename this prompt file to mark it done and
+   commit that rename on main (message: "Mark prompt 012 implemented"):
+       git mv docs/instructions/prompts-012.txt docs/instructions/prompts-012.txt-implemented
+   If the work is only partly done, leave the name unchanged and write what remains at the bottom of this file under a
+   heading "REMAINING".
