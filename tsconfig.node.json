@@ -19,5 +19,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts", "vite-plugin-pages.ts", "src/data/pages.ts", "src/data/seo.ts", "src/data/sectionIds.ts"]
 }

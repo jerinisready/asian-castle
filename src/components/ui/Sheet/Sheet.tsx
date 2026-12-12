@@ -53,9 +53,9 @@ export function Sheet({ id, open, onClose, title, closeLabel, closeIcon = 'close
       close()
       return
     }
-    // In-page links: close now, before the browser follows the link. While the dialog is
-    // modal the page behind it cannot scroll to the target.
-    if (event.target instanceof Element && event.target.closest('a[href^="#"]')) close()
+    // Links to this site (a page or an anchor): close now, before the browser follows the link.
+    // While the dialog is modal the page behind it cannot scroll to the target.
+    if (event.target instanceof Element && event.target.closest('a[href^="#"], a[href^="/"]')) close()
   }
 
   return (

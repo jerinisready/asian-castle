@@ -1,13 +1,15 @@
+import { BASE } from '../utils/base'
 import { pageHref } from '../utils/links'
 import { images } from './images'
+import { sectionIds } from './sectionIds'
 import type { FooterContent, HeaderContent, SiteInfo } from './types'
 
 /*
  * Business details. Phone, Instagram, map link and delivery-app links were given by the owner on 12 Dec 2026.
  * WhatsApp number confirmed by the owner (same as the phone). STILL TO CONFIRM: the private-dining email.
  */
-/** Served from public/stream; BASE_URL keeps the path right under the GitHub Pages base. */
-const stream = `${import.meta.env.BASE_URL}stream/viacheslavstarostin-arabic-arabic-music-627656`
+/** Served from public/stream. BASE is '/' on the domain and '/asian-castle/' on github.io. */
+const stream = `${BASE}stream/viacheslavstarostin-arabic-arabic-music-627656`
 
 export const site: SiteInfo = {
   name: 'Asian Castle',
@@ -54,18 +56,7 @@ export const site: SiteInfo = {
   },
 }
 
-/** Section anchors. Section components use these ids; the nav links to them. */
-export const sectionIds = {
-  arrival: 'arrival',
-  integrity: 'integrity',
-  signature: 'signature-pot',
-  chefSelections: 'chef-selections',
-  menu: 'heirloom-menu',
-  directRing: 'direct-ring',
-  dispatchHub: 'dispatch-hub',
-  reservations: 'reservations',
-  reservationForm: 'reservation-form',
-} as const
+export { sectionIds }
 
 export const header: HeaderContent = {
   // `sections` also mark the item current while those homepage sections are in view.

@@ -1,10 +1,25 @@
-import { sectionIds, site } from './site'
-import type { PageDef, PageHead, PageId, PageLinksContent } from './types'
+import { sectionIds } from './sectionIds.ts'
+
+export type PageId = 'home' | 'menu' | 'order' | 'reserve' | 'bulk' | 'story' | 'visit' | 'privacy'
+
+export interface PageDef {
+  id: PageId
+  /** Hash route without the '#', e.g. '/menu'. Home is '/'. */
+  path: string
+  /** Browser tab title. */
+  title: string
+  /** Meta description. */
+  description: string
+  /** Section ids on the page. A bare `#id` link opens the page that holds it. */
+  sections: string[]
+}
+
 
 /*
  * The pages of the site. Each page has one job; its title and description feed the tab title and meta tag.
- * Pages are hash routes (#/menu), so direct loads and refreshes work on GitHub Pages at any base path.
+ * Each page is a real path (/menu/); the build writes an HTML file for each, so direct loads work on GitHub Pages.
  * Bulk orders, Our story, Visit and Privacy are still short: they are built in the following prompts.
+ * This file imports nothing from the app, so the build (vite.config.ts) can read it to write one HTML file per page.
  */
 
 const BRAND = 'Asian Castle'
@@ -68,56 +83,3 @@ export const pages: PageDef[] = [
     sections: [],
   },
 ]
-
-/** Heading block for every page except Home. */
-export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
-  menu: {
-    eyebrow: { icon: 'restaurant_menu', label: 'The Menu' },
-    title: 'Kerala & Arabian Menu',
-    intro: 'Every dish and price here comes from our own price list. Add dishes to your order and send it on WhatsApp.',
-  },
-  order: {
-    eyebrow: { icon: 'takeout_dining', label: 'Order' },
-    title: 'Order Your Food',
-    intro: 'Order on WhatsApp, or take it home through a delivery app.',
-  },
-  reserve: {
-    eyebrow: { icon: 'event_seat', label: 'Reserve' },
-    title: 'Book a Table',
-    intro: 'Send your request on WhatsApp. Your table is confirmed when we reply.',
-  },
-  bulk: {
-    eyebrow: { icon: 'villa', label: 'Bulk Orders & Events' },
-    title: 'Food for Big Occasions',
-    intro: 'Weddings, celebrations and large gatherings. Message us with your date and the number of guests.',
-  },
-  story: {
-    eyebrow: { icon: 'castle', label: 'Our Story' },
-    title: 'Kerala to Sharjah',
-    intro: 'Kerala and Arabian cooking, served in Bu Shaghara.',
-  },
-  visit: {
-    eyebrow: { icon: 'location_on', label: 'Visit' },
-    title: 'Find Us',
-    intro: `${site.addressLines.join(', ')}.`,
-  },
-  privacy: {
-    eyebrow: { icon: 'lock', label: 'Privacy & Allergens' },
-    title: 'Privacy & Allergens',
-    intro: 'This page is being written. For allergen questions, please ask us before you order.',
-  },
-}
-
-/** Where to go next. Shown on Home and at the end of the menu. */
-export const pageLinks: PageLinksContent = {
-  eyebrow: { icon: 'near_me', label: 'Explore' },
-  title: 'Where Next?',
-  links: [
-    { id: 'menu', icon: 'menu_book', label: 'Full Menu', description: 'Every dish, with prices in AED' },
-    { id: 'order', icon: 'takeout_dining', label: 'Order', description: 'On WhatsApp, or take it home' },
-    { id: 'reserve', icon: 'event_seat', label: 'Reserve', description: 'Book a table by WhatsApp' },
-    { id: 'bulk', icon: 'villa', label: 'Bulk Orders & Events', description: 'Weddings and celebrations' },
-    { id: 'visit', icon: 'location_on', label: 'Visit Us', description: 'Hours, parking and directions' },
-  ],
-}
-
