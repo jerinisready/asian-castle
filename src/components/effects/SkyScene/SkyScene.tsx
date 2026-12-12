@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { SkySceneContent } from '../../../data/types'
 import { parseHourOverride, SKY_KEYS, skyAt, sunTimes, zonedNow, type SkyState } from '../../../utils/sky'
 import styles from './SkyScene.module.css'
@@ -25,6 +25,8 @@ const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2,
  */
 export function SkyScene({ content, timeZone, minuteOverride = null }: SkySceneProps) {
   const rootRef = useRef<HTMLDivElement>(null)
+  /** Unique per instance: the scene can appear twice on a page (window and backdrop). */
+  const uid = useId().replace(/:/g, '')
   /** Portrait screens crop the scene to its centre; everything else shows the whole scene. */
   const [portrait, setPortrait] = useState(false)
   const { latitude, longitude, stars } = content
@@ -131,16 +133,16 @@ export function SkyScene({ content, timeZone, minuteOverride = null }: SkySceneP
 
       <svg className={styles.land} viewBox="0 0 800 500" preserveAspectRatio={portrait ? 'xMidYMax slice' : 'xMidYMax meet'} focusable="false">
         <defs>
-          <radialGradient id="sky-glow">
+          <radialGradient id={`${uid}-glow`}>
             <stop offset="0" className={styles.glowStop} />
             <stop offset="1" className={styles.glowStop} stopOpacity="0" />
           </radialGradient>
-          <mask id="sky-moon-mask" maskUnits="userSpaceOnUse" x="-30" y="-30" width="60" height="60">
+          <mask id={`${uid}-moon-mask`} maskUnits="userSpaceOnUse" x="-30" y="-30" width="60" height="60">
             <rect x="-30" y="-30" width="60" height="60" fill="white" />
             <circle cx="9" cy="-5" r="20" fill="black" />
           </mask>
-          <path id="sky-far" d="M-1600 388 L0 395 Q160 360 320 388 T640 380 T800 386 L2400 392 V500 H-1600Z" />
-          <g id="sky-land">
+          <path id={`${uid}-far`} d="M-1600 388 L0 395 Q160 360 320 388 T640 380 T800 386 L2400 392 V500 H-1600Z" />
+          <g id={`${uid}-land`}>
             {/* Kerala: palms and a steep tiled roof */}
             <path d="M70 500 Q82 420 96 330 L101 331 Q90 420 82 500Z" />
             <path d="M98 332 q-40 -6 -70 18 q34 -12 66 -10Z M98 332 q-22 -30 -62 -36 q38 16 58 40Z M98 332 q10 -36 44 -52 q-24 26 -38 54Z M98 332 q40 -10 72 10 q-36 -6 -68 -4Z M98 332 q30 16 46 46 q-22 -24 -48 -40Z" />
@@ -161,17 +163,17 @@ export function SkyScene({ content, timeZone, minuteOverride = null }: SkySceneP
 
         <path className={styles.arc} d="M0 430 Q0.5 -210 1 430" />
         <g className={styles.sun}>
-          <circle r="70" fill="url(#sky-glow)" opacity="0.5" />
+          <circle r="70" fill={`url(#${uid}-glow)`} opacity="0.5" />
           <circle r="26" className={styles.sunDisc} />
         </g>
         <g className={styles.moon}>
-          <circle r="20" mask="url(#sky-moon-mask)" />
+          <circle r="20" mask={`url(#${uid}-moon-mask)`} />
         </g>
 
-        <use href="#sky-far" className={styles.farNight} />
-        <use href="#sky-far" className={styles.farDay} />
-        <use href="#sky-land" className={styles.landNight} />
-        <use href="#sky-land" className={styles.landDay} />
+        <use href={`#${uid}-far`} className={styles.farNight} />
+        <use href={`#${uid}-far`} className={styles.farDay} />
+        <use href={`#${uid}-land`} className={styles.landNight} />
+        <use href={`#${uid}-land`} className={styles.landDay} />
 
         <g className={styles.openings}>
           <rect x="606" y="340" width="5" height="34" />
@@ -186,13 +188,13 @@ export function SkyScene({ content, timeZone, minuteOverride = null }: SkySceneP
         </g>
 
         <g className={styles.lamps}>
-          <circle cx="400" cy="440" r="34" fill="url(#sky-glow)" />
+          <circle cx="400" cy="440" r="34" fill={`url(#${uid}-glow)`} />
           <circle cx="400" cy="440" r="5" className={styles.glowStop} />
-          <circle cx="548" cy="468" r="18" fill="url(#sky-glow)" />
-          <circle cx="590" cy="468" r="18" fill="url(#sky-glow)" />
-          <circle cx="690" cy="464" r="18" fill="url(#sky-glow)" />
-          <circle cx="736" cy="464" r="18" fill="url(#sky-glow)" />
-          <circle cx="262" cy="470" r="22" fill="url(#sky-glow)" />
+          <circle cx="548" cy="468" r="18" fill={`url(#${uid}-glow)`} />
+          <circle cx="590" cy="468" r="18" fill={`url(#${uid}-glow)`} />
+          <circle cx="690" cy="464" r="18" fill={`url(#${uid}-glow)`} />
+          <circle cx="736" cy="464" r="18" fill={`url(#${uid}-glow)`} />
+          <circle cx="262" cy="470" r="22" fill={`url(#${uid}-glow)`} />
         </g>
       </svg>
 

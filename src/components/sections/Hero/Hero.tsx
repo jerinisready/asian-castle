@@ -6,6 +6,7 @@ import { Chip } from '../../ui/Chip/Chip'
 import { CoverImage } from '../../ui/CoverImage/CoverImage'
 import { Icon } from '../../ui/Icon/Icon'
 import styles from './Hero.module.css'
+import { SkyScene } from '../../effects/SkyScene/SkyScene'
 import { HeroStage } from './HeroStage'
 
 interface HeroProps {
@@ -28,6 +29,11 @@ export function Hero({ id, content, whatsappNumber, stage }: HeroProps) {
 
   return (
     <section id={id} className={styles.hero} aria-labelledby={`${id}-title`}>
+      {stage && (
+        <div className={styles.backdrop} aria-hidden="true">
+          <SkyScene content={stage.sky} timeZone={stage.timeZone} minuteOverride={stage.minuteOverride} />
+        </div>
+      )}
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.glowBurgundy} aria-hidden="true" />
       <div className={styles.glowBrass} aria-hidden="true" />
