@@ -8,11 +8,12 @@ import type { ChefSelectionsContent, MenuRegistryContent } from './types'
  */
 
 export const chefSelections: ChefSelectionsContent = {
-  eyebrow: { icon: 'skillet', label: 'Executive Culinary Showcase' },
-  title: "Chef's Signature Selections",
+  eyebrow: { icon: 'skillet', label: "Chef's Specials" },
+  title: "Chef's Specials",
   description:
-    'Masterful preparations personally curated by our Executive Chef, celebrating deep-rooted Malabar heritage and royal Arabian hearth traditions.',
-  badge: { icon: 'verified', label: 'Hand-crafted Daily in Limited Batches' },
+    'Dishes picked by our chef, from Malabar (Kerala) and Arabian cooking.',
+  // Not confirmed by the client.
+  badge: { icon: 'verified', label: 'Hand-crafted Daily in Limited Batches', verified: false },
   dishes: [
     {
       id: 'malabar-handi-dum-biryani',
@@ -69,14 +70,14 @@ export const chefSelections: ChefSelectionsContent = {
 }
 
 export const menuRegistry: MenuRegistryContent = {
-  eyebrow: { icon: 'restaurant_menu', label: 'Culinary Registry' },
-  title: 'Curated Hearth Offerings',
+  eyebrow: { icon: 'restaurant_menu', label: 'Our Menu' },
+  title: 'Menu Highlights',
   categories: [
-    { id: 'all', label: 'All Curations' },
-    { id: 'kerala', label: 'Kerala Heritage' },
-    { id: 'arabian', label: 'Arabian Hearth' },
+    { id: 'all', label: 'All Dishes' },
+    { id: 'kerala', label: 'Kerala' },
+    { id: 'arabian', label: 'Arabian' },
     { id: 'tandoor', label: 'Tandoor & Grills' },
-    { id: 'chinese', label: 'Indo-Chinese Wok' },
+    { id: 'chinese', label: 'Indo-Chinese' },
   ],
   dishes: [
     {

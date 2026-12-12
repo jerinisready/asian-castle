@@ -1,0 +1,60 @@
+/* Small centred dialog. The global reduced-motion rule removes the fade. */
+.modal {
+  margin: auto;
+  padding: 0;
+  width: min(calc(100% - 2 * var(--gutter)), 28rem);
+  max-height: calc(100dvh - 2 * var(--gutter));
+  border: var(--border-accent);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+  box-shadow: var(--elevation-5);
+  opacity: 0;
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    overlay var(--duration-medium) allow-discrete,
+    display var(--duration-medium) allow-discrete;
+}
+
+.modal[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+  }
+}
+
+.modal::backdrop {
+  background: var(--surface-scrim);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.title {
+  color: var(--color-secondary);
+}
+
+.close {
+  width: var(--size-touch);
+  height: var(--size-touch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+}

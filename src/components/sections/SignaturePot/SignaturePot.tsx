@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import type { SignatureContent, TableItem } from '../../../data/types'
+import { claimMark, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
 import { DumSteam } from '../../effects/DumSteam/DumSteam'
 import { Button } from '../../ui/Button/Button'
@@ -56,8 +57,8 @@ export function SignaturePot({ id, content, onAddItem }: SignaturePotProps) {
           </h2>
 
           <ul className={styles.specs}>
-            {specs.map((spec) => (
-              <li key={spec.title} className={styles.spec}>
+            {shown(specs).map((spec) => (
+              <li key={spec.title} className={styles.spec} {...claimMark(spec)}>
                 <Icon name={spec.icon} size="xl" tone="accent" className={styles.specIcon} />
                 <span className={styles.specText}>
                   <span className={cx('type-label-md', styles.specTitle)}>{spec.title}</span>

@@ -2,9 +2,8 @@ import { images } from './images'
 import type { FooterContent, HeaderContent, SiteInfo } from './types'
 
 /*
- * Business details as shown in the approved design.
- * VERIFY BEFORE LAUNCH: phone/WhatsApp number, Instagram handle and email are
- * design placeholders, not confirmed by the client.
+ * Business details. Phone, Instagram, map link and delivery-app links were given by the owner on 12 Dec 2026.
+ * STILL TO CONFIRM: the WhatsApp number (we use the same number as the phone) and the private-dining email.
  */
 /** Served from public/stream; BASE_URL keeps the path right under the GitHub Pages base. */
 const stream = `${import.meta.env.BASE_URL}stream/viacheslavstarostin-arabic-arabic-music-627656`
@@ -12,7 +11,7 @@ const stream = `${import.meta.env.BASE_URL}stream/viacheslavstarostin-arabic-ara
 export const site: SiteInfo = {
   name: 'Asian Castle',
   legalName: 'Asian Castle Restaurant L.L.C.',
-  tagline: 'Kerala & Hearth • Bu Shaghara',
+  tagline: 'Kerala & Arabian • Bu Shaghara',
   logo: images.logo,
   addressLines: ['38th Street, Bu Shaghara', 'Sharjah, United Arab Emirates'],
   hoursTable: [
@@ -28,11 +27,21 @@ export const site: SiteInfo = {
     { days: [5, 6, 0], open: 7 * 60, close: 26 * 60 },
   ],
   publicHolidayWindow: { open: 7 * 60, close: 26 * 60 },
-  phone: { display: '+971 6 555 8321', dial: '+97165558321' },
-  whatsappNumber: '97165558321',
-  instagram: { handle: '@asiancastlerestaurant', url: 'https://instagram.com/asiancastlerestaurant' },
+  phone: { display: '+971 50 907 5349', dial: '+971509075349' },
+  // Same number as the phone. Ask the client to confirm it takes WhatsApp messages before launch.
+  whatsappNumber: '971509075349',
+  instagram: { handle: '@asiancastlerestaurant', url: 'https://www.instagram.com/asiancastlerestaurant' },
   privateDiningEmail: 'private@asiancastle.ae',
-  parkingMapUrl: 'https://maps.google.com/?q=Asian+Castle+Restaurant+Bu+Shaghara+Sharjah+Parking',
+  // Not confirmed by the client: hidden in the live site until this is set to true.
+  privateDiningEmailVerified: false,
+  deliveryPartners: [
+    { name: 'Keeta', href: 'https://www.keeta-global.com/' },
+    { name: 'Talabat', href: 'https://www.talabat.com/uae/city/sharjah' },
+    { name: 'Noon Minutes', href: 'https://minutes.noon.com/uae-en/search/?q=ASIAN%20CASTLE' },
+    { name: 'Smiles', href: 'https://smiles.ae/en/food/delivery-pickup.html' },
+    // To show "Get the app" buttons, add app: { ios: '<App Store link>', android: '<Google Play link>' } to a partner.
+  ],
+  parkingMapUrl: 'https://maps.app.goo.gl/bo26Enj3zPokNd7j8',
   timeZone: 'Asia/Dubai',
   ambientAudio: {
     sources: [
@@ -58,24 +67,24 @@ export const sectionIds = {
 
 export const header: HeaderContent = {
   nav: [
-    { id: sectionIds.arrival, label: 'Arrival', href: `#${sectionIds.arrival}` },
-    { id: sectionIds.integrity, label: 'Integrity', href: `#${sectionIds.integrity}` },
+    { id: sectionIds.arrival, label: 'Home', href: `#${sectionIds.arrival}` },
+    { id: sectionIds.integrity, label: 'Our Promise', href: `#${sectionIds.integrity}` },
     {
       id: sectionIds.menu,
-      label: 'Heirloom Menu',
+      label: 'Menu',
       href: `#${sectionIds.menu}`,
       sections: [sectionIds.signature, sectionIds.chefSelections, sectionIds.menu],
     },
     {
       id: sectionIds.directRing,
-      label: 'Direct Ring',
+      label: 'Order & Delivery',
       href: `#${sectionIds.directRing}`,
       sections: [sectionIds.directRing, sectionIds.dispatchHub],
     },
-    { id: sectionIds.reservations, label: 'Sanctuary & Reservations', href: `#${sectionIds.reservations}` },
+    { id: sectionIds.reservations, label: 'Reservations', href: `#${sectionIds.reservations}` },
   ],
   reserve: { label: 'Reserve Table', icon: 'calendar_today', href: `#${sectionIds.reservations}` },
-  cartLabel: 'Bespoke Banquet Cart',
+  cartLabel: 'Your Order',
   skipLink: { label: 'Skip to the menu', href: `#${sectionIds.menu}` },
   mobileNav: {
     openLabel: 'Open navigation',
@@ -85,7 +94,7 @@ export const header: HeaderContent = {
     title: 'Asian Castle',
     whatsapp: {
       icon: 'chat',
-      label: 'WhatsApp Concierge',
+      label: 'Chat on WhatsApp',
       message: 'Salam Asian Castle I would like to reserve a table',
     },
   },
@@ -103,26 +112,48 @@ export const header: HeaderContent = {
 export const footer: FooterContent = {
   about: {
     icon: 'castle',
-    description:
-      'Authentic Kerala gastronomy converged with hearthside Arabian grandeur in the heart of Bu Shaghara, Sharjah.',
-    eyebrow: 'P.O. Box Sharjah • UAE',
+    description: 'Kerala and Arabian food in the heart of Bu Shaghara, Sharjah.',
+    eyebrow: 'Bu Shaghara • Sharjah • UAE',
   },
-  hours: { heading: 'Sanctuary & Hours', icon: 'schedule' },
+  hours: { heading: 'Opening Hours', icon: 'schedule' },
   contact: {
-    heading: 'Concierge & Kitchen Dispatch',
+    heading: 'Contact Us',
     phoneIcon: 'call',
-    whatsappLabel: 'WhatsApp Concierge (Instant)',
+    whatsappLabel: 'Chat on WhatsApp',
     whatsappIcon: 'chat',
-    emailLabel: 'Private Dining:',
+    emailLabel: 'Private dining:',
   },
   partners: {
-    heading: 'Bespoke Dispatch Partners',
-    description: 'Direct-hearth curations delivered across Sharjah & Dubai via verified culinary partners.',
-    items: ['Talabat Fine', 'Noon Food', 'Direct Dispatch'],
+    heading: 'Order Through Our Partners',
+    description: 'Take our food home through these delivery apps.',
   },
-  copyright: `© ${new Date().getFullYear()} Asian Castle Restaurant L.L.C. Sharjah, UAE. All Rights Reserved.`,
+  copyright: `© ${new Date().getFullYear()} Asian Castle Restaurant L.L.C. Sharjah, UAE. All rights reserved.`,
+  // Planned pages. A link appears once its `href` is set (the pages come in a later step).
+  pageLinks: [
+    { label: 'Menu' },
+    { label: 'Order' },
+    { label: 'Reserve' },
+    { label: 'Bulk Orders & Events' },
+    { label: 'Our Story' },
+    { label: 'Visit Us' },
+  ],
   // These pages don't exist yet; add `href` when each is published and the link appears.
-  legalLinks: [{ label: 'Provenance & Dietary' }, { label: 'Sanctuary Protocol' }, { label: 'Privacy Policy' }],
+  legalLinks: [{ label: 'Ingredients & Allergens' }, { label: 'Dining Guidelines' }, { label: 'Privacy Policy' }],
   // Required by the free Open-Meteo licence. Remove when a paid key or another source is chosen (see utils/weather.ts).
   weatherCredit: { label: 'Weather data by Open-Meteo.com', href: 'https://open-meteo.com/' },
+  credits: {
+    label: 'Credits',
+    title: 'Credits & Copyright',
+    items: [
+      {
+        label: 'Weather',
+        text: 'Weather data by Open-Meteo.com (licence CC BY 4.0).',
+        href: 'https://open-meteo.com/',
+      },
+      { label: 'Fonts', text: 'Cormorant Garamond, Manrope and Cinzel, from Google Fonts (SIL Open Font Licence).' },
+      { label: 'Icons', text: 'Material Symbols by Google (Apache 2.0 licence).' },
+      // Source and licence not confirmed: hidden in the live site until the client confirms them.
+      { label: 'Music', text: 'Background music by Viacheslav Starostin.', verified: false },
+    ],
+  },
 }

@@ -1,3 +1,4 @@
+import type { Claim } from '../utils/claims'
 import type { IconName } from '../design-system/iconNames'
 
 /* Content model. Components render these shapes; copy lives in src/data. */
@@ -93,6 +94,10 @@ export interface SiteInfo {
   whatsappNumber: string
   instagram: { handle: string; url: string }
   privateDiningEmail: string
+  /** False until the client confirms the address; the footer hides it meanwhile. */
+  privateDiningEmailVerified: boolean
+  /** Delivery apps, shared by the hero, the delivery section and the footer. */
+  deliveryPartners: DeliveryPartner[]
   parkingMapUrl: string
   /** IANA time zone of the restaurant; booking dates are checked against it. */
   timeZone: string
@@ -129,7 +134,7 @@ export interface HeaderContent {
 
 /* ── Hero ─────────────────────────────────────────── */
 
-export interface Metric {
+export interface Metric extends Claim {
   icon: IconName
   value: string
   label: string
@@ -139,7 +144,7 @@ export interface HeroContent {
   pill: IconLabel
   headline: { lead: string; accent: string }
   metrics: Metric[]
-  parking: { icon: IconName; title: string; subtitle: string; action: IconLabel; href: string }
+  parking: Claim & { icon: IconName; title: string; subtitle: string; action: IconLabel; href: string }
   reserveAction: LinkAction
   menuAction: LinkAction
   whatsappAction: WhatsAppAction
@@ -161,12 +166,13 @@ export interface HeroContent {
       opensPrefix: string
     }
   }
-  rating: { icon: IconName; value: string; valueIcon: IconName; label: string }
+  /** `source` is a short line under the label, e.g. where the rating comes from. */
+  rating: Claim & { icon: IconName; value: string; valueIcon: IconName; label: string; source?: string }
 }
 
 /* ── Integrity ────────────────────────────────────── */
 
-export interface IntegrityBadge {
+export interface IntegrityBadge extends Claim {
   icon: IconName
   value: string
   title: string
@@ -182,7 +188,7 @@ export interface IntegrityContent {
 
 /* ── Signature pot ────────────────────────────────── */
 
-export interface SignatureSpec {
+export interface SignatureSpec extends Claim {
   icon: IconName
   title: string
   description: string
@@ -222,7 +228,7 @@ export interface ChefSelectionsContent {
   eyebrow: IconLabel
   title: string
   description: string
-  badge: IconLabel
+  badge: IconLabel & Claim
   dishes: Dish[]
 }
 
@@ -254,29 +260,31 @@ export interface DispatchContent {
   offers: DispatchOffer[]
 }
 
-export interface DeliveryTier {
-  /** Upper bound in km, inclusive. */
-  upToKm: number
-  fee: string
-  free: boolean
+/** One delivery app. `app` store links render as "Get the app" buttons only when provided. */
+export interface DeliveryPartner {
+  name: string
+  href: string
+  app?: { ios?: string; android?: string }
 }
 
 export interface ProximityContent {
   eyebrow: IconLabel
   title: string
   description: string
-  distance: { label: string; min: number; max: number; step: number; initial: number }
-  labels: {
-    fee: string
-    eta: string
-    etaUnit: string
-    freshness: string
-    freshnessState: string
-    freshnessIcon: IconName
-    distanceUnit: string
+  /** Own delivery: only inside Bu Shaghara. Interactive "am I in the area?" check. */
+  ownDelivery: {
+    title: string
+    area: string
+    question: string
+    yes: string
+    no: string
+    /** Optional: when set, a distance slider asks "how far are you?" and compares it with this radius. */
+    radiusKm?: number
+    distance: { label: string; unit: string; min: number; step: number }
+    inside: { title: string; text: string; action: WhatsAppAction }
+    outside: { title: string; text: string }
   }
-  tiers: DeliveryTier[]
-  partners: { label: string; items: string[] }
+  partners: { title: string; description: string; openLabel: string; appLabel: { ios: string; android: string } }
   location: { icon: IconName; title: string; subtitle: string }
   parking: { icon: IconName; title: string; subtitle: string; action: IconLabel }
 }
@@ -324,9 +332,10 @@ export interface CommunityContent {
   eyebrow: IconLabel
   title: string
   description: string
-  proofs: Array<IconLabel & { emphasis: boolean }>
+  proofs: Array<IconLabel & Claim & { emphasis: boolean }>
   action: IconLabel
-  qr: { image: ImageAsset; caption: string }
+  /** Hidden until the QR is confirmed to point at the real Instagram page. */
+  qr: Claim & { image: ImageAsset; caption: string }
 }
 
 /* ── Footer ───────────────────────────────────────── */
@@ -335,12 +344,20 @@ export interface FooterContent {
   about: { icon: IconName; description: string; eyebrow: string }
   hours: { heading: string; icon: IconName }
   contact: { heading: string; phoneIcon: IconName; whatsappLabel: string; whatsappIcon: IconName; emailLabel: string }
-  partners: { heading: string; description: string; items: string[] }
+  partners: { heading: string; description: string }
   copyright: string
   /** Links without `href` are hidden until the page exists. */
   legalLinks: OptionalLink[]
   /** Data-source credit, shown in the bottom row while the free Open-Meteo source is used (CC BY 4.0). */
   weatherCredit?: { label: string; href: string }
+  /** Pages planned for the site. A link appears only once `href` is set. */
+  pageLinks: OptionalLink[]
+  /** Small "Credits" dialog opened from the footer. */
+  credits: {
+    label: string
+    title: string
+    items: Array<Claim & { label: string; text: string; href?: string }>
+  }
 }
 
 /* ── Living sky background ────────────────────────── */

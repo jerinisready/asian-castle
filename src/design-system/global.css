@@ -191,3 +191,9 @@ html.theme-fade *::after {
     fill var(--duration-slower) var(--ease-in-out),
     stroke var(--duration-slower) var(--ease-in-out) !important;
 }
+
+/* Development only: marks claims still waiting for the client's confirmation (see utils/claims.ts). */
+[data-unverified] {
+  outline: var(--border-width) dashed var(--color-warning);
+  outline-offset: 2px;
+}

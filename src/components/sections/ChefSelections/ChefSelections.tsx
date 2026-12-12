@@ -1,4 +1,5 @@
 import type { ChefSelectionsContent, Dish } from '../../../data/types'
+import { claimMark, isShown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
 import { DishCard } from '../../ui/DishCard/DishCard'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
@@ -21,10 +22,12 @@ export function ChefSelections({ id, content, onAddDish }: ChefSelectionsProps) 
       <Container className={styles.inner}>
         <SectionHeader
           aside={
-            <p className={cx('type-label-sm', styles.badge)}>
-              <Icon name={content.badge.icon} size="md" />
-              <span>{content.badge.label}</span>
-            </p>
+            isShown(content.badge) ? (
+              <p className={cx('type-label-sm', styles.badge)} {...claimMark(content.badge)}>
+                <Icon name={content.badge.icon} size="md" />
+                <span>{content.badge.label}</span>
+              </p>
+            ) : undefined
           }
         >
           <Eyebrow icon={content.eyebrow.icon}>{content.eyebrow.label}</Eyebrow>

@@ -1,8 +1,8 @@
 import { useId, useState } from 'react'
-import type { ProximityContent } from '../../../data/types'
+import type { DeliveryPartner, ProximityContent, SiteInfo } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { estimateDelivery } from '../../../utils/delivery'
-import { Chip } from '../../ui/Chip/Chip'
+import { whatsappLink } from '../../../utils/links'
+import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
 import { Icon } from '../../ui/Icon/Icon'
 import { Section } from '../../ui/Section/Section'
@@ -13,14 +13,21 @@ interface ProximityHubProps {
   id?: string
   content: ProximityContent
   parkingMapUrl: string
+  whatsappNumber: SiteInfo['whatsappNumber']
+  partners: DeliveryPartner[]
 }
 
-/** Delivery estimate by distance, plus the restaurant's location and parking. */
-export function ProximityHub({ id, content, parkingMapUrl }: ProximityHubProps) {
-  const { distance, labels, location, parking } = content
-  const [distanceKm, setDistanceKm] = useState(distance.initial)
-  const estimate = estimateDelivery(distanceKm, content.tiers)
+type Where = 'unknown' | 'inside' | 'outside'
+
+/** "Take it home": our own delivery (Bu Shaghara only, with a quick check), delivery apps, and where to find us. */
+export function ProximityHub({ id, content, parkingMapUrl, whatsappNumber, partners }: ProximityHubProps) {
+  const { ownDelivery, location, parking } = content
+  const [where, setWhere] = useState<Where>('unknown')
+  const [distanceKm, setDistanceKm] = useState(ownDelivery.distance.min)
   const sliderId = useId()
+  const radius = ownDelivery.radiusKm
+  // With a radius set, the slider decides; otherwise the visitor says whether they are in Bu Shaghara.
+  const result: Where = radius === undefined ? where : distanceKm <= radius ? 'inside' : 'outside'
 
   return (
     <Section id={id} tone="low" spacing="xl" className={styles.section} aria-labelledby="proximity-title">
@@ -35,56 +42,103 @@ export function ProximityHub({ id, content, parkingMapUrl }: ProximityHubProps) 
           </div>
 
           <div className={styles.calculator}>
-            <div className={styles.calculatorHead}>
-              <label htmlFor={sliderId} className={cx('type-label-md', styles.distanceLabel)}>
-                {distance.label}
-              </label>
-              <output htmlFor={sliderId} className={cx('type-headline-sm', styles.distanceValue)}>
-                {distanceKm.toFixed(1)} {labels.distanceUnit}
-              </output>
-            </div>
-            <input
-              id={sliderId}
-              type="range"
-              min={distance.min}
-              max={distance.max}
-              step={distance.step}
-              value={distanceKm}
-              onChange={(event) => setDistanceKm(Number(event.target.value))}
-              className={styles.range}
-            />
-            <dl className={styles.metrics} aria-live="polite">
-              <div className={styles.metric}>
-                <dt className={cx('type-label-sm', styles.metricLabel)}>{labels.fee}</dt>
-                <dd className={cx('type-headline-sm', styles.metricValue, estimate.free && styles.metricValueFree)}>
-                  {estimate.fee}
-                </dd>
+            <h3 className={cx('type-label-md', styles.distanceLabel)}>{ownDelivery.title}</h3>
+            {radius === undefined ? (
+              <div role="group" aria-label={ownDelivery.question} className={styles.choice}>
+                <span className={cx('type-body-md', styles.question)}>{ownDelivery.question}</span>
+                <div className={styles.choiceButtons}>
+                  <button
+                    type="button"
+                    className={cx('type-label-md', styles.choiceButton)}
+                    aria-pressed={where === 'inside'}
+                    onClick={() => setWhere('inside')}
+                  >
+                    {ownDelivery.yes}
+                  </button>
+                  <button
+                    type="button"
+                    className={cx('type-label-md', styles.choiceButton)}
+                    aria-pressed={where === 'outside'}
+                    onClick={() => setWhere('outside')}
+                  >
+                    {ownDelivery.no}
+                  </button>
+                </div>
               </div>
-              <div className={styles.metric}>
-                <dt className={cx('type-label-sm', styles.metricLabel)}>{labels.eta}</dt>
-                <dd className={cx('type-headline-sm', styles.metricValue)}>
-                  {estimate.etaMinutes} {labels.etaUnit}
-                </dd>
+            ) : (
+              <>
+                <div className={styles.calculatorHead}>
+                  <label htmlFor={sliderId} className={cx('type-body-md', styles.question)}>
+                    {ownDelivery.distance.label}
+                  </label>
+                  <output htmlFor={sliderId} className={cx('type-headline-sm', styles.distanceValue)}>
+                    {distanceKm.toFixed(1)} {ownDelivery.distance.unit}
+                  </output>
+                </div>
+                <input
+                  id={sliderId}
+                  type="range"
+                  min={ownDelivery.distance.min}
+                  max={radius * 2}
+                  step={ownDelivery.distance.step}
+                  value={distanceKm}
+                  onChange={(event) => setDistanceKm(Number(event.target.value))}
+                  className={styles.range}
+                />
+              </>
+            )}
+
+            {result !== 'unknown' && (
+              <div className={styles.result} aria-live="polite">
+                <p className={cx('type-label-md', styles.resultTitle)}>
+                  {result === 'inside' ? ownDelivery.inside.title : ownDelivery.outside.title}
+                </p>
+                <p className="type-body-sm">
+                  {result === 'inside' ? ownDelivery.inside.text : ownDelivery.outside.text}
+                </p>
+                {result === 'inside' && (
+                  <ButtonLink
+                    href={whatsappLink(whatsappNumber, ownDelivery.inside.action.message)}
+                    size="sm"
+                    external
+                    className={styles.resultAction}
+                  >
+                    <Icon name={ownDelivery.inside.action.icon} size="md" tone="accent" />
+                    <span>{ownDelivery.inside.action.label}</span>
+                  </ButtonLink>
+                )}
               </div>
-              <div className={styles.metric}>
-                <dt className={cx('type-label-sm', styles.metricLabel)}>{labels.freshness}</dt>
-                <dd className={styles.freshness}>
-                  <Icon name={labels.freshnessIcon} size="sm" />
-                  <span className="type-label-md">
-                    {labels.freshnessState} ({estimate.freshness}%)
-                  </span>
-                </dd>
-              </div>
-            </dl>
+            )}
           </div>
 
           <div className={styles.partners}>
-            <span className={cx('type-label-sm', styles.partnersLabel)}>{content.partners.label}</span>
-            <div className={styles.partnerList}>
-              {content.partners.items.map((partner) => (
-                <Chip key={partner}>{partner}</Chip>
+            <h3 className={cx('type-label-md', styles.distanceLabel)}>{content.partners.title}</h3>
+            <p className={cx('type-body-sm', styles.description)}>{content.partners.description}</p>
+            <ul className={styles.partnerGrid}>
+              {partners.map((partner) => (
+                <li key={partner.name} className={styles.partnerCard}>
+                  <span className={cx('type-label-md', styles.partnerName)}>{partner.name}</span>
+                  <span className={styles.partnerActions}>
+                    <ButtonLink href={partner.href} variant="secondary" size="sm" external>
+                      <span>
+                        {content.partners.openLabel} {partner.name}
+                      </span>
+                      <Icon name="open_in_new" size="sm" />
+                    </ButtonLink>
+                    {partner.app?.ios && (
+                      <ButtonLink href={partner.app.ios} variant="ghost" size="sm" external>
+                        <span>{content.partners.appLabel.ios}</span>
+                      </ButtonLink>
+                    )}
+                    {partner.app?.android && (
+                      <ButtonLink href={partner.app.android} variant="ghost" size="sm" external>
+                        <span>{content.partners.appLabel.android}</span>
+                      </ButtonLink>
+                    )}
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
 
