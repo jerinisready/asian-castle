@@ -17,10 +17,6 @@
  *   mobile  < 640px · sm 640px · tablet md 768px · desktop lg 1024px · wide xl 1280px
  */
 :root {
-  /* ══ 0. Daytime sky (approved to match the owner's review; used only by the sky scene) */
-  --sky-day-blue: #9cc2dc;
-  --sky-sun: #ffd27a;
-
   /* ══ 1. Brand primitives ══════════════════════════════════════════════ */
   --ac-obsidian: #141110;
   --ac-charcoal: #211c19; /* Warm Charcoal */

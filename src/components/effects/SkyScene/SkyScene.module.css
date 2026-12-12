@@ -1,5 +1,5 @@
 /*
- * Living Sharjah skyline. One fixed layer behind the whole page.
+ * Living Sharjah skyline. Fills its parent (the hero's sky window).
  * Colours are mixes of existing role tokens. JS only writes the --sky-* numbers (0–1) about once a minute;
  * everything visible changes through opacity and transform.
  */
@@ -18,9 +18,9 @@
   --sky-moonY: 0.4;
   --sky-moonO: 0;
 
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: -1;
+  border-radius: inherit;
   overflow: hidden;
   pointer-events: none;
   background: var(--color-surface);
@@ -45,8 +45,8 @@
   opacity: var(--sky-day);
   background: linear-gradient(
     to bottom,
-    var(--sky-day-blue),
-    color-mix(in srgb, var(--color-on-surface) 92%, var(--sky-day-blue))
+    color-mix(in srgb, var(--color-secondary) 60%, var(--color-surface)),
+    color-mix(in srgb, var(--color-on-surface) 66%, var(--color-secondary))
   );
 }
 
@@ -95,7 +95,7 @@
 }
 
 .sunDisc {
-  fill: var(--sky-sun);
+  fill: var(--color-secondary);
 }
 
 .moon {

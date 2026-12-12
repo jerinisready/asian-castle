@@ -1,33 +1,26 @@
 .hero {
   position: relative;
   width: 100%;
-  overflow: hidden;
-}
-
-/* Copy and photo. The scrims live here, so the band below stays clear. */
-.top {
-  position: relative;
-  width: 100%;
+  min-height: 92vh;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--header-height) var(--gutter) var(--space-2xl);
+  padding: var(--header-height) var(--gutter) 0;
+  overflow: hidden;
+  background: var(--color-surface-container-lowest);
 }
 
-/* Atmosphere layers (the sky itself is the fixed SkyScene behind the page) */
-
+/* Atmosphere layers */
 .fade {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  /* Melt into the clear band below instead of ending on a hard edge. */
-  mask-image: linear-gradient(to bottom, black calc(100% - var(--space-2xl)), transparent);
-  /* Stacked layout: a calm scrim over the sky, heavier toward the lower copy. */
   background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--color-surface-dim) 80%, transparent),
-    color-mix(in srgb, var(--color-surface-dim) 90%, transparent)
+    to right,
+    var(--color-surface-dim),
+    color-mix(in srgb, var(--color-surface) 60%, transparent),
+    transparent
   );
 }
 
@@ -465,24 +458,37 @@
 }
 
 @media (min-width: 1024px) {
-  .fade {
-    background: linear-gradient(
-      to right,
-      color-mix(in srgb, var(--color-surface-dim) 92%, transparent),
-      color-mix(in srgb, var(--color-surface-dim) 80%, transparent) 38%,
-      transparent 66%
-    );
-  }
-
   .grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  .story {
+  /* Four quarters: copy and sky above, facts and photo below. */
+  .head,
+  .sky {
+    grid-row: 1;
+  }
+
+  .body,
+  .showcase {
+    grid-row: 2;
+  }
+
+  .head,
+  .body {
     grid-column: span 7 / span 7;
   }
 
+  .sky,
   .showcase {
     grid-column: span 5 / span 5;
+  }
+
+  /* Copy sits low in its quarter and facts sit high, so the left column reads as one block. */
+  .head {
+    align-self: end;
+  }
+
+  .body {
+    align-self: start;
   }
 }
