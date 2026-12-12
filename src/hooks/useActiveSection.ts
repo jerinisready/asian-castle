@@ -9,9 +9,10 @@ const READING_LINE = '-45% 0px -50% 0px'
 /**
  * Returns the id of the section currently under the reading line.
  * `ids` must be a stable array (define it outside the component).
+ * `rescanKey` changes when the page changes, so the sections of the new page are observed.
  * Keeps the last value when no section is under the line (e.g. over the footer).
  */
-export function useActiveSection(ids: readonly string[], initial: string = ids[0] ?? ''): string {
+export function useActiveSection(ids: readonly string[], initial: string = ids[0] ?? '', rescanKey?: string): string {
   const [active, setActive] = useState(initial)
 
   useEffect(() => {
@@ -29,7 +30,7 @@ export function useActiveSection(ids: readonly string[], initial: string = ids[0
     )
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
-  }, [ids])
+  }, [ids, rescanKey])
 
   return active
 }

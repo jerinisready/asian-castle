@@ -1,0 +1,22 @@
+/* A stacking context, so the sky can sit behind the page without covering it. */
+.shell {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-surface-container-lowest);
+}
+
+/* The living sky: mounted once for every page, softened into the dark top of the page. */
+.sky {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  /* One screen tall, so the street lands inside the first view whatever the page. */
+  height: 100svh;
+  pointer-events: none;
+  opacity: 0.3;
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 70%, black 30%, transparent 85%);
+}
+
+.main:focus {
+  outline: none;
+}

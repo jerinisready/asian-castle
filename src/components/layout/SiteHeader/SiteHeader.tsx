@@ -137,7 +137,7 @@ export function SiteHeader({
         id={navSheetId}
         open={navOpen}
         onClose={closeNav}
-        items={content.nav}
+        items={[...content.nav, ...content.more]}
         activeSectionId={activeId}
         content={content.mobileNav}
         reserve={content.reserve}

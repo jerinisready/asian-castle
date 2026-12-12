@@ -1,6 +1,7 @@
+import { pageHref } from '../utils/links'
 import { menuItems } from './menu'
 import { images } from './images'
-import { sectionIds, site } from './site'
+import { site } from './site'
 import type {
   CommunityContent,
   DispatchContent,
@@ -34,8 +35,8 @@ export const hero: HeroContent = {
     action: { icon: 'near_me', label: 'Navigate' },
     href: site.parkingMapUrl,
   },
-  reserveAction: { icon: 'restaurant', label: 'Reserve a Table', href: `#${sectionIds.reservationForm}` },
-  menuAction: { icon: 'menu_book', label: 'See the Menu', href: `#${sectionIds.menu}` },
+  reserveAction: { icon: 'restaurant', label: 'Reserve a Table', href: pageHref('/reserve') },
+  menuAction: { icon: 'menu_book', label: 'See the Menu', href: pageHref('/menu') },
   whatsappAction: {
     icon: 'chat',
     label: `WhatsApp: ${site.phone.display}`,
@@ -283,7 +284,7 @@ export const tableOrderCopy: TableOrderContent = {
       icon: 'restaurant_menu',
       title: 'Your table is empty',
       message: 'Add dishes from the menu and they will gather here.',
-      action: { icon: 'menu_book', label: 'Explore the Menu', href: `#${sectionIds.menu}` },
+      action: { icon: 'menu_book', label: 'Explore the Menu', href: pageHref('/menu') },
     },
     quantityLabel: 'Quantity',
     decreaseLabel: 'One fewer',

@@ -1,10 +1,10 @@
 import { TableOrderProvider } from '../features/table-order/TableOrderProvider'
-import { HomePage } from './HomePage'
+import { Shell } from './Shell'
 
 export function App() {
   return (
     <TableOrderProvider>
-      <HomePage />
+      <Shell />
     </TableOrderProvider>
   )
 }

@@ -1,18 +1,9 @@
-import { useCallback, useId, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { SkyScene } from '../components/effects/SkyScene/SkyScene'
 import { SiteFooter } from '../components/layout/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/layout/SiteHeader/SiteHeader'
 import { SkipLink } from '../components/layout/SkipLink/SkipLink'
-import { ChefSelections } from '../components/sections/ChefSelections/ChefSelections'
-import { CommunityConnect } from '../components/sections/CommunityConnect/CommunityConnect'
-import { Hero } from '../components/sections/Hero/Hero'
-import { IntegrityCode } from '../components/sections/IntegrityCode/IntegrityCode'
-import { MenuRegistry } from '../components/sections/MenuRegistry/MenuRegistry'
-import { ProximityHub } from '../components/sections/ProximityHub/ProximityHub'
-import { Reservation } from '../components/sections/Reservation/Reservation'
-import { SignaturePot } from '../components/sections/SignaturePot/SignaturePot'
-import { WhatsAppDispatch } from '../components/sections/WhatsAppDispatch/WhatsAppDispatch'
-import { chefSelections, menuRegistry } from '../data/dishes'
-import { community, dispatch, hero, integrity, proximity, reservation, signature, tableOrderCopy } from '../data/home'
+import { hero, tableOrderCopy } from '../data/home'
 import { skyDebug, skyScene } from '../data/sky'
 import { footer, header, sectionIds, site } from '../data/site'
 import type { Dish } from '../data/types'
@@ -27,6 +18,10 @@ import { useTheme } from '../features/theme/useTheme'
 import { useOpenStatus } from '../hooks/useOpenStatus'
 import { useWeather } from '../hooks/useWeather'
 import { navSectionIds } from '../utils/nav'
+import { pageHref } from '../utils/links'
+import styles from './Shell.module.css'
+import { BulkPage, HomePage, MenuPage, OrderPage, ReservePage, StoryPage, VisitPage, PrivacyPage } from './pages'
+import { useRoute } from './router'
 import { publicHolidays } from '../data/holidays'
 import { formatMinute, parseHourOverride } from '../utils/sky'
 import { isLateHour } from '../utils/hours'
@@ -36,10 +31,28 @@ const HOURS_RULES = { schedule: site.openingSchedule, holidayWindow: site.public
 /** Sections the nav tracks while scrolling (stable, so the observer is created once). */
 const TRACKED_SECTIONS = navSectionIds(header.nav)
 
-/** Composes the homepage from content + sections. Section order lives here. */
-export function HomePage() {
+const PAGE_VIEWS = {
+  home: HomePage,
+  menu: MenuPage,
+  order: OrderPage,
+  reserve: ReservePage,
+  bulk: BulkPage,
+  story: StoryPage,
+  visit: VisitPage,
+  privacy: PrivacyPage,
+}
+
+/**
+ * The shell: header, navigation, sky, footer and table order are mounted once and stay while the page changes.
+ * The page itself (from the URL hash) renders inside <main>.
+ */
+export function Shell() {
+  const route = useRoute()
+  const { page } = route
   const { itemCount, addItem } = useTableOrder()
-  const activeSection = useActiveSection(TRACKED_SECTIONS, sectionIds.arrival)
+  const activeSection = useActiveSection(TRACKED_SECTIONS, sectionIds.arrival, page.id)
+  const currentNavId = page.id === 'home' ? activeSection : page.id
+  const pageChanged = useRef(false)
   const [orderOpen, setOrderOpen] = useState(false)
   const orderSheetId = useId()
   const closeOrder = useCallback(() => setOrderOpen(false), [])
@@ -57,10 +70,40 @@ export function HomePage() {
   const { mode: themeMode, cycle: cycleTheme } = useTheme(site.timeZone, skyScene.latitude, skyScene.longitude, debugMinute)
   const music = useAmbientAudio(site.ambientAudio.sources, site.ambientAudio.volume)
 
+  /** Per page: tab title and description, scroll to top (or to the anchor), and focus the page heading. */
+  useEffect(() => {
+    document.title = page.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', page.description)
+  }, [page])
+
+  const lastPage = useRef(page.id)
+  useEffect(() => {
+    const switched = lastPage.current !== page.id
+    lastPage.current = page.id
+    const anchorEl = route.anchor ? document.getElementById(route.anchor) : null
+    if (anchorEl) {
+      anchorEl.scrollIntoView({ behavior: switched ? 'instant' : 'auto' })
+      return
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    // Not on the first load: the heading is only focused when the visitor moved to another page.
+    if (pageChanged.current) {
+      const heading = document.querySelector<HTMLElement>('main h1')
+      heading?.setAttribute('tabindex', '-1')
+      heading?.focus({ preventScroll: true })
+    }
+    pageChanged.current = true
+  }, [route, page.id])
+
   const addDish = (dish: Dish) => dish.price !== 'ask' && addItem({ id: dish.id, name: dish.name, price: dish.price })
 
+  const View = PAGE_VIEWS[page.id]
+
   return (
-    <>
+    <div className={styles.shell}>
+      <div className={styles.sky} aria-hidden="true">
+        <SkyScene content={skyScene} timeZone={site.timeZone} minuteOverride={debugMinute} weather={weather} />
+      </div>
       {debug && (
         <SkyDebugPanel
           content={skyDebug}
@@ -75,49 +118,17 @@ export function HomePage() {
       <SiteHeader
         site={site}
         content={header}
-        activeId={activeSection}
+        activeId={currentNavId}
         cartCount={itemCount}
-        homeHref={`#${sectionIds.arrival}`}
+        homeHref={pageHref('/')}
         onOpenCart={() => setOrderOpen(true)}
         cartSheetId={orderSheetId}
         sound={{ playing: music.playing, onToggle: music.toggle }}
         theme={{ mode: themeMode, onCycle: cycleTheme }}
       />
 
-      <main>
-        <Hero
-          id={sectionIds.arrival}
-          content={hero}
-          whatsappNumber={site.whatsappNumber}
-          hours={hours}
-          sky={{ content: skyScene, timeZone: site.timeZone, minuteOverride: debugMinute, weather }}
-        />
-        <IntegrityCode id={sectionIds.integrity} content={integrity} />
-        <SignaturePot id={sectionIds.signature} content={signature} onAddItem={addItem} />
-        <ChefSelections id={sectionIds.chefSelections} content={chefSelections} onAddDish={addDish} />
-        <MenuRegistry id={sectionIds.menu} content={menuRegistry} onAddDish={addDish} />
-        <WhatsAppDispatch
-          id={sectionIds.directRing}
-          content={dispatch}
-          whatsappNumber={site.whatsappNumber}
-          onAddItem={addItem}
-        />
-        <ProximityHub
-          id={sectionIds.dispatchHub}
-          content={proximity}
-          parkingMapUrl={site.parkingMapUrl}
-          whatsappNumber={site.whatsappNumber}
-          partners={site.deliveryPartners}
-        />
-        <Reservation
-          id={sectionIds.reservations}
-          formId={sectionIds.reservationForm}
-          content={reservation}
-          whatsappNumber={site.whatsappNumber}
-          timeZone={site.timeZone}
-        >
-          <CommunityConnect content={community} instagram={site.instagram} />
-        </Reservation>
+      <main id="main-content" className={styles.main} tabIndex={-1}>
+        <View hours={hours} onAddItem={addItem} onAddDish={addDish} />
       </main>
 
       <SiteFooter site={site} content={footer} />
@@ -129,6 +140,6 @@ export function HomePage() {
         content={tableOrderCopy}
         whatsappNumber={site.whatsappNumber}
       />
-    </>
+    </div>
   )
 }
