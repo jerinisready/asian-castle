@@ -57,7 +57,7 @@ export function HomePage() {
   const { mode: themeMode, cycle: cycleTheme } = useTheme(site.timeZone, skyScene.latitude, skyScene.longitude, debugMinute)
   const music = useAmbientAudio(site.ambientAudio.sources, site.ambientAudio.volume)
 
-  const addDish = (dish: Dish) => addItem({ id: dish.id, name: dish.name, price: dish.price })
+  const addDish = (dish: Dish) => dish.price !== 'ask' && addItem({ id: dish.id, name: dish.name, price: dish.price })
 
   return (
     <>

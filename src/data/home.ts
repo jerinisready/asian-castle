@@ -1,3 +1,4 @@
+import { menuItems } from './menu'
 import { images } from './images'
 import { sectionIds, site } from './site'
 import type {
@@ -83,13 +84,16 @@ export const integrity: IntegrityContent = {
   ],
 }
 
+/** Chicken dum biriyani, priced from the price list (menu.ts). */
+const biryaniPrice = Number(menuItems.find((item) => item.id === 'dum-biriyani-chicken')?.price)
+
 export const signature: SignatureContent = {
   image: images.dumBiryani,
   panel: {
     icon: 'soup_kitchen',
     title: 'Kaima Jeerakasala Grain',
     subtitle: 'Pure Ghee • Hand-ground Malabar Garam Masala',
-    price: '28 AED',
+    price: `${biryaniPrice} AED`,
   },
   eyebrow: { icon: 'workspace_premium', label: 'Our Signature Dish' },
   title: { lead: 'Malabar Dum Biryani.', accent: 'Sealed with dough. Opened at your table.' },
@@ -102,8 +106,8 @@ export const signature: SignatureContent = {
   ],
   addAction: {
     icon: 'add_shopping_cart',
-    label: 'Add to Table Order (28 AED)',
-    item: { name: 'Malabar Chicken Dum Biryani', price: 28 },
+    label: `Add to Table Order (${biryaniPrice} AED)`,
+    item: { name: 'Malabar Chicken Dum Biryani', price: biryaniPrice },
   },
   sidesAction: {
     icon: 'menu_book',
@@ -132,16 +136,16 @@ export const dispatch: DispatchContent = {
     {
       id: 'dum-biryani-pot',
       tag: { label: 'Quick Pot', tone: 'secondary' },
-      price: '28 AED',
+      price: `${biryaniPrice} AED`,
       title: 'Malabar Dum Biryani Pot',
       description: 'Includes hot clay pot chicken dum biryani, cooling onion raita, pickle, and crunchy papadums.',
       perks: ['Served hot', 'Delivery in Bu Shaghara'],
       action: {
         icon: 'send',
         label: 'Order on WhatsApp',
-        message: 'Salam Asian Castle I would like to order the Malabar Dum Biryani Pot (28 AED)',
+        message: `Salam Asian Castle I would like to order the Malabar Dum Biryani Pot (${biryaniPrice} AED)`,
       },
-      addItem: { name: 'Malabar Dum Biryani Pot', price: 28 },
+      addItem: { name: 'Malabar Dum Biryani Pot', price: biryaniPrice },
     },
     {
       id: 'family-hearth-feast',
