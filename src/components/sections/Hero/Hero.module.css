@@ -11,7 +11,7 @@
 }
 
 /* Atmosphere layers */
-/* The same sky as the window, softened into the dark hero. Strongest behind the photo, gone on the copy side. */
+/* A living sky, softened into the dark hero. Strongest behind the photo, gone on the copy side. */
 .backdrop {
   position: absolute;
   inset: 0 0 auto;
@@ -469,37 +469,19 @@
 }
 
 @media (min-width: 1024px) {
+  .backdrop {
+    opacity: 0.7;
+  }
+
   .grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  /* Four quarters: copy and sky above, facts and photo below. */
-  .head,
-  .sky {
-    grid-row: 1;
-  }
-
-  .body,
-  .showcase {
-    grid-row: 2;
-  }
-
-  .head,
-  .body {
+  .story {
     grid-column: span 7 / span 7;
   }
 
-  .sky,
   .showcase {
     grid-column: span 5 / span 5;
-  }
-
-  /* Copy sits low in its quarter and facts sit high, so the left column reads as one block. */
-  .head {
-    align-self: end;
-  }
-
-  .body {
-    align-self: start;
   }
 }
