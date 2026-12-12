@@ -1,4 +1,5 @@
 import { useCallback, useId, useState } from 'react'
+import { SkyScene } from '../components/effects/SkyScene/SkyScene'
 import { SiteFooter } from '../components/layout/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/layout/SiteHeader/SiteHeader'
 import { SkipLink } from '../components/layout/SkipLink/SkipLink'
@@ -13,6 +14,7 @@ import { SignaturePot } from '../components/sections/SignaturePot/SignaturePot'
 import { WhatsAppDispatch } from '../components/sections/WhatsAppDispatch/WhatsAppDispatch'
 import { chefSelections, menuRegistry } from '../data/dishes'
 import { community, dispatch, hero, integrity, proximity, reservation, signature, tableOrderCopy } from '../data/home'
+import { skyScene } from '../data/sky'
 import { footer, header, sectionIds, site } from '../data/site'
 import type { Dish } from '../data/types'
 import { useAmbientAudio } from '../features/ambient-audio/useAmbientAudio'
@@ -38,6 +40,7 @@ export function HomePage() {
 
   return (
     <>
+      <SkyScene content={skyScene} timeZone={site.timeZone} />
       <SkipLink href={header.skipLink.href} label={header.skipLink.label} />
       <SiteHeader
         site={site}

@@ -313,3 +313,13 @@ export interface FooterContent {
   /** Links without `href` are hidden until the page exists. */
   legalLinks: OptionalLink[]
 }
+
+/* ── Living sky background ────────────────────────── */
+
+export interface SkySceneContent {
+  /** Sharjah. Sunrise and sunset are computed from these in the browser. */
+  latitude: number
+  longitude: number
+  /** Decorative stars: position and size in % of the viewport, twinkle delay in seconds. */
+  stars: Array<{ x: number; y: number; size: number; delay: number }>
+}
