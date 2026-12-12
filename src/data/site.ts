@@ -15,13 +15,19 @@ export const site: SiteInfo = {
   tagline: 'Kerala & Hearth • Bu Shaghara',
   logo: images.logo,
   addressLines: ['38th Street, Bu Shaghara', 'Sharjah, United Arab Emirates'],
-  hours: '7:00 AM – Midnight Daily',
-  closingTime: 'Till 00:00',
+  hoursTable: [
+    { label: 'Mon – Thu', hours: '7:00 AM – 12:00 AM' },
+    { label: 'Fri – Sun', hours: '7:00 AM – 2:00 AM' },
+    { label: 'Public holidays', hours: '7:00 AM – 2:00 AM' },
+  ],
+  // Unconfirmed: the menu spreadsheet stops at 11 PM. Replace once the client says what is served until midnight / 2 AM.
+  lateHoursNote: "Late hours – ask for tonight's menu",
   // Confirmed by the owner 12 Dec 2026. Public-holiday dates are not known yet, so holidays are not handled here.
   openingSchedule: [
     { days: [1, 2, 3, 4], open: 7 * 60, close: 24 * 60 },
     { days: [5, 6, 0], open: 7 * 60, close: 26 * 60 },
   ],
+  publicHolidayWindow: { open: 7 * 60, close: 26 * 60 },
   phone: { display: '+971 6 555 8321', dial: '+97165558321' },
   whatsappNumber: '97165558321',
   instagram: { handle: '@asiancastlerestaurant', url: 'https://instagram.com/asiancastlerestaurant' },

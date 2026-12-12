@@ -81,10 +81,14 @@ export interface SiteInfo {
   tagline: string
   logo: ImageAsset
   addressLines: [string, string]
-  hours: string
-  closingTime: string
+  /** Short readable table for the footer. Keep in step with `openingSchedule` and `publicHolidayWindow`. */
+  hoursTable: Array<{ label: string; hours: string }>
+  /** Shown under the hours until the client says what is served late. */
+  lateHoursNote: string
   /** Confirmed opening windows in Sharjah time. `close` past 1440 runs into the next morning. */
   openingSchedule: OpeningWindow[]
+  /** Hours on a listed public holiday (dates live in data/holidays.ts). */
+  publicHolidayWindow: { open: number; close: number }
   phone: { display: string; dial: string }
   whatsappNumber: string
   instagram: { handle: string; url: string }
@@ -142,7 +146,18 @@ export interface HeroContent {
   showcase: {
     image: ImageAsset
     crestIcon: IconName
-    status: { title: string; subtitle: string; icon: IconName; until: string }
+    status: {
+      title: string
+      /** Shown instead of `title` while the restaurant is closed. */
+      closedTitle: string
+      subtitle: string
+      /** Shown instead of `subtitle` while open late (after the last full-menu hour). */
+      lateSubtitle: string
+      icon: IconName
+      /** Words before the time: "Till 2:00 AM" / "Opens 7:00 AM". */
+      closesPrefix: string
+      opensPrefix: string
+    }
   }
   rating: { icon: IconName; value: string; valueIcon: IconName; label: string }
 }

@@ -368,6 +368,11 @@
   animation: pulse var(--duration-ambient-pulse) cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+.liveDot[data-closed='true'] {
+  background: var(--color-on-surface-muted);
+  animation: none;
+}
+
 .statusText {
   display: flex;
   flex-direction: column;

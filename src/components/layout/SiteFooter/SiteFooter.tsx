@@ -35,9 +35,17 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
               <br />
               {site.addressLines[1]}
             </address>
-            <p className={styles.hours}>
+            <dl className={styles.hours}>
+              {site.hoursTable.map((row) => (
+                <div key={row.label} className={styles.hoursRow}>
+                  <dt className="type-body-sm">{row.label}</dt>
+                  <dd className="type-body-sm">{row.hours}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className={styles.lateNote}>
               <Icon name={content.hours.icon} size="sm" />
-              <span className="type-body-sm">{site.hours}</span>
+              <span className="type-label-sm">{site.lateHoursNote}</span>
             </p>
           </div>
 

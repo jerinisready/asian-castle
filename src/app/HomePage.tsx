@@ -23,9 +23,14 @@ import { TableOrderSheet } from '../features/table-order/TableOrderSheet'
 import { TableOrderToast } from '../features/table-order/TableOrderToast'
 import { useTableOrder } from '../features/table-order/useTableOrder'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { useOpenStatus } from '../hooks/useOpenStatus'
 import { useWeather } from '../hooks/useWeather'
 import { navSectionIds } from '../utils/nav'
-import { parseHourOverride } from '../utils/sky'
+import { publicHolidays } from '../data/holidays'
+import { formatMinute, parseHourOverride } from '../utils/sky'
+import { isLateHour } from '../utils/hours'
+
+const HOURS_RULES = { schedule: site.openingSchedule, holidayWindow: site.publicHolidayWindow, holidays: publicHolidays }
 
 /** Sections the nav tracks while scrolling (stable, so the observer is created once). */
 const TRACKED_SECTIONS = navSectionIds(header.nav)
@@ -42,6 +47,12 @@ export function HomePage() {
   )
   const [debug] = useState(isDebugMode)
   const weather = useWeather(skyScene.latitude, skyScene.longitude)
+  const openNow = useOpenStatus(HOURS_RULES, site.timeZone)
+  const hours = {
+    open: openNow.open,
+    late: isLateHour(openNow, openNow.minute),
+    timeLabel: `${openNow.open ? hero.showcase.status.closesPrefix : hero.showcase.status.opensPrefix} ${formatMinute(openNow.changeAt)}`,
+  }
   const music = useAmbientAudio(site.ambientAudio.sources, site.ambientAudio.volume)
 
   const addDish = (dish: Dish) => addItem({ id: dish.id, name: dish.name, price: dish.price })
@@ -75,6 +86,7 @@ export function HomePage() {
           id={sectionIds.arrival}
           content={hero}
           whatsappNumber={site.whatsappNumber}
+          hours={hours}
           sky={{ content: skyScene, timeZone: site.timeZone, minuteOverride: debugMinute, weather }}
         />
         <IntegrityCode id={sectionIds.integrity} content={integrity} />
