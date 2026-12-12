@@ -1,35 +1,26 @@
 .hero {
   position: relative;
   width: 100%;
-  min-height: 92vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: var(--header-height) var(--gutter) 0;
   overflow: hidden;
-  background: var(--color-surface);
 }
 
-/* Atmosphere layers */
-.shader {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.4;
-}
+/* Atmosphere layers (the sky itself is the fixed SkyScene behind the page) */
 
 .fade {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  /* Stacked layout: a calm scrim over the sky, heavier toward the lower copy. */
   background: linear-gradient(
-    to right,
-    var(--color-surface-dim),
-    color-mix(in srgb, var(--color-surface) 60%, transparent),
-    transparent
+    to bottom,
+    color-mix(in srgb, var(--color-surface-dim) 70%, transparent),
+    color-mix(in srgb, var(--color-surface-dim) 86%, transparent)
   );
 }
 
@@ -467,6 +458,15 @@
 }
 
 @media (min-width: 1024px) {
+  .fade {
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-surface-dim) 88%, transparent),
+      color-mix(in srgb, var(--color-surface-dim) 72%, transparent) 35%,
+      transparent 66%
+    );
+  }
+
   .grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }

@@ -1,0 +1,176 @@
+import { useLayoutEffect, useRef } from 'react'
+import type { SkySceneContent } from '../../../data/types'
+import { parseHourOverride, SKY_KEYS, skyAt, sunTimes, zonedNow, type SkyState } from '../../../utils/sky'
+import styles from './SkyScene.module.css'
+
+interface SkySceneProps {
+  content: SkySceneContent
+  /** IANA zone the sky follows (never the visitor's own). */
+  timeZone: string
+}
+
+const TWEEN_MS = 2400
+const MINUTE_MS = 60_000
+/** A position change larger than this is a wrap-around (e.g. moon resetting), so it snaps. */
+const SNAP = 0.25
+
+const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2)
+
+/**
+ * Fixed, decorative Sharjah skyline behind the page: Kerala on the left, the castle in the centre,
+ * Arabian architecture on the right. Sun and moon follow real sunrise and sunset for Sharjah.
+ * Updates once a minute with a slow ease; under reduced motion it draws one still frame.
+ */
+export function SkyScene({ content, timeZone }: SkySceneProps) {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const { latitude, longitude, stars } = content
+
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+
+    const override = import.meta.env.DEV ? parseHourOverride(new URLSearchParams(location.search).get('hour')) : null
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let shown: SkyState | null = null
+    let frame = 0
+    let timer = 0
+
+    const write = (state: SkyState) => {
+      shown = state
+      for (const key of SKY_KEYS) root.style.setProperty(`--sky-${key}`, state[key].toFixed(4))
+    }
+
+    const target = (): SkyState => {
+      const now = zonedNow(timeZone)
+      const times = sunTimes(now.year, now.month, now.day, latitude, longitude)
+      return skyAt(override ?? now.minute, times)
+    }
+
+    const move = (to: SkyState) => {
+      cancelAnimationFrame(frame)
+      if (!shown || reduceMotion.matches) return write(to)
+      const from = shown
+      const start = performance.now()
+      const step = (time: number) => {
+        const k = easeInOut(Math.min(1, (time - start) / TWEEN_MS))
+        const next = { ...to }
+        for (const key of SKY_KEYS) {
+          const jump = key.startsWith('sun') || key.startsWith('moon') ? Math.abs(to[key] - from[key]) > SNAP : false
+          next[key] = jump ? to[key] : from[key] + (to[key] - from[key]) * k
+        }
+        write(next)
+        if (k < 1) frame = requestAnimationFrame(step)
+      }
+      frame = requestAnimationFrame(step)
+    }
+
+    const stop = () => {
+      window.clearInterval(timer)
+      cancelAnimationFrame(frame)
+      timer = 0
+    }
+    const run = () => {
+      stop()
+      move(target())
+      if (override === null && !reduceMotion.matches) timer = window.setInterval(() => move(target()), MINUTE_MS)
+    }
+    const onVisibility = () => {
+      root.dataset.paused = String(document.hidden)
+      if (document.hidden) stop()
+      else run()
+    }
+
+    write(target())
+    run()
+    document.addEventListener('visibilitychange', onVisibility)
+    reduceMotion.addEventListener('change', run)
+    return () => {
+      stop()
+      document.removeEventListener('visibilitychange', onVisibility)
+      reduceMotion.removeEventListener('change', run)
+    }
+  }, [timeZone, latitude, longitude])
+
+  return (
+    <div ref={rootRef} className={styles.scene} aria-hidden="true">
+      <div className={styles.night} />
+      <div className={styles.day} />
+      <div className={styles.twilight} />
+      <div className={styles.veil} />
+
+      <div className={styles.stars}>
+        {stars.map((star) => (
+          <span
+            key={`${star.x}-${star.y}`}
+            className={styles.star}
+            style={{ left: `${star.x}%`, top: `${star.y}%`, width: star.size * 2, height: star.size * 2, animationDelay: `${star.delay}s` }}
+          />
+        ))}
+      </div>
+
+      <div className={styles.sun} />
+      <svg className={styles.moon} viewBox="0 0 40 40">
+        <mask id="sky-moon-mask">
+          <rect width="40" height="40" fill="white" />
+          <circle cx="27" cy="15" r="14" fill="black" />
+        </mask>
+        <circle cx="20" cy="20" r="16" mask="url(#sky-moon-mask)" />
+      </svg>
+
+      <svg className={styles.land} viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <radialGradient id="sky-glow">
+            <stop offset="0" className={styles.glowStop} />
+            <stop offset="1" className={styles.glowStop} stopOpacity="0" />
+          </radialGradient>
+          <path id="sky-far" d="M0 395 Q160 360 320 388 T640 380 T800 386 V500 H0Z" />
+          <g id="sky-land">
+            {/* Kerala: palms and a steep tiled roof */}
+            <path d="M70 500 Q82 420 96 330 L101 331 Q90 420 82 500Z" />
+            <path d="M98 332 q-40 -6 -70 18 q34 -12 66 -10Z M98 332 q-22 -30 -62 -36 q38 16 58 40Z M98 332 q10 -36 44 -52 q-24 26 -38 54Z M98 332 q40 -10 72 10 q-36 -6 -68 -4Z M98 332 q30 16 46 46 q-22 -24 -48 -40Z" />
+            <path d="M150 500 Q158 440 168 382 L172 383 Q164 440 158 500Z" />
+            <path d="M170 384 q-32 -4 -56 14 q28 -10 54 -8Z M170 384 q-14 -26 -46 -30 q30 12 44 32Z M170 384 q10 -28 38 -40 q-20 20 -32 42Z M170 384 q32 -6 56 10 q-28 -4 -54 -2Z" />
+            <path d="M190 500 V440 L262 392 L334 440 V500Z" />
+            <path className={styles.roof} d="M176 446 L262 386 L348 446 L340 450 L262 396 L184 450Z" />
+            {/* Centre: crenellated castle front */}
+            <path d="M330 500 V378 H352 V362 H364 V378 H382 V362 H394 V378 H406 V362 H418 V378 H436 V362 H448 V378 H470 V500Z" />
+            {/* Arabian: wind tower and arcade */}
+            <path d="M520 500 V430 H640 V500Z" />
+            <path d="M600 430 V330 H636 V430Z" />
+            <path d="M594 330 H642 V322 H594Z" />
+            <path d="M660 500 V420 H780 V500Z" />
+            <path d="M0 470 Q400 452 800 470 V500 H0Z" />
+          </g>
+        </defs>
+
+        <use href="#sky-far" className={styles.farNight} />
+        <use href="#sky-far" className={styles.farDay} />
+        <use href="#sky-land" className={styles.landNight} />
+        <use href="#sky-land" className={styles.landDay} />
+
+        <g className={styles.openings}>
+          <rect x="606" y="340" width="5" height="34" />
+          <rect x="615" y="340" width="5" height="34" />
+          <rect x="624" y="340" width="5" height="34" />
+          <path d="M374 500 V430 Q400 396 426 430 V500Z" />
+          <path d="M534 500 V462 Q548 440 562 462 V500Z" />
+          <path d="M576 500 V462 Q590 440 604 462 V500Z" />
+          <path d="M674 500 V458 Q690 436 706 458 V500Z" />
+          <path d="M720 500 V458 Q736 436 752 458 V500Z" />
+          <rect x="246" y="452" width="32" height="48" rx="2" />
+        </g>
+
+        <g className={styles.lamps}>
+          <circle cx="400" cy="440" r="34" fill="url(#sky-glow)" />
+          <circle cx="400" cy="440" r="5" className={styles.glowStop} />
+          <circle cx="548" cy="468" r="18" fill="url(#sky-glow)" />
+          <circle cx="590" cy="468" r="18" fill="url(#sky-glow)" />
+          <circle cx="690" cy="464" r="18" fill="url(#sky-glow)" />
+          <circle cx="736" cy="464" r="18" fill="url(#sky-glow)" />
+          <circle cx="262" cy="470" r="22" fill="url(#sky-glow)" />
+        </g>
+      </svg>
+
+    </div>
+  )
+}

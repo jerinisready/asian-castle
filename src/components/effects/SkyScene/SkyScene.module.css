@@ -1,0 +1,191 @@
+/*
+ * Living Sharjah skyline. One fixed layer behind the whole page.
+ * Colours are mixes of existing role tokens. JS only writes the --sky-* numbers (0–1) about once a minute;
+ * everything visible changes through opacity and transform.
+ */
+.scene {
+  --orb: clamp(2.5rem, 6vmin, 4rem);
+  /* Defaults are a night sky, so the first paint never flashes. */
+  --sky-day: 0;
+  --sky-twilight: 0;
+  --sky-dark: 1;
+  --sky-sunX: 0.08;
+  --sky-sunY: 0.76;
+  --sky-sunO: 0;
+  --sky-moonX: 0.5;
+  --sky-moonY: 0.3;
+  --sky-moonO: 0;
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  background: var(--color-surface);
+}
+
+.night,
+.day,
+.twilight,
+.veil {
+  position: absolute;
+  inset: 0;
+}
+
+.night {
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface-container-lowest),
+    color-mix(in srgb, var(--color-primary-container) 55%, var(--color-surface-container-lowest))
+  );
+}
+
+.day {
+  opacity: var(--sky-day);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-secondary) 38%, var(--color-surface)),
+    color-mix(in srgb, var(--color-secondary) 78%, var(--color-surface))
+  );
+}
+
+.twilight {
+  opacity: var(--sky-twilight);
+  background: linear-gradient(
+    to bottom,
+    var(--color-primary-container),
+    color-mix(in srgb, var(--color-primary-container) 50%, var(--color-secondary)) 55%,
+    color-mix(in srgb, var(--color-secondary) 72%, var(--color-accent))
+  );
+}
+
+/* Quiet the whole scene so page content always reads on top of it. */
+.veil {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-surface) 36%, transparent),
+    color-mix(in srgb, var(--color-surface) 8%, transparent)
+  );
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: var(--sky-dark);
+}
+
+.star {
+  position: absolute;
+  border-radius: var(--radius-pill);
+  background: var(--color-on-surface);
+  animation: twinkle 6s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Sun and moon travel along the arc computed in JS. */
+.sun,
+.moon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--orb);
+  height: var(--orb);
+  will-change: transform, opacity;
+}
+
+.sun {
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary);
+  box-shadow: 0 0 var(--space-xl) var(--space-md) color-mix(in srgb, var(--color-accent) 45%, transparent);
+  opacity: var(--sky-sunO);
+  transform: translate(
+    calc(var(--sky-sunX) * 100cqw - var(--orb) / 2),
+    calc(var(--sky-sunY) * 100cqh - var(--orb) / 2)
+  );
+}
+
+.moon {
+  fill: var(--color-on-surface);
+  opacity: var(--sky-moonO);
+  transform: translate(
+    calc(var(--sky-moonX) * 100cqw - var(--orb) / 2),
+    calc(var(--sky-moonY) * 100cqh - var(--orb) / 2)
+  );
+}
+
+/* Skyline. Bottom-anchored and cropped from the sides, so the castle stays centred on phones. */
+.land {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.farNight {
+  fill: color-mix(in srgb, var(--color-primary-container) 30%, var(--color-surface-container-lowest));
+}
+
+.farDay {
+  fill: color-mix(in srgb, var(--color-secondary-muted) 40%, var(--color-surface-container));
+  opacity: var(--sky-day);
+}
+
+.landNight {
+  fill: var(--color-surface-container-lowest);
+}
+
+.landDay {
+  fill: color-mix(in srgb, var(--color-surface-container) 78%, var(--color-primary-container));
+  opacity: var(--sky-day);
+}
+
+.roof {
+  fill: color-mix(in srgb, var(--color-primary-container) 45%, var(--color-surface-container-lowest));
+}
+
+.openings {
+  fill: var(--color-surface-container-lowest);
+}
+
+.lamps {
+  opacity: var(--sky-dark);
+}
+
+.lamps circle {
+  animation: glow 5s var(--ease-in-out) infinite alternate;
+}
+
+.glowStop {
+  stop-color: var(--color-secondary);
+  fill: var(--color-secondary);
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.scene[data-paused='true'] * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star,
+  .lamps circle {
+    animation: none;
+  }
+}

@@ -1,7 +1,6 @@
 import type { HeroContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { whatsappLink } from '../../../utils/links'
-import { HearthShader } from '../../effects/HearthShader/HearthShader'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Chip } from '../../ui/Chip/Chip'
 import { CoverImage } from '../../ui/CoverImage/CoverImage'
@@ -20,7 +19,6 @@ export function Hero({ id, content, whatsappNumber }: HeroProps) {
 
   return (
     <section id={id} className={styles.hero} aria-labelledby={`${id}-title`}>
-      <HearthShader className={styles.shader} />
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.glowBurgundy} aria-hidden="true" />
       <div className={styles.glowBrass} aria-hidden="true" />
