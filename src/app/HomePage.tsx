@@ -1,5 +1,4 @@
 import { useCallback, useId, useState } from 'react'
-import { SkyScene } from '../components/effects/SkyScene/SkyScene'
 import { SiteFooter } from '../components/layout/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/layout/SiteHeader/SiteHeader'
 import { SkipLink } from '../components/layout/SkipLink/SkipLink'
@@ -47,7 +46,6 @@ export function HomePage() {
 
   return (
     <>
-      <SkyScene content={skyScene} timeZone={site.timeZone} minuteOverride={debugMinute} />
       {debug && (
         <SkyDebugPanel
           content={skyDebug}
@@ -77,10 +75,9 @@ export function HomePage() {
           whatsappNumber={site.whatsappNumber}
           stage={{
             content: heroStage,
+            sky: skyScene,
             schedule: site.openingSchedule,
             timeZone: site.timeZone,
-            latitude: skyScene.latitude,
-            longitude: skyScene.longitude,
             minuteOverride: debugMinute,
           }}
         />

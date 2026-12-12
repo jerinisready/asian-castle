@@ -1,4 +1,4 @@
-import type { HeroContent, HeroStageContent, OpeningWindow } from '../../../data/types'
+import type { HeroContent, HeroStageContent, OpeningWindow, SkySceneContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { whatsappLink } from '../../../utils/links'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
@@ -12,13 +12,12 @@ interface HeroProps {
   id: string
   content: HeroContent
   whatsappNumber: string
-  /** Optional live strip under the copy (time, sun, open status). Omit to render the hero as before. */
+  /** Optional sky window in the top-right quarter (scene, time, sun, open status). Omit to render the hero as before. */
   stage?: {
     content: HeroStageContent
+    sky: SkySceneContent
     schedule: OpeningWindow[]
     timeZone: string
-    latitude: number
-    longitude: number
     minuteOverride?: number | null
   }
 }
@@ -29,13 +28,12 @@ export function Hero({ id, content, whatsappNumber, stage }: HeroProps) {
 
   return (
     <section id={id} className={styles.hero} aria-labelledby={`${id}-title`}>
-      <div className={styles.top}>
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.glowBurgundy} aria-hidden="true" />
       <div className={styles.glowBrass} aria-hidden="true" />
 
       <div className={styles.grid}>
-        <div className={styles.story}>
+        <div className={cx(styles.story, styles.head)}>
           <p className={styles.pill}>
             <Icon name={pill.icon} size="md" tone="accent" />
             <span className={cx('type-label-eyebrow', styles.pillText)}>{pill.label}</span>
@@ -49,7 +47,11 @@ export function Hero({ id, content, whatsappNumber, stage }: HeroProps) {
             </h1>
             <div className={styles.rule} aria-hidden="true" />
           </div>
+        </div>
 
+        {stage && <HeroStage {...stage} className={styles.sky} />}
+
+        <div className={cx(styles.story, styles.body)}>
           <ul className={styles.metrics}>
             {metrics.map((metric) => (
               <li key={metric.label} className={styles.metric}>
@@ -151,8 +153,6 @@ export function Hero({ id, content, whatsappNumber, stage }: HeroProps) {
           </div>
         </div>
       </div>
-      </div>
-      {stage && <HeroStage {...stage} />}
     </section>
   )
 }

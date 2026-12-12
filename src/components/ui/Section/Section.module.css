@@ -4,15 +4,15 @@
 }
 
 .surface {
-  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  background: var(--color-surface);
 }
 
 .low {
-  background: color-mix(in srgb, var(--color-surface-container-low) 92%, transparent);
+  background: var(--color-surface-container-low);
 }
 
 .lowest {
-  background: color-mix(in srgb, var(--color-surface-container-lowest) 92%, transparent);
+  background: var(--color-surface-container-lowest);
 }
 
 .spacing-xl {
