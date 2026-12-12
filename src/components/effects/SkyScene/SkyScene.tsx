@@ -1,4 +1,4 @@
-import { type RefObject, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { SkySceneContent } from "../../../data/types";
 import { moodOf, CALM_MOOD, type Weather } from "../../../utils/weather";
 import { WeatherLayer } from "../WeatherLayer/WeatherLayer";
@@ -20,8 +20,6 @@ interface SkySceneProps {
   minuteOverride?: number | null;
   /** Current weather. Omit (or clear sky) for the plain time-of-day sky. */
   weather?: Weather | null;
-  /** Optional element the sun's arc is centred on (the hero showcase), so dawn and dusk land in view. */
-  focusRef?: RefObject<HTMLElement | null>;
 }
 
 const TWEEN_MS = 2400;
@@ -42,7 +40,6 @@ export function SkyScene({
   timeZone,
   minuteOverride = null,
   weather = null,
-  focusRef,
 }: SkySceneProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   /** Unique per instance: the scene can appear twice on a page (window and backdrop). */
@@ -148,32 +145,13 @@ export function SkyScene({
       const isPortrait = aspect < 1;
       setPortrait(isPortrait);
       const visible = isPortrait ? 500 * aspect : 800;
-      let centre = 400;
-      let half = visible * 0.42;
-      const focus = focusRef?.current;
-      if (focus) {
-        // Centre the sun's arc on the focus element, narrowed so dawn and dusk stay inside the screen.
-        const rootBox = root.getBoundingClientRect();
-        const box = focus.getBoundingClientRect();
-        const scale = isPortrait ? rootBox.height / 500 : Math.min(rootBox.width / 800, rootBox.height / 500);
-        const offset = (rootBox.width - 800 * scale) / 2;
-        const toUnits = (px: number) => (px - offset) / scale;
-        centre = toUnits(box.left + box.width / 2 - rootBox.left);
-        const room = Math.min(centre - toUnits(0), toUnits(rootBox.width) - centre);
-        half = Math.min(half, Math.max(room * 0.84, 60));
-      }
-      root.style.setProperty("--arc-x0", String(centre - half));
-      root.style.setProperty("--arc-span", String(half * 2));
+      root.style.setProperty("--arc-x0", String(400 - visible * 0.42));
+      root.style.setProperty("--arc-span", String(visible * 0.84));
     };
     fit();
-    // The focus element attaches after this effect runs, so measure once more on the next frame.
-    const settle = focusRef ? requestAnimationFrame(fit) : 0;
     window.addEventListener("resize", fit);
-    return () => {
-      cancelAnimationFrame(settle);
-      window.removeEventListener("resize", fit);
-    };
-  }, [focusRef]);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
 
   return (
     <div ref={rootRef} className={styles.scene} aria-hidden="true">
