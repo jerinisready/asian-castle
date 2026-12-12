@@ -23,6 +23,7 @@ import { TableOrderSheet } from '../features/table-order/TableOrderSheet'
 import { TableOrderToast } from '../features/table-order/TableOrderToast'
 import { useTableOrder } from '../features/table-order/useTableOrder'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { useWeather } from '../hooks/useWeather'
 import { navSectionIds } from '../utils/nav'
 import { parseHourOverride } from '../utils/sky'
 
@@ -40,6 +41,7 @@ export function HomePage() {
     import.meta.env.DEV ? parseHourOverride(new URLSearchParams(window.location.search).get('hour')) : null,
   )
   const [debug] = useState(isDebugMode)
+  const weather = useWeather(skyScene.latitude, skyScene.longitude)
   const music = useAmbientAudio(site.ambientAudio.sources, site.ambientAudio.volume)
 
   const addDish = (dish: Dish) => addItem({ id: dish.id, name: dish.name, price: dish.price })
@@ -73,7 +75,7 @@ export function HomePage() {
           id={sectionIds.arrival}
           content={hero}
           whatsappNumber={site.whatsappNumber}
-          sky={{ content: skyScene, timeZone: site.timeZone, minuteOverride: debugMinute }}
+          sky={{ content: skyScene, timeZone: site.timeZone, minuteOverride: debugMinute, weather }}
         />
         <IntegrityCode id={sectionIds.integrity} content={integrity} />
         <SignaturePot id={sectionIds.signature} content={signature} onAddItem={addItem} />

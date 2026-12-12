@@ -1,5 +1,7 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { SkySceneContent } from '../../../data/types'
+import { moodOf, CALM_MOOD, type Weather } from '../../../utils/weather'
+import { WeatherLayer } from '../WeatherLayer/WeatherLayer'
 import { parseHourOverride, SKY_KEYS, skyAt, sunTimes, zonedNow, type SkyState } from '../../../utils/sky'
 import styles from './SkyScene.module.css'
 
@@ -9,6 +11,8 @@ interface SkySceneProps {
   timeZone: string
   /** Pin the sky to a minute of the day (debug panel). Null follows the real clock. */
   minuteOverride?: number | null
+  /** Current weather. Omit (or clear sky) for the plain time-of-day sky. */
+  weather?: Weather | null
 }
 
 const TWEEN_MS = 2400
@@ -23,13 +27,24 @@ const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2,
  * Arabian architecture on the right. Sun and moon follow real sunrise and sunset for Sharjah.
  * Updates once a minute with a slow ease; under reduced motion it draws one still frame.
  */
-export function SkyScene({ content, timeZone, minuteOverride = null }: SkySceneProps) {
+export function SkyScene({ content, timeZone, minuteOverride = null, weather = null }: SkySceneProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   /** Unique per instance: the scene can appear twice on a page (window and backdrop). */
   const uid = useId().replace(/:/g, '')
   /** Portrait screens crop the scene to its centre; everything else shows the whole scene. */
   const [portrait, setPortrait] = useState(false)
   const { latitude, longitude, stars } = content
+  const mood = useMemo(() => (weather ? moodOf(weather) : CALM_MOOD), [weather])
+
+  /* Weather numbers for CSS: tint, dimmed sun and moon, palm sway. Eased by CSS transitions. */
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    root.style.setProperty('--wx-cloud', mood.cloud.toFixed(3))
+    root.style.setProperty('--wx-rain', mood.rain.toFixed(3))
+    root.style.setProperty('--wx-wind', mood.wind.toFixed(3))
+    root.style.setProperty('--wx-heat', mood.heat.toFixed(3))
+  }, [mood])
 
   useLayoutEffect(() => {
     const root = rootRef.current
@@ -145,9 +160,9 @@ export function SkyScene({ content, timeZone, minuteOverride = null }: SkySceneP
           <g id={`${uid}-land`}>
             {/* Kerala: palms and a steep tiled roof */}
             <path d="M70 500 Q82 420 96 330 L101 331 Q90 420 82 500Z" />
-            <path d="M98 332 q-40 -6 -70 18 q34 -12 66 -10Z M98 332 q-22 -30 -62 -36 q38 16 58 40Z M98 332 q10 -36 44 -52 q-24 26 -38 54Z M98 332 q40 -10 72 10 q-36 -6 -68 -4Z M98 332 q30 16 46 46 q-22 -24 -48 -40Z" />
+            <path className={styles.frondA} d="M98 332 q-40 -6 -70 18 q34 -12 66 -10Z M98 332 q-22 -30 -62 -36 q38 16 58 40Z M98 332 q10 -36 44 -52 q-24 26 -38 54Z M98 332 q40 -10 72 10 q-36 -6 -68 -4Z M98 332 q30 16 46 46 q-22 -24 -48 -40Z" />
             <path d="M150 500 Q158 440 168 382 L172 383 Q164 440 158 500Z" />
-            <path d="M170 384 q-32 -4 -56 14 q28 -10 54 -8Z M170 384 q-14 -26 -46 -30 q30 12 44 32Z M170 384 q10 -28 38 -40 q-20 20 -32 42Z M170 384 q32 -6 56 10 q-28 -4 -54 -2Z" />
+            <path className={styles.frondB} d="M170 384 q-32 -4 -56 14 q28 -10 54 -8Z M170 384 q-14 -26 -46 -30 q30 12 44 32Z M170 384 q10 -28 38 -40 q-20 20 -32 42Z M170 384 q32 -6 56 10 q-28 -4 -54 -2Z" />
             <path d="M190 500 V440 L262 392 L334 440 V500Z" />
             <path className={styles.roof} d="M176 446 L262 386 L348 446 L340 450 L262 396 L184 450Z" />
             {/* Centre: crenellated castle front */}
@@ -198,6 +213,9 @@ export function SkyScene({ content, timeZone, minuteOverride = null }: SkySceneP
         </g>
       </svg>
 
+      <div className={styles.overcast} />
+      <div className={styles.warm} />
+      <WeatherLayer mood={mood} />
     </div>
   )
 }

@@ -1,0 +1,9 @@
+/* Canvas weather over the skyline: rain, steam and heat shimmer. Colour comes from the role token. */
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--color-on-surface);
+  pointer-events: none;
+}

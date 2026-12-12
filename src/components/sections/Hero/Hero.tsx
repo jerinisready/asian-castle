@@ -1,4 +1,5 @@
 import type { HeroContent, SkySceneContent } from '../../../data/types'
+import type { Weather } from '../../../utils/weather'
 import { cx } from '../../../utils/cx'
 import { whatsappLink } from '../../../utils/links'
 import { SkyScene } from '../../effects/SkyScene/SkyScene'
@@ -13,7 +14,7 @@ interface HeroProps {
   content: HeroContent
   whatsappNumber: string
   /** Optional living sky shown softly behind the hero. Omit for a plain dark hero. */
-  sky?: { content: SkySceneContent; timeZone: string; minuteOverride?: number | null }
+  sky?: { content: SkySceneContent; timeZone: string; minuteOverride?: number | null; weather?: Weather | null }
 }
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
@@ -24,7 +25,7 @@ export function Hero({ id, content, whatsappNumber, sky }: HeroProps) {
     <section id={id} className={styles.hero} aria-labelledby={`${id}-title`}>
       {sky && (
         <div className={styles.backdrop} aria-hidden="true">
-          <SkyScene content={sky.content} timeZone={sky.timeZone} minuteOverride={sky.minuteOverride} />
+          <SkyScene content={sky.content} timeZone={sky.timeZone} minuteOverride={sky.minuteOverride} weather={sky.weather} />
         </div>
       )}
       <div className={styles.fade} aria-hidden="true" />
