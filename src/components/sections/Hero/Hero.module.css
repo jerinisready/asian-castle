@@ -461,8 +461,8 @@
   .fade {
     background: linear-gradient(
       to right,
-      color-mix(in srgb, var(--color-surface-dim) 88%, transparent),
-      color-mix(in srgb, var(--color-surface-dim) 72%, transparent) 35%,
+      color-mix(in srgb, var(--color-surface-dim) 92%, transparent),
+      color-mix(in srgb, var(--color-surface-dim) 80%, transparent) 38%,
       transparent 66%
     );
   }

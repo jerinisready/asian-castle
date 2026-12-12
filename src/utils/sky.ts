@@ -58,11 +58,12 @@ export function darkness(m: number, { rise, set }: SunTimes): number {
   return 0
 }
 
-/** Position on the arc: x across the viewport, y with the horizon near the bottom. Both 0–1. */
+/** Position on the arc in scene space. */
 export function arcPoint(t: number): { x: number; y: number } {
-  const horizon = 0.76
-  const peak = 0.16
-  return { x: 0.08 + 0.84 * t, y: horizon - (horizon - peak) * 4 * t * (1 - t) }
+  // y is a fraction of the 500-unit scene height; x is 0–1 along the arc (mapped to scene units in CSS).
+  const horizon = 0.86
+  const peak = 0.22
+  return { x: t, y: horizon - (horizon - peak) * 4 * t * (1 - t) }
 }
 
 export interface SkyState {
@@ -106,4 +107,17 @@ export function parseHourOverride(value: string | null): number | null {
   const h = Number(match[1])
   const min = Number(match[2] ?? 0)
   return h < 24 && min < 60 ? h * 60 + min : null
+}
+
+/** Today's sunrise and sunset for a place, in the given zone. */
+export function todaySunTimes(timeZone: string, lat: number, lon: number): SunTimes {
+  const now = zonedNow(timeZone)
+  return sunTimes(now.year, now.month, now.day, lat, lon)
+}
+
+/** "6:54 AM" style label for a minute of the day. */
+export function formatMinute(m: number): string {
+  const total = ((Math.round(m) % 1440) + 1440) % 1440
+  const h = Math.floor(total / 60)
+  return `${h % 12 || 12}:${String(total % 60).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`
 }

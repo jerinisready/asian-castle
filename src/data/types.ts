@@ -323,3 +323,16 @@ export interface SkySceneContent {
   /** Decorative stars: position and size in % of the viewport, twinkle delay in seconds. */
   stars: Array<{ x: number; y: number; size: number; delay: number }>
 }
+
+export interface SkyDebugContent {
+  title: string
+  clockLabel: string
+  sunriseLabel: string
+  sunsetLabel: string
+  sliderLabel: string
+  realTime: string
+  play: string
+  pause: string
+  minimise: string
+  expand: string
+}

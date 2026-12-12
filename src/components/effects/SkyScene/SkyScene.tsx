@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { SkySceneContent } from '../../../data/types'
 import { parseHourOverride, SKY_KEYS, skyAt, sunTimes, zonedNow, type SkyState } from '../../../utils/sky'
 import styles from './SkyScene.module.css'
@@ -7,6 +7,8 @@ interface SkySceneProps {
   content: SkySceneContent
   /** IANA zone the sky follows (never the visitor's own). */
   timeZone: string
+  /** Pin the sky to a minute of the day (debug panel). Null follows the real clock. */
+  minuteOverride?: number | null
 }
 
 const TWEEN_MS = 2400
@@ -21,15 +23,18 @@ const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2,
  * Arabian architecture on the right. Sun and moon follow real sunrise and sunset for Sharjah.
  * Updates once a minute with a slow ease; under reduced motion it draws one still frame.
  */
-export function SkyScene({ content, timeZone }: SkySceneProps) {
+export function SkyScene({ content, timeZone, minuteOverride = null }: SkySceneProps) {
   const rootRef = useRef<HTMLDivElement>(null)
+  /** Portrait screens crop the scene to its centre; everything else shows the whole scene. */
+  const [portrait, setPortrait] = useState(false)
   const { latitude, longitude, stars } = content
 
   useLayoutEffect(() => {
     const root = rootRef.current
     if (!root) return
 
-    const override = import.meta.env.DEV ? parseHourOverride(new URLSearchParams(location.search).get('hour')) : null
+    const devHour = import.meta.env.DEV ? parseHourOverride(new URLSearchParams(location.search).get('hour')) : null
+    const override = minuteOverride ?? devHour
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let shown: SkyState | null = null
     let frame = 0
@@ -89,7 +94,24 @@ export function SkyScene({ content, timeZone }: SkySceneProps) {
       document.removeEventListener('visibilitychange', onVisibility)
       reduceMotion.removeEventListener('change', run)
     }
-  }, [timeZone, latitude, longitude])
+  }, [timeZone, latitude, longitude, minuteOverride])
+
+  /* Fit: whole scene on landscape, centre crop on portrait; the sun's arc follows the visible width. */
+  useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const fit = () => {
+      const aspect = root.clientWidth / Math.max(1, root.clientHeight)
+      const isPortrait = aspect < 1
+      setPortrait(isPortrait)
+      const visible = isPortrait ? 500 * aspect : 800
+      root.style.setProperty('--arc-x0', String(400 - visible * 0.42))
+      root.style.setProperty('--arc-span', String(visible * 0.84))
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [])
 
   return (
     <div ref={rootRef} className={styles.scene} aria-hidden="true">
@@ -108,22 +130,17 @@ export function SkyScene({ content, timeZone }: SkySceneProps) {
         ))}
       </div>
 
-      <div className={styles.sun} />
-      <svg className={styles.moon} viewBox="0 0 40 40">
-        <mask id="sky-moon-mask">
-          <rect width="40" height="40" fill="white" />
-          <circle cx="27" cy="15" r="14" fill="black" />
-        </mask>
-        <circle cx="20" cy="20" r="16" mask="url(#sky-moon-mask)" />
-      </svg>
-
-      <svg className={styles.land} viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <svg className={styles.land} viewBox="0 0 800 500" preserveAspectRatio={portrait ? 'xMidYMax slice' : 'xMidYMax meet'} focusable="false">
         <defs>
           <radialGradient id="sky-glow">
             <stop offset="0" className={styles.glowStop} />
             <stop offset="1" className={styles.glowStop} stopOpacity="0" />
           </radialGradient>
-          <path id="sky-far" d="M0 395 Q160 360 320 388 T640 380 T800 386 V500 H0Z" />
+          <mask id="sky-moon-mask" maskUnits="userSpaceOnUse" x="-30" y="-30" width="60" height="60">
+            <rect x="-30" y="-30" width="60" height="60" fill="white" />
+            <circle cx="9" cy="-5" r="20" fill="black" />
+          </mask>
+          <path id="sky-far" d="M-1600 388 L0 395 Q160 360 320 388 T640 380 T800 386 L2400 392 V500 H-1600Z" />
           <g id="sky-land">
             {/* Kerala: palms and a steep tiled roof */}
             <path d="M70 500 Q82 420 96 330 L101 331 Q90 420 82 500Z" />
@@ -139,9 +156,17 @@ export function SkyScene({ content, timeZone }: SkySceneProps) {
             <path d="M600 430 V330 H636 V430Z" />
             <path d="M594 330 H642 V322 H594Z" />
             <path d="M660 500 V420 H780 V500Z" />
-            <path d="M0 470 Q400 452 800 470 V500 H0Z" />
+            <path d="M-1600 470 H0 Q400 452 800 470 H2400 V500 H-1600Z" />
           </g>
         </defs>
+
+        <g className={styles.sun}>
+          <circle r="70" fill="url(#sky-glow)" opacity="0.5" />
+          <circle r="26" className={styles.sunDisc} />
+        </g>
+        <g className={styles.moon}>
+          <circle r="20" mask="url(#sky-moon-mask)" />
+        </g>
 
         <use href="#sky-far" className={styles.farNight} />
         <use href="#sky-far" className={styles.farDay} />
