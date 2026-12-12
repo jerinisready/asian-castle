@@ -14,11 +14,13 @@ interface HeroProps {
   content: HeroContent
   whatsappNumber: string
   /** Optional living sky shown softly behind the hero. Omit for a plain dark hero. */
+  /** Live open state in Sharjah time. Omit to show the open look without a time. */
+  hours?: { open: boolean; late: boolean; timeLabel: string }
   sky?: { content: SkySceneContent; timeZone: string; minuteOverride?: number | null; weather?: Weather | null }
 }
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
-export function Hero({ id, content, whatsappNumber, sky }: HeroProps) {
+export function Hero({ id, content, whatsappNumber, hours, sky }: HeroProps) {
   const { pill, headline, metrics, parking, partners, showcase, rating } = content
 
   return (
@@ -122,15 +124,15 @@ export function Hero({ id, content, whatsappNumber, sky }: HeroProps) {
             </div>
             <figcaption className={styles.status}>
               <span className={styles.statusMain}>
-                <span className={styles.liveDot} aria-hidden="true" />
+                <span className={styles.liveDot} aria-hidden="true" data-closed={hours && !hours.open ? 'true' : undefined} />
                 <span className={styles.statusText}>
-                  <span className={cx('type-label-sm', styles.statusTitle)}>{showcase.status.title}</span>
-                  <span className={cx('type-body-sm', styles.statusSubtitle)}>{showcase.status.subtitle}</span>
+                  <span className={cx('type-label-sm', styles.statusTitle)}>{hours && !hours.open ? showcase.status.closedTitle : showcase.status.title}</span>
+                  <span className={cx('type-body-sm', styles.statusSubtitle)}>{hours?.late ? showcase.status.lateSubtitle : showcase.status.subtitle}</span>
                 </span>
               </span>
               <span className={styles.statusTime}>
                 <Icon name={showcase.status.icon} size="sm" />
-                <span className={cx('type-label-sm', styles.statusTimeText)}>{showcase.status.until}</span>
+                <span className={cx('type-label-sm', styles.statusTimeText)}>{hours?.timeLabel}</span>
               </span>
             </figcaption>
           </figure>

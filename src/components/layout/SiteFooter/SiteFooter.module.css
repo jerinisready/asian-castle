@@ -52,9 +52,27 @@
 
 .hours {
   display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: 0;
+  color: var(--color-secondary);
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.hoursRow dd {
+  margin: 0;
+}
+
+.lateNote {
+  display: flex;
   align-items: center;
   gap: var(--space-xs);
-  color: var(--color-secondary);
+  color: var(--color-on-surface-variant);
 }
 
 .contactLink {

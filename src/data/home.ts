@@ -49,9 +49,12 @@ export const hero: HeroContent = {
     crestIcon: 'villa',
     status: {
       title: 'Kitchen Fire Active',
+      closedTitle: 'Kitchen Resting',
       subtitle: 'Bu Shaghara • Dine-In & Takeaway',
+      lateSubtitle: site.lateHoursNote,
       icon: 'alarm',
-      until: site.closingTime,
+      closesPrefix: 'Till',
+      opensPrefix: 'Opens',
     },
   },
   rating: { icon: 'star', value: '4.9', valueIcon: 'grade', label: '2,400+ Verified Diners' },
@@ -67,7 +70,7 @@ export const integrity: IntegrityContent = {
     { icon: 'set_meal', value: '100% Halal', title: 'Chilled Fresh Meats', description: 'Never frozen; cut daily at dawn' },
     { icon: 'local_parking', value: 'Valet Free', title: 'Dedicated Bays', description: 'Hassle-free parking at Bu Shaghara' },
     { icon: 'hourglass_top', value: '2h Rule', title: 'Fresh Dum Mandate', description: 'Re-sealed pots discarded promptly' },
-    { icon: 'schedule', value: '07:00-00:00', title: 'Breakfast to Midnight', description: 'Fresh Appams to late night Grills' },
+    { icon: 'schedule', value: '7 AM – Late', title: 'Breakfast to Late Night', description: 'Fresh Appams to late night Grills' },
   ],
 }
 
