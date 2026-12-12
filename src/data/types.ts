@@ -322,6 +322,8 @@ export interface FooterContent {
   copyright: string
   /** Links without `href` are hidden until the page exists. */
   legalLinks: OptionalLink[]
+  /** Data-source credit, shown in the bottom row while the free Open-Meteo source is used (CC BY 4.0). */
+  weatherCredit?: { label: string; href: string }
 }
 
 /* ── Living sky background ────────────────────────── */

@@ -109,4 +109,6 @@ export const footer: FooterContent = {
   copyright: `© ${new Date().getFullYear()} Asian Castle Restaurant L.L.C. Sharjah, UAE. All Rights Reserved.`,
   // These pages don't exist yet; add `href` when each is published and the link appears.
   legalLinks: [{ label: 'Provenance & Dietary' }, { label: 'Sanctuary Protocol' }, { label: 'Privacy Policy' }],
+  // Required by the free Open-Meteo licence. Remove when a paid key or another source is chosen (see utils/weather.ts).
+  weatherCredit: { label: 'Weather data by Open-Meteo.com', href: 'https://open-meteo.com/' },
 }

@@ -77,6 +77,16 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
 
         <div className={styles.bottom}>
           <span className={cx('type-body-sm', styles.copyright)}>{content.copyright}</span>
+          {content.weatherCredit && (
+            <a
+              className={cx('type-label-sm', styles.legalLink)}
+              href={content.weatherCredit.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {content.weatherCredit.label}
+            </a>
+          )}
           {legalLinks.length > 0 && (
             <nav aria-label="Legal" className={cx('type-label-sm', styles.legal)}>
               {legalLinks.map((link) => (

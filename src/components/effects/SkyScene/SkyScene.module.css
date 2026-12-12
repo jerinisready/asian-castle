@@ -17,6 +17,11 @@
   --sky-moonX: 0.5;
   --sky-moonY: 0.4;
   --sky-moonO: 0;
+  /* Weather, 0–1: written by SkyScene. Calm by default. */
+  --wx-cloud: 0;
+  --wx-rain: 0;
+  --wx-wind: 0;
+  --wx-heat: 0;
 
   position: absolute;
   inset: 0;
@@ -90,7 +95,7 @@
 }
 
 .sun {
-  opacity: var(--sky-sunO);
+  opacity: calc(var(--sky-sunO) * (1 - var(--wx-cloud) * 0.75));
   transform: translate(calc((var(--arc-x0) + var(--sky-sunX) * var(--arc-span)) * 1px), calc(var(--sky-sunY) * 500px));
 }
 
@@ -100,8 +105,50 @@
 
 .moon {
   fill: var(--color-on-surface);
-  opacity: var(--sky-moonO);
+  opacity: calc(var(--sky-moonO) * (1 - var(--wx-cloud) * 0.75));
   transform: translate(calc((var(--arc-x0) + var(--sky-moonX) * var(--arc-span)) * 1px), calc(var(--sky-moonY) * 500px));
+}
+
+/* Weather mood. Cloud and rain darken the sky and dim the sun or moon; heat warms it. Both survive reduced motion. */
+.overcast,
+.warm {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--duration-slower) var(--ease-in-out);
+}
+
+.overcast {
+  background: var(--color-surface-container-lowest);
+  opacity: calc(var(--wx-cloud) * 0.4 + var(--wx-rain) * 0.15);
+}
+
+.warm {
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-accent) 60%, transparent), transparent 70%);
+  opacity: calc(var(--wx-heat) * 0.22);
+}
+
+/* Palms sway harder as the wind rises; still when there is none. Pivots sit at each crown (scene units). */
+.frondA,
+.frondB {
+  animation: sway calc(7s - var(--wx-wind) * 4s) var(--ease-in-out) infinite alternate;
+}
+
+.frondA {
+  transform-origin: 98px 332px;
+}
+
+.frondB {
+  transform-origin: 170px 384px;
+  animation-delay: -2s;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(calc(var(--wx-wind) * -3deg));
+  }
+  to {
+    transform: rotate(calc(var(--wx-wind) * 3deg));
+  }
 }
 
 /* Skyline. Whole scene on landscape (ground and dunes extend past the sides); centre crop on portrait phones. */
@@ -166,7 +213,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .star,
-  .lamps circle {
+  .lamps circle,
+  .frondA,
+  .frondB {
     animation: none;
   }
 }
