@@ -207,21 +207,45 @@ export interface SignatureContent {
 
 /* ── Dishes ───────────────────────────────────────── */
 
-export type MenuCategoryId = 'kerala' | 'arabian' | 'tandoor' | 'chinese'
+export type MenuCategoryId = 'morning' | 'begin' | 'kerala' | 'grill' | 'chinatown' | 'sweet' | 'hot'
+
+export interface MenuChapter {
+  id: MenuCategoryId
+  label: string
+}
+
+/** One row of the price list (public/NEW MENU.xlsx). See data/menu.ts. */
+export interface MenuItem {
+  id: string
+  name: string
+  /** The sheet's own category, tidied. */
+  category: string
+  chapter: MenuCategoryId
+  /** AED, or 'ask' where the sheet says APS. */
+  price: number | 'ask'
+  /** Serving window, minutes after midnight. */
+  from: number
+  to: number
+  /** File name in public/menu/. */
+  image?: string
+}
 
 export interface Dish {
   id: string
   name: string
-  price: number
-  description: string
-  image: ImageAsset
+  /** AED, or 'ask' for items priced on the day. */
+  price: number | 'ask'
+  /** Not in the price list; shown only when the client supplies it. */
+  description?: string
+  /** Items without a photo show a quiet no-photo state. */
+  image?: ImageAsset
   category: MenuCategoryId
   /** Small label on the image, top left. */
-  tag: { label: string; icon?: IconName }
+  tag?: { label: string; icon?: IconName }
   /** Optional highlight on the image, top right. */
   highlight?: { label: string; tone: 'primary' | 'secondary' }
   /** Line beside the add button. */
-  note: string
+  note?: string
 }
 
 export interface ChefSelectionsContent {

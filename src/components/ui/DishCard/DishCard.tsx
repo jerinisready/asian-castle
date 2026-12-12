@@ -17,16 +17,29 @@ interface DishCardProps {
 }
 
 export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
-  const price = <span className={cx('type-headline-sm', styles.price)}>{formatPrice(dish.price)}</span>
+  const onRequest = dish.price === 'ask'
+  const price = (
+    <span className={cx('type-headline-sm', styles.price)}>
+      {dish.price === 'ask' ? "Ask for today's price" : formatPrice(dish.price)}
+    </span>
+  )
 
   return (
     <article className={cx(styles.card, styles[variant])}>
       <div className={styles.media}>
-        <CoverImage image={dish.image} className={styles.image} />
-        <span className={cx('type-label-sm', styles.tag)}>
-          {dish.tag.icon && <Icon name={dish.tag.icon} size="xs" />}
-          <span>{dish.tag.label}</span>
-        </span>
+        {dish.image ? (
+          <CoverImage image={dish.image} className={styles.image} />
+        ) : (
+          <span className={styles.noPhoto} aria-hidden="true">
+            <Icon name="restaurant_menu" size="lg" />
+          </span>
+        )}
+        {dish.tag && (
+          <span className={cx('type-label-sm', styles.tag)}>
+            {dish.tag.icon && <Icon name={dish.tag.icon} size="xs" />}
+            <span>{dish.tag.label}</span>
+          </span>
+        )}
         {dish.highlight && (
           <span className={cx('type-label-sm', styles.highlight, styles[`highlight-${dish.highlight.tone}`])}>
             {dish.highlight.label}
@@ -41,16 +54,18 @@ export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
             {variant === 'registry' && price}
           </div>
           {variant === 'feature' && price}
-          <p className={cx('type-body-sm', styles.description)}>{dish.description}</p>
+          {dish.description && <p className={cx('type-body-sm', styles.description)}>{dish.description}</p>}
         </div>
 
         <div className={styles.footer}>
           <span className={cx('type-label-sm', styles.note)}>{dish.note}</span>
-          <AddButton
-            className={styles.add}
-            label={`Add ${dish.name} to your table order`}
-            onAdd={() => onAdd(dish)}
-          />
+          {!onRequest && (
+            <AddButton
+              className={styles.add}
+              label={`Add ${dish.name} to your table order`}
+              onAdd={() => onAdd(dish)}
+            />
+          )}
         </div>
       </div>
     </article>

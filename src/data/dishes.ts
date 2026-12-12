@@ -1,166 +1,57 @@
-import { images } from './images'
-import type { ChefSelectionsContent, MenuRegistryContent } from './types'
+import { menuChapters, menuItems } from './menu'
+import type { ChefSelectionsContent, Dish, MenuItem, MenuRegistryContent } from './types'
 
 /*
- * Dish content from the approved Stitch design.
- * VERIFY BEFORE LAUNCH: names, prices and descriptions differ from the
- * restaurant's own price list (public/NEW MENU.xlsx).
+ * Dish cards, built from the price list in menu.ts (public/NEW MENU.xlsx).
+ * Descriptions, veg flags and signature picks are not in the price list: the client still has to supply them.
  */
+
+const MENU_PHOTOS = `${import.meta.env.BASE_URL}menu/`
+
+const clock = (minutes: number): string => {
+  const h = Math.floor(minutes / 60)
+  const m = String(minutes % 60).padStart(2, '0')
+  return `${h % 12 || 12}:${m} ${h < 12 ? 'AM' : 'PM'}`
+}
+
+export const toDish = (item: MenuItem): Dish => ({
+  id: item.id,
+  name: item.name,
+  price: item.price,
+  category: item.chapter,
+  image: item.image ? { src: MENU_PHOTOS + encodeURIComponent(item.image), alt: item.name } : undefined,
+  tag: { label: item.category },
+  note: `Served ${clock(item.from)} – ${clock(item.to)}`,
+})
+
+const dishById = new Map(menuItems.map((item) => [item.id, toDish(item)]))
+
+/** A dish from the price list by id. Throws on a typo so a bad id fails the build, not the page. */
+export function dish(id: string): Dish {
+  const found = dishById.get(id)
+  if (!found) throw new Error(`Unknown menu item: ${id}`)
+  return found
+}
 
 export const chefSelections: ChefSelectionsContent = {
   eyebrow: { icon: 'skillet', label: "Chef's Specials" },
   title: "Chef's Specials",
-  description:
-    'Dishes picked by our chef, from Malabar (Kerala) and Arabian cooking.',
+  description: 'Dishes picked by our chef, from Malabar (Kerala) and Arabian cooking.',
   // Not confirmed by the client.
   badge: { icon: 'verified', label: 'Hand-crafted Daily in Limited Batches', verified: false },
+  // PLACEHOLDER PICKS: stand-ins for the five dishes the old design featured. The client chooses the real ones.
   dishes: [
-    {
-      id: 'malabar-handi-dum-biryani',
-      name: 'Malabar Handi Dum Biryani',
-      price: 28,
-      description: 'Kaima grain, pure cow ghee, slow-sealed in unglazed clay pot.',
-      image: images.dumBiryani,
-      category: 'kerala',
-      tag: { label: 'Dough-Sealed', icon: 'local_fire_department' },
-      highlight: { label: 'Chef Pick', tone: 'primary' },
-      note: 'With Raita & Pickle',
-    },
-    {
-      id: 'kerala-beef-dry-fry',
-      name: 'Kerala Beef Dry Fry',
-      price: 26,
-      description: 'Caramelized shallots, dark coconut slices, crushed Tellicherry peppercorn.',
-      image: images.beefDryFry,
-      category: 'kerala',
-      tag: { label: 'Malabar Gold', icon: 'hotel_class' },
-      note: 'Cast Iron Seared',
-    },
-    {
-      id: 'karimeen-pollichathu',
-      name: 'Karimeen Pollichathu',
-      price: 38,
-      description: 'Scorch-grilled pearl spot fish wrapped in fragrant scorched banana leaf.',
-      image: images.karimeen,
-      category: 'kerala',
-      tag: { label: 'Fresh Catch', icon: 'water' },
-      note: 'Kudampuli Masala',
-    },
-    {
-      id: 'smoked-charcoal-mandi',
-      name: 'Smoked Charcoal Mandi',
-      price: 32,
-      description: 'Fragrant long-grain rice, whole bone-in slow cooked chicken, fresh daqoos.',
-      image: images.charcoalMandi,
-      category: 'arabian',
-      tag: { label: 'Pit Smoked', icon: 'outdoor_grill' },
-      note: 'Arabian Hearth',
-    },
-    {
-      id: 'kashmiri-clay-tikka',
-      name: 'Kashmiri Clay Tikka',
-      price: 29,
-      description: 'Tandoor grilled skewer, pungent mustard oil marinade & charred lemon zest.',
-      image: images.clayTikka,
-      category: 'tandoor',
-      tag: { label: 'Tandoori Red', icon: 'flare' },
-      note: 'Clay Oven Roasted',
-    },
-  ],
+    dish('dum-biriyani-chicken'),
+    dish('beef-coconut-fry'),
+    dish('fish-pollichath'),
+    dish('mandi-rice-with-charcoal-chicken-full'),
+    dish('chicken-paal-kaanthari'),
+  ].map((d) => ({ ...d, highlight: undefined })),
 }
 
 export const menuRegistry: MenuRegistryContent = {
   eyebrow: { icon: 'restaurant_menu', label: 'Our Menu' },
-  title: 'Menu Highlights',
-  categories: [
-    { id: 'all', label: 'All Dishes' },
-    { id: 'kerala', label: 'Kerala' },
-    { id: 'arabian', label: 'Arabian' },
-    { id: 'tandoor', label: 'Tandoor & Grills' },
-    { id: 'chinese', label: 'Indo-Chinese' },
-  ],
-  dishes: [
-    {
-      id: 'kerala-beef-dry-fry',
-      name: 'Kerala Beef Dry Fry',
-      price: 26,
-      description: 'Caramelized coconut chips, roasted shallots & green peppercorn crush.',
-      image: images.beefDryFry,
-      category: 'kerala',
-      tag: { label: 'Medium Spice', icon: 'local_fire_department' },
-      highlight: { label: 'Chef Signature', tone: 'primary' },
-      note: 'Pairs with: Coin Porotta',
-    },
-    {
-      id: 'vellayappam-stew',
-      name: 'Vellayappam & Stew',
-      price: 16,
-      description: 'Lacy fermented rice crepes with first-press coconut milk stew.',
-      image: images.appamStew,
-      category: 'kerala',
-      tag: { label: 'Vegetarian', icon: 'eco' },
-      note: 'Breakfast & Dinner',
-    },
-    {
-      id: 'smoked-charcoal-mandi',
-      name: 'Smoked Charcoal Mandi',
-      price: 32,
-      description: 'Underground-smoked fresh chicken with aromatic cardamom rice & daqoos.',
-      image: images.charcoalMandi,
-      category: 'arabian',
-      tag: { label: 'Halal Fresh', icon: 'verified' },
-      highlight: { label: 'Family Favorite', tone: 'secondary' },
-      note: 'Includes: Daqoos & Salad',
-    },
-    {
-      id: 'kashmiri-clay-tikka',
-      name: 'Kashmiri Clay Tikka',
-      price: 29,
-      description: 'Hung curd marinade, smoked mustard oil & charred lemon zest.',
-      image: images.clayTikka,
-      category: 'tandoor',
-      tag: { label: 'Medium', icon: 'local_fire_department' },
-      note: 'Oven Baked Naan Add-on',
-    },
-    {
-      id: 'wok-chili-chicken',
-      name: 'Wok Chili Chicken',
-      price: 24,
-      description: 'Dark soy glaze, crisp green capsicum & flash-seared ginger strands.',
-      image: images.chiliChicken,
-      category: 'chinese',
-      tag: { label: 'Fiery Wok', icon: 'local_fire_department' },
-      note: 'Pairs with: Egg Fried Rice',
-    },
-    {
-      id: 'hummus-bil-lahm',
-      name: 'Hummus Bil Lahm',
-      price: 22,
-      description: 'Smooth stone-ground tahini topped with spiced minced lamb & pine nuts.',
-      image: images.hummus,
-      category: 'arabian',
-      tag: { label: 'Cold Mezze', icon: 'set_meal' },
-      note: 'Served with: Fresh Khubz',
-    },
-    {
-      id: 'karimeen-pollichathu',
-      name: 'Karimeen Pollichathu',
-      price: 38,
-      description: 'Pearl spot fish roasted inside scorched banana leaves with kudampuli.',
-      image: images.karimeen,
-      category: 'kerala',
-      tag: { label: 'Fresh Catch', icon: 'water' },
-      note: 'Limited Catch Daily',
-    },
-    {
-      id: 'grand-castle-grill',
-      name: 'Grand Castle Grill',
-      price: 55,
-      description: 'Seekh kebabs, malai boti, shish tawook & garlic herb toum.',
-      image: images.grillPlatter,
-      category: 'tandoor',
-      tag: { label: 'Castle Platter', icon: 'outdoor_grill' },
-      note: 'Feeds 2-3 Diners',
-    },
-  ],
+  title: 'Our Menu',
+  categories: [{ id: 'all', label: 'All Dishes' }, ...menuChapters],
+  dishes: menuItems.map(toDish),
 }

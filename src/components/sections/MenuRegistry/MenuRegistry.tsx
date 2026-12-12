@@ -27,7 +27,7 @@ export function MenuRegistry({ id, content, onAddDish }: MenuRegistryProps) {
         <SectionHeader
           gap="md"
           aside={
-            <div className={styles.tabs} role="group" aria-label="Filter dishes by cuisine">
+            <div className={styles.tabs} role="group" aria-label="Filter dishes by course">
               {content.categories.map((option) => {
                 const selected = option.id === category
                 return (
