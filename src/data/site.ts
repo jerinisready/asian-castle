@@ -1,3 +1,4 @@
+import { pageHref } from '../utils/links'
 import { images } from './images'
 import type { FooterContent, HeaderContent, SiteInfo } from './types'
 
@@ -67,26 +68,21 @@ export const sectionIds = {
 } as const
 
 export const header: HeaderContent = {
+  // `sections` also mark the item current while those homepage sections are in view.
   nav: [
-    { id: sectionIds.arrival, label: 'Home', href: `#${sectionIds.arrival}` },
-    { id: sectionIds.integrity, label: 'Our Promise', href: `#${sectionIds.integrity}` },
-    {
-      id: sectionIds.menu,
-      label: 'Menu',
-      href: `#${sectionIds.menu}`,
-      sections: [sectionIds.signature, sectionIds.chefSelections, sectionIds.menu],
-    },
-    {
-      id: sectionIds.directRing,
-      label: 'Order & Delivery',
-      href: `#${sectionIds.directRing}`,
-      sections: [sectionIds.directRing, sectionIds.dispatchHub],
-    },
-    { id: sectionIds.reservations, label: 'Reservations', href: `#${sectionIds.reservations}` },
+    { id: 'menu', label: 'Menu', href: pageHref('/menu'), sections: ['menu', sectionIds.signature, sectionIds.chefSelections] },
+    { id: 'order', label: 'Order', href: pageHref('/order') },
+    { id: 'reserve', label: 'Reserve', href: pageHref('/reserve') },
+    { id: 'story', label: 'Our Story', href: pageHref('/story'), sections: ['story', sectionIds.integrity] },
+    { id: 'visit', label: 'Visit', href: pageHref('/visit') },
   ],
-  reserve: { label: 'Reserve Table', icon: 'calendar_today', href: `#${sectionIds.reservations}` },
+  more: [
+    { id: 'bulk', label: 'Bulk Orders & Events', href: pageHref('/bulk') },
+    { id: 'privacy', label: 'Privacy & Allergens', href: pageHref('/privacy') },
+  ],
+  reserve: { label: 'Reserve Table', icon: 'calendar_today', href: pageHref('/reserve') },
   cartLabel: 'Your Order',
-  skipLink: { label: 'Skip to the menu', href: `#${sectionIds.menu}` },
+  skipLink: { label: 'Skip to main content', href: '#main-content' },
   mobileNav: {
     openLabel: 'Open navigation',
     closeLabel: 'Close navigation',
@@ -131,15 +127,14 @@ export const footer: FooterContent = {
   copyright: `© ${new Date().getFullYear()} Asian Castle Restaurant L.L.C. Sharjah, UAE. All rights reserved.`,
   // Planned pages. A link appears once its `href` is set (the pages come in a later step).
   pageLinks: [
-    { label: 'Menu' },
-    { label: 'Order' },
-    { label: 'Reserve' },
-    { label: 'Bulk Orders & Events' },
-    { label: 'Our Story' },
-    { label: 'Visit Us' },
+    { label: 'Menu', href: pageHref('/menu') },
+    { label: 'Order', href: pageHref('/order') },
+    { label: 'Reserve', href: pageHref('/reserve') },
+    { label: 'Bulk Orders & Events', href: pageHref('/bulk') },
+    { label: 'Our Story', href: pageHref('/story') },
+    { label: 'Visit Us', href: pageHref('/visit') },
   ],
-  // These pages don't exist yet; add `href` when each is published and the link appears.
-  legalLinks: [{ label: 'Ingredients & Allergens' }, { label: 'Dining Guidelines' }, { label: 'Privacy Policy' }],
+  legalLinks: [{ label: 'Privacy & Allergens', href: pageHref('/privacy') }],
   // Required by the free Open-Meteo licence. Remove when a paid key or another source is chosen (see utils/weather.ts).
   weatherCredit: { label: 'Weather data by Open-Meteo.com', href: 'https://open-meteo.com/' },
   credits: {

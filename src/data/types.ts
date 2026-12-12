@@ -66,7 +66,38 @@ export interface NavItem {
   sections?: string[]
 }
 
+/* ── Pages ────────────────────────────────────────── */
+
+export type PageId = 'home' | 'menu' | 'order' | 'reserve' | 'bulk' | 'story' | 'visit' | 'privacy'
+
+export interface PageDef {
+  id: PageId
+  /** Hash route without the '#', e.g. '/menu'. Home is '/'. */
+  path: string
+  /** Browser tab title. */
+  title: string
+  /** Meta description. */
+  description: string
+  /** Section ids on the page. A bare `#id` link opens the page that holds it. */
+  sections: string[]
+}
+
+/** Heading block at the top of every page except Home (which opens with the hero). */
+export interface PageHead {
+  eyebrow: IconLabel
+  title: string
+  intro: string
+}
+
+/** Links to the other pages, shown at the end of a page. */
+export interface PageLinksContent {
+  eyebrow: IconLabel
+  title: string
+  links: Array<{ id: PageId; icon: IconName; label: string; description: string }>
+}
+
 /* ── Site ─────────────────────────────────────────── */
+
 
 export interface OpeningWindow {
   /** 0 = Sunday … 6 = Saturday. */
@@ -113,6 +144,8 @@ export interface AmbientAudioSource {
 
 export interface HeaderContent {
   nav: NavItem[]
+  /** Pages reachable from the navigation sheet and footer, but not the main bar. */
+  more: NavItem[]
   reserve: LinkAction
   cartLabel: string
   /** First focusable element on the page. */

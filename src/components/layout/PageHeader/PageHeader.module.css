@@ -1,0 +1,27 @@
+.band {
+  position: relative;
+  padding: calc(var(--header-height) + var(--space-lg)) var(--gutter) var(--space-xl);
+  background: linear-gradient(to right, var(--color-surface-dim), transparent);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.title {
+  color: var(--color-on-surface);
+}
+
+.intro {
+  max-width: var(--container-prose);
+  color: var(--color-on-surface-variant);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+}

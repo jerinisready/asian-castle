@@ -1,9 +1,7 @@
-import type { HeroContent, SkySceneContent } from '../../../data/types'
+import type { HeroContent } from '../../../data/types'
 import { claimMark, isShown, shown } from '../../../utils/claims'
-import type { Weather } from '../../../utils/weather'
 import { cx } from '../../../utils/cx'
 import { whatsappLink } from '../../../utils/links'
-import { SkyScene } from '../../effects/SkyScene/SkyScene'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Chip } from '../../ui/Chip/Chip'
 import { CoverImage } from '../../ui/CoverImage/CoverImage'
@@ -14,33 +12,16 @@ interface HeroProps {
   id: string
   content: HeroContent
   whatsappNumber: string
-  /** Optional living sky shown softly behind the hero. Omit for a plain dark hero. */
   /** Live open state in Sharjah time. Omit to show the open look without a time. */
   hours?: { open: boolean; late: boolean; timeLabel: string }
-  sky?: {
-    content: SkySceneContent
-    timeZone: string
-    minuteOverride?: number | null
-    weather?: Weather | null
-  }
 }
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
-export function Hero({ id, content, whatsappNumber, hours, sky }: HeroProps) {
+export function Hero({ id, content, whatsappNumber, hours }: HeroProps) {
   const { pill, headline, metrics, parking, partners, showcase, rating } = content
 
   return (
     <section id={id} className={styles.hero} aria-labelledby={`${id}-title`}>
-      {sky && (
-        <div className={styles.backdrop} aria-hidden="true">
-          <SkyScene
-            content={sky.content}
-            timeZone={sky.timeZone}
-            minuteOverride={sky.minuteOverride}
-            weather={sky.weather}
-          />
-        </div>
-      )}
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.glowBurgundy} aria-hidden="true" />
       <div className={styles.glowBrass} aria-hidden="true" />

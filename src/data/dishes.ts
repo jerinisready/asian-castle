@@ -51,7 +51,7 @@ export const chefSelections: ChefSelectionsContent = {
 
 export const menuRegistry: MenuRegistryContent = {
   eyebrow: { icon: 'restaurant_menu', label: 'Our Menu' },
-  title: 'Our Menu',
+  title: 'Choose a Course',
   categories: [{ id: 'all', label: 'All Dishes' }, ...menuChapters],
   dishes: menuItems.map(toDish),
 }
