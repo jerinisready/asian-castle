@@ -11,6 +11,17 @@
 }
 
 /* Atmosphere layers */
+/* The same sky as the window, softened into the dark hero. Strongest behind the photo, gone on the copy side. */
+.backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  /* One screen tall, so the street lands inside the first view whatever the hero's own height. */
+  height: 100svh;
+  pointer-events: none;
+  opacity: 0.3;
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 70%, black 30%, transparent 85%);
+}
+
 .fade {
   position: absolute;
   inset: 0;
