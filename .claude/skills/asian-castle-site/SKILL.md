@@ -176,3 +176,15 @@ Given by the user in chat on 12 Dec 2026. These override any other hours or clai
   - Bulk biryani and grill orders.
 
   Give it its own page title, description, headings and `FAQPage` schema, and link to it from Home, Menu and the footer.
+
+## 9. Direction decisions (12 Dec 2026)
+
+Decided by the user in chat. The product is always **the real Asian Castle restaurant website**. Concept pages and samples (the "Asian Castle owner's review" and "motion board" artifacts) are **references to learn from**, never a site to build or present.
+
+- **The user's favourite visual is the living Sharjah skyline** from the first section of the owner's review: Kerala palms and a tiled roof on the left, the castle front with an arched door in the centre, an Arabian wind tower and arcade on the right, with the sun and moon moving along an arc. It becomes the **permanent background of the real site**, not a showcase.
+- **Weather lives in that background**: rain (leaning with the wind), wind (palms sway, clouds and steam drift faster), heat shimmer when it's hot, steam or mist when it's cool. Sunrise and sunset use real Sharjah times, always in Asia/Dubai time.
+- **Weather data:** Open-Meteo, for Sharjah's coordinates, with a quiet fallback to the time-of-day look. **Don't show AQI or flood data** to guests. There is no official NDMA/IMD warning feed in hand, so no "warning" badge. Open-Meteo's free tier is meant for non-commercial use, so the owner must decide on a paid key or another source before launch.
+- **Silky flow** (a gold thread that draws as you scroll, soft section blends, pour-fill and leaning buttons, an add-to-bag flight, cards that grow in place, lists that reorder smoothly) is applied to the real site's components, in priority order. Motion must always have a still version.
+- **Palette:** keep the six brand colours. Show the owner the 60·30·10 samples (A Lantern night, B Majlis, C Morning ivory) and the three shade fixes **before** changing `tokens.css`.
+- **Content stays calm:** one idea per screen, lots of breathing space, and details move to their own pages (Menu, Order, Reserve, Bulk orders & events, Our story, Visit, Privacy & allergens; Arabic later).
+- **Implementation prompts** for the next chats live in `docs/instructions/prompts-0xx.txt`. Files ending in `-implemented` are done. Read `docs/instructions/README.txt` first. Reference pages are in `docs/instructions/reference/` and are not to be shipped.
