@@ -6,6 +6,9 @@ import type { FooterContent, HeaderContent, SiteInfo } from './types'
  * VERIFY BEFORE LAUNCH: phone/WhatsApp number, Instagram handle and email are
  * design placeholders, not confirmed by the client.
  */
+/** Served from public/stream; BASE_URL keeps the path right under the GitHub Pages base. */
+const stream = `${import.meta.env.BASE_URL}stream/viacheslavstarostin-arabic-arabic-music-627656`
+
 export const site: SiteInfo = {
   name: 'Asian Castle',
   legalName: 'Asian Castle Restaurant L.L.C.',
@@ -20,6 +23,13 @@ export const site: SiteInfo = {
   privateDiningEmail: 'private@asiancastle.ae',
   parkingMapUrl: 'https://maps.google.com/?q=Asian+Castle+Restaurant+Bu+Shaghara+Sharjah+Parking',
   timeZone: 'Asia/Dubai',
+  ambientAudio: {
+    sources: [
+      { src: `${stream}.opus`, type: 'audio/ogg; codecs=opus' },
+      { src: `${stream}.mp3`, type: 'audio/mpeg' },
+    ],
+    volume: 0.35,
+  },
 }
 
 /** Section anchors. Section components use these ids; the nav links to them. */
@@ -68,6 +78,7 @@ export const header: HeaderContent = {
       message: 'Salam Asian Castle I would like to reserve a table',
     },
   },
+  sound: { label: 'Background music', playingIcon: 'volume_up', mutedIcon: 'volume_off' },
 }
 
 export const footer: FooterContent = {

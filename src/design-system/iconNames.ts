@@ -52,6 +52,8 @@ export const ICON_NAMES = [
   'verified',
   'verified_user',
   'villa',
+  'volume_off',
+  'volume_up',
   'water',
   'workspace_premium',
 ] as const
