@@ -23,6 +23,7 @@ import { TableOrderSheet } from '../features/table-order/TableOrderSheet'
 import { TableOrderToast } from '../features/table-order/TableOrderToast'
 import { useTableOrder } from '../features/table-order/useTableOrder'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { useTheme } from '../features/theme/useTheme'
 import { useOpenStatus } from '../hooks/useOpenStatus'
 import { useWeather } from '../hooks/useWeather'
 import { navSectionIds } from '../utils/nav'
@@ -53,6 +54,7 @@ export function HomePage() {
     late: isLateHour(openNow, openNow.minute),
     timeLabel: `${openNow.open ? hero.showcase.status.closesPrefix : hero.showcase.status.opensPrefix} ${formatMinute(openNow.changeAt)}`,
   }
+  const { mode: themeMode, cycle: cycleTheme } = useTheme(site.timeZone, skyScene.latitude, skyScene.longitude, debugMinute)
   const music = useAmbientAudio(site.ambientAudio.sources, site.ambientAudio.volume)
 
   const addDish = (dish: Dish) => addItem({ id: dish.id, name: dish.name, price: dish.price })
@@ -79,6 +81,7 @@ export function HomePage() {
         onOpenCart={() => setOrderOpen(true)}
         cartSheetId={orderSheetId}
         sound={{ playing: music.playing, onToggle: music.toggle }}
+        theme={{ mode: themeMode, onCycle: cycleTheme }}
       />
 
       <main>

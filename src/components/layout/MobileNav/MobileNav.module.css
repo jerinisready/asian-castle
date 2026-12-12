@@ -43,3 +43,18 @@
   width: 100%;
   justify-content: center;
 }
+
+.themeRow {
+  min-height: var(--size-touch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  color: var(--color-on-surface-variant);
+}
+
+@media (min-width: 640px) {
+  .themeRow {
+    display: none;
+  }
+}

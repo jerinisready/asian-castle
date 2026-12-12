@@ -121,6 +121,8 @@ export interface HeaderContent {
     title: string
     whatsapp: WhatsAppAction
   }
+  /** Colour theme toggle: cycles auto (by sunrise and sunset) → day → night. */
+  theme: { label: string; modes: Record<'auto' | 'day' | 'dark', { icon: IconName; label: string }> }
   /** Background-music toggle. */
   sound: { label: string; playingIcon: IconName; mutedIcon: IconName }
 }
