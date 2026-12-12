@@ -39,6 +39,7 @@ export const site: SiteInfo = {
     { name: 'Talabat', href: 'https://www.talabat.com/uae/city/sharjah' },
     { name: 'Noon Minutes', href: 'https://minutes.noon.com/uae-en/search/?q=ASIAN%20CASTLE' },
     { name: 'Smiles', href: 'https://smiles.ae/en/food/delivery-pickup.html' },
+    { name: 'Whatsapp Us', href: 'https://wa.me/c/971509075349' },
     // Website links are enough for now. Optional later: app: { ios, android } on a partner adds "Get the app" buttons.
   ],
   parkingMapUrl: 'https://maps.app.goo.gl/bo26Enj3zPokNd7j8',
