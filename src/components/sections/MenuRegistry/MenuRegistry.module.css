@@ -1,73 +1,231 @@
+.section {
+  padding-top: var(--space-lg);
+}
+
 .inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: var(--space-md);
 }
 
-.title {
-  color: var(--color-on-surface);
+.printHeader {
+  display: none;
 }
 
-.tabs {
+/* Chapter index. A chip bar under the header on small screens, a side list from 1024px. */
+.bar {
+  position: sticky;
+  top: var(--header-height);
+  z-index: var(--z-content);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: var(--space-xs) var(--gutter);
+  background: var(--surface-glass-deep);
+  backdrop-filter: blur(var(--blur-md));
+}
+
+.side {
+  display: none;
+}
+
+.chips {
   display: flex;
-  align-items: center;
-  padding: var(--space-xs);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-container);
-  box-shadow: var(--shadow-inner);
+  gap: var(--space-xs);
   overflow-x: auto;
   scrollbar-width: none;
 }
 
-.tabs::-webkit-scrollbar {
+.chips::-webkit-scrollbar {
   display: none;
 }
 
-.tab {
+.chip {
   flex-shrink: 0;
-  padding: var(--space-xs) var(--space-md);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  padding-inline: var(--space-md);
   border-radius: var(--radius-pill);
   color: var(--color-on-surface-variant);
   white-space: nowrap;
-  transition: all var(--duration-fast) var(--ease-standard);
+  transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
 }
 
-.tab:hover {
+.chip:hover {
   color: var(--color-on-surface);
 }
 
-@media (pointer: coarse) {
-  .tab {
-    min-height: var(--size-touch);
-  }
-}
-
-.tabActive,
-.tabActive:hover {
+.chipActive,
+.chipActive:hover {
   background: var(--color-secondary-container);
   color: var(--color-secondary);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-md);
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
 }
 
-@media (min-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.note,
+.hint {
+  color: var(--color-on-surface-variant);
+}
+
+.hint {
+  flex-basis: 100%;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--size-touch);
+  color: var(--color-on-surface-variant);
+}
+
+.toggleOn {
+  color: var(--color-on-surface);
+}
+
+.track {
+  position: relative;
+  width: 2.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-container-highest);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.thumb {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-on-surface-variant);
+  transition: transform var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+
+.toggleOn .track {
+  background: var(--color-secondary-container);
+}
+
+.toggleOn .thumb {
+  transform: translateX(1rem);
+  background: var(--color-secondary);
+}
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  /* Clear the fixed header and the chip bar when a chapter link scrolls here. */
+  scroll-margin-top: calc(var(--header-height) + 4.5rem);
+}
+
+.chapterTitle {
+  color: var(--color-on-surface);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.groupTitle {
+  padding-bottom: var(--space-xs);
+  color: var(--color-secondary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--border-divider);
+}
+
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  padding-top: var(--space-lg);
+  color: var(--color-on-surface-variant);
 }
 
 @media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .bar {
+    display: none;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .side {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-md));
+  }
+
+  .side .chips {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .side .chip {
+    border-radius: var(--radius-card);
+  }
+
+  .chapter {
+    scroll-margin-top: calc(var(--header-height) + var(--space-md));
   }
 }
 
-@media (min-width: 1280px) {
-  .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+/* Printed or saved as PDF: a plain black-on-white price list for the table or a QR link. */
+@media print {
+  .section {
+    padding: 0;
+  }
+
+  .printHeader {
+    display: block;
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid #000;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .content {
+    gap: var(--space-lg);
+  }
+
+  .chapter {
+    break-inside: avoid-page;
+  }
+
+  .chapterTitle,
+  .groupTitle {
+    break-after: avoid;
   }
 }

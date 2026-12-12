@@ -20,7 +20,7 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
   const legalLinks = content.legalLinks.filter((link): link is { label: string; href: string } => Boolean(link.href))
 
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-print="hide">
       <div className={styles.inner}>
         <div className={styles.columns}>
           <div className={styles.column}>

@@ -1,62 +1,146 @@
-import { useState } from 'react'
-import type { Dish, MenuCategoryId, MenuRegistryContent } from '../../../data/types'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { Dish, MenuRegistryContent } from '../../../data/types'
+import { useActiveSection } from '../../../hooks/useActiveSection'
 import { cx } from '../../../utils/cx'
-import { DishCard } from '../../ui/DishCard/DishCard'
-import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
+import { availability, clockLabel } from '../../../utils/menu'
+import { ButtonLink } from '../../ui/Button/ButtonLink'
+import { DishRow } from '../../ui/DishRow/DishRow'
+import { Icon } from '../../ui/Icon/Icon'
 import { Container } from '../../ui/Section/Container'
 import { Section } from '../../ui/Section/Section'
-import { SectionHeader } from '../../ui/SectionHeader/SectionHeader'
 import styles from './MenuRegistry.module.css'
-
-type CategoryFilter = MenuCategoryId | 'all'
 
 interface MenuRegistryProps {
   id: string
   content: MenuRegistryContent
   onAddDish: (dish: Dish) => void
+  /** Minutes after midnight in Dubai now. Needed for "Serving now"; without it the toggle is not shown. */
+  minute?: number
 }
 
-/** Filterable dish grid. */
-export function MenuRegistry({ id, content, onAddDish }: MenuRegistryProps) {
-  const [category, setCategory] = useState<CategoryFilter>('all')
-  const dishes = category === 'all' ? content.dishes : content.dishes.filter((dish) => dish.category === category)
+/** Dishes in the order of the price list: by chapter, then by the list's own category, one row each. */
+export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryProps) {
+  const [servingNow, setServingNow] = useState(false)
+  const chapterId = (chapter: string) => `${id}-${chapter}`
+  const chapterIds = useMemo(() => content.chapters.map((chapter) => `${id}-${chapter.id}`), [content.chapters, id])
+  const active = useActiveSection(chapterIds, chapterIds[0], id)
+  const chipBar = useRef<HTMLDivElement>(null)
+
+  // Keep the active chapter's chip in view inside the scrolling chip bar.
+  useEffect(() => {
+    const bar = chipBar.current
+    const chip = bar?.querySelector<HTMLElement>('[aria-current="true"]')
+    if (!bar || !chip) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    bar.scrollTo({ left: chip.offsetLeft - (bar.clientWidth - chip.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' })
+  }, [active])
+
+  const laterText = (dish: Dish): string | undefined => {
+    if (!servingNow || minute === undefined || !dish.window) return undefined
+    const status = availability(dish.window, minute)
+    if (status.now) return undefined
+    const { from, tomorrow } = content.servingNow.unavailable
+    return `${status.tomorrow ? tomorrow : from} ${clockLabel(status.startsAt)}`
+  }
+
+  const index = (variant: 'bar' | 'side') => (
+    <nav
+      aria-label={content.indexLabel}
+      className={variant === 'bar' ? styles.bar : styles.side}
+      data-print="hide"
+    >
+      <div ref={variant === 'bar' ? chipBar : undefined} className={styles.chips}>
+        {content.chapters.map((chapter) => {
+          const current = chapterId(chapter.id) === active
+          return (
+            <a
+              key={chapter.id}
+              href={`#${chapterId(chapter.id)}`}
+              aria-current={current ? 'true' : undefined}
+              className={cx('type-label-md', styles.chip, current && styles.chipActive)}
+            >
+              {chapter.label}
+            </a>
+          )
+        })}
+      </div>
+    </nav>
+  )
 
   return (
-    <Section id={id} tone="lowest" aria-labelledby={`${id}-title`}>
+    <Section id={id} tone="lowest" aria-label={content.title} className={styles.section}>
       <Container className={styles.inner}>
-        <SectionHeader
-          gap="md"
-          aside={
-            <div className={styles.tabs} role="group" aria-label="Filter dishes by course">
-              {content.categories.map((option) => {
-                const selected = option.id === category
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    aria-pressed={selected}
-                    className={cx('type-label-md', styles.tab, selected && styles.tabActive)}
-                    onClick={() => setCategory(option.id)}
-                  >
-                    {option.label}
-                  </button>
-                )
-              })}
-            </div>
-          }
-        >
-          <Eyebrow icon={content.eyebrow.icon} iconSize="md">
-            {content.eyebrow.label}
-          </Eyebrow>
-          <h2 id={`${id}-title`} className={cx('type-headline-lg', styles.title)}>
-            {content.title}
-          </h2>
-        </SectionHeader>
+        <div className={styles.printHeader}>
+          <p className="type-headline-md">{content.print.heading}</p>
+          <p className="type-body-sm">{content.print.details}</p>
+        </div>
 
-        <div className={styles.grid}>
-          {dishes.map((dish) => (
-            <DishCard key={dish.id} dish={dish} variant="registry" onAdd={onAddDish} />
-          ))}
+        {index('bar')}
+
+        <div className={styles.layout}>
+          {index('side')}
+
+          <div className={styles.content}>
+            <div className={styles.tools} data-print="hide">
+              <p className={cx('type-body-sm', styles.note)}>{content.priceNote}</p>
+              {minute !== undefined && (
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={servingNow}
+                  className={cx('type-label-md', styles.toggle, servingNow && styles.toggleOn)}
+                  onClick={() => setServingNow((on) => !on)}
+                >
+                  <span className={styles.track} aria-hidden="true">
+                    <span className={styles.thumb} />
+                  </span>
+                  {content.servingNow.label}
+                </button>
+              )}
+              {servingNow && <p className={cx('type-label-sm', styles.hint)}>{content.servingNow.hint}</p>}
+            </div>
+
+            {content.chapters.map((chapter) => {
+              const dishes = content.dishes.filter((dish) => dish.category === chapter.id)
+              // The price list's own categories, kept in order, as small headings inside the chapter.
+              const groups = dishes.reduce<Array<{ label: string; dishes: Dish[] }>>((all, dish) => {
+                const label = dish.tag?.label ?? ''
+                const group = all.find((entry) => entry.label === label)
+                if (group) group.dishes.push(dish)
+                else all.push({ label, dishes: [dish] })
+                return all
+              }, [])
+              return (
+                <section key={chapter.id} id={chapterId(chapter.id)} className={styles.chapter} aria-labelledby={`${chapterId(chapter.id)}-title`}>
+                  <h2 id={`${chapterId(chapter.id)}-title`} className={cx('type-headline-lg', styles.chapterTitle)}>
+                    {chapter.label}
+                  </h2>
+                  {groups.map((group) => (
+                    <div key={group.label} className={styles.group}>
+                      {groups.length > 1 && <h3 className={cx('type-label-eyebrow', styles.groupTitle)}>{group.label}</h3>}
+                      <ul className={styles.list}>
+                        {group.dishes.map((dish) => (
+                          <DishRow key={dish.id} dish={dish} later={laterText(dish)} askLabel="Ask for today's price" onAdd={onAddDish} />
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </section>
+              )
+            })}
+
+            <p className={cx('type-body-lg', styles.closing)} data-print="hide">
+              <span>{content.closing.text}</span>
+              <ButtonLink href={content.closing.bulk.href} size="md" variant="secondary">
+                <Icon name={content.closing.bulk.icon} size="md" />
+                <span>{content.closing.bulk.label}</span>
+              </ButtonLink>
+              <ButtonLink href={content.closing.order.href} size="md">
+                <Icon name={content.closing.order.icon} size="md" />
+                <span>{content.closing.order.label}</span>
+              </ButtonLink>
+            </p>
+          </div>
         </div>
       </Container>
     </Section>

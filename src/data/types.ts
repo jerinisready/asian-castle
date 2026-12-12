@@ -268,6 +268,8 @@ export interface Dish {
   highlight?: { label: string; tone: 'primary' | 'secondary' }
   /** Line beside the add button. */
   note?: string
+  /** When it is served, in minutes after midnight (Dubai time). */
+  window?: { from: number; to: number }
 }
 
 export interface ChefSelectionsContent {
@@ -281,8 +283,17 @@ export interface ChefSelectionsContent {
 export interface MenuRegistryContent {
   eyebrow: IconLabel
   title: string
-  categories: Array<{ id: MenuCategoryId | 'all'; label: string }>
+  /** The chapters, in menu order. Dishes are grouped under them by `category`. */
+  chapters: MenuChapter[]
   dishes: Dish[]
+  /** Said once, so rows can show bare numbers. */
+  priceNote: string
+  indexLabel: string
+  servingNow: { label: string; hint: string; unavailable: { from: string; tomorrow: string } }
+  /** The calm line at the end of the page. */
+  closing: { text: string; bulk: LinkAction; order: LinkAction }
+  /** Shown only when the page is printed. */
+  print: { heading: string; details: string }
 }
 
 /* ── Direct dispatch ──────────────────────────────── */

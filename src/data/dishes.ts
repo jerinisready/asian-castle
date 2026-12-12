@@ -1,4 +1,6 @@
 import { BASE } from '../utils/base'
+import { pageHref } from '../utils/links'
+import { site } from './site'
 import { menuChapters, menuItems } from './menu'
 import type { ChefSelectionsContent, Dish, MenuItem, MenuRegistryContent } from './types'
 
@@ -23,6 +25,7 @@ export const toDish = (item: MenuItem): Dish => ({
   image: item.image ? { src: MENU_PHOTOS + encodeURIComponent(item.image), alt: item.name } : undefined,
   tag: { label: item.category },
   note: `Served ${clock(item.from)} – ${clock(item.to)}`,
+  window: { from: item.from, to: item.to },
 })
 
 const dishById = new Map(menuItems.map((item) => [item.id, toDish(item)]))
@@ -53,6 +56,22 @@ export const chefSelections: ChefSelectionsContent = {
 export const menuRegistry: MenuRegistryContent = {
   eyebrow: { icon: 'restaurant_menu', label: 'Our Menu' },
   title: 'Choose a Course',
-  categories: [{ id: 'all', label: 'All Dishes' }, ...menuChapters],
+  chapters: menuChapters,
   dishes: menuItems.map(toDish),
+  priceNote: 'All prices are in AED.',
+  indexLabel: 'Menu chapters',
+  servingNow: {
+    label: 'Serving now',
+    hint: 'Dishes that start later stay on the list, dimmed, with their time.',
+    unavailable: { from: 'from', tomorrow: 'tomorrow from' },
+  },
+  closing: {
+    text: 'Ordering for an event?',
+    bulk: { icon: 'villa', label: 'Bulk Orders & Events', href: pageHref('/bulk') },
+    order: { icon: 'takeout_dining', label: 'Order for today', href: pageHref('/order') },
+  },
+  print: {
+    heading: 'Asian Castle · Menu',
+    details: `${site.addressLines.join(', ')} · ${site.phone.display} · Prices in AED`,
+  },
 }

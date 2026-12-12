@@ -197,3 +197,24 @@ html.theme-fade *::after {
   outline: var(--border-width) dashed var(--color-warning);
   outline-offset: 2px;
 }
+
+/* Print: pages print as plain black on white, without the chrome around them. */
+@media print {
+  [data-print='hide'],
+  dialog {
+    display: none !important;
+  }
+
+  html,
+  body,
+  #root > * {
+    background: #fff !important;
+  }
+
+  main,
+  main * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}

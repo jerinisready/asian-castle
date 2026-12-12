@@ -101,7 +101,7 @@ export function Shell() {
 
   return (
     <div className={styles.shell}>
-      <div className={styles.sky} aria-hidden="true">
+      <div className={styles.sky} aria-hidden="true" data-print="hide">
         <SkyScene content={skyScene} timeZone={site.timeZone} minuteOverride={debugMinute} weather={weather} />
       </div>
       {debug && (
@@ -128,7 +128,7 @@ export function Shell() {
       />
 
       <main id="main-content" className={styles.main} tabIndex={-1}>
-        <View hours={hours} onAddItem={addItem} onAddDish={addDish} />
+        <View minute={debugMinute ?? openNow.minute} hours={hours} onAddItem={addItem} onAddDish={addDish} />
       </main>
 
       <SiteFooter site={site} content={footer} />
