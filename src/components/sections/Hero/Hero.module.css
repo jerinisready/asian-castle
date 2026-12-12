@@ -1,12 +1,17 @@
 .hero {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Copy and photo. The scrims live here, so the band below stays clear. */
+.top {
+  position: relative;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--header-height) var(--gutter) 0;
-  overflow: hidden;
+  padding: var(--header-height) var(--gutter) var(--space-2xl);
 }
 
 /* Atmosphere layers (the sky itself is the fixed SkyScene behind the page) */
@@ -16,11 +21,13 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
+  /* Melt into the clear band below instead of ending on a hard edge. */
+  mask-image: linear-gradient(to bottom, black calc(100% - var(--space-2xl)), transparent);
   /* Stacked layout: a calm scrim over the sky, heavier toward the lower copy. */
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--color-surface-dim) 70%, transparent),
-    color-mix(in srgb, var(--color-surface-dim) 86%, transparent)
+    color-mix(in srgb, var(--color-surface-dim) 80%, transparent),
+    color-mix(in srgb, var(--color-surface-dim) 90%, transparent)
   );
 }
 

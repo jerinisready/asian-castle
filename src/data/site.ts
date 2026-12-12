@@ -17,6 +17,11 @@ export const site: SiteInfo = {
   addressLines: ['38th Street, Bu Shaghara', 'Sharjah, United Arab Emirates'],
   hours: '7:00 AM – Midnight Daily',
   closingTime: 'Till 00:00',
+  // Confirmed by the owner 12 Dec 2026. Public-holiday dates are not known yet, so holidays are not handled here.
+  openingSchedule: [
+    { days: [1, 2, 3, 4], open: 7 * 60, close: 24 * 60 },
+    { days: [5, 6, 0], open: 7 * 60, close: 26 * 60 },
+  ],
   phone: { display: '+971 6 555 8321', dial: '+97165558321' },
   whatsappNumber: '97165558321',
   instagram: { handle: '@asiancastlerestaurant', url: 'https://instagram.com/asiancastlerestaurant' },

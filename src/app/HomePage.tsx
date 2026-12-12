@@ -13,7 +13,7 @@ import { Reservation } from '../components/sections/Reservation/Reservation'
 import { SignaturePot } from '../components/sections/SignaturePot/SignaturePot'
 import { WhatsAppDispatch } from '../components/sections/WhatsAppDispatch/WhatsAppDispatch'
 import { chefSelections, menuRegistry } from '../data/dishes'
-import { community, dispatch, hero, integrity, proximity, reservation, signature, tableOrderCopy } from '../data/home'
+import { community, dispatch, hero, heroStage, integrity, proximity, reservation, signature, tableOrderCopy } from '../data/home'
 import { skyDebug, skyScene } from '../data/sky'
 import { footer, header, sectionIds, site } from '../data/site'
 import type { Dish } from '../data/types'
@@ -25,6 +25,7 @@ import { TableOrderToast } from '../features/table-order/TableOrderToast'
 import { useTableOrder } from '../features/table-order/useTableOrder'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { navSectionIds } from '../utils/nav'
+import { parseHourOverride } from '../utils/sky'
 
 /** Sections the nav tracks while scrolling (stable, so the observer is created once). */
 const TRACKED_SECTIONS = navSectionIds(header.nav)
@@ -36,7 +37,9 @@ export function HomePage() {
   const [orderOpen, setOrderOpen] = useState(false)
   const orderSheetId = useId()
   const closeOrder = useCallback(() => setOrderOpen(false), [])
-  const [debugMinute, setDebugMinute] = useState<number | null>(null)
+  const [debugMinute, setDebugMinute] = useState<number | null>(() =>
+    import.meta.env.DEV ? parseHourOverride(new URLSearchParams(window.location.search).get('hour')) : null,
+  )
   const [debug] = useState(isDebugMode)
   const music = useAmbientAudio(site.ambientAudio.sources, site.ambientAudio.volume)
 
@@ -68,7 +71,19 @@ export function HomePage() {
       />
 
       <main>
-        <Hero id={sectionIds.arrival} content={hero} whatsappNumber={site.whatsappNumber} />
+        <Hero
+          id={sectionIds.arrival}
+          content={hero}
+          whatsappNumber={site.whatsappNumber}
+          stage={{
+            content: heroStage,
+            schedule: site.openingSchedule,
+            timeZone: site.timeZone,
+            latitude: skyScene.latitude,
+            longitude: skyScene.longitude,
+            minuteOverride: debugMinute,
+          }}
+        />
         <IntegrityCode id={sectionIds.integrity} content={integrity} />
         <SignaturePot id={sectionIds.signature} content={signature} onAddItem={addItem} />
         <ChefSelections id={sectionIds.chefSelections} content={chefSelections} onAddDish={addDish} />

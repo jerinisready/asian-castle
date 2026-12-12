@@ -1,0 +1,76 @@
+/* Clear band: the sky scene behind the page is the picture; only the strip sits on top. */
+.stage {
+  position: relative;
+  z-index: var(--z-content);
+  min-height: 70svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 var(--gutter) var(--space-lg);
+}
+
+.strip {
+  width: 100%;
+  max-width: var(--container-narrow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-accent);
+  border-radius: var(--radius-panel);
+  background: var(--surface-glass-raised);
+  box-shadow: var(--shadow-xl);
+}
+
+.time {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.label {
+  color: var(--color-on-surface-variant);
+}
+
+.clock {
+  font-family: var(--font-display);
+  font-size: var(--text-headline-sm);
+  line-height: var(--leading-none);
+  color: var(--color-on-surface);
+}
+
+.sun {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  margin: 0;
+  color: var(--color-on-surface-variant);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  color: var(--color-secondary);
+}
+
+.dot {
+  width: var(--space-sm);
+  height: var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--color-on-surface-muted);
+}
+
+.open .dot {
+  background: var(--color-success);
+}
+
+@media (min-width: 768px) {
+  .stage {
+    min-height: 85svh;
+  }
+}
