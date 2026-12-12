@@ -1,4 +1,4 @@
-import type { SkySceneContent } from './types'
+import type { SkyDebugContent, SkySceneContent } from './types'
 
 /** Living Sharjah skyline behind the page. Decorative, so it carries no spoken label. */
 export const skyScene: SkySceneContent = {
@@ -20,4 +20,18 @@ export const skyScene: SkySceneContent = {
     { x: 95, y: 7, size: 1, delay: 2.0 },
     { x: 62, y: 5, size: 1, delay: 3.0 },
   ],
+}
+
+/** Developer panel, opened with ?debug=hustle. Not linked from anywhere. */
+export const skyDebug: SkyDebugContent = {
+  title: 'Sky debug',
+  clockLabel: 'Sharjah time',
+  sunriseLabel: 'Sunrise',
+  sunsetLabel: 'Sunset',
+  sliderLabel: 'Move through the day',
+  realTime: 'Real time',
+  play: 'Play the day',
+  pause: 'Pause',
+  minimise: 'Minimise',
+  expand: 'Open sky debug',
 }

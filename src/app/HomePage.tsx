@@ -14,10 +14,12 @@ import { SignaturePot } from '../components/sections/SignaturePot/SignaturePot'
 import { WhatsAppDispatch } from '../components/sections/WhatsAppDispatch/WhatsAppDispatch'
 import { chefSelections, menuRegistry } from '../data/dishes'
 import { community, dispatch, hero, integrity, proximity, reservation, signature, tableOrderCopy } from '../data/home'
-import { skyScene } from '../data/sky'
+import { skyDebug, skyScene } from '../data/sky'
 import { footer, header, sectionIds, site } from '../data/site'
 import type { Dish } from '../data/types'
 import { useAmbientAudio } from '../features/ambient-audio/useAmbientAudio'
+import { isDebugMode } from '../features/debug/isDebugMode'
+import { SkyDebugPanel } from '../features/debug/SkyDebugPanel'
 import { TableOrderSheet } from '../features/table-order/TableOrderSheet'
 import { TableOrderToast } from '../features/table-order/TableOrderToast'
 import { useTableOrder } from '../features/table-order/useTableOrder'
@@ -34,13 +36,25 @@ export function HomePage() {
   const [orderOpen, setOrderOpen] = useState(false)
   const orderSheetId = useId()
   const closeOrder = useCallback(() => setOrderOpen(false), [])
+  const [debugMinute, setDebugMinute] = useState<number | null>(null)
+  const [debug] = useState(isDebugMode)
   const music = useAmbientAudio(site.ambientAudio.sources, site.ambientAudio.volume)
 
   const addDish = (dish: Dish) => addItem({ id: dish.id, name: dish.name, price: dish.price })
 
   return (
     <>
-      <SkyScene content={skyScene} timeZone={site.timeZone} />
+      <SkyScene content={skyScene} timeZone={site.timeZone} minuteOverride={debugMinute} />
+      {debug && (
+        <SkyDebugPanel
+          content={skyDebug}
+          timeZone={site.timeZone}
+          latitude={skyScene.latitude}
+          longitude={skyScene.longitude}
+          minute={debugMinute}
+          onMinuteChange={setDebugMinute}
+        />
+      )}
       <SkipLink href={header.skipLink.href} label={header.skipLink.label} />
       <SiteHeader
         site={site}

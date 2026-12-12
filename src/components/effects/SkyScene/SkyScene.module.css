@@ -4,16 +4,18 @@
  * everything visible changes through opacity and transform.
  */
 .scene {
-  --orb: clamp(2.5rem, 6vmin, 4rem);
+  /* Arc of the sun and moon in scene units (800 × 500); JS narrows it on portrait screens. */
+  --arc-x0: 60;
+  --arc-span: 680;
   /* Defaults are a night sky, so the first paint never flashes. */
   --sky-day: 0;
   --sky-twilight: 0;
   --sky-dark: 1;
   --sky-sunX: 0.08;
-  --sky-sunY: 0.76;
+  --sky-sunY: 0.86;
   --sky-sunO: 0;
   --sky-moonX: 0.5;
-  --sky-moonY: 0.3;
+  --sky-moonY: 0.4;
   --sky-moonO: 0;
 
   position: fixed;
@@ -21,7 +23,6 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  container-type: size;
   background: var(--color-surface);
 }
 
@@ -45,8 +46,8 @@
   opacity: var(--sky-day);
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--color-secondary) 38%, var(--color-surface)),
-    color-mix(in srgb, var(--color-secondary) 78%, var(--color-surface))
+    color-mix(in srgb, var(--color-secondary) 62%, var(--color-surface)),
+    color-mix(in srgb, var(--color-on-surface) 60%, var(--color-secondary))
   );
 }
 
@@ -64,8 +65,8 @@
 .veil {
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--color-surface) 36%, transparent),
-    color-mix(in srgb, var(--color-surface) 8%, transparent)
+    color-mix(in srgb, var(--color-surface) 14%, transparent),
+    transparent
   );
 }
 
@@ -92,38 +93,28 @@
   }
 }
 
-/* Sun and moon travel along the arc computed in JS. */
+/* Sun and moon travel along the arc computed in JS, drawn inside the skyline so dunes and buildings pass in front. */
 .sun,
 .moon {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--orb);
-  height: var(--orb);
   will-change: transform, opacity;
 }
 
 .sun {
-  border-radius: var(--radius-pill);
-  background: var(--color-secondary);
-  box-shadow: 0 0 var(--space-xl) var(--space-md) color-mix(in srgb, var(--color-accent) 45%, transparent);
   opacity: var(--sky-sunO);
-  transform: translate(
-    calc(var(--sky-sunX) * 100cqw - var(--orb) / 2),
-    calc(var(--sky-sunY) * 100cqh - var(--orb) / 2)
-  );
+  transform: translate(calc((var(--arc-x0) + var(--sky-sunX) * var(--arc-span)) * 1px), calc(var(--sky-sunY) * 500px));
+}
+
+.sunDisc {
+  fill: var(--color-secondary);
 }
 
 .moon {
   fill: var(--color-on-surface);
   opacity: var(--sky-moonO);
-  transform: translate(
-    calc(var(--sky-moonX) * 100cqw - var(--orb) / 2),
-    calc(var(--sky-moonY) * 100cqh - var(--orb) / 2)
-  );
+  transform: translate(calc((var(--arc-x0) + var(--sky-moonX) * var(--arc-span)) * 1px), calc(var(--sky-moonY) * 500px));
 }
 
-/* Skyline. Bottom-anchored and cropped from the sides, so the castle stays centred on phones. */
+/* Skyline. Whole scene on landscape (ground and dunes extend past the sides); centre crop on portrait phones. */
 .land {
   position: absolute;
   inset: 0;
