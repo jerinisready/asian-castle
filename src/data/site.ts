@@ -3,7 +3,7 @@ import type { FooterContent, HeaderContent, SiteInfo } from './types'
 
 /*
  * Business details. Phone, Instagram, map link and delivery-app links were given by the owner on 12 Dec 2026.
- * STILL TO CONFIRM: the WhatsApp number (we use the same number as the phone) and the private-dining email.
+ * WhatsApp number confirmed by the owner (same as the phone). STILL TO CONFIRM: the private-dining email.
  */
 /** Served from public/stream; BASE_URL keeps the path right under the GitHub Pages base. */
 const stream = `${import.meta.env.BASE_URL}stream/viacheslavstarostin-arabic-arabic-music-627656`
@@ -28,7 +28,7 @@ export const site: SiteInfo = {
   ],
   publicHolidayWindow: { open: 7 * 60, close: 26 * 60 },
   phone: { display: '+971 50 907 5349', dial: '+971509075349' },
-  // Same number as the phone. Ask the client to confirm it takes WhatsApp messages before launch.
+  // Confirmed by the owner 13 Dec 2026: WhatsApp is the same number as the phone.
   whatsappNumber: '971509075349',
   instagram: { handle: '@asiancastlerestaurant', url: 'https://www.instagram.com/asiancastlerestaurant' },
   privateDiningEmail: 'private@asiancastle.ae',
@@ -39,7 +39,7 @@ export const site: SiteInfo = {
     { name: 'Talabat', href: 'https://www.talabat.com/uae/city/sharjah' },
     { name: 'Noon Minutes', href: 'https://minutes.noon.com/uae-en/search/?q=ASIAN%20CASTLE' },
     { name: 'Smiles', href: 'https://smiles.ae/en/food/delivery-pickup.html' },
-    // To show "Get the app" buttons, add app: { ios: '<App Store link>', android: '<Google Play link>' } to a partner.
+    // Website links are enough for now. Optional later: app: { ios, android } on a partner adds "Get the app" buttons.
   ],
   parkingMapUrl: 'https://maps.app.goo.gl/bo26Enj3zPokNd7j8',
   timeZone: 'Asia/Dubai',
