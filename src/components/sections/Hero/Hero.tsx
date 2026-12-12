@@ -1,37 +1,30 @@
-import type { HeroContent, HeroStageContent, OpeningWindow, SkySceneContent } from '../../../data/types'
+import type { HeroContent, SkySceneContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { whatsappLink } from '../../../utils/links'
+import { SkyScene } from '../../effects/SkyScene/SkyScene'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Chip } from '../../ui/Chip/Chip'
 import { CoverImage } from '../../ui/CoverImage/CoverImage'
 import { Icon } from '../../ui/Icon/Icon'
 import styles from './Hero.module.css'
-import { SkyScene } from '../../effects/SkyScene/SkyScene'
-import { HeroStage } from './HeroStage'
 
 interface HeroProps {
   id: string
   content: HeroContent
   whatsappNumber: string
-  /** Optional sky window in the top-right quarter (scene, time, sun, open status). Omit to render the hero as before. */
-  stage?: {
-    content: HeroStageContent
-    sky: SkySceneContent
-    schedule: OpeningWindow[]
-    timeZone: string
-    minuteOverride?: number | null
-  }
+  /** Optional living sky shown softly behind the hero. Omit for a plain dark hero. */
+  sky?: { content: SkySceneContent; timeZone: string; minuteOverride?: number | null }
 }
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
-export function Hero({ id, content, whatsappNumber, stage }: HeroProps) {
+export function Hero({ id, content, whatsappNumber, sky }: HeroProps) {
   const { pill, headline, metrics, parking, partners, showcase, rating } = content
 
   return (
     <section id={id} className={styles.hero} aria-labelledby={`${id}-title`}>
-      {stage && (
+      {sky && (
         <div className={styles.backdrop} aria-hidden="true">
-          <SkyScene content={stage.sky} timeZone={stage.timeZone} minuteOverride={stage.minuteOverride} />
+          <SkyScene content={sky.content} timeZone={sky.timeZone} minuteOverride={sky.minuteOverride} />
         </div>
       )}
       <div className={styles.fade} aria-hidden="true" />
@@ -39,7 +32,7 @@ export function Hero({ id, content, whatsappNumber, stage }: HeroProps) {
       <div className={styles.glowBrass} aria-hidden="true" />
 
       <div className={styles.grid}>
-        <div className={cx(styles.story, styles.head)}>
+        <div className={styles.story}>
           <p className={styles.pill}>
             <Icon name={pill.icon} size="md" tone="accent" />
             <span className={cx('type-label-eyebrow', styles.pillText)}>{pill.label}</span>
@@ -53,11 +46,7 @@ export function Hero({ id, content, whatsappNumber, stage }: HeroProps) {
             </h1>
             <div className={styles.rule} aria-hidden="true" />
           </div>
-        </div>
 
-        {stage && <HeroStage {...stage} className={styles.sky} />}
-
-        <div className={cx(styles.story, styles.body)}>
           <ul className={styles.metrics}>
             {metrics.map((metric) => (
               <li key={metric.label} className={styles.metric}>

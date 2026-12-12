@@ -346,14 +346,3 @@ export interface SkyDebugContent {
   minimise: string
   expand: string
 }
-
-/** Live info strip under the hero, over the street scene. */
-export interface HeroStageContent {
-  timeLabel: string
-  sunriseLabel: string
-  sunsetLabel: string
-  openNow: string
-  closedNow: string
-  closesAt: string
-  opensAt: string
-}

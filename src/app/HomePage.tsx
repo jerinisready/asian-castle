@@ -12,7 +12,7 @@ import { Reservation } from '../components/sections/Reservation/Reservation'
 import { SignaturePot } from '../components/sections/SignaturePot/SignaturePot'
 import { WhatsAppDispatch } from '../components/sections/WhatsAppDispatch/WhatsAppDispatch'
 import { chefSelections, menuRegistry } from '../data/dishes'
-import { community, dispatch, hero, heroStage, integrity, proximity, reservation, signature, tableOrderCopy } from '../data/home'
+import { community, dispatch, hero, integrity, proximity, reservation, signature, tableOrderCopy } from '../data/home'
 import { skyDebug, skyScene } from '../data/sky'
 import { footer, header, sectionIds, site } from '../data/site'
 import type { Dish } from '../data/types'
@@ -73,13 +73,7 @@ export function HomePage() {
           id={sectionIds.arrival}
           content={hero}
           whatsappNumber={site.whatsappNumber}
-          stage={{
-            content: heroStage,
-            sky: skyScene,
-            schedule: site.openingSchedule,
-            timeZone: site.timeZone,
-            minuteOverride: debugMinute,
-          }}
+          sky={{ content: skyScene, timeZone: site.timeZone, minuteOverride: debugMinute }}
         />
         <IntegrityCode id={sectionIds.integrity} content={integrity} />
         <SignaturePot id={sectionIds.signature} content={signature} onAddItem={addItem} />
