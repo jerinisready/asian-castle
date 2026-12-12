@@ -21,7 +21,12 @@ export function zonedNow(timeZone: string, date = new Date()) {
     hourCycle: 'h23',
   }).formatToParts(date)
   const get = (type: string) => Number(parts.find((p) => p.type === type)?.value)
-  return { year: get('year'), month: get('month'), day: get('day'), minute: get('hour') * 60 + get('minute') }
+  const year = get('year')
+  const month = get('month')
+  const day = get('day')
+  /** 0 = Sunday … 6 = Saturday, for the calendar date in `timeZone`. */
+  const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay()
+  return { year, month, day, weekday, minute: get('hour') * 60 + get('minute') }
 }
 
 /** NOAA-style approximation: sunrise and sunset in local minutes. Good to a couple of minutes. */

@@ -67,6 +67,14 @@ export interface NavItem {
 
 /* ── Site ─────────────────────────────────────────── */
 
+export interface OpeningWindow {
+  /** 0 = Sunday … 6 = Saturday. */
+  days: number[]
+  /** Minutes since midnight. */
+  open: number
+  close: number
+}
+
 export interface SiteInfo {
   name: string
   legalName: string
@@ -75,6 +83,8 @@ export interface SiteInfo {
   addressLines: [string, string]
   hours: string
   closingTime: string
+  /** Confirmed opening windows in Sharjah time. `close` past 1440 runs into the next morning. */
+  openingSchedule: OpeningWindow[]
   phone: { display: string; dial: string }
   whatsappNumber: string
   instagram: { handle: string; url: string }
@@ -335,4 +345,15 @@ export interface SkyDebugContent {
   pause: string
   minimise: string
   expand: string
+}
+
+/** Live info strip under the hero, over the street scene. */
+export interface HeroStageContent {
+  timeLabel: string
+  sunriseLabel: string
+  sunsetLabel: string
+  openNow: string
+  closedNow: string
+  closesAt: string
+  opensAt: string
 }

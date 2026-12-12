@@ -118,7 +118,6 @@ export function SkyScene({ content, timeZone, minuteOverride = null }: SkySceneP
       <div className={styles.night} />
       <div className={styles.day} />
       <div className={styles.twilight} />
-      <div className={styles.veil} />
 
       <div className={styles.stars}>
         {stars.map((star) => (
@@ -160,6 +159,7 @@ export function SkyScene({ content, timeZone, minuteOverride = null }: SkySceneP
           </g>
         </defs>
 
+        <path className={styles.arc} d="M0 430 Q0.5 -210 1 430" />
         <g className={styles.sun}>
           <circle r="70" fill="url(#sky-glow)" opacity="0.5" />
           <circle r="26" className={styles.sunDisc} />

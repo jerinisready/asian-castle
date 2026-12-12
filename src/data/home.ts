@@ -4,6 +4,7 @@ import type {
   CommunityContent,
   DispatchContent,
   HeroContent,
+  HeroStageContent,
   IntegrityContent,
   ProximityContent,
   ReservationContent,
@@ -289,4 +290,14 @@ export const community: CommunityContent = {
   ],
   action: { icon: 'open_in_new', label: `Visit ${site.instagram.handle}` },
   qr: { image: images.instagramQr, caption: 'Scan to Follow on Instagram' },
+}
+
+export const heroStage: HeroStageContent = {
+  timeLabel: 'Sharjah time',
+  sunriseLabel: 'Sunrise',
+  sunsetLabel: 'Sunset',
+  openNow: 'Open now',
+  closedNow: 'Closed now',
+  closesAt: 'Closes',
+  opensAt: 'Opens',
 }

@@ -1,4 +1,4 @@
-import type { HeroContent } from '../../../data/types'
+import type { HeroContent, HeroStageContent, OpeningWindow } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { whatsappLink } from '../../../utils/links'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
@@ -6,19 +6,30 @@ import { Chip } from '../../ui/Chip/Chip'
 import { CoverImage } from '../../ui/CoverImage/CoverImage'
 import { Icon } from '../../ui/Icon/Icon'
 import styles from './Hero.module.css'
+import { HeroStage } from './HeroStage'
 
 interface HeroProps {
   id: string
   content: HeroContent
   whatsappNumber: string
+  /** Optional live strip under the copy (time, sun, open status). Omit to render the hero as before. */
+  stage?: {
+    content: HeroStageContent
+    schedule: OpeningWindow[]
+    timeZone: string
+    latitude: number
+    longitude: number
+    minuteOverride?: number | null
+  }
 }
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
-export function Hero({ id, content, whatsappNumber }: HeroProps) {
+export function Hero({ id, content, whatsappNumber, stage }: HeroProps) {
   const { pill, headline, metrics, parking, partners, showcase, rating } = content
 
   return (
     <section id={id} className={styles.hero} aria-labelledby={`${id}-title`}>
+      <div className={styles.top}>
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.glowBurgundy} aria-hidden="true" />
       <div className={styles.glowBrass} aria-hidden="true" />
@@ -140,6 +151,8 @@ export function Hero({ id, content, whatsappNumber }: HeroProps) {
           </div>
         </div>
       </div>
+      </div>
+      {stage && <HeroStage {...stage} />}
     </section>
   )
 }
