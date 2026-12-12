@@ -1,4 +1,5 @@
 import type { CommunityContent } from '../../../data/types'
+import { claimMark, isShown, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
@@ -23,9 +24,10 @@ export function CommunityConnect({ content, instagram }: CommunityConnectProps) 
         </h3>
         <p className={cx('type-body-md', styles.description)}>{content.description}</p>
         <div className={styles.proofs}>
-          {content.proofs.map((proof) => (
+          {shown(content.proofs).map((proof) => (
             <p
               key={proof.label}
+              {...claimMark(proof)}
               className={cx('type-label-sm', styles.proof, proof.emphasis ? styles.proofStrong : styles.proofMuted)}
             >
               <Icon name={proof.icon} size="md" />
@@ -41,20 +43,22 @@ export function CommunityConnect({ content, instagram }: CommunityConnectProps) 
         </div>
       </div>
 
-      <figure className={styles.qrCard}>
-        <div className={styles.qrFrame}>
-          <img
-            src={content.qr.image.src}
-            alt={content.qr.image.alt}
-            className={styles.qrImage}
-            loading="lazy"
-            decoding="async"
-            width={192}
-            height={192}
-          />
-        </div>
-        <figcaption className={cx('type-label-sm', styles.qrCaption)}>{content.qr.caption}</figcaption>
-      </figure>
+      {isShown(content.qr) && (
+        <figure className={styles.qrCard} {...claimMark(content.qr)}>
+          <div className={styles.qrFrame}>
+            <img
+              src={content.qr.image.src}
+              alt={content.qr.image.alt}
+              className={styles.qrImage}
+              loading="lazy"
+              decoding="async"
+              width={192}
+              height={192}
+            />
+          </div>
+          <figcaption className={cx('type-label-sm', styles.qrCaption)}>{content.qr.caption}</figcaption>
+        </figure>
+      )}
     </div>
   )
 }

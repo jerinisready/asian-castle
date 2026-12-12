@@ -12,44 +12,44 @@ import type {
 } from './types'
 
 /*
- * Homepage copy, verbatim from the approved Stitch design (stitch/code.html).
- * VERIFY BEFORE LAUNCH: ratings, diner counts, timings, "100% Halal", "Zero MSG",
- * valet, delivery fees and ETAs are design copy, not confirmed facts.
+ * Homepage copy, in plain words. Facts confirmed by the owner (12 Dec 2026): 4.7 rating and 10,000+ diners, 100% chilled
+ * halal meat, parking and valet, "No preservatives | No artificial colors | Fresh meat", delivery only in Bu Shaghara.
+ * Anything still unconfirmed carries `verified: false` (see utils/claims.ts): hidden in production, marked in development.
  */
 
 export const hero: HeroContent = {
-  pill: { icon: 'castle', label: "Sharjah's Flagship Hearth • Bu Shaghara" },
+  pill: { icon: 'castle', label: 'Kerala & Arabian Restaurant • Bu Shaghara' },
   headline: { lead: 'Kerala Soul.', accent: 'Arabian Hearth.' },
   metrics: [
-    { icon: 'local_fire_department', value: '12h', label: 'Dum Slow Hearth' },
+    { icon: 'local_fire_department', value: '12h', label: 'Slow-cooked Dum' },
     { icon: 'verified', value: '100%', label: 'Chilled Halal Meat' },
-    { icon: 'timer', value: '18 min', label: 'Hot Table Dispatch' },
+    // Owner marked "18 min" as not yet confirmed.
+    { icon: 'timer', value: '18 min', label: 'Hot Food, Fast', verified: false },
   ],
   parking: {
     icon: 'local_parking',
-    title: 'Dedicated Sanctuary Parking & Valet',
+    title: 'Parking & Valet',
     subtitle: 'Reserved bays on 38th Street',
     action: { icon: 'near_me', label: 'Navigate' },
     href: site.parkingMapUrl,
   },
-  reserveAction: { icon: 'restaurant', label: 'Reserve Table & Majlis', href: `#${sectionIds.reservationForm}` },
-  menuAction: { icon: 'menu_book', label: 'Explore Curated Menu', href: `#${sectionIds.menu}` },
+  reserveAction: { icon: 'restaurant', label: 'Reserve a Table', href: `#${sectionIds.reservationForm}` },
+  menuAction: { icon: 'menu_book', label: 'See the Menu', href: `#${sectionIds.menu}` },
   whatsappAction: {
     icon: 'chat',
-    label: `WhatsApp Ring: ${site.phone.display}`,
+    label: `WhatsApp: ${site.phone.display}`,
     message: 'Salam Asian Castle I would like to reserve a table',
   },
-  // VERIFY BEFORE LAUNCH: add each platform's Asian Castle listing URL as `href`; until then chips are plain labels.
   partners: {
-    label: 'Order Direct / 1-Tap:',
-    items: [{ label: 'Talabat Fine' }, { label: 'Keeta' }, { label: 'Noon Food' }, { label: 'Smiles UAE' }],
+    label: 'Also order on:',
+    items: site.deliveryPartners.map((partner) => ({ label: partner.name, href: partner.href })),
   },
   showcase: {
     image: images.diningSanctuary,
     crestIcon: 'villa',
     status: {
-      title: 'Kitchen Fire Active',
-      closedTitle: 'Kitchen Resting',
+      title: 'Kitchen Open',
+      closedTitle: 'Kitchen Closed',
       subtitle: 'Bu Shaghara • Dine-In & Takeaway',
       lateSubtitle: site.lateHoursNote,
       icon: 'alarm',
@@ -57,20 +57,29 @@ export const hero: HeroContent = {
       opensPrefix: 'Opens',
     },
   },
-  rating: { icon: 'star', value: '4.9', valueIcon: 'grade', label: '2,400+ Verified Diners' },
+  rating: {
+    icon: 'star',
+    value: '4.7',
+    valueIcon: 'grade',
+    label: '10,000+ Verified Diners',
+    source: 'Rated on 37 Google reviews',
+  },
 }
 
 export const integrity: IntegrityContent = {
-  eyebrow: { icon: 'verified_user', label: 'Sanctuary Standards' },
-  title: 'The Asian Castle Integrity Code',
-  tags: ['NO ARTIFICIAL DYES', 'NO PRESERVATIVES', 'DAILY BUTCHERY DISPATCH'],
+  eyebrow: { icon: 'verified_user', label: 'Our Promise' },
+  title: 'What We Promise You',
+  // The house motto, given by the owner.
+  tags: ['NO PRESERVATIVES', 'NO ARTIFICIAL COLORS', 'FRESH MEAT'],
   badges: [
-    { icon: 'eco', value: '0% Dyes', title: 'Pure Saffron & Turmeric', description: 'Alleppey gold extracts only' },
-    { icon: 'health_and_safety', value: 'Zero MSG', title: '12h Bone Broth', description: 'Naturally umami-reduced stocks' },
-    { icon: 'set_meal', value: '100% Halal', title: 'Chilled Fresh Meats', description: 'Never frozen; cut daily at dawn' },
-    { icon: 'local_parking', value: 'Valet Free', title: 'Dedicated Bays', description: 'Hassle-free parking at Bu Shaghara' },
-    { icon: 'hourglass_top', value: '2h Rule', title: 'Fresh Dum Mandate', description: 'Re-sealed pots discarded promptly' },
+    { icon: 'eco', value: 'No Artificial Colors', title: 'Natural Colour', description: 'We never add artificial colours' },
+    { icon: 'health_and_safety', value: 'No Preservatives', title: 'Made Fresh', description: 'No preservatives in our food' },
+    { icon: 'set_meal', value: '100% Halal', title: 'Chilled Fresh Meat', description: 'Chilled halal meat, always fresh' },
+    { icon: 'local_parking', value: 'Parking & Valet', title: 'Easy Arrival', description: 'Parking at Bu Shaghara' },
+    { icon: 'hourglass_top', value: '2h Rule', title: 'Fresh Dum Rule', description: 'Re-sealed pots discarded promptly' },
     { icon: 'schedule', value: '7 AM – Late', title: 'Breakfast to Late Night', description: 'Fresh Appams to late night Grills' },
+    // Not confirmed by the client.
+    { icon: 'health_and_safety', value: 'Zero MSG', title: '12h Bone Broth', description: 'Naturally umami-reduced stocks', verified: false },
   ],
 }
 
@@ -82,13 +91,14 @@ export const signature: SignatureContent = {
     subtitle: 'Pure Ghee • Hand-ground Malabar Garam Masala',
     price: '28 AED',
   },
-  eyebrow: { icon: 'workspace_premium', label: 'Signature Heritage Pot' },
+  eyebrow: { icon: 'workspace_premium', label: 'Our Signature Dish' },
   title: { lead: 'Malabar Dum Biryani.', accent: 'Sealed with dough. Opened at your table.' },
   specs: [
-    { icon: 'spa', title: 'Fragrant Kaima Grain', description: 'Sourced directly from Wayanad highlands' },
-    { icon: 'outdoor_grill', title: 'Slow Smothered Coals', description: 'Gentle indirect heat locks natural moisture' },
-    { icon: 'palette', title: 'Zero Red-40 / Orange Dyes', description: 'Pure Alleppey Turmeric & Caramelized Onions' },
-    { icon: 'takeout_dining', title: 'Clay Uruli Packing', description: 'Arrives piping hot within Sharjah & Dubai borders' },
+    // Not confirmed by the client.
+    { icon: 'spa', title: 'Fragrant Kaima Grain', description: 'Sourced directly from Wayanad highlands', verified: false },
+    { icon: 'outdoor_grill', title: 'Slow Dum Cooking', description: 'Gentle heat keeps the rice and meat moist' },
+    { icon: 'palette', title: 'No Artificial Colors', description: 'Our house promise, in every pot' },
+    { icon: 'takeout_dining', title: 'Delivered in Bu Shaghara', description: 'Order on WhatsApp or through a delivery app' },
   ],
   addAction: {
     icon: 'add_shopping_cart',
@@ -97,7 +107,7 @@ export const signature: SignatureContent = {
   },
   sidesAction: {
     icon: 'menu_book',
-    label: 'Accompanying Sides Included',
+    label: 'What It Comes With',
     intro: 'Each Malabar Dum Biryani pot is served complete with:',
     items: [
       'Fresh cooling cucumber-onion raita',
@@ -109,123 +119,134 @@ export const signature: SignatureContent = {
 }
 
 export const dispatch: DispatchContent = {
-  eyebrow: { icon: 'chat', label: 'Fast Hearth Dispatch' },
+  eyebrow: { icon: 'chat', label: 'Order on WhatsApp' },
   title: 'Order Directly on WhatsApp',
   description:
-    'Bu Shaghara residents enjoy instant concierge kitchen dispatch with 0% platform markups and live kitchen queue confirmation.',
+    'Message us to order for delivery in Bu Shaghara. We reply to confirm your order and the time.',
   cta: {
     icon: 'forum',
-    label: `Ring Concierge (${site.phone.display})`,
+    label: `Chat on WhatsApp (${site.phone.display})`,
     message: 'Salam Asian Castle I would like to order directly',
   },
   offers: [
     {
       id: 'dum-biryani-pot',
-      tag: { label: '1-Tap Quick Pot', tone: 'secondary' },
+      tag: { label: 'Quick Pot', tone: 'secondary' },
       price: '28 AED',
       title: 'Malabar Dum Biryani Pot',
       description: 'Includes hot clay pot chicken dum biryani, cooling onion raita, pickle, and crunchy papadums.',
-      perks: ['Piping hot table dispatch', 'Zero delivery surcharge in Bu Shaghara'],
+      perks: ['Served hot', 'Delivery in Bu Shaghara'],
       action: {
         icon: 'send',
-        label: 'WhatsApp 1-Tap',
+        label: 'Order on WhatsApp',
         message: 'Salam Asian Castle I would like to order the Malabar Dum Biryani Pot (28 AED)',
       },
       addItem: { name: 'Malabar Dum Biryani Pot', price: 28 },
     },
     {
       id: 'family-hearth-feast',
-      tag: { label: 'Banquet Selection', tone: 'primary' },
+      tag: { label: 'Family Meal', tone: 'primary' },
       price: '115 AED',
-      title: 'Family Hearth Feast',
+      title: 'Family Feast',
       description: '1x Full Charcoal Mandi, 1x Kerala Beef Dry Fry, 4x Malabar Coin Porottas, Daqoos & Mint Chutney.',
-      perks: ['Feeds 4-5 adults bountifully', 'Express insulated hot delivery bag'],
+      perks: ['Feeds 4-5 adults', 'Delivery in Bu Shaghara'],
       action: {
         icon: 'send',
-        label: 'WhatsApp 1-Tap',
-        message: 'Salam Asian Castle I would like to order the Family Hearth Feast (115 AED)',
+        label: 'Order on WhatsApp',
+        message: 'Salam Asian Castle I would like to order the Family Feast (115 AED)',
       },
-      addItem: { name: 'Family Hearth Feast', price: 115 },
+      addItem: { name: 'Family Feast', price: 115 },
     },
     {
       id: 'custom-curations',
-      tag: { label: 'Custom Majlis', tone: 'neutral' },
-      price: 'Live Quote',
-      title: 'Custom Hearth Curations',
+      tag: { label: 'Custom Order', tone: 'neutral' },
+      price: 'Ask for a quote',
+      title: 'Custom Orders',
       description:
-        'Bespoke dinner gatherings, party platters, and whole spiced lamb or seafood curations on request.',
-      perks: ['Direct line to Head Chef', 'Customized spice and dietary requirements'],
+        'Dinner gatherings, party platters, and whole spiced lamb or seafood dishes on request.',
+      perks: ['Tell us your spice and diet needs', 'We reply with a quote'],
       action: {
         icon: 'chat',
-        label: 'Chat with Concierge',
-        message: 'Salam Asian Castle I would like to discuss a Custom Hearth Curation',
+        label: 'Chat With Us',
+        message: 'Salam Asian Castle I would like to discuss a custom order',
       },
     },
   ],
 }
 
 export const proximity: ProximityContent = {
-  eyebrow: { icon: 'near_me', label: 'Live Kitchen Proximity' },
-  title: 'Bu Shaghara Fast Dispatch Hub',
-  description:
-    'Direct from our hearth ovens to your residence. Check your estimated arrival time and delivery courtesy tier.',
-  distance: { label: 'Your Distance from Bu Shaghara:', min: 0.5, max: 15, step: 0.5, initial: 1.8 },
-  labels: {
-    fee: 'Dispatch Fee',
-    eta: 'Estimated ETA',
-    etaUnit: 'Mins',
-    freshness: 'Hearth Freshness',
-    freshnessState: 'Piping Hot',
-    freshnessIcon: 'local_fire_department',
-    distanceUnit: 'km',
+  eyebrow: { icon: 'takeout_dining', label: 'Delivery' },
+  title: 'Take It Home',
+  description: 'We deliver ourselves inside Bu Shaghara. Anywhere else, order through one of our delivery partners.',
+  ownDelivery: {
+    title: 'Our own delivery',
+    area: 'Bu Shaghara',
+    question: 'Are you in Bu Shaghara?',
+    yes: 'Yes, I am',
+    no: 'No, somewhere else',
+    // radiusKm: set this once the client says how far our own delivery reaches; a distance slider then appears.
+    distance: { label: 'How far are you from us?', unit: 'km', min: 0.5, step: 0.5 },
+    inside: {
+      title: 'We can deliver to you',
+      text: 'Send your order on WhatsApp. We reply to confirm the order and the time.',
+      action: {
+        icon: 'send',
+        label: 'Order on WhatsApp',
+        message: 'Salam Asian Castle I would like to order delivery to Bu Shaghara',
+      },
+    },
+    outside: {
+      title: 'Please use a delivery partner',
+      text: 'Our own delivery is only in Bu Shaghara. You can order from us on the apps below.',
+    },
   },
-  tiers: [
-    { upToKm: 2.5, fee: '0 AED (FREE)', free: true },
-    { upToKm: 6, fee: '5 AED', free: false },
-    { upToKm: Number.POSITIVE_INFINITY, fee: '10 AED', free: false },
-  ],
-  partners: { label: 'Verified Hand-off:', items: ['Talabat', 'Keeta', 'Noon Food', 'Smiles'] },
-  location: { icon: 'location_on', title: 'Asian Castle Sanctuary', subtitle: '38th Street, Bu Shaghara' },
+  partners: {
+    title: 'Delivery partners',
+    description: 'Order Asian Castle on these apps.',
+    openLabel: 'Open',
+    appLabel: { ios: 'Get on App Store', android: 'Get on Google Play' },
+  },
+  location: { icon: 'location_on', title: 'Asian Castle', subtitle: '38th Street, Bu Shaghara' },
   parking: {
     icon: 'local_parking',
-    title: 'Free Valet & Dedicated Bays',
-    subtitle: 'Stationed at main porch entry',
-    action: { icon: 'directions_car', label: 'Open Parking Location on Google Maps' },
+    title: 'Parking & Valet',
+    subtitle: 'Bu Shaghara',
+    action: { icon: 'directions_car', label: 'Open Location on Google Maps' },
   },
 }
 
 export const reservation: ReservationContent = {
-  eyebrow: { icon: 'event_seat', label: 'Sanctuary Table Booking' },
-  title: 'Reserve Your Hearth Experience',
-  badge: { icon: 'verified', label: 'Instant WhatsApp Confirmation' },
+  eyebrow: { icon: 'event_seat', label: 'Table Reservation' },
+  title: 'Reserve Your Table',
+  badge: { icon: 'chat', label: 'Booking Through WhatsApp' },
   fields: {
-    name: { label: 'Guest Name / Title', placeholder: 'Sheikh / Mr / Mrs...' },
+    name: { label: 'Your Name', placeholder: 'Your name' },
     contact: { label: 'Contact (UAE Mobile)', placeholder: '+971 50 ...' },
     partySize: {
       label: 'Party Size',
       options: [
-        'Intimate Table (1-2 Guests)',
-        'Family Seating (3-5 Guests)',
-        'Private Family Majlis (6-12 Guests)',
-        'Banquet Hall (15+ Guests)',
+        'Small table (1-2 guests)',
+        'Family table (3-5 guests)',
+        'Large group (6-12 guests)',
+        'Big party (15+ guests)',
       ],
     },
     date: { label: 'Dining Date' },
     timeSlot: {
       label: 'Dining Time Slot',
       options: [
-        'Breakfast (07:30 AM - 11:00 AM)',
-        'Lunch Dum Service (12:30 PM - 03:30 PM)',
-        'Evening Hearth (06:00 PM - 08:30 PM)',
-        'Late Night Dinner (09:00 PM - 11:30 PM)',
+        'Breakfast (7:30 AM - 11:00 AM)',
+        'Lunch (12:30 PM - 3:30 PM)',
+        'Evening (6:00 PM - 8:30 PM)',
+        'Late night (9:00 PM - 11:30 PM)',
       ],
     },
     preference: {
-      label: 'Special Preference',
-      options: ['Main Dining Archway', 'Curtained Private Majlis', 'High Chair for Toddler', 'Quiet Corner Table'],
+      label: 'Seating Preference',
+      options: ['Main dining area', 'Private family area', 'High chair for a toddler', 'Quiet corner table'],
     },
   },
-  note: { icon: 'lock', label: 'Zero pre-payment required. Confirmation dispatched via WhatsApp.' },
+  note: { icon: 'lock', label: 'We confirm your table by replying on WhatsApp.' },
   submit: { icon: 'send', label: 'Request Table on WhatsApp' },
   confirmation: {
     icon: 'chat',
@@ -282,14 +303,15 @@ export const tableOrderCopy: TableOrderContent = {
 }
 
 export const community: CommunityContent = {
-  eyebrow: { icon: 'photo_camera', label: 'Sharjah Dining Community' },
-  title: 'Connect with Our Hearth:',
-  description:
-    'Scan with your phone camera to watch daily morning dum unsealing reels, executive chef masterclasses, and verified diner stories in Bu Shaghara.',
+  eyebrow: { icon: 'photo_camera', label: 'Follow Us' },
+  title: 'Follow us on Instagram:',
+  description: 'See new dishes, kitchen moments and diner stories from Bu Shaghara.',
   proofs: [
-    { icon: 'verified', label: 'Official Verified Channel', emphasis: true },
-    { icon: 'grade', label: '4.9 Star Community', emphasis: false },
+    // Not confirmed by the client.
+    { icon: 'verified', label: 'Official Verified Channel', emphasis: true, verified: false },
+    { icon: 'grade', label: '4.7 on Google Reviews', emphasis: false },
   ],
   action: { icon: 'open_in_new', label: `Visit ${site.instagram.handle}` },
-  qr: { image: images.instagramQr, caption: 'Scan to Follow on Instagram' },
+  // The QR image is a placeholder: hidden until it is replaced with a real code for the Instagram page.
+  qr: { image: images.instagramQr, caption: 'Scan to Follow on Instagram', verified: false },
 }

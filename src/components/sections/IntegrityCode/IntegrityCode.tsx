@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import type { IntegrityContent } from '../../../data/types'
+import { claimMark, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
 import { Icon } from '../../ui/Icon/Icon'
@@ -37,8 +38,8 @@ export function IntegrityCode({ id, content }: IntegrityCodeProps) {
         </SectionHeader>
 
         <ul className={styles.grid}>
-          {content.badges.map((badge) => (
-            <li key={badge.title} className={styles.badge}>
+          {shown(content.badges).map((badge) => (
+            <li key={badge.title} className={styles.badge} {...claimMark(badge)}>
               <span className={styles.badgeIcon}>
                 <Icon name={badge.icon} size="xl" />
               </span>

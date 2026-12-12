@@ -102,7 +102,13 @@ export function HomePage() {
           whatsappNumber={site.whatsappNumber}
           onAddItem={addItem}
         />
-        <ProximityHub id={sectionIds.dispatchHub} content={proximity} parkingMapUrl={site.parkingMapUrl} />
+        <ProximityHub
+          id={sectionIds.dispatchHub}
+          content={proximity}
+          parkingMapUrl={site.parkingMapUrl}
+          whatsappNumber={site.whatsappNumber}
+          partners={site.deliveryPartners}
+        />
         <Reservation
           id={sectionIds.reservations}
           formId={sectionIds.reservationForm}

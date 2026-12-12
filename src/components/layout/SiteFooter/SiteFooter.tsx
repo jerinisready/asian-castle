@@ -1,8 +1,11 @@
+import { useState } from 'react'
 import type { FooterContent, SiteInfo } from '../../../data/types'
+import { claimMark, isShown, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
 import { telLink, whatsappLink } from '../../../utils/links'
 import { Chip } from '../../ui/Chip/Chip'
 import { Icon } from '../../ui/Icon/Icon'
+import { MiniModal } from '../../ui/MiniModal/MiniModal'
 import styles from './SiteFooter.module.css'
 
 interface SiteFooterProps {
@@ -11,6 +14,9 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ site, content }: SiteFooterProps) {
+  const [creditsOpen, setCreditsOpen] = useState(false)
+  const emailClaim = { verified: site.privateDiningEmailVerified }
+  const pageLinks = content.pageLinks.filter((link): link is { label: string; href: string } => Boolean(link.href))
   const legalLinks = content.legalLinks.filter((link): link is { label: string; href: string } => Boolean(link.href))
 
   return (
@@ -64,20 +70,25 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
               <Icon name={content.contact.whatsappIcon} size="sm" tone="accent" />
               <span>{content.contact.whatsappLabel}</span>
             </a>
-            <a
-              className={cx('type-label-sm', styles.contactLink, styles.email)}
-              href={`mailto:${site.privateDiningEmail}`}
-            >
-              {content.contact.emailLabel} {site.privateDiningEmail}
-            </a>
+            {isShown(emailClaim) && (
+              <a
+                className={cx('type-label-sm', styles.contactLink, styles.email)}
+                href={`mailto:${site.privateDiningEmail}`}
+                {...claimMark(emailClaim)}
+              >
+                {content.contact.emailLabel} {site.privateDiningEmail}
+              </a>
+            )}
           </div>
 
           <div className={styles.column}>
             <h2 className={cx('type-label-eyebrow', styles.accent)}>{content.partners.heading}</h2>
             <p className={cx('type-body-sm', styles.about)}>{content.partners.description}</p>
             <div className={styles.partnerList}>
-              {content.partners.items.map((partner) => (
-                <Chip key={partner}>{partner}</Chip>
+              {site.deliveryPartners.map((partner) => (
+                <Chip key={partner.name} href={partner.href}>
+                  {partner.name}
+                </Chip>
               ))}
             </div>
           </div>
@@ -85,6 +96,18 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
 
         <div className={styles.bottom}>
           <span className={cx('type-body-sm', styles.copyright)}>{content.copyright}</span>
+          {pageLinks.length > 0 && (
+            <nav aria-label="Pages" className={cx('type-label-sm', styles.legal)}>
+              {pageLinks.map((link) => (
+                <a key={link.label} href={link.href} className={styles.legalLink}>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          )}
+          <button type="button" className={cx('type-label-sm', styles.legalLink)} onClick={() => setCreditsOpen(true)}>
+            {content.credits.label}
+          </button>
           {content.weatherCredit && (
             <a
               className={cx('type-label-sm', styles.legalLink)}
@@ -106,6 +129,28 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
           )}
         </div>
       </div>
+      <MiniModal
+        open={creditsOpen}
+        onClose={() => setCreditsOpen(false)}
+        title={content.credits.title}
+        closeLabel="Close credits"
+      >
+        <ul className={styles.credits}>
+          {shown(content.credits.items).map((item) => (
+            <li key={item.label} className="type-body-sm" {...claimMark(item)}>
+              <strong>{item.label}: </strong>
+              {item.href ? (
+                <a href={item.href} target="_blank" rel="noopener noreferrer" className={styles.legalLink}>
+                  {item.text}
+                </a>
+              ) : (
+                item.text
+              )}
+            </li>
+          ))}
+        </ul>
+        <p className={cx('type-body-sm', styles.copyright)}>{content.copyright}</p>
+      </MiniModal>
     </footer>
   )
 }

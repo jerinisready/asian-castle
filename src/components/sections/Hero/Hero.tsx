@@ -1,4 +1,5 @@
 import type { HeroContent, SkySceneContent } from '../../../data/types'
+import { claimMark, isShown, shown } from '../../../utils/claims'
 import type { Weather } from '../../../utils/weather'
 import { cx } from '../../../utils/cx'
 import { whatsappLink } from '../../../utils/links'
@@ -16,7 +17,12 @@ interface HeroProps {
   /** Optional living sky shown softly behind the hero. Omit for a plain dark hero. */
   /** Live open state in Sharjah time. Omit to show the open look without a time. */
   hours?: { open: boolean; late: boolean; timeLabel: string }
-  sky?: { content: SkySceneContent; timeZone: string; minuteOverride?: number | null; weather?: Weather | null }
+  sky?: {
+    content: SkySceneContent
+    timeZone: string
+    minuteOverride?: number | null
+    weather?: Weather | null
+  }
 }
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
@@ -27,7 +33,12 @@ export function Hero({ id, content, whatsappNumber, hours, sky }: HeroProps) {
     <section id={id} className={styles.hero} aria-labelledby={`${id}-title`}>
       {sky && (
         <div className={styles.backdrop} aria-hidden="true">
-          <SkyScene content={sky.content} timeZone={sky.timeZone} minuteOverride={sky.minuteOverride} weather={sky.weather} />
+          <SkyScene
+            content={sky.content}
+            timeZone={sky.timeZone}
+            minuteOverride={sky.minuteOverride}
+            weather={sky.weather}
+          />
         </div>
       )}
       <div className={styles.fade} aria-hidden="true" />
@@ -51,8 +62,8 @@ export function Hero({ id, content, whatsappNumber, hours, sky }: HeroProps) {
           </div>
 
           <ul className={styles.metrics}>
-            {metrics.map((metric) => (
-              <li key={metric.label} className={styles.metric}>
+            {shown(metrics).map((metric) => (
+              <li key={metric.label} className={styles.metric} {...claimMark(metric)}>
                 <span className={styles.metricIcon}>
                   <Icon name={metric.icon} size="lg" tone="accent" />
                 </span>
@@ -62,23 +73,25 @@ export function Hero({ id, content, whatsappNumber, hours, sky }: HeroProps) {
                 </span>
               </li>
             ))}
-            <li className={styles.parkingItem}>
-              <a href={parking.href} target="_blank" rel="noopener noreferrer" className={styles.parking}>
-                <span className={styles.parkingMain}>
-                  <span className={cx(styles.metricIcon, styles.parkingIcon)}>
-                    <Icon name={parking.icon} size="md" tone="accent" />
+            {isShown(parking) && (
+              <li className={styles.parkingItem} {...claimMark(parking)}>
+                <a href={parking.href} target="_blank" rel="noopener noreferrer" className={styles.parking}>
+                  <span className={styles.parkingMain}>
+                    <span className={cx(styles.metricIcon, styles.parkingIcon)}>
+                      <Icon name={parking.icon} size="md" tone="accent" />
+                    </span>
+                    <span className={styles.metricText}>
+                      <span className={cx('type-label-sm', styles.parkingTitle)}>{parking.title}</span>
+                      <span className={cx('type-label-sm', styles.metricLabel)}>{parking.subtitle}</span>
+                    </span>
                   </span>
-                  <span className={styles.metricText}>
-                    <span className={cx('type-label-sm', styles.parkingTitle)}>{parking.title}</span>
-                    <span className={cx('type-label-sm', styles.metricLabel)}>{parking.subtitle}</span>
+                  <span className={cx('type-label-sm', styles.navigate)}>
+                    <span>{parking.action.label}</span>
+                    <Icon name={parking.action.icon} size="xs" />
                   </span>
-                </span>
-                <span className={cx('type-label-sm', styles.navigate)}>
-                  <span>{parking.action.label}</span>
-                  <Icon name={parking.action.icon} size="xs" />
-                </span>
-              </a>
-            </li>
+                </a>
+              </li>
+            )}
           </ul>
 
           <div className={styles.actions}>
@@ -91,11 +104,7 @@ export function Hero({ id, content, whatsappNumber, hours, sky }: HeroProps) {
               <Icon name={content.menuAction.icon} size="lg" />
               <span>{content.menuAction.label}</span>
             </ButtonLink>
-            <ButtonLink
-              href={whatsappLink(whatsappNumber, content.whatsappAction.message)}
-              variant="quiet"
-              external
-            >
+            <ButtonLink href={whatsappLink(whatsappNumber, content.whatsappAction.message)} variant="quiet" external>
               <Icon name={content.whatsappAction.icon} size="sm" tone="accent" />
               <span>{content.whatsappAction.label}</span>
             </ButtonLink>
@@ -124,10 +133,18 @@ export function Hero({ id, content, whatsappNumber, hours, sky }: HeroProps) {
             </div>
             <figcaption className={styles.status}>
               <span className={styles.statusMain}>
-                <span className={styles.liveDot} aria-hidden="true" data-closed={hours && !hours.open ? 'true' : undefined} />
+                <span
+                  className={styles.liveDot}
+                  aria-hidden="true"
+                  data-closed={hours && !hours.open ? 'true' : undefined}
+                />
                 <span className={styles.statusText}>
-                  <span className={cx('type-label-sm', styles.statusTitle)}>{hours && !hours.open ? showcase.status.closedTitle : showcase.status.title}</span>
-                  <span className={cx('type-body-sm', styles.statusSubtitle)}>{hours?.late ? showcase.status.lateSubtitle : showcase.status.subtitle}</span>
+                  <span className={cx('type-label-sm', styles.statusTitle)}>
+                    {hours && !hours.open ? showcase.status.closedTitle : showcase.status.title}
+                  </span>
+                  <span className={cx('type-body-sm', styles.statusSubtitle)}>
+                    {hours?.late ? showcase.status.lateSubtitle : showcase.status.subtitle}
+                  </span>
                 </span>
               </span>
               <span className={styles.statusTime}>
@@ -137,18 +154,21 @@ export function Hero({ id, content, whatsappNumber, hours, sky }: HeroProps) {
             </figcaption>
           </figure>
 
-          <div className={styles.rating}>
-            <span className={styles.ratingIcon}>
-              <Icon name={rating.icon} size="3xl" />
-            </span>
-            <span className={styles.ratingText}>
-              <span className={styles.ratingValueRow}>
-                <span className={cx('type-headline-sm', styles.ratingValue)}>{rating.value}</span>
-                <Icon name={rating.valueIcon} size="sm" />
+          {isShown(rating) && (
+            <div className={styles.rating} {...claimMark(rating)}>
+              <span className={styles.ratingIcon}>
+                <Icon name={rating.icon} size="3xl" />
               </span>
-              <span className={cx('type-label-sm', styles.ratingLabel)}>{rating.label}</span>
-            </span>
-          </div>
+              <span className={styles.ratingText}>
+                <span className={styles.ratingValueRow}>
+                  <span className={cx('type-headline-sm', styles.ratingValue)}>{rating.value}</span>
+                  <Icon name={rating.valueIcon} size="sm" />
+                </span>
+                <span className={cx('type-label-sm', styles.ratingLabel)}>{rating.label}</span>
+                {rating.source && <span className={cx('type-label-sm', styles.ratingLabel)}>{rating.source}</span>}
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </section>
