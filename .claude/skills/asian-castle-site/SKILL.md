@@ -147,3 +147,32 @@ When a choice is the user's (new tokens, a dependency, a new section, a claim, a
 - **Shipped weight:** `public/` ships about 40 MB, mostly the inauguration videos in `cam-assets/`. Leave them; the user keeps `public/` as is.
 - **Real menu data:** it sits in `public/NEW MENU.xlsx` (102 items, 18 categories, a serving time for each item) and is not yet wired in.
 - **Empty skills:** seven project skills are TODO templates: menu-engineering, restaurant-copywriting, food-photo-direction, mobile-interaction-motion, bilingual-rtl, local-seo-uae and deploy-checklist. Use this skill instead of them until they're filled in.
+
+## 8. Confirmed business facts
+
+Given by the user in chat on 12 Dec 2026. These override any other hours or claims in the code, docs or design.
+
+### Opening hours (Sharjah time, Asia/Dubai)
+
+| Days | Open | Close |
+|---|---|---|
+| Monday to Thursday | 7:00 AM | 12:00 AM (midnight) |
+| Friday to Sunday | 7:00 AM | 2:00 AM (the next day) |
+| Public holidays | 7:00 AM | 2:00 AM (the next day) |
+
+- The site still shows the old hours in three places: `site.hours` ("7:00 AM – Midnight Daily"), `site.closingTime` ("Till 00:00", used by the hero status) and the "07:00-00:00 · Breakfast to Midnight" badge in `home.ts`. Fix them when that code is next touched, or when the user asks.
+- Anything that depends on the time ("open now", "closes at", "last orders", the time-of-day theme) must use the day of the week in Sharjah time, and treat closing after midnight as the same trading day.
+- Public holidays need a list of dates, which the client must supply or confirm each year (UAE holidays such as the Eids move with the moon). Until there is one, don't claim holiday hours automatically.
+- **To confirm with the client:** the menu spreadsheet lists every item until 11:00 PM at the latest. Ask what is served from 11 PM until midnight or 2 AM (a late menu? drinks only? last orders?).
+
+### Bulk orders and event catering
+
+- Bulk orders are a priority. They get a **dedicated page** with a **proforma (quotation) request**: the guest enters the event type, date, headcount, menu choices and location, and gets a clear proforma summary to send to the restaurant (by WhatsApp, or a printable or downloadable version). It is an estimate to confirm, never an invoice or a confirmed booking.
+- **The client states they have catered events of 2,000+ guests.** This came from the user, so it can appear as a fact. Use their wording; don't inflate it ("thousands", "largest in Sharjah").
+- Plan this page's SEO around **wedding catering and celebration orders** in Sharjah and the UAE:
+  - Kerala weddings, nikah and engagement functions.
+  - Birthdays, house-warmings, corporate events and community gatherings.
+  - Ramadan iftar.
+  - Bulk biryani and grill orders.
+
+  Give it its own page title, description, headings and `FAQPage` schema, and link to it from Home, Menu and the footer.
