@@ -15,7 +15,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-sm); /* tight on phones so the name fits beside three icon buttons */
 }
 
 /* Brand */
@@ -23,7 +23,7 @@
   composes: touch-target from global;
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   min-width: 0;
 }
 
@@ -100,7 +100,8 @@
   background: var(--color-primary-container-hover);
 }
 
-/* Icon-only header buttons: table-order bag and the navigation sheet toggle */
+/* Icon-only header buttons: music toggle, table-order bag and the navigation sheet toggle */
+.iconButton,
 .cart,
 .menuToggle {
   position: relative;
@@ -114,6 +115,7 @@
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
+.iconButton:hover,
 .cart:hover,
 .menuToggle:hover {
   background: var(--color-surface-container-high);
@@ -135,7 +137,12 @@
 }
 
 @media (min-width: 640px) {
+  .bar {
+    gap: var(--space-md);
+  }
+
   .brand {
+    gap: var(--space-md);
     min-width: 280px;
   }
 

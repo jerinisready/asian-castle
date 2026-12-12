@@ -20,6 +20,8 @@ interface SiteHeaderProps {
   onOpenCart?: () => void
   /** id of the table-order sheet, for aria-controls. */
   cartSheetId?: string
+  /** Background music state; the toggle renders only when provided. */
+  sound?: { playing: boolean; onToggle: () => void }
 }
 
 /**
@@ -35,6 +37,7 @@ export function SiteHeader({
   homeHref,
   onOpenCart,
   cartSheetId,
+  sound,
 }: SiteHeaderProps) {
   const [navOpen, setNavOpen] = useState(false)
   const navSheetId = useId()
@@ -76,6 +79,22 @@ export function SiteHeader({
             <span>{content.reserve.label}</span>
             <Icon name={content.reserve.icon} size="sm" tone="accent" />
           </ButtonLink>
+          {sound && (
+            <button
+              type="button"
+              className={styles.iconButton}
+              aria-label={content.sound.label}
+              aria-pressed={sound.playing}
+              onClick={sound.onToggle}
+              data-ambient-toggle=""
+            >
+              <Icon
+                name={sound.playing ? content.sound.playingIcon : content.sound.mutedIcon}
+                size="xl"
+                tone={sound.playing ? 'accent' : 'muted'}
+              />
+            </button>
+          )}
           <button
             type="button"
             className={styles.cart}

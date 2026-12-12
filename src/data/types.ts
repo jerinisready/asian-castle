@@ -82,6 +82,14 @@ export interface SiteInfo {
   parkingMapUrl: string
   /** IANA time zone of the restaurant; booking dates are checked against it. */
   timeZone: string
+  /** Background music. Sources in order of preference; the first one the browser can play is used. */
+  ambientAudio: { sources: AmbientAudioSource[]; volume: number }
+}
+
+export interface AmbientAudioSource {
+  src: string
+  /** MIME type for canPlayType, e.g. 'audio/ogg; codecs=opus'. */
+  type: string
 }
 
 export interface HeaderContent {
@@ -99,6 +107,8 @@ export interface HeaderContent {
     title: string
     whatsapp: WhatsAppAction
   }
+  /** Background-music toggle. */
+  sound: { label: string; playingIcon: IconName; mutedIcon: IconName }
 }
 
 /* ── Hero ─────────────────────────────────────────── */

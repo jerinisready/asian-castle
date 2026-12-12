@@ -15,6 +15,7 @@ import { chefSelections, menuRegistry } from '../data/dishes'
 import { community, dispatch, hero, integrity, proximity, reservation, signature, tableOrderCopy } from '../data/home'
 import { footer, header, sectionIds, site } from '../data/site'
 import type { Dish } from '../data/types'
+import { useAmbientAudio } from '../features/ambient-audio/useAmbientAudio'
 import { TableOrderSheet } from '../features/table-order/TableOrderSheet'
 import { TableOrderToast } from '../features/table-order/TableOrderToast'
 import { useTableOrder } from '../features/table-order/useTableOrder'
@@ -31,6 +32,7 @@ export function HomePage() {
   const [orderOpen, setOrderOpen] = useState(false)
   const orderSheetId = useId()
   const closeOrder = useCallback(() => setOrderOpen(false), [])
+  const music = useAmbientAudio(site.ambientAudio.sources, site.ambientAudio.volume)
 
   const addDish = (dish: Dish) => addItem({ id: dish.id, name: dish.name, price: dish.price })
 
@@ -45,6 +47,7 @@ export function HomePage() {
         homeHref={`#${sectionIds.arrival}`}
         onOpenCart={() => setOrderOpen(true)}
         cartSheetId={orderSheetId}
+        sound={{ playing: music.playing, onToggle: music.toggle }}
       />
 
       <main>
