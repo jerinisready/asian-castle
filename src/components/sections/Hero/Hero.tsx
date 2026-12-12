@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import type { HeroContent, SkySceneContent } from '../../../data/types'
 import type { Weather } from '../../../utils/weather'
 import { cx } from '../../../utils/cx'
@@ -21,13 +22,14 @@ interface HeroProps {
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
 export function Hero({ id, content, whatsappNumber, hours, sky }: HeroProps) {
+  const showcaseRef = useRef<HTMLDivElement>(null)
   const { pill, headline, metrics, parking, partners, showcase, rating } = content
 
   return (
     <section id={id} className={styles.hero} aria-labelledby={`${id}-title`}>
       {sky && (
         <div className={styles.backdrop} aria-hidden="true">
-          <SkyScene content={sky.content} timeZone={sky.timeZone} minuteOverride={sky.minuteOverride} weather={sky.weather} />
+          <SkyScene focusRef={showcaseRef} content={sky.content} timeZone={sky.timeZone} minuteOverride={sky.minuteOverride} weather={sky.weather} />
         </div>
       )}
       <div className={styles.fade} aria-hidden="true" />
@@ -113,7 +115,7 @@ export function Hero({ id, content, whatsappNumber, hours, sky }: HeroProps) {
           </div>
         </div>
 
-        <div className={styles.showcase}>
+        <div ref={showcaseRef} className={styles.showcase}>
           <figure className={styles.arch}>
             <CoverImage image={showcase.image} priority className={styles.archImage} />
             <div className={styles.archShade} aria-hidden="true" />
