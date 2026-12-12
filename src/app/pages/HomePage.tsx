@@ -5,7 +5,7 @@ import { PageLinks } from '../../components/sections/PageLinks/PageLinks'
 import { SignaturePot } from '../../components/sections/SignaturePot/SignaturePot'
 import { chefSelections } from '../../data/dishes'
 import { hero, integrity, signature } from '../../data/home'
-import { pageLinks } from '../../data/pages'
+import { pageLinks } from '../../data/pageContent'
 import { sectionIds, site } from '../../data/site'
 import type { PageContext } from './types'
 

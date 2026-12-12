@@ -1,0 +1,55 @@
+import { site } from './site'
+import type { PageHead, PageId, PageLinksContent } from './types'
+
+/** Heading block for every page except Home. */
+export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
+  menu: {
+    eyebrow: { icon: 'restaurant_menu', label: 'The Menu' },
+    title: 'Kerala & Arabian Menu',
+    intro: 'Every dish and price here comes from our own price list. Add dishes to your order and send it on WhatsApp.',
+  },
+  order: {
+    eyebrow: { icon: 'takeout_dining', label: 'Order' },
+    title: 'Order Your Food',
+    intro: 'Order on WhatsApp, or take it home through a delivery app.',
+  },
+  reserve: {
+    eyebrow: { icon: 'event_seat', label: 'Reserve' },
+    title: 'Book a Table',
+    intro: 'Send your request on WhatsApp. Your table is confirmed when we reply.',
+  },
+  bulk: {
+    eyebrow: { icon: 'villa', label: 'Bulk Orders & Events' },
+    title: 'Food for Big Occasions',
+    intro: 'Weddings, celebrations and large gatherings. Message us with your date and the number of guests.',
+  },
+  story: {
+    eyebrow: { icon: 'castle', label: 'Our Story' },
+    title: 'Kerala to Sharjah',
+    intro: 'Kerala and Arabian cooking, served in Bu Shaghara.',
+  },
+  visit: {
+    eyebrow: { icon: 'location_on', label: 'Visit' },
+    title: 'Find Us',
+    intro: `${site.addressLines.join(', ')}.`,
+  },
+  privacy: {
+    eyebrow: { icon: 'lock', label: 'Privacy & Allergens' },
+    title: 'Privacy & Allergens',
+    intro: 'This page is being written. For allergen questions, please ask us before you order.',
+  },
+}
+
+/** Where to go next. Shown on Home and at the end of the menu. */
+export const pageLinks: PageLinksContent = {
+  eyebrow: { icon: 'near_me', label: 'Explore' },
+  title: 'Where Next?',
+  links: [
+    { id: 'menu', icon: 'menu_book', label: 'Full Menu', description: 'Every dish, with prices in AED' },
+    { id: 'order', icon: 'takeout_dining', label: 'Order', description: 'On WhatsApp, or take it home' },
+    { id: 'reserve', icon: 'event_seat', label: 'Reserve', description: 'Book a table by WhatsApp' },
+    { id: 'bulk', icon: 'villa', label: 'Bulk Orders & Events', description: 'Weddings and celebrations' },
+    { id: 'visit', icon: 'location_on', label: 'Visit Us', description: 'Hours, parking and directions' },
+  ],
+}
+

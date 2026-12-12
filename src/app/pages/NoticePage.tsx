@@ -1,7 +1,7 @@
 import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
 import { ButtonLink } from '../../components/ui/Button/ButtonLink'
 import { Icon } from '../../components/ui/Icon/Icon'
-import { pageHeads } from '../../data/pages'
+import { pageHeads } from '../../data/pageContent'
 import type { PageId } from '../../data/types'
 import { whatsappLink, telLink } from '../../utils/links'
 import { site } from '../../data/site'

@@ -2,7 +2,7 @@ import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
 import { CommunityConnect } from '../../components/sections/CommunityConnect/CommunityConnect'
 import { Reservation } from '../../components/sections/Reservation/Reservation'
 import { community, reservation } from '../../data/home'
-import { pageHeads } from '../../data/pages'
+import { pageHeads } from '../../data/pageContent'
 import { sectionIds, site } from '../../data/site'
 
 export function ReservePage() {

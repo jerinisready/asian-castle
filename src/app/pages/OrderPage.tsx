@@ -2,7 +2,7 @@ import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
 import { ProximityHub } from '../../components/sections/ProximityHub/ProximityHub'
 import { WhatsAppDispatch } from '../../components/sections/WhatsAppDispatch/WhatsAppDispatch'
 import { dispatch, proximity } from '../../data/home'
-import { pageHeads } from '../../data/pages'
+import { pageHeads } from '../../data/pageContent'
 import { sectionIds, site } from '../../data/site'
 import type { PageContext } from './types'
 

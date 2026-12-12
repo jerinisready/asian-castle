@@ -68,19 +68,8 @@ export interface NavItem {
 
 /* ── Pages ────────────────────────────────────────── */
 
-export type PageId = 'home' | 'menu' | 'order' | 'reserve' | 'bulk' | 'story' | 'visit' | 'privacy'
-
-export interface PageDef {
-  id: PageId
-  /** Hash route without the '#', e.g. '/menu'. Home is '/'. */
-  path: string
-  /** Browser tab title. */
-  title: string
-  /** Meta description. */
-  description: string
-  /** Section ids on the page. A bare `#id` link opens the page that holds it. */
-  sections: string[]
-}
+import type { PageId } from './pages.ts'
+export type { PageDef, PageId } from './pages.ts'
 
 /** Heading block at the top of every page except Home (which opens with the hero). */
 export interface PageHead {

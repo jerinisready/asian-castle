@@ -1,3 +1,4 @@
+import { BASE } from '../utils/base'
 import { menuChapters, menuItems } from './menu'
 import type { ChefSelectionsContent, Dish, MenuItem, MenuRegistryContent } from './types'
 
@@ -6,7 +7,7 @@ import type { ChefSelectionsContent, Dish, MenuItem, MenuRegistryContent } from 
  * Descriptions, veg flags and signature picks are not in the price list: the client still has to supply them.
  */
 
-const MENU_PHOTOS = `${import.meta.env.BASE_URL}menu/`
+const MENU_PHOTOS = `${BASE}menu/`
 
 const clock = (minutes: number): string => {
   const h = Math.floor(minutes / 60)
