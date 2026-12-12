@@ -14,7 +14,7 @@ interface PageHeaderProps {
 /** Opening band of every page except Home. Transparent, so the living sky shows behind it. */
 export function PageHeader({ content, actions }: PageHeaderProps) {
   return (
-    <header className={styles.band}>
+    <header className={styles.band} data-print="hide">
       <Container width="narrow" className={styles.inner}>
         <Eyebrow icon={content.eyebrow.icon} iconSize="md">
           {content.eyebrow.label}

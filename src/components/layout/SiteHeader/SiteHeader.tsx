@@ -50,7 +50,7 @@ export function SiteHeader({
     cartCount > 0 ? `${content.cartLabel}, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}` : content.cartLabel
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-print="hide">
       <div className={styles.bar}>
         <a href={homeHref} className={styles.brand}>
           <img className={styles.logo} src={site.logo.src} alt={site.logo.alt} width={40} height={40} />
