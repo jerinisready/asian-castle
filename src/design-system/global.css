@@ -246,3 +246,29 @@ html.theme-fade *::after {
     clip-path: ellipse(150% 150% at 50% 100%);
   }
 }
+
+/*
+ * Section snapping (home page only, class set by HomePage). Each section fills the screen below the header and
+ * scrolling steps to the next one. It is strict where a section fits the screen; on smaller screens, where a
+ * section can be taller than the screen, it is gentle so no content is ever hard to reach.
+ */
+html.snap-sections {
+  scroll-snap-type: y proximity;
+}
+
+html.snap-sections main > section {
+  scroll-snap-align: start;
+  min-height: calc(100svh - var(--header-height));
+  display: grid;
+  align-content: center;
+}
+
+html.snap-sections footer {
+  scroll-snap-align: end;
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  html.snap-sections {
+    scroll-snap-type: y mandatory;
+  }
+}
