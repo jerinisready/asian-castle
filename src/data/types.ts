@@ -519,14 +519,3 @@ export interface ConciergeContent {
   events: { greeting: string; closing: string; typeLabel: string; guestsLabel: string; dateLabel: string; estimateLink: string }
   ask: { greeting: string; label: string; placeholder: string }
 }
-
-/** The "how do you want to open WhatsApp?" step shared by every WhatsApp button. */
-export interface WhatsAppLauncherContent {
-  title: string
-  closeLabel: string
-  intro: string
-  browser: { label: string; hint: string }
-  desktop: { label: string; hint: string }
-  qr: { label: string; hint: string; alt: string; tooLong: string }
-  backLabel: string
-}
