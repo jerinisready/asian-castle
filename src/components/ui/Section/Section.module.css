@@ -43,3 +43,18 @@
   pointer-events: none;
   background: linear-gradient(to bottom, color-mix(in oklab, var(--ac-burgundy) 18%, transparent), transparent);
 }
+
+/* Inside a snapping page: the section fills the screen below the header, content centred, and the scroll stops here. */
+.snap {
+  scroll-snap-align: start;
+  min-block-size: calc(100svh - var(--header-height));
+  display: grid;
+  align-content: center;
+}
+
+/* Short wide screens (laptops): tighter rhythm so every snapped section still fits the screen. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .snap {
+    padding-block: var(--space-lg);
+  }
+}

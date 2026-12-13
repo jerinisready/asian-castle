@@ -7,6 +7,7 @@ import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Chip } from '../../ui/Chip/Chip'
 import { CoverImage } from '../../ui/CoverImage/CoverImage'
 import { Icon } from '../../ui/Icon/Icon'
+import { useSnap } from '../../ui/Section/SnapContext'
 import styles from './Hero.module.css'
 
 interface HeroProps {
@@ -20,11 +21,12 @@ interface HeroProps {
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
 export function Hero({ id, content, hours, compact = false }: HeroProps) {
+  const snap = useSnap()
   const concierge = useConcierge()
   const { pill, headline, metrics, parking, partners, showcase, rating } = content
 
   return (
-    <section id={id} className={styles.hero} aria-labelledby={`${id}-title`}>
+    <section id={id} className={cx(styles.hero, snap && styles.snap)} aria-labelledby={`${id}-title`}>
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.glowBurgundy} aria-hidden="true" />
       <div className={styles.glowBrass} aria-hidden="true" />

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { SnapContext } from '../../components/ui/Section/SnapContext'
 import { ChefSelections } from '../../components/sections/ChefSelections/ChefSelections'
 import { Doors } from '../../components/sections/Doors/Doors'
 import { EventsStrip } from '../../components/sections/EventsStrip/EventsStrip'
@@ -28,7 +29,7 @@ export function HomePage({ hours, minute, onAddItem, onAddDish }: PageContext) {
   }, [])
   const dishes = servingNow(menuItems, servingOrder, minute, nowServing.limit).map((item) => dish(item.id))
   return (
-    <>
+    <SnapContext.Provider value>
       <Hero id={sectionIds.arrival} content={hero} hours={hours} compact />
       <NowServing id={sectionIds.nowServing} content={nowServing} dishes={dishes} open={hours.open} onAddDish={onAddDish} />
       <SignaturePot id={sectionIds.signature} content={signature} onAddItem={onAddItem} />
@@ -43,6 +44,6 @@ export function HomePage({ hours, minute, onAddItem, onAddDish }: PageContext) {
       <Doors id={sectionIds.doors} content={doors} partners={site.deliveryPartners} />
       <EventsStrip id={sectionIds.eventsStrip} content={eventsStrip} />
       <FindUs id={sectionIds.findUs} content={findUs} visit={visit} site={site} hours={hours} />
-    </>
+    </SnapContext.Provider>
   )
 }

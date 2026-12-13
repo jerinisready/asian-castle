@@ -256,13 +256,6 @@ html.snap-sections {
   scroll-snap-type: y proximity;
 }
 
-html.snap-sections main > section {
-  scroll-snap-align: start;
-  min-height: calc(100svh - var(--header-height));
-  display: grid;
-  align-content: center;
-}
-
 html.snap-sections footer {
   scroll-snap-align: end;
 }

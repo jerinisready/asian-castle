@@ -9,6 +9,12 @@
   overflow: hidden;
 }
 
+/* Inside a snapping page the hero is exactly one screen (its own padding clears the header). */
+.snap {
+  scroll-snap-align: start;
+  min-height: 100svh;
+}
+
 /* Atmosphere layers */
 .fade {
   position: absolute;
@@ -460,5 +466,16 @@
 
   .showcase {
     grid-column: span 5 / span 5;
+  }
+}
+
+/* Short wide screens: the arch gives a little height back so the hero, its status bar and the rating fit one screen. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .arch {
+    max-width: 340px;
+  }
+
+  .grid {
+    padding-block: var(--space-md);
   }
 }
