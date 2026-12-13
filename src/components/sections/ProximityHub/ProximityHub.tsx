@@ -1,8 +1,10 @@
 import { useId, useState } from 'react'
-import type { DeliveryPartner, ProximityContent, SiteInfo } from '../../../data/types'
+import type { DeliveryPartner, ProximityContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { concierge } from '../../../data/concierge'
-import { whatsappLink, withRef } from '../../../utils/links'
+import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
+import { withRef } from '../../../utils/links'
+import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
 import { Icon } from '../../ui/Icon/Icon'
@@ -14,14 +16,14 @@ interface ProximityHubProps {
   id?: string
   content: ProximityContent
   parkingMapUrl: string
-  whatsappNumber: SiteInfo['whatsappNumber']
   partners: DeliveryPartner[]
 }
 
 type Where = 'unknown' | 'inside' | 'outside'
 
 /** "Take it home": our own delivery (Bu Shaghara only, with a quick check), delivery apps, and where to find us. */
-export function ProximityHub({ id, content, parkingMapUrl, whatsappNumber, partners }: ProximityHubProps) {
+export function ProximityHub({ id, content, parkingMapUrl, partners }: ProximityHubProps) {
+  const whatsapp = useWhatsApp()
   const { ownDelivery, location, parking } = content
   const [where, setWhere] = useState<Where>('unknown')
   const [distanceKm, setDistanceKm] = useState(ownDelivery.distance.min)
@@ -98,15 +100,14 @@ export function ProximityHub({ id, content, parkingMapUrl, whatsappNumber, partn
                   {result === 'inside' ? ownDelivery.inside.text : ownDelivery.outside.text}
                 </p>
                 {result === 'inside' && (
-                  <ButtonLink
-                    href={whatsappLink(whatsappNumber, withRef(ownDelivery.inside.action.message, concierge.intents.order.code))}
+                  <Button
                     size="sm"
-                    external
                     className={styles.resultAction}
+                    onClick={() => whatsapp.send(withRef(ownDelivery.inside.action.message, concierge.intents.order.code))}
                   >
                     <Icon name={ownDelivery.inside.action.icon} size="md" tone="accent" />
                     <span>{ownDelivery.inside.action.label}</span>
-                  </ButtonLink>
+                  </Button>
                 )}
               </div>
             )}

@@ -1,7 +1,6 @@
 import { useCallback, useId, useState } from 'react'
 import type { HeaderContent, SiteInfo } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { whatsappLink } from '../../../utils/links'
 import { isNavItemActive } from '../../../utils/nav'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Icon } from '../../ui/Icon/Icon'
@@ -144,15 +143,10 @@ export function SiteHeader({
         content={content.mobileNav}
         reserve={content.reserve}
         theme={theme && { ...content.theme, mode: theme.mode, onCycle: theme.onCycle }}
-        whatsappHref={whatsappLink(site.whatsappNumber, content.mobileNav.whatsapp.message)}
-        onWhatsApp={
-          concierge
-            ? () => {
-                closeNav()
-                concierge.open('ask')
-              }
-            : undefined
-        }
+        onWhatsApp={() => {
+          closeNav()
+          concierge?.open('ask')
+        }}
       />
     </header>
   )

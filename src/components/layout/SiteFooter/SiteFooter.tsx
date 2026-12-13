@@ -2,7 +2,8 @@ import { useState } from 'react'
 import type { FooterContent, SiteInfo } from '../../../data/types'
 import { claimMark, isShown, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
-import { telLink, whatsappLink } from '../../../utils/links'
+import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
+import { telLink } from '../../../utils/links'
 import { Chip } from '../../ui/Chip/Chip'
 import { Icon } from '../../ui/Icon/Icon'
 import { MiniModal } from '../../ui/MiniModal/MiniModal'
@@ -14,6 +15,7 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ site, content }: SiteFooterProps) {
+  const whatsapp = useWhatsApp()
   const [creditsOpen, setCreditsOpen] = useState(false)
   const emailClaim = { verified: site.privateDiningEmailVerified }
   const pageLinks = content.pageLinks.filter((link): link is { label: string; href: string } => Boolean(link.href))
@@ -61,15 +63,10 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
               <Icon name={content.contact.phoneIcon} size="sm" tone="accent" />
               <span>{site.phone.display}</span>
             </a>
-            <a
-              className={cx('type-body-sm', styles.contactLink)}
-              href={whatsappLink(site.whatsappNumber)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <button type="button" className={cx('type-body-sm', styles.contactLink)} onClick={() => whatsapp.send()}>
               <Icon name={content.contact.whatsappIcon} size="sm" tone="accent" />
               <span>{content.contact.whatsappLabel}</span>
-            </a>
+            </button>
             {isShown(emailClaim) && (
               <a
                 className={cx('type-label-sm', styles.contactLink, styles.email)}

@@ -6,7 +6,8 @@ import { Icon } from '../../components/ui/Icon/Icon'
 import { Sheet } from '../../components/ui/Sheet/Sheet'
 import type { TableOrderContent } from '../../data/types'
 import { cx } from '../../utils/cx'
-import { formatPrice, whatsappLink } from '../../utils/links'
+import { useWhatsApp } from '../whatsapp/WhatsAppContext'
+import { formatPrice } from '../../utils/links'
 import { MAX_LINE_QUANTITY, buildOrderMessage } from '../../utils/order'
 import styles from './TableOrderSheet.module.css'
 import { useTableOrder } from './useTableOrder'
@@ -18,14 +19,14 @@ interface TableOrderSheetProps {
   onClose: () => void
   content: TableOrderContent
   /** Digits only, with country code. */
-  whatsappNumber: string
 }
 
 /**
  * The guest's order: quantities, remove, estimated total, and a WhatsApp handoff.
  * Nothing is sent by the site; the guest sends the prefilled message themselves.
  */
-export function TableOrderSheet({ id, open, onClose, content, whatsappNumber }: TableOrderSheetProps) {
+export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetProps) {
+  const whatsapp = useWhatsApp()
   const { lines, total, setQuantity, removeItem, clear } = useTableOrder()
   const copy = content.sheet
   const message = buildOrderMessage(lines, content.whatsappMessage, { code: concierge.intents.order.code })
@@ -85,17 +86,15 @@ export function TableOrderSheet({ id, open, onClose, content, whatsappNumber }: 
         </div>
       )}
 
-      <ButtonLink
-        href={whatsappLink(whatsappNumber, message)}
+      <Button
         variant="whatsapp"
         size="lg"
-        external
         className={styles.wide}
-        onClick={() => setSentMessage(message)}
+        onClick={() => whatsapp.send(message, () => setSentMessage(message))}
       >
         <Icon name={copy.send.icon} size="md" />
         <span>{copy.send.label}</span>
-      </ButtonLink>
+      </Button>
       <Button variant="quiet" className={styles.wide} onClick={clearAll}>
         <Icon name="delete" size="sm" />
         <span>{copy.clearLabel}</span>

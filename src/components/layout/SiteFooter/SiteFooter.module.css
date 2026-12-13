@@ -77,6 +77,8 @@
 
 .contactLink {
   display: flex;
+  padding: 0;
+  text-align: left;
   align-items: center;
   gap: var(--space-xs);
   color: var(--color-on-surface);

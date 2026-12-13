@@ -1,7 +1,6 @@
 import type { HeroContent } from '../../../data/types'
 import { claimMark, isShown, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
-import { whatsappLink } from '../../../utils/links'
 import { useConcierge } from '../../../features/concierge/ConciergeContext'
 import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
@@ -13,13 +12,12 @@ import styles from './Hero.module.css'
 interface HeroProps {
   id: string
   content: HeroContent
-  whatsappNumber: string
   /** Live open state in Sharjah time. Omit to show the open look without a time. */
   hours?: { open: boolean; late: boolean; timeLabel: string }
 }
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
-export function Hero({ id, content, whatsappNumber, hours }: HeroProps) {
+export function Hero({ id, content, hours }: HeroProps) {
   const concierge = useConcierge()
   const { pill, headline, metrics, parking, partners, showcase, rating } = content
 
@@ -88,17 +86,10 @@ export function Hero({ id, content, whatsappNumber, hours }: HeroProps) {
               <Icon name={content.menuAction.icon} size="lg" />
               <span>{content.menuAction.label}</span>
             </ButtonLink>
-            {concierge ? (
-              <Button variant="quiet" onClick={() => concierge.open('ask')}>
-                <Icon name={content.whatsappAction.icon} size="sm" tone="accent" />
-                <span>{content.whatsappAction.label}</span>
-              </Button>
-            ) : (
-              <ButtonLink href={whatsappLink(whatsappNumber, content.whatsappAction.message)} variant="quiet" external>
-                <Icon name={content.whatsappAction.icon} size="sm" tone="accent" />
-                <span>{content.whatsappAction.label}</span>
-              </ButtonLink>
-            )}
+            <Button variant="quiet" onClick={() => concierge?.open('ask')}>
+              <Icon name={content.whatsappAction.icon} size="sm" tone="accent" />
+              <span>{content.whatsappAction.label}</span>
+            </Button>
           </div>
 
           <div className={styles.partners}>
