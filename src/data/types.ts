@@ -49,6 +49,8 @@ export interface TableOrderContent {
   maxHint: string
   /** Accessible state of a dish already on the order. */
   selectedLabel: string
+  /** The floating order button and its preview of what is selected. */
+  fab: { label: string; peekLabel: string; more: string; open: string }
   sheet: {
     title: string
     closeLabel: string

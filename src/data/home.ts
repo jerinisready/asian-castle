@@ -289,6 +289,7 @@ export const tableOrderCopy: TableOrderContent = {
   undoLabel: 'Undo',
   maxHint: 'Most per order is',
   selectedLabel: 'Selected for cooking',
+  fab: { label: 'Your table order', peekLabel: 'In your order', more: 'more', open: 'Open your order' },
   sheet: {
     title: 'Your Table Order',
     closeLabel: 'Close table order',

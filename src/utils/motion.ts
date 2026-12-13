@@ -25,7 +25,8 @@ export function flyToBag(from: HTMLElement): void {
   // Quick repeat presses share one light, so the screen does not fill with them.
   if (performance.now() - lastFlight < 600) return
   lastFlight = performance.now()
-  const target = document.querySelector<HTMLElement>('[data-cart-target]')
+  // The floating order button, when it is showing, is where the light lands; otherwise the bag in the header.
+  const target = document.querySelector<HTMLElement>('[data-cart-fab]') ?? document.querySelector<HTMLElement>('[data-cart-target]')
   if (!target || reducedMotion()) return
   const a = from.getBoundingClientRect()
   const b = target.getBoundingClientRect()

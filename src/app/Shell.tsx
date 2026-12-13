@@ -13,6 +13,7 @@ import { useAmbientAudio } from '../features/ambient-audio/useAmbientAudio'
 import { isDebugMode } from '../features/debug/isDebugMode'
 import { SkyDebugPanel } from '../features/debug/SkyDebugPanel'
 import { TableOrderSheet } from '../features/table-order/TableOrderSheet'
+import { OrderFab } from '../features/table-order/OrderFab'
 import { TableOrderToast } from '../features/table-order/TableOrderToast'
 import { useTableOrder } from '../features/table-order/useTableOrder'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -167,6 +168,7 @@ export function Shell() {
 
       <SiteFooter site={site} content={footer} />
       <TableOrderToast />
+      <OrderFab sheetOpen={orderOpen} sheetId={orderSheetId} onOpen={() => setOrderOpen(true)} />
       <TableOrderSheet
         id={orderSheetId}
         open={orderOpen}
