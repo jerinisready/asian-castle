@@ -2,12 +2,12 @@ import { eventsFaq } from './bulkFaq'
 import type { EventsContent } from './types'
 
 /*
- * Events page content. The only fact stated as proof is the owner's: events of 2,000+ guests.
+ * Events page content. The only fact stated as proof is the owner's: events of about 500 to 2,000 plates.
  * NOT yet known (ask the client): package list and prices, minimum guests, lead time, service area,
  * what is included (staff, serving, setup), photos of past events. Until then prices read "quote on confirmation".
  */
 export const events: EventsContent = {
-  proof: { icon: 'workspace_premium', text: 'We have catered events of 2,000+ guests.' },
+  proof: { icon: 'workspace_premium', text: 'We have catered events of about 500 to 2,000 plates.' },
   kinds: {
     eyebrow: { icon: 'villa', label: 'Occasions' },
     title: 'Celebrations We Cook For',

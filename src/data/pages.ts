@@ -36,7 +36,7 @@ export const pages: PageDef[] = [
     id: 'menu',
     path: '/menu',
     title: `Menu · ${BRAND}`,
-    description: 'The Asian Castle menu: Kerala and Arabian dishes with prices in AED.',
+    description: 'The Asian Castle menu: Kerala, Arabian, grill and Chinatown dishes with prices in AED.',
     sections: [sectionIds.menu],
   },
   {
@@ -65,7 +65,7 @@ export const pages: PageDef[] = [
     id: 'story',
     path: '/story',
     title: `Our Story · ${BRAND}`,
-    description: 'Kerala and Arabian cooking from Asian Castle in Bu Shaghara, Sharjah, and what we promise in the kitchen.',
+    description: 'Asian Castle in Bu Shaghara, Sharjah: a multi-cuisine restaurant started by three friends, and what we promise in the kitchen.',
     sections: ['story', 'story-promise'],
   },
   {
