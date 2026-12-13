@@ -177,6 +177,8 @@ export interface Metric extends Claim {
 export interface HeroContent {
   pill: IconLabel
   headline: { lead: string; accent: string }
+  /** One quiet line under the headline. */
+  description: string
   metrics: Metric[]
   parking: Claim & { icon: IconName; title: string; subtitle: string; action: IconLabel; href: string }
   reserveAction: LinkAction

@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import type { HeroContent } from '../../../data/types'
 import { claimMark, isShown, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
+import { LanternGlints } from '../../effects/LanternGlints/LanternGlints'
 import { useConcierge } from '../../../features/concierge/ConciergeContext'
 import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
@@ -20,13 +22,21 @@ interface HeroProps {
 }
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
+/** The arrival choreography plays on the first visit to the page only, not when coming back to it. */
+let introPlayed = false
+
 export function Hero({ id, content, hours, compact = false }: HeroProps) {
   const snap = useSnap()
+  const [intro] = useState(() => {
+    const first = !introPlayed
+    introPlayed = true
+    return first
+  })
   const concierge = useConcierge()
   const { pill, headline, metrics, parking, partners, showcase, rating } = content
 
   return (
-    <section id={id} className={cx(styles.hero, snap && styles.snap)} aria-labelledby={`${id}-title`}>
+    <section id={id} className={cx(styles.hero, snap && styles.snap, intro && styles.intro)} aria-labelledby={`${id}-title`}>
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.glowBurgundy} aria-hidden="true" />
       <div className={styles.glowBrass} aria-hidden="true" />
@@ -40,12 +50,17 @@ export function Hero({ id, content, hours, compact = false }: HeroProps) {
 
           <div className={styles.headline}>
             <h1 id={`${id}-title`} className={cx('type-display-hero', styles.title)}>
-              {headline.lead}
-              <br />
-              <span className={styles.titleAccent}>{headline.accent}</span>
+              <span className={styles.line}>
+                <span className={styles.lineInner}>{headline.lead}</span>
+              </span>
+              <span className={cx(styles.line, styles.titleAccent)}>
+                <span className={styles.lineInner}>{headline.accent}</span>
+              </span>
             </h1>
             <div className={styles.rule} aria-hidden="true" />
           </div>
+
+          <p className={cx('type-body-lg', styles.description)}>{content.description}</p>
 
           {!compact && (
           <ul className={styles.metrics}>
@@ -100,7 +115,6 @@ export function Hero({ id, content, hours, compact = false }: HeroProps) {
             )}
           </div>
 
-          {!compact && (
           <div className={styles.partners}>
             <span className={cx('type-label-sm', styles.partnersLabel)}>{partners.label}</span>
             <div className={styles.partnerList}>
@@ -111,13 +125,13 @@ export function Hero({ id, content, hours, compact = false }: HeroProps) {
               ))}
             </div>
           </div>
-          )}
         </div>
 
         <div className={styles.showcase}>
           <figure className={styles.arch}>
             <CoverImage image={showcase.image} priority className={styles.archImage} />
             <div className={styles.archShade} aria-hidden="true" />
+            <LanternGlints />
             <div className={styles.crest} aria-hidden="true">
               <span className={styles.crestBadge}>
                 <Icon name={showcase.crestIcon} size="3xl" tone="accent" />

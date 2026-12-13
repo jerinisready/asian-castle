@@ -235,3 +235,20 @@
   vector-effect: non-scaling-stroke;
   transform: translate(calc(var(--arc-x0) * 1px), 0) scale(var(--arc-span), 1);
 }
+
+/* The skyline drifts a little slower than the page as you leave the hero (scroll-driven, transform only). */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .land {
+      animation: land-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes land-drift {
+  to {
+    transform: translateY(12svh);
+  }
+}
