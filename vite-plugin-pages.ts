@@ -61,7 +61,7 @@ export function pageFiles(): Plugin {
           .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escape(meta.description)}$2`)
           .replace(
             '</head>',
-            `    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n${alternates}${robots}` +
+            `    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    <meta property="og:image" content="${siteUrl}/og-image.png" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta property="og:locale" content="${locale === 'ar' ? 'ar_AE' : 'en_AE'}" />\n    <meta name="twitter:card" content="summary_large_image" />\n${alternates}${robots}` +
               (locale === 'en' && page.id === 'home'
                 ? `    <script type="application/ld+json">${JSON.stringify(restaurantSchema)}</script>\n`
                 : '') +
