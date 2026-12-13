@@ -9,10 +9,12 @@ export function priceNumber(amount: number): string {
 
 /**
  * Whether a dish is served at `minute` (minutes after midnight, Dubai time), and if not, when it next is.
- * Windows never pass midnight in the price list, so a dish past its end is served again tomorrow.
+ * A dish past its end is served again tomorrow; one that runs to closing (to > 24h) carries on after midnight.
  */
 export function availability(window: { from: number; to: number }, minute: number): { now: boolean; startsAt: number; tomorrow: boolean } {
-  return { now: minute >= window.from && minute < window.to, startsAt: window.from, tomorrow: minute >= window.to }
+  // A window that runs past midnight (to closing time) also covers the small hours of the next morning.
+  const afterMidnight = window.to > 1440 && minute < window.to - 1440
+  return { now: (minute >= window.from && minute < window.to) || afterMidnight, startsAt: window.from, tomorrow: minute >= window.to }
 }
 
 /**
@@ -39,4 +41,9 @@ export function servingNow<T extends { chapter: string; price: number | 'ask'; f
     if (!added) break
   }
   return picked
+}
+
+/** "7:30 AM – 11:00 AM", or "12:00 PM – Closing" for a dish served until the kitchen closes. */
+export function windowLabel(window: { from: number; to: number }): string {
+  return `${clockLabel(window.from)} – ${window.to > 1440 ? 'Closing' : clockLabel(window.to)}`
 }

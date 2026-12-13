@@ -58,7 +58,7 @@ export function openStatusNow(rules: HoursRules, timeZone: string, at: Date = ne
   return openStatus(rules, now, now.minute)
 }
 
-/** True when the restaurant is open and it is after 11 PM or before 7 AM (past the menu's last service hour). */
+/** True when the restaurant is open and it is after 11 PM or before 7 AM (late service: whatever is served at 11 PM carries on to closing). */
 export function isLateHour(status: OpenStatus, minute: number, lateFrom = 23 * 60): boolean {
   return status.open && (minute >= lateFrom || minute < 7 * 60)
 }

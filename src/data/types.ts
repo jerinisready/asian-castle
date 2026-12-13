@@ -620,9 +620,9 @@ export interface SeasonalMoment {
   dates: Array<{ from: string; to: string }>
   /** Repeats on the same calendar days every year (fixed-date occasions), with days of lead-up shown before. */
   yearly?: { month: number; day: number; lengthDays: number; leadDays: number }
-  /** A real offer, when the client provides one. */
-  offer?: string
-  /** Changed opening hours, when the client provides them. */
+  /** The date follows the moon or a calendar and may move by a day: it is entered by the client and shown as given. */
+  tentative?: boolean
+  /** Changed opening hours, only if they really change. There are no festival offers. */
   hours?: string
   /** Show the iftar time (sunset in Sharjah) while it is on. */
   iftar?: boolean

@@ -1,7 +1,7 @@
 import { BASE } from '../utils/base'
 import { pageHref } from '../utils/links'
 import { site } from './site'
-import { menuChapters, menuItems } from './menu'
+import { menuChapters, menuItems, UNTIL_CLOSE } from './menu'
 import type { ChefSelectionsContent, Dish, MenuItem, MenuRegistryContent } from './types'
 
 /*
@@ -24,7 +24,7 @@ export const toDish = (item: MenuItem): Dish => ({
   category: item.chapter,
   image: item.image ? { src: MENU_PHOTOS + encodeURIComponent(item.image), alt: item.name } : undefined,
   tag: { label: item.category },
-  note: `Served ${clock(item.from)} – ${clock(item.to)}`,
+  note: item.to === UNTIL_CLOSE ? `Served from ${clock(item.from)} until closing` : `Served ${clock(item.from)} – ${clock(item.to)}`,
   window: { from: item.from, to: item.to },
 })
 
