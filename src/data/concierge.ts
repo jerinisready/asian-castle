@@ -1,4 +1,4 @@
-import type { ConciergeContent } from './types'
+import type { ConciergeContent, WhatsAppLauncherContent } from './types'
 
 /*
  * The WhatsApp front desk: four intents, a few fields, the full message shown before WhatsApp opens.
@@ -54,4 +54,14 @@ export const concierge: ConciergeContent = {
     label: 'Your question',
     placeholder: 'Type your question',
   },
+}
+
+export const whatsappLauncher: WhatsAppLauncherContent = {
+  title: 'Open WhatsApp',
+  closeLabel: 'Close',
+  intro: 'Choose where to open your message. You press send in WhatsApp.',
+  browser: { label: 'In your browser', hint: 'WhatsApp Web, or the app on your phone' },
+  desktop: { label: 'WhatsApp desktop app', hint: 'If it is installed on this computer' },
+  qr: { label: 'Scan with your phone', hint: 'Point your phone camera at the code', alt: 'QR code that opens this message in WhatsApp', tooLong: 'Your message is long, so the code opens the chat. Paste your message there.' },
+  backLabel: 'Back to options',
 }

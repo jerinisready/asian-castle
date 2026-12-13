@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import type { ConciergeContent, ReservationContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { whatsappLink } from '../../../utils/links'
+import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import { buildReservationMessage, isPastDate, readReservationForm, todayInTimeZone } from '../../../utils/reservation'
 import { Button } from '../../ui/Button/Button'
 import { MessagePreview } from '../../ui/MessagePreview/MessagePreview'
@@ -17,7 +17,6 @@ interface ReservationProps {
   formId: string
   content: ReservationContent
   /** Digits only, with country code. The request is sent to this WhatsApp number. */
-  whatsappNumber: string
   /** Restaurant time zone; dates before today there cannot be chosen. */
   timeZone: string
   /** Shared concierge copy: preview label, send label, error text and the reference code. */
@@ -33,8 +32,9 @@ interface ReservationProps {
  * request prefilled, and the guest sends it. Nothing is stored or sent by the site.
  * The confirmation says so honestly; the table is confirmed by the restaurant's reply.
  */
-export function Reservation({ id, formId, content, whatsappNumber, timeZone, concierge, open = true, children }: ReservationProps) {
+export function Reservation({ id, formId, content, timeZone, concierge, open = true, children }: ReservationProps) {
   const fieldId = useId()
+  const whatsapp = useWhatsApp()
   const { fields } = content
   /** The written request waiting for the guest to open WhatsApp. Cleared when any field changes. */
   const [draft, setDraft] = useState<string | null>(null)
@@ -74,8 +74,7 @@ export function Reservation({ id, formId, content, whatsappNumber, timeZone, con
 
   const openWhatsApp = () => {
     if (!draft) return
-    window.open(whatsappLink(whatsappNumber, draft), '_blank', 'noopener,noreferrer')
-    setSent(true)
+    whatsapp.send(draft, () => setSent(true))
   }
 
   const invalid = (key: 'name' | 'contact' | 'date') =>

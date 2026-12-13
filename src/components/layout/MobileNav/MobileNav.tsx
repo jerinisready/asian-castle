@@ -18,9 +18,8 @@ interface MobileNavProps {
   activeSectionId: string
   content: HeaderContent['mobileNav']
   reserve: LinkAction
-  whatsappHref: string
-  /** When set, the WhatsApp action opens the concierge instead of linking straight to WhatsApp. */
-  onWhatsApp?: () => void
+  /** Opens the WhatsApp concierge. */
+  onWhatsApp: () => void
   /** Theme toggle for screens where the header has no room for it. */
   theme?: { label: string; modes: HeaderContent['theme']['modes']; mode: 'auto' | 'day' | 'dark'; onCycle: () => void }
 }
@@ -34,7 +33,6 @@ export function MobileNav({
   activeSectionId,
   content,
   reserve,
-  whatsappHref,
   onWhatsApp,
   theme,
 }: MobileNavProps) {
@@ -59,17 +57,10 @@ export function MobileNav({
               <span>{theme.modes[theme.mode].label}</span>
             </button>
           )}
-          {onWhatsApp ? (
-            <Button variant="whatsapp" size="lg" className={styles.action} onClick={onWhatsApp}>
-              <Icon name={content.whatsapp.icon} size="md" />
-              <span>{content.whatsapp.label}</span>
-            </Button>
-          ) : (
-            <ButtonLink href={whatsappHref} variant="whatsapp" size="lg" external className={styles.action}>
-              <Icon name={content.whatsapp.icon} size="md" />
-              <span>{content.whatsapp.label}</span>
-            </ButtonLink>
-          )}
+          <Button variant="whatsapp" size="lg" className={styles.action} onClick={onWhatsApp}>
+            <Icon name={content.whatsapp.icon} size="md" />
+            <span>{content.whatsapp.label}</span>
+          </Button>
         </>
       }
     >

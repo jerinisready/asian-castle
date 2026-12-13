@@ -1,9 +1,9 @@
 import { useId, useState } from 'react'
 import { MessagePreview } from '../../components/ui/MessagePreview/MessagePreview'
 import { Button } from '../../components/ui/Button/Button'
-import { ButtonLink } from '../../components/ui/Button/ButtonLink'
 import { Icon } from '../../components/ui/Icon/Icon'
-import { formatPrice, pageHref, whatsappLink } from '../../utils/links'
+import { useWhatsApp } from '../whatsapp/WhatsAppContext'
+import { formatPrice, pageHref } from '../../utils/links'
 import { cx } from '../../utils/cx'
 import { conciergeErrors, conciergeMessage, emptyValues, type ConciergeValues } from '../../utils/concierge'
 import { orderTotal, type OrderLine } from '../../utils/order'
@@ -19,7 +19,6 @@ interface ConciergeFormProps {
   orderTemplate: TableOrderContent['whatsappMessage']
   lines: OrderLine[]
   pageId: string
-  whatsappNumber: string
   timeZone: string
   /** False outside opening hours: "We reply from 7 AM." is shown beside the send button. */
   open: boolean
@@ -35,12 +34,12 @@ export function ConciergeForm({
   orderTemplate,
   lines,
   pageId,
-  whatsappNumber,
   timeZone,
   open,
   onChangeOrder,
 }: ConciergeFormProps) {
   const uid = useId()
+  const whatsapp = useWhatsApp()
   const [values, setValues] = useState<ConciergeValues>(() => emptyValues(reservation))
   const [attempted, setAttempted] = useState(false)
   const [sent, setSent] = useState(false)
@@ -64,8 +63,7 @@ export function ConciergeForm({
       document.getElementById(`${uid}-${first}`)?.focus()
       return
     }
-    window.open(whatsappLink(whatsappNumber, message), '_blank', 'noopener,noreferrer')
-    setSent(true)
+    whatsapp.send(message, () => setSent(true))
   }
 
   const field = (key: keyof ConciergeValues, label: string, control: (props: Record<string, unknown>) => React.ReactNode) => {
@@ -235,10 +233,10 @@ export function ConciergeForm({
         <div role="status" className={styles.sent}>
           <p className="type-label-md">{content.sent.title}</p>
           <p className="type-body-sm">{content.sent.message}</p>
-          <ButtonLink href={whatsappLink(whatsappNumber, message)} variant="ghost" external>
+          <Button type="button" variant="ghost" onClick={() => whatsapp.send(message)}>
             <Icon name="open_in_new" size="sm" />
             <span>{content.sendLabel}</span>
-          </ButtonLink>
+          </Button>
         </div>
       )}
     </div>

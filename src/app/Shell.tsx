@@ -3,7 +3,8 @@ import { SkyScene } from '../components/effects/SkyScene/SkyScene'
 import { SiteFooter } from '../components/layout/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/layout/SiteHeader/SiteHeader'
 import { SkipLink } from '../components/layout/SkipLink/SkipLink'
-import { concierge } from '../data/concierge'
+import { concierge, whatsappLauncher } from '../data/concierge'
+import { WhatsAppProvider } from '../features/whatsapp/WhatsAppProvider'
 import { hero, reservation, tableOrderCopy } from '../data/home'
 import { skyDebug, skyScene } from '../data/sky'
 import { footer, header, sectionIds, site } from '../data/site'
@@ -115,6 +116,7 @@ export function Shell() {
   const View = PAGE_VIEWS[page.id]
 
   return (
+    <WhatsAppProvider number={site.whatsappNumber} content={whatsappLauncher}>
     <ConciergeContext.Provider value={conciergeApi}>
     <div className={styles.shell}>
       <div className={styles.sky} aria-hidden="true" data-print="hide">
@@ -161,7 +163,6 @@ export function Shell() {
         open={orderOpen}
         onClose={closeOrder}
         content={tableOrderCopy}
-        whatsappNumber={site.whatsappNumber}
       />
       <ConciergeSheet
         open={conciergeOpen}
@@ -173,7 +174,6 @@ export function Shell() {
         orderTemplate={tableOrderCopy.whatsappMessage}
         lines={lines}
         pageId={page.id}
-        whatsappNumber={site.whatsappNumber}
         timeZone={site.timeZone}
         hoursOpen={hours.open}
         onChangeOrder={() => {
@@ -183,5 +183,6 @@ export function Shell() {
       />
     </div>
     </ConciergeContext.Provider>
+    </WhatsAppProvider>
   )
 }

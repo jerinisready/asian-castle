@@ -190,7 +190,7 @@ export const proximity: ProximityContent = {
     question: 'Are you in Bu Shaghara?',
     yes: 'Yes, I am',
     no: 'No, somewhere else',
-    // radiusKm: set this once the client says how far our own delivery reaches; a distance slider then appears.
+    // Own delivery is a hand-picked area (not a radius), so the yes/no question above decides. radiusKm stays unset.
     distance: { label: 'How far are you from us?', unit: 'km', min: 0.5, step: 0.5 },
     inside: {
       title: 'We can deliver to you',

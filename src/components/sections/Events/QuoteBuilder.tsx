@@ -1,11 +1,10 @@
 import { useId, useMemo, useState } from 'react'
 import type { EventsContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { whatsappLink } from '../../../utils/links'
+import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import { proformaRows, proformaText, type QuoteRequest } from '../../../utils/quote'
 import { todayInTimeZone } from '../../../utils/reservation'
 import { Button } from '../../ui/Button/Button'
-import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
 import { Icon } from '../../ui/Icon/Icon'
 import { Container } from '../../ui/Section/Container'
@@ -22,7 +21,6 @@ interface QuoteBuilderProps {
   content: EventsContent['quote']
   eventTypes: string[]
   dishGroups: DishGroup[]
-  whatsappNumber: string
   timeZone: string
 }
 
@@ -32,7 +30,8 @@ const EMPTY: Omit<QuoteRequest, 'dishes'> = { name: '', contact: '', eventType: 
  * Proforma estimate for an event. Nothing is stored or sent by this website: the guest sends the
  * written estimate on WhatsApp, prints it, or copies it. It always says it is an estimate.
  */
-export function QuoteBuilder({ id, content, eventTypes, dishGroups, whatsappNumber, timeZone }: QuoteBuilderProps) {
+export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone }: QuoteBuilderProps) {
+  const whatsapp = useWhatsApp()
   const fieldId = useId()
   const [fields, setFields] = useState(EMPTY)
   const [picked, setPicked] = useState<Set<string>>(new Set())
@@ -195,10 +194,10 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, whatsappNumb
 
             <div className={styles.actions} data-print="hide">
               {ready ? (
-                <ButtonLink href={whatsappLink(whatsappNumber, text)} variant="whatsapp" size="lg" external>
+                <Button type="button" variant="whatsapp" size="lg" onClick={() => whatsapp.send(text)}>
                   <Icon name="chat" size="md" />
                   <span>{actions.whatsapp}</span>
-                </ButtonLink>
+                </Button>
               ) : (
                 <Button type="button" variant="whatsapp" size="lg" disabled>
                   <Icon name="chat" size="md" />

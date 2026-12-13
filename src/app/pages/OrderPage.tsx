@@ -37,19 +37,17 @@ export function OrderPage({ onAddItem, onOpenOrder, hours, pageId }: PageContext
             orderTemplate={tableOrderCopy.whatsappMessage}
             lines={lines}
             pageId={pageId}
-            whatsappNumber={site.whatsappNumber}
             timeZone={site.timeZone}
             open={hours.open}
             onChangeOrder={onOpenOrder}
           />
         </Container>
       </Section>
-      <WhatsAppDispatch id={sectionIds.directRing} content={dispatch} whatsappNumber={site.whatsappNumber} onAddItem={onAddItem} />
+      <WhatsAppDispatch id={sectionIds.directRing} content={dispatch} onAddItem={onAddItem} />
       <ProximityHub
         id={sectionIds.dispatchHub}
         content={proximity}
         parkingMapUrl={site.parkingMapUrl}
-        whatsappNumber={site.whatsappNumber}
         partners={site.deliveryPartners}
       />
     </>

@@ -1,8 +1,10 @@
 import type { DispatchContent, TableItem } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { concierge } from '../../../data/concierge'
-import { whatsappLink, withRef } from '../../../utils/links'
+import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
+import { withRef } from '../../../utils/links'
 import { AddButton } from '../../ui/AddButton/AddButton'
+import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
 import { Icon } from '../../ui/Icon/Icon'
@@ -14,28 +16,27 @@ import styles from './WhatsAppDispatch.module.css'
 interface WhatsAppDispatchProps {
   id: string
   content: DispatchContent
-  whatsappNumber: string
   onAddItem: (item: TableItem) => void
 }
 
 /** Order-direct offers, each opening a prefilled WhatsApp chat. */
-export function WhatsAppDispatch({ id, content, whatsappNumber, onAddItem }: WhatsAppDispatchProps) {
+export function WhatsAppDispatch({ id, content, onAddItem }: WhatsAppDispatchProps) {
+  const whatsapp = useWhatsApp()
   return (
     <Section id={id} tone="lowest" borders="both" aria-labelledby={`${id}-title`}>
       <Container className={styles.inner}>
         <SectionHeader
           gap="md"
           aside={
-            <ButtonLink
-              href={whatsappLink(whatsappNumber, withRef(content.cta.message, concierge.intents.order.code))}
+            <Button
               variant="whatsapp"
               size="lg"
-              external
               className={styles.cta}
+              onClick={() => whatsapp.send(withRef(content.cta.message, concierge.intents.order.code))}
             >
               <Icon name={content.cta.icon} size="lg" />
               <span>{content.cta.label}</span>
-            </ButtonLink>
+            </Button>
           }
         >
           <Eyebrow icon={content.eyebrow.icon}>{content.eyebrow.label}</Eyebrow>
@@ -65,14 +66,13 @@ export function WhatsAppDispatch({ id, content, whatsappNumber, onAddItem }: Wha
               </div>
 
               <div className={styles.offerActions}>
-                <ButtonLink
-                  href={whatsappLink(whatsappNumber, withRef(offer.action.message, concierge.intents.order.code))}
-                  external
+                <Button
                   className={styles.offerCta}
+                  onClick={() => whatsapp.send(withRef(offer.action.message, concierge.intents.order.code))}
                 >
                   <Icon name={offer.action.icon} size="md" tone="accent" />
                   <span>{offer.action.label}</span>
-                </ButtonLink>
+                </Button>
                 {offer.link && (
                   <ButtonLink href={offer.link.href} variant="quiet">
                     <span>{offer.link.label}</span>

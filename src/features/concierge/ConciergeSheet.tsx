@@ -17,7 +17,6 @@ interface ConciergeSheetProps {
   orderTemplate: TableOrderContent['whatsappMessage']
   lines: OrderLine[]
   pageId: string
-  whatsappNumber: string
   timeZone: string
   hoursOpen: boolean
   onChangeOrder: () => void
