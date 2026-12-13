@@ -16,11 +16,13 @@ interface NowServingProps {
   dishes: Dish[]
   /** The kitchen is open, so a gap in the list means "ask us" rather than "closed". */
   open: boolean
+  /** Why the order is what it is (weather-led), when it is. */
+  note?: string
   onAddDish: (dish: Dish) => void
 }
 
 /** A handful of dishes for this hour, with prices, and one way on to the whole menu. */
-export function NowServing({ id, content, dishes, open, onAddDish }: NowServingProps) {
+export function NowServing({ id, content, dishes, open, note, onAddDish }: NowServingProps) {
   const list = useFlip<HTMLUListElement>()
   return (
     <Section id={id} tone="surface" aria-labelledby={`${id}-title`}>
@@ -32,6 +34,7 @@ export function NowServing({ id, content, dishes, open, onAddDish }: NowServingP
           <h2 id={`${id}-title`} className={cx('type-headline-lg', styles.title)}>
             {content.title}
           </h2>
+          {note && <p className={cx('type-body-sm', styles.note)}>{note}</p>}
         </div>
         {dishes.length > 0 ? (
           <ul ref={list} className={styles.list}>

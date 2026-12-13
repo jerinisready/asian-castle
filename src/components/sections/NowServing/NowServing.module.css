@@ -24,3 +24,9 @@
 .action {
   align-self: flex-start;
 }
+
+/* Says why cool drinks or hot cups come first. */
+.note {
+  margin-top: var(--space-xs);
+  color: var(--color-on-surface-variant);
+}

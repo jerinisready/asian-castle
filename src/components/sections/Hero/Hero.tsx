@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { HeroContent } from '../../../data/types'
+import type { HeroContent, SeasonalMoment } from '../../../data/types'
 import { claimMark, isShown, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
 import { LanternGlints } from '../../effects/LanternGlints/LanternGlints'
@@ -9,8 +9,18 @@ import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Chip } from '../../ui/Chip/Chip'
 import { CoverImage } from '../../ui/CoverImage/CoverImage'
 import { Icon } from '../../ui/Icon/Icon'
+import { SeasonalMark } from '../../ui/SeasonalMark/SeasonalMark'
 import { useSnap } from '../../ui/Section/SnapContext'
 import styles from './Hero.module.css'
+
+/** What the hour and the season have to say. Every part is optional and silent when missing. */
+export interface HeroMoment {
+  /** One short line for this hour. */
+  line?: string
+  /** For visitors in another time zone: the time in Sharjah. */
+  here?: string
+  season?: { moment: SeasonalMoment; iftar?: string }
+}
 
 interface HeroProps {
   id: string
@@ -18,6 +28,7 @@ interface HeroProps {
   /** Live open state in Sharjah time. Omit to show the open look without a time. */
   /** Homepage view: headline, status and two actions only. Metrics, parking, WhatsApp and partners move to their pages. */
   compact?: boolean
+  moment?: HeroMoment
   hours?: { open: boolean; late: boolean; timeLabel: string }
 }
 
@@ -25,7 +36,7 @@ interface HeroProps {
 /** The arrival choreography plays on the first visit to the page only, not when coming back to it. */
 let introPlayed = false
 
-export function Hero({ id, content, hours, compact = false }: HeroProps) {
+export function Hero({ id, content, hours, compact = false, moment }: HeroProps) {
   const snap = useSnap()
   const [intro] = useState(() => {
     const first = !introPlayed
@@ -62,6 +73,31 @@ export function Hero({ id, content, hours, compact = false }: HeroProps) {
           </div>
 
           <p className={cx('type-body-lg', styles.description)}>{content.description}</p>
+
+          {(moment?.line || moment?.season) && (
+            <div className={styles.moment}>
+              {moment.line && (
+                <p className={cx('type-label-md', styles.momentLine)}>
+                  <Icon name="schedule" size="sm" tone="accent" />
+                  <span>
+                    {moment.line}
+                    {moment.here && <span className={styles.here}> · {moment.here}</span>}
+                  </span>
+                </p>
+              )}
+              {moment.season && (
+                <p className={cx('type-label-md', styles.season)}>
+                  <SeasonalMark mark={moment.season.moment.mark} />
+                  <span>
+                    {moment.season.moment.greeting}
+                    {moment.season.iftar && <span className={styles.here}> {moment.season.iftar}.</span>}
+                    {moment.season.moment.offer && <span className={styles.here}> {moment.season.moment.offer}</span>}
+                    {moment.season.moment.hours && <span className={styles.here}> {moment.season.moment.hours}</span>}
+                  </span>
+                </p>
+              )}
+            </div>
+          )}
 
           {!compact && (
           <ul className={styles.metrics}>
