@@ -175,6 +175,7 @@ export const dispatch: DispatchContent = {
         label: 'Chat With Us',
         message: 'Salam Asian Castle I would like to discuss a custom order',
       },
+      link: { icon: 'villa', label: 'Planning an event? Build an estimate', href: pageHref('/events') },
     },
   ],
 }

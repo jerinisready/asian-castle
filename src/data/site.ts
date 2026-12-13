@@ -68,7 +68,7 @@ export const header: HeaderContent = {
     { id: 'visit', label: 'Visit', href: pageHref('/visit') },
   ],
   more: [
-    { id: 'bulk', label: 'Bulk Orders & Events', href: pageHref('/bulk') },
+    { id: 'bulk', label: 'Bulk Orders & Events', href: pageHref('/events') },
     { id: 'privacy', label: 'Privacy & Allergens', href: pageHref('/privacy') },
   ],
   reserve: { label: 'Reserve Table', icon: 'calendar_today', href: pageHref('/reserve') },
@@ -121,7 +121,7 @@ export const footer: FooterContent = {
     { label: 'Menu', href: pageHref('/menu') },
     { label: 'Order', href: pageHref('/order') },
     { label: 'Reserve', href: pageHref('/reserve') },
-    { label: 'Bulk Orders & Events', href: pageHref('/bulk') },
+    { label: 'Bulk Orders & Events', href: pageHref('/events') },
     { label: 'Our Story', href: pageHref('/story') },
     { label: 'Visit Us', href: pageHref('/visit') },
   ],

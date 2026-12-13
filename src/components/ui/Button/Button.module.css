@@ -18,6 +18,11 @@
   transition-timing-function: var(--ease-standard);
 }
 
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .button:active {
   transform: scale(var(--press-scale));
 }

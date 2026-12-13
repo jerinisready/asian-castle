@@ -2,7 +2,19 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Plugin } from 'vite'
 import { pages } from './src/data/pages.ts'
+import { eventsFaq } from './src/data/bulkFaq.ts'
 import { restaurantSchema, siteUrl } from './src/data/seo.ts'
+
+/** schema.org FAQPage from the questions shown on the events page. */
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: eventsFaq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+}
 
 const escape = (value: string): string => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -37,8 +49,19 @@ export function pageFiles(): Plugin {
               (page.id === 'home'
                 ? `    <script type="application/ld+json">${JSON.stringify(restaurantSchema)}</script>\n`
                 : '') +
+              (page.id === 'bulk'
+                ? `    <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>\n`
+                : '') +
               '  </head>',
           )
+        if (page.id === 'bulk') {
+          // Without JavaScript the estimate cannot be built; offer a plain WhatsApp message instead.
+          const wa = `https://wa.me/${restaurantSchema.telephone.replace(/\D/g, '')}`
+          html = html.replace(
+            '<div id="root"></div>',
+            `<div id="root"></div>\n    <noscript><p>The estimate builder needs JavaScript. To ask about catering for your event, <a href="${wa}">message us on WhatsApp</a>.</p></noscript>`,
+          )
+        }
         const dir = page.path === '/' ? outDir : join(outDir, page.path)
         mkdirSync(dir, { recursive: true })
         writeFileSync(join(dir, 'index.html'), html)

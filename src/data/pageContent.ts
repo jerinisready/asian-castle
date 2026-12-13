@@ -19,9 +19,9 @@ export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
     intro: 'Send your request on WhatsApp. Your table is confirmed when we reply.',
   },
   bulk: {
-    eyebrow: { icon: 'villa', label: 'Bulk Orders & Events' },
-    title: 'Food for Big Occasions',
-    intro: 'Weddings, celebrations and large gatherings. Message us with your date and the number of guests.',
+    eyebrow: { icon: 'villa', label: 'Weddings & Events' },
+    title: 'Wedding & Event Catering in Sharjah',
+    intro: 'Kerala and Arabian food for weddings, celebrations and large gatherings. Tell us about your event and we reply with a quote.',
   },
   story: {
     eyebrow: { icon: 'castle', label: 'Our Story' },
@@ -48,7 +48,7 @@ export const pageLinks: PageLinksContent = {
     { id: 'menu', icon: 'menu_book', label: 'Full Menu', description: 'Every dish, with prices in AED' },
     { id: 'order', icon: 'takeout_dining', label: 'Order', description: 'On WhatsApp, or take it home' },
     { id: 'reserve', icon: 'event_seat', label: 'Reserve', description: 'Book a table by WhatsApp' },
-    { id: 'bulk', icon: 'villa', label: 'Bulk Orders & Events', description: 'Weddings and celebrations' },
+    { id: 'bulk', icon: 'villa', label: 'Bulk Orders & Events', description: 'Weddings, celebrations and large orders' },
     { id: 'visit', icon: 'location_on', label: 'Visit Us', description: 'Hours, parking and directions' },
   ],
 }

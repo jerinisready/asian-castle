@@ -307,6 +307,8 @@ export interface DispatchOffer {
   perks: string[]
   action: WhatsAppAction
   addItem?: TableItem
+  /** A quieter link under the action, e.g. to a page. */
+  link?: LinkAction
 }
 
 export interface DispatchContent {
@@ -438,4 +440,50 @@ export interface SkyDebugContent {
   pause: string
   minimise: string
   expand: string
+}
+
+/* ── Events page ──────────────────────────────────── */
+
+export interface EventsContent {
+  proof: { icon: IconName; text: string }
+  kinds: { eyebrow: IconLabel; title: string; items: string[] }
+  steps: { eyebrow: IconLabel; title: string; items: Array<{ title: string; text: string }> }
+  faq: { eyebrow: IconLabel; title: string; items: Array<{ question: string; answer: string }> }
+  quote: {
+    eyebrow: IconLabel
+    title: string
+    intro: string
+    fields: {
+      name: string
+      contact: string
+      eventType: string
+      eventTypePlaceholder: string
+      date: string
+      guests: string
+      location: string
+      locationPlaceholder: string
+      menu: string
+      menuHint: string
+      notes: string
+      notesPlaceholder: string
+    }
+    /** Needs these two to build the estimate. */
+    missingHint: string
+    proforma: {
+      heading: string
+      badge: string
+      /** Said in the message and on the printout. */
+      disclaimer: string
+      code: string
+      greeting: string
+      preparedLabel: string
+      menuLabel: string
+      menuOpen: string
+      priceLabel: string
+      priceValue: string
+      closing: string
+      empty: string
+    }
+    actions: { whatsapp: string; print: string; copy: string; copied: string }
+  }
 }
