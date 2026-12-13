@@ -67,7 +67,7 @@ export const menuRegistry: MenuRegistryContent = {
   },
   closing: {
     text: 'Ordering for an event?',
-    bulk: { icon: 'villa', label: 'Bulk Orders & Events', href: pageHref('/bulk') },
+    bulk: { icon: 'villa', label: 'Bulk Orders & Events', href: pageHref('/events') },
     order: { icon: 'takeout_dining', label: 'Order for today', href: pageHref('/order') },
   },
   print: {

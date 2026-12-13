@@ -56,10 +56,11 @@ export const pages: PageDef[] = [
   },
   {
     id: 'bulk',
-    path: '/bulk',
-    title: `Bulk Orders & Events · ${BRAND}`,
-    description: 'Food for weddings, celebrations and large gatherings from Asian Castle, Sharjah.',
-    sections: [],
+    path: '/events',
+    title: `Wedding & Event Catering in Sharjah · ${BRAND}`,
+    description:
+      'Catering for weddings, nikah and engagement functions, birthdays, corporate events and Ramadan iftar in Sharjah and the UAE. Build an estimate and send it on WhatsApp.',
+    sections: [sectionIds.eventQuote],
   },
   {
     id: 'story',

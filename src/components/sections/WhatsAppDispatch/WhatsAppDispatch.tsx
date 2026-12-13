@@ -72,6 +72,11 @@ export function WhatsAppDispatch({ id, content, whatsappNumber, onAddItem }: Wha
                   <Icon name={offer.action.icon} size="md" tone="accent" />
                   <span>{offer.action.label}</span>
                 </ButtonLink>
+                {offer.link && (
+                  <ButtonLink href={offer.link.href} variant="quiet">
+                    <span>{offer.link.label}</span>
+                  </ButtonLink>
+                )}
                 {offer.addItem && (
                   <AddButton
                     className={styles.add}
