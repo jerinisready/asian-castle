@@ -449,7 +449,7 @@ export interface EventsContent {
   proof: { icon: IconName; text: string }
   kinds: { eyebrow: IconLabel; title: string; items: string[] }
   steps: { eyebrow: IconLabel; title: string; items: Array<{ title: string; text: string }> }
-  faq: { eyebrow: IconLabel; title: string; items: Array<{ question: string; answer: string }> }
+  faq: FaqContent
   quote: {
     eyebrow: IconLabel
     title: string
@@ -518,4 +518,47 @@ export interface ConciergeContent {
   reserve: { greeting: string; closing: string }
   events: { greeting: string; closing: string; typeLabel: string; guestsLabel: string; dateLabel: string; estimateLink: string }
   ask: { greeting: string; label: string; placeholder: string }
+}
+
+/* ── Story, Visit and Privacy pages ───────────────── */
+
+/** Questions and answers. An item with `verified: false` is hidden in the live site (see utils/claims.ts). */
+export interface FaqContent {
+  eyebrow: IconLabel
+  title: string
+  items: Array<{ question: string; answer: string } & Claim>
+}
+
+/** A paragraph: plain text, with dish and page names as links. */
+export type RichText = Array<string | { text: string; href: string }>
+
+export interface StoryContent {
+  eyebrow: IconLabel
+  title: string
+  image: ImageAsset
+  paragraphs: RichText[]
+  actions: Array<{ icon: IconName; label: string; href: string }>
+}
+
+export interface VisitContent {
+  status: { open: string; closed: string }
+  hours: { icon: IconName; title: string; note: string }
+  address: { icon: IconName; title: string }
+  parking: { icon: IconName; title: string; text: string }
+  contact: { icon: IconName; title: string }
+  directions: { icon: IconName; label: string }
+  map: {
+    title: string
+    /** Searched on Google Maps when the visitor loads the map. */
+    query: string
+    loadLabel: string
+    privacyNote: string
+    hideLabel: string
+  }
+  faq: FaqContent
+}
+
+export interface PrivacyContent {
+  sections: Array<{ icon: IconName; title: string; intro?: string; items: string[]; outro?: string }>
+  allergen: { icon: IconName; title: string; text: string; ask: string; call: string }
 }
