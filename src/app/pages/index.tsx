@@ -1,8 +1,15 @@
-export { BulkPage } from './BulkPage'
+import { lazy } from 'react'
+import { loaders } from './loaders'
+
+// Home is in the first-load chunk. Every other page is its own chunk, fetched while the browser is idle after the
+// home page has appeared (see preloadPages), so changing page never waits and never flashes.
 export { HomePage } from './HomePage'
-export { MenuPage } from './MenuPage'
-export { OrderPage } from './OrderPage'
-export { PrivacyPage } from './PrivacyPage'
-export { ReservePage } from './ReservePage'
-export { StoryPage } from './StoryPage'
-export { VisitPage } from './VisitPage'
+
+
+export const BulkPage = lazy(loaders.bulk)
+export const MenuPage = lazy(loaders.menu)
+export const OrderPage = lazy(loaders.order)
+export const PrivacyPage = lazy(loaders.privacy)
+export const ReservePage = lazy(loaders.reserve)
+export const StoryPage = lazy(loaders.story)
+export const VisitPage = lazy(loaders.visit)
