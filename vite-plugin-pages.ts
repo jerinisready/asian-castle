@@ -4,7 +4,7 @@ import type { Plugin } from 'vite'
 import { pages } from './src/data/pages.ts'
 import { eventsFaq } from './src/data/bulkFaq.ts'
 import { restaurantSchema, siteUrl } from './src/data/seo.ts'
-import { arPages } from './src/i18n/ar/pages.ts'
+import arabic from './src/i18n/ar.json' with { type: 'json' }
 import { ARABIC_REVIEWED } from './src/i18n/status.ts'
 
 /** schema.org FAQPage from the questions shown on the events page. */
@@ -42,7 +42,8 @@ export function pageFiles(): Plugin {
       // English at the root, Arabic (right to left) under /ar/. Same app; the language is read from the address.
       for (const locale of ['en', 'ar'] as const) for (const page of pages) {
         const url = addressOf(page.path, locale)
-        const meta = locale === 'ar' ? (arPages[page.id] ?? page) : page
+        const words = arabic as Record<string, string>
+        const meta = locale === 'ar' ? { title: words[page.title] ?? page.title, description: words[page.description] ?? page.description } : page
         // Files live in folders (menu/, ar/menu/), so relative asset links gain a '../' for each level.
         const depth = (page.path === '/' ? 0 : 1) + (locale === 'ar' ? 1 : 0)
         let html = depth === 0 ? template : template.replace(/(href|src)="\.\//g, `$1="${'../'.repeat(depth)}`)

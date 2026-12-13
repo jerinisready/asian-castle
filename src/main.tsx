@@ -10,7 +10,7 @@ async function start() {
     // The Arabic page: set the language and direction, then write the translation over the content before drawing.
     document.documentElement.lang = 'ar'
     document.documentElement.dir = 'rtl'
-    await import('./i18n/ar')
+    await import('./i18n/ar/index')
   }
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
