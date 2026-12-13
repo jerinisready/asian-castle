@@ -30,7 +30,16 @@ export const pages: PageDef[] = [
     title: 'Asian Castle Restaurant · Sharjah',
     description:
       'From the flavours of Kerala to favourites from across the world. Discover Asian Castle Restaurant in Sharjah, United Arab Emirates.',
-    sections: [sectionIds.arrival, sectionIds.integrity, sectionIds.signature, sectionIds.chefSelections],
+    sections: [
+      sectionIds.arrival,
+      sectionIds.nowServing,
+      sectionIds.signature,
+      sectionIds.chefSelections,
+      sectionIds.homeStory,
+      sectionIds.doors,
+      sectionIds.eventsStrip,
+      sectionIds.findUs,
+    ],
   },
   {
     id: 'menu',

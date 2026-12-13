@@ -560,6 +560,39 @@ export interface VisitContent {
   faq: FaqContent
 }
 
+/* ── Homepage moments ─────────────────────────────── */
+
+export interface NowServingContent {
+  eyebrow: IconLabel
+  title: string
+  /** Most dishes shown. */
+  limit: number
+  askLabel: string
+  /** Shown instead of dishes when nothing on the list is served at this hour. */
+  none: { open: string; closed: string }
+  action: LinkAction
+}
+
+export interface DoorsContent {
+  eyebrow: IconLabel
+  title: string
+  doors: Array<{ icon: IconName; title: string; text: string; action: LinkAction }>
+  partnersLabel: string
+}
+
+export interface EventsStripContent {
+  eyebrow: IconLabel
+  title: string
+  text: string
+  action: LinkAction
+}
+
+export interface FindUsContent {
+  eyebrow: IconLabel
+  title: string
+  action: LinkAction
+}
+
 export interface PrivacyContent {
   sections: Array<{ icon: IconName; title: string; intro?: string; items: string[]; outro?: string }>
   allergen: { icon: IconName; title: string; text: string; ask: string; call: string }

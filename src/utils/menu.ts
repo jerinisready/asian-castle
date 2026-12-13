@@ -14,3 +14,29 @@ export function priceNumber(amount: number): string {
 export function availability(window: { from: number; to: number }, minute: number): { now: boolean; startsAt: number; tomorrow: boolean } {
   return { now: minute >= window.from && minute < window.to, startsAt: window.from, tomorrow: minute >= window.to }
 }
+
+/**
+ * A few dishes served at `minute`, one from each chapter in menu order, then a second round, up to `limit`.
+ * Dishes priced "ask" are left out; only dishes with a window can be told apart by hour.
+ */
+export function servingNow<T extends { chapter: string; price: number | 'ask'; from: number; to: number }>(
+  items: readonly T[],
+  chapterOrder: readonly string[],
+  minute: number,
+  limit: number,
+): T[] {
+  const ready = items.filter((item) => item.price !== 'ask' && availability({ from: item.from, to: item.to }, minute).now)
+  const picked: T[] = []
+  for (let round = 0; picked.length < limit; round++) {
+    let added = false
+    for (const chapter of chapterOrder) {
+      const item = ready.filter((candidate) => candidate.chapter === chapter)[round]
+      if (item && picked.length < limit) {
+        picked.push(item)
+        added = true
+      }
+    }
+    if (!added) break
+  }
+  return picked
+}

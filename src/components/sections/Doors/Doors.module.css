@@ -1,0 +1,53 @@
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.title {
+  margin-top: var(--space-xs);
+  color: var(--color-on-surface);
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.door {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border: var(--border-accent);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-container);
+}
+
+.doorTitle {
+  color: var(--color-on-surface);
+}
+
+.text {
+  color: var(--color-on-surface-variant);
+}
+
+.doorAction {
+  margin-top: auto;
+}
+
+.partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+@media (min-width: 48rem) {
+  .doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+}

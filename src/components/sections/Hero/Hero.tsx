@@ -13,11 +13,13 @@ interface HeroProps {
   id: string
   content: HeroContent
   /** Live open state in Sharjah time. Omit to show the open look without a time. */
+  /** Homepage view: headline, status and two actions only. Metrics, parking, WhatsApp and partners move to their pages. */
+  compact?: boolean
   hours?: { open: boolean; late: boolean; timeLabel: string }
 }
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
-export function Hero({ id, content, hours }: HeroProps) {
+export function Hero({ id, content, hours, compact = false }: HeroProps) {
   const concierge = useConcierge()
   const { pill, headline, metrics, parking, partners, showcase, rating } = content
 
@@ -43,6 +45,7 @@ export function Hero({ id, content, hours }: HeroProps) {
             <div className={styles.rule} aria-hidden="true" />
           </div>
 
+          {!compact && (
           <ul className={styles.metrics}>
             {shown(metrics).map((metric) => (
               <li key={metric.label} className={styles.metric} {...claimMark(metric)}>
@@ -75,6 +78,7 @@ export function Hero({ id, content, hours }: HeroProps) {
               </li>
             )}
           </ul>
+          )}
 
           <div className={styles.actions}>
             <ButtonLink href={content.reserveAction.href} size="lg" className={styles.reserveButton}>
@@ -86,12 +90,15 @@ export function Hero({ id, content, hours }: HeroProps) {
               <Icon name={content.menuAction.icon} size="lg" />
               <span>{content.menuAction.label}</span>
             </ButtonLink>
-            <Button variant="quiet" onClick={() => concierge?.open('ask')}>
-              <Icon name={content.whatsappAction.icon} size="sm" tone="accent" />
-              <span>{content.whatsappAction.label}</span>
-            </Button>
+            {!compact && (
+              <Button variant="quiet" onClick={() => concierge?.open('ask')}>
+                <Icon name={content.whatsappAction.icon} size="sm" tone="accent" />
+                <span>{content.whatsappAction.label}</span>
+              </Button>
+            )}
           </div>
 
+          {!compact && (
           <div className={styles.partners}>
             <span className={cx('type-label-sm', styles.partnersLabel)}>{partners.label}</span>
             <div className={styles.partnerList}>
@@ -102,6 +109,7 @@ export function Hero({ id, content, hours }: HeroProps) {
               ))}
             </div>
           </div>
+          )}
         </div>
 
         <div className={styles.showcase}>
