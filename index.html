@@ -15,14 +15,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!--
-      Type system (see src/design-system/typography.css):
-      Cormorant Garamond — editorial headings · Manrope — interface/body · Cinzel — heritage labels.
-      Only the weights the tokens use are requested.
+      Type system (see src/design-system/typography.css): Cormorant Garamond headings, Manrope interface and body,
+      Cinzel heritage labels. Self-hosted (src/assets/fonts/fonts.css); the two used above the fold are preloaded.
     -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap"
-    />
+    <link rel="preload" href="/src/assets/fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!--
       Material Symbols, subset to the icons the site uses.
       Keep icon_names (alphabetical) in sync with src/design-system/iconNames.ts.
