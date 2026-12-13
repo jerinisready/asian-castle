@@ -19,8 +19,14 @@ export const easing = (name: 'out' | 'standard' | 'in-out'): string =>
  * A small gold light flies from `from` to the bag in the header (the element marked `data-cart-target`).
  * Does nothing when motion is reduced; the tick and the count still tell the guest.
  */
+let lastFlight = 0
+
 export function flyToBag(from: HTMLElement): void {
-  const target = document.querySelector<HTMLElement>('[data-cart-target]')
+  // Quick repeat presses share one light, so the screen does not fill with them.
+  if (performance.now() - lastFlight < 600) return
+  lastFlight = performance.now()
+  // The floating order button, when it is showing, is where the light lands; otherwise the bag in the header.
+  const target = document.querySelector<HTMLElement>('[data-cart-fab]') ?? document.querySelector<HTMLElement>('[data-cart-target]')
   if (!target || reducedMotion()) return
   const a = from.getBoundingClientRect()
   const b = target.getBoundingClientRect()

@@ -1,0 +1,9 @@
+/* Over the top third of the arch, above the photo and its shade, never in the way of clicks. */
+.canvas {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 40%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}

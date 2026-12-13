@@ -1,5 +1,6 @@
 import { concierge } from '../../data/concierge'
 import { useRef, useState } from 'react'
+import { useFlip } from '../../hooks/useFlip'
 import { Button } from '../../components/ui/Button/Button'
 import { ButtonLink } from '../../components/ui/Button/ButtonLink'
 import { Icon } from '../../components/ui/Icon/Icon'
@@ -28,6 +29,8 @@ interface TableOrderSheetProps {
 export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetProps) {
   const whatsapp = useWhatsApp()
   const { lines, total, setQuantity, removeItem, clear } = useTableOrder()
+  // Remaining lines slide up into the gap when one is removed.
+  const list = useFlip<HTMLUListElement>()
   const copy = content.sheet
   const message = buildOrderMessage(lines, content.whatsappMessage, { code: concierge.intents.order.code })
   /** The message last opened in WhatsApp; the notice shows only while the order still matches it. */
@@ -123,9 +126,9 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
             </ButtonLink>
           </div>
         ) : (
-          <ul className={styles.lines}>
+          <ul ref={list} className={styles.lines}>
             {lines.map((line, index) => (
-              <li key={line.key} className={styles.line}>
+              <li key={line.key} className={styles.line} data-flip={line.key}>
                 <div className={styles.lineHead}>
                   <span className={styles.lineText}>
                     <span className={cx('type-headline-sm', styles.lineName)}>{line.name}</span>

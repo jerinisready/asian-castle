@@ -197,3 +197,16 @@
 .open:hover {
   color: var(--color-secondary);
 }
+
+/* Wide screens are short: a wider photo keeps the Chef's Specials section inside one screen. */
+@media (min-width: 1024px) {
+  .media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 820px) {
+  .media {
+    aspect-ratio: 5 / 2;
+  }
+}

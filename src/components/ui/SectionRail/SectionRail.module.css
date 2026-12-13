@@ -1,0 +1,76 @@
+/* On the gold thread at the right edge. Wide screens only, where the thread itself is. */
+.rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .rail {
+    position: fixed;
+    inset-inline-end: 0;
+    top: 50%;
+    z-index: 2;
+    display: block;
+    transform: translateY(-50%);
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A 1.5rem hit area around a small dot sitting on the thread. */
+.tick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.tick::before {
+  content: '';
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--color-accent) 60%, transparent);
+  transition-property: transform, background-color, box-shadow;
+  transition-duration: var(--duration-medium);
+  transition-timing-function: var(--ease-out);
+}
+
+.tick[aria-current='location']::before {
+  transform: scale(1.8);
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+}
+
+/* The section's name, on hover or focus. */
+.name {
+  position: absolute;
+  inset-inline-end: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--surface-glass-raised);
+  color: var(--color-on-surface);
+  font-size: 0.75rem;
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(4px);
+  transition-property: opacity, transform;
+  transition-duration: var(--duration-fast);
+}
+
+.tick:hover .name,
+.tick:focus-visible .name {
+  opacity: 1;
+  transform: none;
+}

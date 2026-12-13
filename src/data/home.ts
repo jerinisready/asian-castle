@@ -1,7 +1,7 @@
 import { pageHref } from '../utils/links'
 import { menuItems } from './menu'
 import { images } from './images'
-import { site } from './site'
+import { footer, site } from './site'
 import { events } from './bulk'
 import { story } from './story'
 import type {
@@ -28,7 +28,9 @@ import type {
 
 export const hero: HeroContent = {
   pill: { icon: 'castle', label: 'Multi Cuisine Restaurant • Bu Shaghara' },
+  pillShort: site.tagline,
   headline: { lead: 'One Castle.', accent: 'Many Cuisines.' },
+  description: footer.about.description,
   metrics: [
     { icon: 'local_fire_department', value: '12h', label: 'Slow-cooked Dum' },
     { icon: 'verified', value: '100%', label: 'Chilled Halal Meat' },
@@ -284,6 +286,12 @@ export const reservation: ReservationContent = {
 export const tableOrderCopy: TableOrderContent = {
   fallbackTitle: 'Item Added',
   toastMessage: 'Added to your table selection',
+  onTable: 'on your table',
+  removedMessage: 'Removed from your table selection',
+  undoLabel: 'Undo',
+  maxHint: 'Most per order is',
+  selectedLabel: 'Selected for cooking',
+  fab: { label: 'Your table order', peekLabel: 'In your order', more: 'more', open: 'Open your order' },
   sheet: {
     title: 'Your Table Order',
     closeLabel: 'Close table order',

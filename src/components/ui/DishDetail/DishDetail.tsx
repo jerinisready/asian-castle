@@ -4,7 +4,9 @@ import { cx } from '../../../utils/cx'
 import { formatPrice } from '../../../utils/links'
 import { clockLabel } from '../../../utils/menu'
 import { duration, easing, reducedMotion } from '../../../utils/motion'
+import { useTableOrder } from '../../../features/table-order/useTableOrder'
 import { AddButton } from '../AddButton/AddButton'
+import { QuantityStepper } from '../QuantityStepper/QuantityStepper'
 import { CoverImage } from '../CoverImage/CoverImage'
 import { Icon } from '../Icon/Icon'
 import styles from './DishDetail.module.css'
@@ -22,6 +24,8 @@ interface DishDetailProps {
 export function DishDetail({ dish, origin, onAdd, onClose }: DishDetailProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const panel = useRef<HTMLDivElement>(null)
+  const { lines, setQuantity } = useTableOrder()
+  const quantity = lines.find((line) => line.key === dish.id)?.quantity ?? 0
 
   /** Moves the panel between the card's rectangle and its own, using transform and opacity only. */
   const travel = (direction: 'in' | 'out'): Animation | null => {
@@ -81,7 +85,16 @@ export function DishDetail({ dish, origin, onAdd, onClose }: DishDetailProps) {
           )}
           {dish.note && <p className={cx('type-body-sm', styles.muted)}>{dish.note}</p>}
           {dish.description && <p className="type-body-md">{dish.description}</p>}
-          {dish.price !== 'ask' && (
+          {dish.price !== 'ask' && quantity > 0 && (
+            <QuantityStepper
+              className={styles.stepper}
+              name={dish.name}
+              quantity={quantity}
+              onDecrease={() => setQuantity(dish.id, quantity - 1)}
+              onIncrease={() => onAdd(dish)}
+            />
+          )}
+          {dish.price !== 'ask' && quantity === 0 && (
             <AddButton
               className={styles.add}
               itemKey={dish.id}

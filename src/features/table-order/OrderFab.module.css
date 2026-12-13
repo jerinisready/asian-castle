@@ -1,0 +1,169 @@
+/* The floating order button sits above the page, below dialogs, clear of the phone's home bar. */
+.wrap {
+  position: fixed;
+  inset-inline-end: var(--inset-lg);
+  bottom: max(var(--space-lg), calc(env(safe-area-inset-bottom) + var(--space-sm)));
+  z-index: calc(var(--z-header) - 1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+  animation: fab-in var(--duration-slow) var(--ease-out) both;
+}
+
+.wrap[data-state='out'] {
+  animation: fab-out var(--duration-medium) var(--ease-standard) both;
+  pointer-events: none;
+}
+
+.button {
+  composes: touch-target from global;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container-accent);
+  box-shadow: var(--shadow-xl);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+/* Pour-fill, as on every button. */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--ac-champagne) 22%, transparent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.button:active {
+  transform: scale(var(--press-scale));
+}
+
+.figures {
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+
+/* The preview: the frosted layer only fades (it carries the blur); the content on it moves. */
+.peek {
+  position: relative;
+  max-width: min(22rem, calc(100vw - 2 * var(--inset-lg)));
+  border-radius: var(--radius-card);
+  border: var(--border-accent);
+  box-shadow: var(--shadow-2xl);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-property: opacity, visibility;
+  transition-duration: var(--duration-medium);
+  transition-timing-function: var(--ease-out);
+}
+
+.peek[data-open] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--surface-glass-raised);
+  backdrop-filter: blur(var(--blur-xl));
+  -webkit-backdrop-filter: blur(var(--blur-xl));
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  transform-origin: bottom right;
+  transform: translateY(8px) scale(0.98);
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.peek[data-open] .content {
+  transform: none;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--ac-champagne) 10%, transparent);
+  color: var(--color-on-surface);
+  opacity: 0;
+  transform: translateY(6px);
+  transition-property: opacity, transform, background-color;
+  transition-duration: var(--duration-medium);
+  transition-timing-function: var(--ease-out);
+}
+
+.peek[data-open] .badge {
+  opacity: 1;
+  transform: none;
+}
+
+/* The dish just added: a champagne wash that settles. */
+.fresh {
+  background: color-mix(in oklab, var(--ac-champagne) 32%, transparent);
+}
+
+.times {
+  color: var(--color-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.more {
+  color: var(--color-on-surface-variant);
+}
+
+.summary {
+  margin: 0;
+  color: var(--color-on-surface-variant);
+}
+
+@keyframes fab-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+}
+
+@keyframes fab-out {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+}
+
+/* The toast moves up out of the way of the button. */
+:global(html[data-fab]) {
+  --fab-clearance: 4.5rem;
+}

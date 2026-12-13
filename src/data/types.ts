@@ -41,6 +41,16 @@ export interface TableItem {
 export interface TableOrderContent {
   fallbackTitle: string
   toastMessage: string
+  /** After a dish name and count: "Fish Curry Meals: 2 on your table". */
+  onTable: string
+  removedMessage: string
+  undoLabel: string
+  /** Followed by the limit: "Most per order is 20". */
+  maxHint: string
+  /** Accessible state of a dish already on the order. */
+  selectedLabel: string
+  /** The floating order button and its preview of what is selected. */
+  fab: { label: string; peekLabel: string; more: string; open: string }
   sheet: {
     title: string
     closeLabel: string
@@ -166,7 +176,11 @@ export interface Metric extends Claim {
 
 export interface HeroContent {
   pill: IconLabel
+  /** The pill on phones, short enough to stay on one line. */
+  pillShort: string
   headline: { lead: string; accent: string }
+  /** One quiet line under the headline. */
+  description: string
   metrics: Metric[]
   parking: Claim & { icon: IconName; title: string; subtitle: string; action: IconLabel; href: string }
   reserveAction: LinkAction

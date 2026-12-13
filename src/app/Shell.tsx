@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { SkyScene } from '../components/effects/SkyScene/SkyScene'
 import { SiteFooter } from '../components/layout/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/layout/SiteHeader/SiteHeader'
@@ -13,6 +13,7 @@ import { useAmbientAudio } from '../features/ambient-audio/useAmbientAudio'
 import { isDebugMode } from '../features/debug/isDebugMode'
 import { SkyDebugPanel } from '../features/debug/SkyDebugPanel'
 import { TableOrderSheet } from '../features/table-order/TableOrderSheet'
+import { OrderFab } from '../features/table-order/OrderFab'
 import { TableOrderToast } from '../features/table-order/TableOrderToast'
 import { useTableOrder } from '../features/table-order/useTableOrder'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -23,6 +24,7 @@ import { navSectionIds } from '../utils/nav'
 import { pageHref } from '../utils/links'
 import styles from './Shell.module.css'
 import { BulkPage, HomePage, MenuPage, OrderPage, ReservePage, StoryPage, VisitPage, PrivacyPage } from './pages'
+import { preloadPages } from './pages/preloadPages'
 import { startPointerEffects } from '../utils/motion'
 import { ConciergeContext } from '../features/concierge/ConciergeContext'
 import { ConciergeSheet } from '../features/concierge/ConciergeSheet'
@@ -89,6 +91,7 @@ export function Shell() {
 
   /** Per page: tab title and description, scroll to top (or to the anchor), and focus the page heading. */
   useEffect(() => startPointerEffects(), [])
+  useEffect(() => preloadPages(), [])
 
   useEffect(() => {
     document.title = page.title
@@ -151,6 +154,7 @@ export function Shell() {
       />
 
       <main id="main-content" className={styles.main} tabIndex={-1}>
+        <Suspense fallback={null}>
         <View
           minute={debugMinute ?? openNow.minute}
           hours={hours}
@@ -159,10 +163,12 @@ export function Shell() {
           onAddDish={addDish}
           onOpenOrder={() => setOrderOpen(true)}
         />
+        </Suspense>
       </main>
 
       <SiteFooter site={site} content={footer} />
       <TableOrderToast />
+      <OrderFab sheetOpen={orderOpen} sheetId={orderSheetId} onOpen={() => setOrderOpen(true)} />
       <TableOrderSheet
         id={orderSheetId}
         open={orderOpen}

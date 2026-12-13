@@ -79,8 +79,12 @@ export function useRoute(): Route {
         update()
       }
       // The next page opens through the arch where the browser supports View Transitions; elsewhere it just changes.
-      if (document.startViewTransition && !reducedMotion()) document.startViewTransition(() => flushSync(go))
-      else go()
+      if (document.startViewTransition && !reducedMotion()) {
+        const transition = document.startViewTransition(() => flushSync(go))
+        // A quick second click skips the first transition; that is expected, not an error.
+        transition.ready.catch(() => {})
+        transition.finished.catch(() => {})
+      } else go()
     }
     window.addEventListener('popstate', update)
     window.addEventListener('hashchange', update)

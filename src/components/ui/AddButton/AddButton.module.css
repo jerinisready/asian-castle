@@ -21,3 +21,58 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+
+/* The tick fades in where the plus was. */
+.icon {
+  display: inline-flex;
+  animation: tick-in var(--duration-medium) var(--ease-out);
+}
+
+/* A new number rises into the badge. */
+.number {
+  display: block;
+  animation: number-roll var(--duration-fast) var(--ease-out);
+}
+
+@keyframes tick-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes number-roll {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
+
+.wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* The stepper opens leftward over the price column, for a mouse only (transform and opacity). */
+.stepper {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(0.5rem);
+  transition-property: opacity, transform, visibility;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+  box-shadow: var(--shadow-xl);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wrap:hover .stepper,
+  .wrap:has(:focus-visible) .stepper {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
