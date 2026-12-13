@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { feedback, type IconSize } from '../../../design-system/tokens'
+import { flyToBag } from '../../../utils/motion'
 import { Icon } from '../Icon/Icon'
 
 interface AddButtonProps {
@@ -18,11 +19,13 @@ interface AddButtonProps {
 export function AddButton({ label, onAdd, className, iconSize = 'lg' }: AddButtonProps) {
   const [added, setAdded] = useState(false)
   const timer = useRef<number | undefined>(undefined)
+  const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const handleClick = () => {
     onAdd()
+    if (button.current) flyToBag(button.current)
     setAdded(true)
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setAdded(false), feedback.addedMs)
@@ -30,6 +33,7 @@ export function AddButton({ label, onAdd, className, iconSize = 'lg' }: AddButto
 
   return (
     <button
+      ref={button}
       type="button"
       className={className}
       aria-label={label}

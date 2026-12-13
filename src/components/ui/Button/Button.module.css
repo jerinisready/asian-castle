@@ -9,6 +9,9 @@
  */
 .button {
   composes: touch-target from global;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
@@ -16,6 +19,30 @@
   transition-property: color, background-color, border-color, box-shadow, transform;
   transition-duration: var(--duration-fast);
   transition-timing-function: var(--ease-standard);
+  /* Fine pointers lean a few pixels toward the cursor (set by startPointerEffects). */
+  transform: translate(var(--lean-x, 0px), var(--lean-y, 0px));
+}
+
+/* Pour-fill: champagne rises from the bottom on hover or keyboard focus. Touch keeps this and skips the lean. */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--ac-champagne) 22%, transparent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--duration-medium) var(--ease-out);
+  pointer-events: none;
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.button:disabled::before {
+  display: none;
 }
 
 .button:disabled {
@@ -24,7 +51,7 @@
 }
 
 .button:active {
-  transform: scale(var(--press-scale));
+  transform: translate(var(--lean-x, 0px), var(--lean-y, 0px)) scale(var(--press-scale));
 }
 
 /* Variants */

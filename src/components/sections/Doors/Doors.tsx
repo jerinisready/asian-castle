@@ -29,7 +29,7 @@ export function Doors({ id, content, partners }: DoorsProps) {
         </div>
         <div className={styles.doors}>
           {content.doors.map((door) => (
-            <div key={door.title} className={styles.door}>
+            <div key={door.title} className={styles.door} data-glow>
               <Icon name={door.icon} size="xl" tone="gold" />
               <h3 className={cx('type-headline-md', styles.doorTitle)}>{door.title}</h3>
               <p className={cx('type-body-md', styles.text)}>{door.text}</p>

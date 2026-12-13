@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { reducedMotion } from '../utils/motion'
 import { pages } from '../data/pages'
 import type { PageDef } from '../data/types'
 import { BASE } from '../utils/base'
@@ -72,8 +74,13 @@ export function useRoute(): Route {
       const url = isPageLink(event)
       if (!url) return
       event.preventDefault()
-      window.history.pushState(null, '', url.pathname + url.search + url.hash)
-      update()
+      const go = () => {
+        window.history.pushState(null, '', url.pathname + url.search + url.hash)
+        update()
+      }
+      // The next page opens through the arch where the browser supports View Transitions; elsewhere it just changes.
+      if (document.startViewTransition && !reducedMotion()) document.startViewTransition(() => flushSync(go))
+      else go()
     }
     window.addEventListener('popstate', update)
     window.addEventListener('hashchange', update)

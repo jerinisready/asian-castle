@@ -23,6 +23,7 @@ import { navSectionIds } from '../utils/nav'
 import { pageHref } from '../utils/links'
 import styles from './Shell.module.css'
 import { BulkPage, HomePage, MenuPage, OrderPage, ReservePage, StoryPage, VisitPage, PrivacyPage } from './pages'
+import { startPointerEffects } from '../utils/motion'
 import { ConciergeContext } from '../features/concierge/ConciergeContext'
 import { ConciergeSheet } from '../features/concierge/ConciergeSheet'
 import type { ConciergeIntent } from '../data/types'
@@ -87,6 +88,8 @@ export function Shell() {
   const music = useAmbientAudio(site.ambientAudio.sources, site.ambientAudio.volume)
 
   /** Per page: tab title and description, scroll to top (or to the anchor), and focus the page heading. */
+  useEffect(() => startPointerEffects(), [])
+
   useEffect(() => {
     document.title = page.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', page.description)
@@ -132,6 +135,8 @@ export function Shell() {
           onMinuteChange={setDebugMinute}
         />
       )}
+      <span className={`${styles.thread} ${styles.threadStart}`} aria-hidden="true" data-print="hide" />
+      <span className={`${styles.thread} ${styles.threadEnd}`} aria-hidden="true" data-print="hide" />
       <SkipLink href={header.skipLink.href} label={header.skipLink.label} />
       <SiteHeader
         site={site}

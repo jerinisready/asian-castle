@@ -218,3 +218,31 @@ html.theme-fade *::after {
     box-shadow: none !important;
   }
 }
+
+/*
+ * Page change through the arch (View Transitions). The header and the sky keep their own layers so only the page opens.
+ * Browsers without the API change the page at once; with reduced motion the transition is never started.
+ */
+::view-transition-old(root) {
+  animation: page-out var(--duration-medium) var(--ease-standard) both;
+}
+
+::view-transition-new(root) {
+  animation: page-arch var(--duration-slower) var(--ease-out) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes page-arch {
+  from {
+    clip-path: ellipse(0% 0% at 50% 100%);
+  }
+
+  to {
+    clip-path: ellipse(150% 150% at 50% 100%);
+  }
+}
