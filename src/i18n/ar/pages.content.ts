@@ -178,6 +178,7 @@ export function applyPages(): void {
       fulfilment: { label: 'كيف ستحصل عليه؟', pickup: 'سأستلمه بنفسي', delivery: 'وصّلوه إليّ' },
       area: { label: 'منطقة التوصيل', placeholder: 'المنطقة أو المبنى' },
       wish: { label: 'ماذا تريد؟', placeholder: 'الأطباق وعددها' },
+      notes: { label: 'ملاحظات (اختياري)', placeholder: 'الحساسية، درجة التوابل، الوقت، أي شيء آخر' },
       summaryLabel: 'من طلب طاولتك',
       emptyNote: 'طلب طاولتك فارغ. أضف أطباقاً من القائمة، أو اكتب ما تريد.',
       changeLabel: 'غيّر الأصناف',

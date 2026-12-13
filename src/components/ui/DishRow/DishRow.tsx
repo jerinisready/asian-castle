@@ -1,22 +1,26 @@
 import type { Dish } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { priceNumber, windowLabel } from '../../../utils/menu'
+import { priceNumber, timeBar, windowLabel } from '../../../utils/menu'
 import { AddButton } from '../AddButton/AddButton'
 import { CoverImage } from '../CoverImage/CoverImage'
 import { FoodPlaceholder } from '../FoodPlaceholder/FoodPlaceholder'
+import type { CSSProperties } from 'react'
 import styles from './DishRow.module.css'
 
 interface DishRowProps {
   dish: Dish
   /** Set when "Serving now" is on and the dish is not served at this time. */
   later?: string
+  /** Minutes after midnight now. When given ("Serving now" is on), a mini time bar shows when the dish is served. */
+  nowMinute?: number
   askLabel: string
   onAdd: (dish: Dish) => void
 }
 
 /** One dish as a menu line: name, serving window, price, and an Add button. A photo only when there is one. */
-export function DishRow({ dish, later, askLabel, onAdd }: DishRowProps) {
+export function DishRow({ dish, later, nowMinute, askLabel, onAdd }: DishRowProps) {
   const onRequest = dish.price === 'ask'
+  const bar = nowMinute !== undefined && dish.window ? timeBar(dish.window, nowMinute) : null
   return (
     <li className={cx(styles.row, later && styles.later)} data-flip={dish.id}>
       <span className={styles.photo} data-print="hide">
@@ -27,6 +31,16 @@ export function DishRow({ dish, later, askLabel, onAdd }: DishRowProps) {
         <span className={cx('type-label-sm', styles.when)}>
           {later ?? (dish.window ? windowLabel(dish.window) : null)}
         </span>
+        {bar && (
+          <span
+            className={styles.bar}
+            aria-hidden="true"
+            style={{ '--bar-start': `${bar.start}%`, '--bar-end': `${bar.end}%`, '--bar-now': `${bar.now ?? 0}%` } as CSSProperties}
+          >
+            <span className={styles.barSpan} />
+            {bar.now !== null && <span className={styles.barNow} />}
+          </span>
+        )}
         {onRequest && <span className={cx('type-label-sm', styles.ask)}>{askLabel}</span>}
       </span>
       <span className={cx('type-headline-sm', styles.price)}>

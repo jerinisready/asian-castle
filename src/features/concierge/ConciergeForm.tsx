@@ -24,6 +24,8 @@ interface ConciergeFormProps {
   open: boolean
   /** Opens the table-order sheet, to change items. */
   onChangeOrder?: () => void
+  /** Show the whole message before WhatsApp opens (default). The order page leaves it out and offers a notes field. */
+  showPreview?: boolean
 }
 
 /** Two or three fields, the whole message written out, then WhatsApp. Nothing is stored or sent by us. */
@@ -37,6 +39,7 @@ export function ConciergeForm({
   timeZone,
   open,
   onChangeOrder,
+  showPreview = true,
 }: ConciergeFormProps) {
   const uid = useId()
   const whatsapp = useWhatsApp()
@@ -168,12 +171,12 @@ export function ConciergeForm({
                 onChange={(event) => set('area', event.target.value)}
               />
             ))}
-          {field('wish', content.order.wish.label, (props) => (
+          {field('wish', lines.length > 0 ? content.order.notes.label : content.order.wish.label, (props) => (
             <textarea
               {...props}
               rows={2}
               value={values.wish}
-              placeholder={content.order.wish.placeholder}
+              placeholder={lines.length > 0 ? content.order.notes.placeholder : content.order.wish.placeholder}
               onChange={(event) => set('wish', event.target.value)}
             />
           ))}
@@ -219,7 +222,7 @@ export function ConciergeForm({
           />
         ))}
 
-      <MessagePreview label={content.previewLabel} text={message} />
+      {showPreview && <MessagePreview label={content.previewLabel} text={message} />}
 
       <div className={styles.send}>
         <Button type="button" variant="whatsapp" size="lg" onClick={send}>

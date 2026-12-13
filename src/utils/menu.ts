@@ -54,3 +54,13 @@ export function servedLabel(window: { from: number; to: number }): string {
   const fill = (text: string) => text.replace('{from}', clockLabel(window.from)).replace('{to}', clockLabel(window.to))
   return fill(window.to > 1440 ? ui.servedToClose : ui.served)
 }
+
+/** The mini time bar runs from the kitchen's first hour to midnight (a window that runs to closing is cut there). */
+const BAR_FROM = 7 * 60
+const BAR_TO = 24 * 60
+
+/** Where a dish's serving window and "now" fall on the bar, as 0–100 percentages. `now` is null outside the bar. */
+export function timeBar(window: { from: number; to: number }, minute: number): { start: number; end: number; now: number | null } {
+  const pct = (m: number) => Math.min(100, Math.max(0, ((m - BAR_FROM) / (BAR_TO - BAR_FROM)) * 100))
+  return { start: pct(window.from), end: pct(window.to), now: minute >= BAR_FROM && minute <= BAR_TO ? pct(minute) : null }
+}

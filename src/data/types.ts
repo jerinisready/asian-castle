@@ -526,6 +526,7 @@ export interface ConciergeContent {
     fulfilment: { label: string; pickup: string; delivery: string }
     area: { label: string; placeholder: string }
     wish: { label: string; placeholder: string }
+    notes: { label: string; placeholder: string }
     summaryLabel: string
     emptyNote: string
     changeLabel: string

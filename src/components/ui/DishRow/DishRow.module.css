@@ -81,15 +81,45 @@
   color: var(--color-on-secondary);
 }
 
-/* Not served right now: still readable, clearly quieter, and its start time is shown in place of the window. */
+/* Not served right now: black and white and quieter, with its start time shown in place of the window. */
 .later .photo,
 .later .name,
-.later .price {
-  opacity: 0.5;
+.later .price,
+.later .when {
+  opacity: 0.55;
+  filter: grayscale(1);
 }
 
-.later .when {
-  color: var(--color-secondary);
+/* A mini time bar, 7 AM to midnight (kept left to right in every language): gold where the dish is served, a tick for now. */
+.bar {
+  direction: ltr;
+  position: relative;
+  display: block;
+  width: min(100%, 9rem);
+  height: 0.25rem;
+  margin-block-start: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-container-high);
+}
+
+.barSpan {
+  position: absolute;
+  inset-block: 0;
+  left: var(--bar-start);
+  right: calc(100% - var(--bar-end));
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.barNow {
+  position: absolute;
+  top: -0.125rem;
+  bottom: -0.125rem;
+  left: var(--bar-now);
+  width: 2px;
+  margin-left: -1px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
 }
 
 /* A slightly translucent wash under the row the pointer is on, so a long list is easy to follow. */
