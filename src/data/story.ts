@@ -5,17 +5,16 @@ import type { StoryContent } from './types'
 /*
  * Our story, from the owner (13 Dec 2026): started in July 2026 by three friends, Vitty Thomas, Abey Philip and
  * Aneesh John; hand-picked fresh meat; the motto; multi-cuisine; the Malabar dum biryani is the best dish; events of
- * 2,000+ guests. No awards or invented history.
+ * 500 to 2,000 plate events. No awards or invented history.
  *
  * STILL TO ASK THE OWNER:
  *  - A real photo of the dining room, and of the three founders or the kitchen at work, if they want one shown.
- *  - Whether "Kerala & Arabian" should stay the headline, or "Multi cuisine" (the owner's brand word) replace it.
  */
 const photo = dish('dum-biriyani-chicken').image
 
 export const story: StoryContent = {
-  eyebrow: { icon: 'castle', label: 'From Kerala' },
-  title: 'Kerala cooking, Arabian welcome',
+  eyebrow: { icon: 'castle', label: 'The Beginning' },
+  title: 'A multi-cuisine kitchen',
   image: {
     src: photo?.src ?? '',
     alt: 'Chicken dum biriyani from the Asian Castle kitchen',
@@ -34,7 +33,7 @@ export const story: StoryContent = {
     ],
     [
       'We also cook for large gatherings, including ',
-      { text: 'events of more than 2,000 guests', href: pageHref('/events') },
+      { text: 'events of 500 to 2,000 plates', href: pageHref('/events') },
       '.',
     ],
   ],

@@ -5,7 +5,7 @@ import type { PageHead, PageId, PageLinksContent } from './types'
 export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
   menu: {
     eyebrow: { icon: 'restaurant_menu', label: 'The Menu' },
-    title: 'Kerala & Arabian Menu',
+    title: 'Our Multi-Cuisine Menu',
     intro: 'Every dish and price here comes from our own price list. Add dishes to your order and send it on WhatsApp.',
   },
   order: {
@@ -21,11 +21,11 @@ export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
   bulk: {
     eyebrow: { icon: 'villa', label: 'Weddings & Events' },
     title: 'Wedding & Event Catering in Sharjah',
-    intro: 'Kerala and Arabian food for weddings, celebrations and large gatherings. Tell us about your event and we reply with a quote.',
+    intro: 'Food for weddings, celebrations and large gatherings. Tell us about your event and we reply with a quote.',
   },
   story: {
     eyebrow: { icon: 'castle', label: 'Our Story' },
-    title: 'Kerala to Sharjah',
+    title: 'Three Friends, One Castle',
     intro: 'Started in July 2026 by three friends, in Bu Shaghara.',
   },
   visit: {

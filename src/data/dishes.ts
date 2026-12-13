@@ -40,7 +40,7 @@ export function dish(id: string): Dish {
 export const chefSelections: ChefSelectionsContent = {
   eyebrow: { icon: 'skillet', label: "Chef's Specials" },
   title: "Chef's Specials",
-  description: 'Dishes picked by our chef, from Malabar (Kerala) and Arabian cooking.',
+  description: 'Dishes picked by our chef, from across the menu.',
   // Not confirmed by the client.
   badge: { icon: 'verified', label: 'Hand-crafted Daily in Limited Batches', verified: false },
   // PLACEHOLDER PICKS: stand-ins for the five dishes the old design featured. The client chooses the real ones.

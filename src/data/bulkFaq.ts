@@ -7,7 +7,7 @@ export const eventsFaq: Array<{ question: string; answer: string }> = [
   {
     question: 'How many guests can you cater for?',
     answer:
-      'We have catered events of 2,000+ guests. Tell us your numbers and your date, and our team will confirm what we can do.',
+      'We have catered events of about 500 to 2,000 plates. Tell us your numbers and your date, and our team will confirm what we can do.',
   },
   {
     question: 'How do I get a price?',

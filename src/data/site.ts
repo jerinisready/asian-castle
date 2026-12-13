@@ -14,7 +14,7 @@ const stream = `${BASE}stream/viacheslavstarostin-arabic-arabic-music-627656`
 export const site: SiteInfo = {
   name: 'Asian Castle',
   legalName: 'Asian Castle Restaurant L.L.C.',
-  tagline: 'Kerala & Arabian • Bu Shaghara',
+  tagline: 'Multi Cuisine • Bu Shaghara',
   logo: images.logo,
   addressLines: ['38th Street, Bu Shaghara', 'Sharjah, United Arab Emirates'],
   geo: { latitude: 25.3371528, longitude: 55.3987737 },
@@ -101,7 +101,7 @@ export const header: HeaderContent = {
 export const footer: FooterContent = {
   about: {
     icon: 'castle',
-    description: 'Kerala and Arabian food in the heart of Bu Shaghara, Sharjah.',
+    description: 'Multi-cuisine food in the heart of Bu Shaghara, Sharjah.',
     eyebrow: 'Bu Shaghara • Sharjah • UAE',
   },
   hours: { heading: 'Opening Hours', icon: 'schedule' },

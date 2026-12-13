@@ -14,14 +14,14 @@ import type {
 } from './types'
 
 /*
- * Homepage copy, in plain words. Facts confirmed by the owner (12 Dec 2026): 4.7 rating and 10,000+ diners, 100% chilled
+ * Homepage copy, in plain words. Facts confirmed by the owner (12 Dec 2026): 4.7 Google rating (37 reviews, more elsewhere) and 10,000+ guests at the shop, 100% chilled
  * halal meat, parking and valet, "No preservatives | No artificial colors | Fresh meat", delivery only in Bu Shaghara.
  * Anything still unconfirmed carries `verified: false` (see utils/claims.ts): hidden in production, marked in development.
  */
 
 export const hero: HeroContent = {
-  pill: { icon: 'castle', label: 'Kerala & Arabian Restaurant • Bu Shaghara' },
-  headline: { lead: 'Kerala Soul.', accent: 'Arabian Hearth.' },
+  pill: { icon: 'castle', label: 'Multi Cuisine Restaurant • Bu Shaghara' },
+  headline: { lead: 'One Castle.', accent: 'Many Cuisines.' },
   metrics: [
     { icon: 'local_fire_department', value: '12h', label: 'Slow-cooked Dum' },
     { icon: 'verified', value: '100%', label: 'Chilled Halal Meat' },
@@ -63,8 +63,8 @@ export const hero: HeroContent = {
     icon: 'star',
     value: '4.7',
     valueIcon: 'grade',
-    label: '10,000+ Verified Diners',
-    source: 'Rated on 37 Google reviews',
+    label: '10,000+ Guests Welcomed',
+    source: 'Google rating from 37 reviews. Reviewed on other sites too.',
   },
 }
 
