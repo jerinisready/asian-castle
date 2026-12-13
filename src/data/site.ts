@@ -23,8 +23,8 @@ export const site: SiteInfo = {
     { label: 'Fri – Sun', hours: '7:00 AM – 2:00 AM' },
     { label: 'Public holidays', hours: '7:00 AM – 2:00 AM' },
   ],
-  // Unconfirmed: the menu spreadsheet stops at 11 PM. Replace once the client says what is served until midnight / 2 AM.
-  lateHoursNote: "Late hours – ask for tonight's menu",
+  // Owner, 13 Dec 2026: whatever is served at 11 PM carries on until closing (midnight or 2 AM, by day).
+  lateHoursNote: 'Evening menu served till closing',
   // Confirmed by the owner 12 Dec 2026. Public-holiday dates are not known yet, so holidays are not handled here.
   openingSchedule: [
     { days: [1, 2, 3, 4], open: 7 * 60, close: 24 * 60 },

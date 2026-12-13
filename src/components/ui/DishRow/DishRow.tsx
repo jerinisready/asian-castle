@@ -1,6 +1,6 @@
 import type { Dish } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { clockLabel, priceNumber } from '../../../utils/menu'
+import { priceNumber, windowLabel } from '../../../utils/menu'
 import { AddButton } from '../AddButton/AddButton'
 import { CoverImage } from '../CoverImage/CoverImage'
 import { FoodPlaceholder } from '../FoodPlaceholder/FoodPlaceholder'
@@ -25,7 +25,7 @@ export function DishRow({ dish, later, askLabel, onAdd }: DishRowProps) {
       <span className={styles.text}>
         <span className={cx('type-headline-sm', styles.name)}>{dish.name}</span>
         <span className={cx('type-label-sm', styles.when)}>
-          {later ?? (dish.window ? `${clockLabel(dish.window.from)} – ${clockLabel(dish.window.to)}` : null)}
+          {later ?? (dish.window ? windowLabel(dish.window) : null)}
         </span>
         {onRequest && <span className={cx('type-label-sm', styles.ask)}>{askLabel}</span>}
       </span>

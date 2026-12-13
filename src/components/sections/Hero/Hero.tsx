@@ -91,7 +91,6 @@ export function Hero({ id, content, hours, compact = false, moment }: HeroProps)
                   <span>
                     {moment.season.moment.greeting}
                     {moment.season.iftar && <span className={styles.here}> {moment.season.iftar}.</span>}
-                    {moment.season.moment.offer && <span className={styles.here}> {moment.season.moment.offer}</span>}
                     {moment.season.moment.hours && <span className={styles.here}> {moment.season.moment.hours}</span>}
                   </span>
                 </p>

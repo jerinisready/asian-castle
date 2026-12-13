@@ -5,10 +5,11 @@ import { menuItems } from './menu'
  * Words for the hour, and seasonal moments. Everything here is copy or dates; the rules that pick them are in
  * src/utils/moments.ts. Nothing in this file may promise an offer or hours the client has not confirmed.
  *
- * STILL TO CONFIRM WITH THE CLIENT:
- * - what is served between 11 AM and 12 PM, and after 11 PM (the menu has no windows there);
- * - any real festival offer or changed hours (fill `offer` / `hours` on the moment);
- * - each year's moon-based dates (Ramadan, Eid al-Fitr, Eid al-Adha) and Onam and Vishu.
+ * DECIDED BY THE OWNER (13 Dec 2026):
+ * - whatever is served at 11 PM carries on to closing (2 AM or midnight, by day), so the grill line runs to close;
+ * - there are no festival offers; `hours` stays empty unless the hours really change;
+ * - Ramadan, Eid and similar dates are TENTATIVE (the moon decides): enter them each year and expect a day's shift.
+ * STILL TO CONFIRM: what is served between 11 AM and 12 PM.
  */
 
 /** The first start and last end among a chapter's serving windows, in minutes after midnight. */
@@ -39,7 +40,7 @@ export const dayparts: DaypartContent = {
   lunch: 'Lunch is being served',
   chai: 'Chai time: hot cups are ready',
   grill: 'The charcoal grill is lit',
-  late: 'We are open till {closes}',
+  late: 'The charcoal grill stays lit till {closes}',
   closed: 'We open at {opens}',
   closedTomorrow: 'We open tomorrow at {opens}',
   elsewhere: 'It is {time} in Sharjah',
@@ -66,8 +67,9 @@ export const seasons: SeasonsContent = {
       label: 'Ramadan',
       mark: 'crescent',
       greeting: 'Ramadan Kareem.',
-      // The client enters each year's dates, e.g. { from: '2027-02-08', to: '2027-03-09' }.
+      // Tentative until the moon is sighted. e.g. { from: '2027-02-08', to: '2027-03-09' }.
       dates: [],
+      tentative: true,
       iftar: true,
     },
     {
@@ -76,6 +78,7 @@ export const seasons: SeasonsContent = {
       mark: 'lantern',
       greeting: 'Eid Mubarak.',
       dates: [],
+      tentative: true,
     },
     {
       id: 'eid-al-adha',
@@ -83,6 +86,7 @@ export const seasons: SeasonsContent = {
       mark: 'lantern',
       greeting: 'Eid Mubarak.',
       dates: [],
+      tentative: true,
     },
     {
       id: 'onam',
@@ -90,6 +94,7 @@ export const seasons: SeasonsContent = {
       mark: 'bloom',
       greeting: 'Happy Onam.',
       dates: [],
+      tentative: true,
     },
     {
       id: 'vishu',
@@ -97,6 +102,7 @@ export const seasons: SeasonsContent = {
       mark: 'bloom',
       greeting: 'Happy Vishu.',
       dates: [],
+      tentative: true,
     },
     {
       id: 'new-year',
