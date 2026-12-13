@@ -41,6 +41,14 @@ export interface TableItem {
 export interface TableOrderContent {
   fallbackTitle: string
   toastMessage: string
+  /** After a dish name and count: "Fish Curry Meals: 2 on your table". */
+  onTable: string
+  removedMessage: string
+  undoLabel: string
+  /** Followed by the limit: "Most per order is 20". */
+  maxHint: string
+  /** Accessible state of a dish already on the order. */
+  selectedLabel: string
   sheet: {
     title: string
     closeLabel: string

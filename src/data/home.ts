@@ -284,6 +284,11 @@ export const reservation: ReservationContent = {
 export const tableOrderCopy: TableOrderContent = {
   fallbackTitle: 'Item Added',
   toastMessage: 'Added to your table selection',
+  onTable: 'on your table',
+  removedMessage: 'Removed from your table selection',
+  undoLabel: 'Undo',
+  maxHint: 'Most per order is',
+  selectedLabel: 'Selected for cooking',
   sheet: {
     title: 'Your Table Order',
     closeLabel: 'Close table order',

@@ -51,3 +51,22 @@
 .message {
   color: var(--color-secondary);
 }
+
+/* Undo and similar: the toast is clickable only while it is showing. */
+.visible {
+  pointer-events: auto;
+}
+
+.action {
+  margin-inline-start: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  color: var(--color-secondary);
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.action:hover {
+  background: color-mix(in oklab, var(--ac-champagne) 12%, transparent);
+}

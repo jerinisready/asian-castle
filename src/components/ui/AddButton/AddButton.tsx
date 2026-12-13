@@ -1,7 +1,9 @@
 import { useRef } from 'react'
 import { type IconSize } from '../../../design-system/tokens'
 import { useTableOrder } from '../../../features/table-order/useTableOrder'
+import { tableOrderCopy } from '../../../data/home'
 import { cx } from '../../../utils/cx'
+import { MAX_LINE_QUANTITY } from '../../../utils/order'
 import { flyToBag } from '../../../utils/motion'
 import { Icon } from '../Icon/Icon'
 import styles from './AddButton.module.css'
@@ -26,9 +28,11 @@ export function AddButton({ label, onAdd, itemKey, className, iconSize = 'lg' }:
   const quantity = lines.find((line) => line.key === itemKey)?.quantity ?? 0
   const button = useRef<HTMLButtonElement>(null)
 
+  const atMax = quantity >= MAX_LINE_QUANTITY
+
   const handleClick = () => {
     onAdd()
-    if (button.current) flyToBag(button.current)
+    if (!atMax && button.current) flyToBag(button.current)
   }
 
   return (
@@ -36,14 +40,19 @@ export function AddButton({ label, onAdd, itemKey, className, iconSize = 'lg' }:
       ref={button}
       type="button"
       className={cx(className, styles.button)}
-      aria-label={quantity > 0 ? `${label}. Selected for cooking: ${quantity}` : label}
+      aria-label={quantity > 0 ? `${label}. ${tableOrderCopy.selectedLabel}: ${quantity}` : label}
+      aria-disabled={atMax || undefined}
       data-added={quantity > 0 || undefined}
       onClick={handleClick}
     >
-      <Icon name={quantity > 0 ? 'check' : 'add'} size={iconSize} />
+      <span key={quantity > 0 ? 'on' : 'off'} className={styles.icon}>
+        <Icon name={quantity > 0 ? 'check' : 'add'} size={iconSize} />
+      </span>
       {quantity > 0 && (
         <span className={styles.count} aria-hidden="true">
-          {quantity}
+          <span key={quantity} className={styles.number}>
+            {quantity}
+          </span>
         </span>
       )}
     </button>

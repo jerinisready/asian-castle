@@ -21,3 +21,29 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+
+/* The tick fades in where the plus was. */
+.icon {
+  display: inline-flex;
+  animation: tick-in var(--duration-medium) var(--ease-out);
+}
+
+/* A new number rises into the badge. */
+.number {
+  display: block;
+  animation: number-roll var(--duration-fast) var(--ease-out);
+}
+
+@keyframes tick-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes number-roll {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+  }
+}
