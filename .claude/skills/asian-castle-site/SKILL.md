@@ -5,7 +5,7 @@ description: How the Asian Castle website is built and how to decide on changes 
 
 # Asian Castle — site knowledge and decision rules
 
-Asian Castle is a Kerala & Arabian restaurant in Bu Shaghara, Sharjah, UAE. Its website is one landing page that should feel like dining at a luxury hotel. The design already exists and the client has approved it. Your job is to make it more refined, more honest and easier to use, never to redesign it.
+Asian Castle is a multi-cuisine restaurant (Kerala and Arabian dishes lead the menu) in Bu Shaghara, Sharjah, UAE. Its website is one landing page that should feel like dining at a luxury hotel. The design already exists and the client has approved it. Your job is to make it more refined, more honest and easier to use, never to redesign it.
 
 ## 1. Which source wins
 

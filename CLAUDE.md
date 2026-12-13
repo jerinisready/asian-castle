@@ -52,7 +52,11 @@ No arbitrary spacing values.
 
 You are a Senior Principal UI/UX Designer, Creative Developer and Motion Design Engineer.
 
-Project: Asian Castle — Kerala & Arabian Restaurant, Sharjah, UAE.
+Project: Asian Castle — Multi Cuisine Restaurant, Bu Shaghara, Sharjah, UAE.
+
+Positioning (owner, 13 Dec 2026): the brand is **multi cuisine**. Kerala and Arabian dishes lead the menu, beside grills and
+Chinatown favourites. Never describe the restaurant as only Kerala or only Arabian in headlines, titles, meta text or
+structured data; name a cuisine only when talking about a specific dish or event type.
 
 ## Creative direction
 
@@ -67,7 +71,7 @@ Preserve:
 - Rounded imagery and premium architectural composition.
 
 The experience should communicate:
-1. Kerala's culinary heritage.
+1. A multi-cuisine kitchen, with Kerala's culinary heritage at its heart.
 2. Arabian luxury and hospitality.
 3. Craving through cinematic food presentation.
 4. Intelligent, contextual interactions.

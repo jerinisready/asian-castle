@@ -10,7 +10,7 @@ HOW TO USE
   (git mv, as a small commit on main). A file that still ends in .txt is not done.
 
 THE PRODUCT
-The real Asian Castle restaurant website (Kerala & Arabian restaurant, Bu Shaghara, Sharjah). Luxury hotel dining feel, dark
+The real Asian Castle restaurant website (multi-cuisine restaurant, Bu Shaghara, Sharjah). Luxury hotel dining feel, dark
 obsidian and charcoal, antique gold and champagne, burgundy actions, ivory text; Cormorant Garamond, Manrope, Cinzel.
 Concept and sample pages are only references. The favourite idea is the LIVING SHARJAH SKYLINE as the permanent background
 of the real site, with sun, moon, rain and wind.
