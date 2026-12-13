@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { SectionRail } from '../../components/ui/SectionRail/SectionRail'
 import { SnapContext } from '../../components/ui/Section/SnapContext'
 import { ChefSelections } from '../../components/sections/ChefSelections/ChefSelections'
 import { Doors } from '../../components/sections/Doors/Doors'
@@ -16,6 +17,18 @@ import { visit } from '../../data/visit'
 import { pageHref } from '../../utils/links'
 import { servingNow } from '../../utils/menu'
 import type { PageContext } from './types'
+
+/** The sections of this page, in order (they get a tick each on the gold thread). */
+const railIds = [
+  sectionIds.arrival,
+  sectionIds.nowServing,
+  sectionIds.signature,
+  sectionIds.chefSelections,
+  sectionIds.homeStory,
+  sectionIds.doors,
+  sectionIds.eventsStrip,
+  sectionIds.findUs,
+]
 
 /** Which chapters "Now serving" draws from first: the dishes people come for, then starters, sweets and breakfast. */
 const servingOrder = ['kerala', 'grill', 'chinatown', 'begin', 'sweet', 'morning', 'hot']
@@ -44,6 +57,7 @@ export function HomePage({ hours, minute, onAddItem, onAddDish }: PageContext) {
       <Doors id={sectionIds.doors} content={doors} partners={site.deliveryPartners} />
       <EventsStrip id={sectionIds.eventsStrip} content={eventsStrip} />
       <FindUs id={sectionIds.findUs} content={findUs} visit={visit} site={site} hours={hours} />
+      <SectionRail ids={railIds} />
     </SnapContext.Provider>
   )
 }

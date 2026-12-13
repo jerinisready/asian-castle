@@ -6,6 +6,7 @@ import { cx } from '../../../utils/cx'
 import { MAX_LINE_QUANTITY } from '../../../utils/order'
 import { flyToBag } from '../../../utils/motion'
 import { Icon } from '../Icon/Icon'
+import { QuantityStepper } from '../QuantityStepper/QuantityStepper'
 import styles from './AddButton.module.css'
 
 interface AddButtonProps {
@@ -24,7 +25,7 @@ interface AddButtonProps {
  * what is selected for cooking; pressing it again adds another. The toast announces each addition.
  */
 export function AddButton({ label, onAdd, itemKey, className, iconSize = 'lg' }: AddButtonProps) {
-  const { lines } = useTableOrder()
+  const { lines, setQuantity } = useTableOrder()
   const quantity = lines.find((line) => line.key === itemKey)?.quantity ?? 0
   const button = useRef<HTMLButtonElement>(null)
 
@@ -36,6 +37,7 @@ export function AddButton({ label, onAdd, itemKey, className, iconSize = 'lg' }:
   }
 
   return (
+    <span className={styles.wrap}>
     <button
       ref={button}
       type="button"
@@ -56,5 +58,16 @@ export function AddButton({ label, onAdd, itemKey, className, iconSize = 'lg' }:
         </span>
       )}
     </button>
+    {/* Mouse users: hovering or focusing a selected dish opens − n + over the button. Touch changes it in the order. */}
+    {quantity > 0 && (
+      <QuantityStepper
+        className={styles.stepper}
+        name={label}
+        quantity={quantity}
+        onDecrease={() => setQuantity(itemKey, quantity - 1)}
+        onIncrease={handleClick}
+      />
+    )}
+    </span>
   )
 }

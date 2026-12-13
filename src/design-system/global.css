@@ -265,3 +265,63 @@ html.snap-sections footer {
     scroll-snap-type: y mandatory;
   }
 }
+
+/*
+ * One arrival moment per home section: as it scrolls into view its content rises and fades in, tied to the scroll
+ * itself (so it never replays). Only where scroll-driven animation is supported and motion is not reduced; elsewhere
+ * everything is simply there. Each effect starts from a state that ends exactly at the resting style.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.snap-sections :is(
+        #now-serving li,
+        #chef-selections article,
+        #dine-or-take-home [data-glow],
+        #events-strip > div,
+        #find-us [class*='_row_']
+      ) {
+      animation: arrive linear backwards;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+
+    html.snap-sections #chef-selections article:nth-of-type(2) {
+      animation-range: entry 20% cover 40%;
+    }
+
+    html.snap-sections #signature-pot figure img {
+      animation: settle linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    html.snap-sections #home-story figure {
+      animation: arch-reveal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 5% cover 35%;
+    }
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes arch-reveal {
+  from {
+    clip-path: ellipse(0% 0% at 50% 100%);
+  }
+
+  to {
+    clip-path: ellipse(150% 150% at 50% 100%);
+  }
+}
