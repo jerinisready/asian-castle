@@ -167,7 +167,7 @@ export function Shell() {
       />
 
       <main id="main-content" className={styles.main} tabIndex={-1}>
-        <Suspense fallback={null}>
+        <Suspense fallback={<div className={styles.pending} aria-hidden="true" />}>
         <View
           minute={debugMinute ?? openNow.minute}
           hours={hours}
