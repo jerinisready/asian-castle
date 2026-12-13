@@ -16,7 +16,7 @@ export const privacy: PrivacyContent = {
         'Your table order, so it is still there when you come back.',
         'Whether the background music is on or off.',
         'Your colour theme, if you pick one.',
-        'Weather readings for the sky and the Kerala card, until you close the tab.',
+        'A weather reading for the sky, until you close the tab.',
       ],
       outro: 'Clear this site’s data in your browser settings to remove them.',
     },
@@ -26,7 +26,7 @@ export const privacy: PrivacyContent = {
       intro: 'Like most websites, this one uses a few outside services. They can see your IP address when you use them.',
       items: [
         'Google Fonts: loads our fonts and icons when a page opens.',
-        'Open-Meteo: gives the weather for Sharjah, so the sky can match it, and for central Kerala on Our story. We send those two places’ positions, not yours.',
+        'Open-Meteo: gives the weather for Sharjah, so the sky can match it. We send Sharjah’s position, not yours.',
         // Remove when the stand-in pictures are replaced with real photography (see data/images.ts).
         'Google image servers: a few pictures are loaded from there until our own photos are added.',
         'Google Maps: only if you press “Load the map” on the Visit page.',
