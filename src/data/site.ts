@@ -17,6 +17,7 @@ export const site: SiteInfo = {
   tagline: 'Kerala & Arabian • Bu Shaghara',
   logo: images.logo,
   addressLines: ['38th Street, Bu Shaghara', 'Sharjah, United Arab Emirates'],
+  geo: { latitude: 25.3371528, longitude: 55.3987737 },
   hoursTable: [
     { label: 'Mon – Thu', hours: '7:00 AM – 12:00 AM' },
     { label: 'Fri – Sun', hours: '7:00 AM – 2:00 AM' },

@@ -26,7 +26,7 @@ export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
   story: {
     eyebrow: { icon: 'castle', label: 'Our Story' },
     title: 'Kerala to Sharjah',
-    intro: 'Kerala and Arabian cooking, served in Bu Shaghara.',
+    intro: 'Started in July 2026 by three friends, in Bu Shaghara.',
   },
   visit: {
     eyebrow: { icon: 'location_on', label: 'Visit' },
