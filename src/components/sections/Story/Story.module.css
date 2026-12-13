@@ -49,3 +49,14 @@
     gap: var(--space-2xl);
   }
 }
+
+/* The inline link's underline thickens on hover; a small, calm cue. */
+.link {
+  text-decoration-thickness: 1px;
+  transition: text-decoration-thickness var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+  color: var(--color-accent);
+}
