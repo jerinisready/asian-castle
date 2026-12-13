@@ -133,7 +133,7 @@ export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryPro
                       {groups.length > 1 && <h3 className={cx('type-label-eyebrow', styles.groupTitle)}>{group.label}</h3>}
                       <ul className={styles.list}>
                         {readyFirst(group.dishes).map((dish) => (
-                          <DishRow key={dish.id} dish={dish} later={laterText(dish)} askLabel="Ask for today's price" onAdd={onAddDish} />
+                          <DishRow key={dish.id} dish={dish} later={laterText(dish)} nowMinute={servingNow ? minute : undefined} askLabel="Ask for today's price" onAdd={onAddDish} />
                         ))}
                       </ul>
                     </div>

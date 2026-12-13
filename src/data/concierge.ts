@@ -32,6 +32,8 @@ export const concierge: ConciergeContent = {
     fulfilment: { label: 'How will you get it?', pickup: 'I will pick it up', delivery: 'Deliver to me' },
     area: { label: 'Delivery area', placeholder: 'Area or building' },
     wish: { label: 'What would you like?', placeholder: 'Dishes and how many' },
+    // Shown instead when the table order already has dishes.
+    notes: { label: 'Notes (optional)', placeholder: 'Allergies, spice level, timing, anything else' },
     summaryLabel: 'From your table order',
     emptyNote: 'Your table order is empty. Add dishes from the menu, or write what you would like.',
     changeLabel: 'Change items',

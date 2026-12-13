@@ -40,6 +40,7 @@ export function OrderPage({ onAddItem, onOpenOrder, hours, pageId }: PageContext
             timeZone={site.timeZone}
             open={hours.open}
             onChangeOrder={onOpenOrder}
+            showPreview={false}
           />
         </Container>
       </Section>
