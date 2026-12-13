@@ -1,46 +1,51 @@
-import { useEffect, useRef, useState } from 'react'
-import { feedback, type IconSize } from '../../../design-system/tokens'
+import { useRef } from 'react'
+import { type IconSize } from '../../../design-system/tokens'
+import { useTableOrder } from '../../../features/table-order/useTableOrder'
+import { cx } from '../../../utils/cx'
 import { flyToBag } from '../../../utils/motion'
 import { Icon } from '../Icon/Icon'
+import styles from './AddButton.module.css'
 
 interface AddButtonProps {
   /** Accessible name, e.g. "Add Kerala Beef Dry Fry to your table order". */
   label: string
   onAdd: () => void
+  /** The item's id in the table order. With it, the button stays ticked, with a count, while the item is selected. */
+  itemKey: string
   /** Visual style comes from the caller; `[data-added]` is set while the check shows. */
   className?: string
   iconSize?: IconSize
 }
 
 /**
- * Icon-only "+" that turns into a check for a moment after adding.
- * The table-order toast announces the addition to screen readers.
+ * Icon-only "+". Once the dish is on the table order it stays a check, with the count, so the guest can see
+ * what is selected for cooking; pressing it again adds another. The toast announces each addition.
  */
-export function AddButton({ label, onAdd, className, iconSize = 'lg' }: AddButtonProps) {
-  const [added, setAdded] = useState(false)
-  const timer = useRef<number | undefined>(undefined)
+export function AddButton({ label, onAdd, itemKey, className, iconSize = 'lg' }: AddButtonProps) {
+  const { lines } = useTableOrder()
+  const quantity = lines.find((line) => line.key === itemKey)?.quantity ?? 0
   const button = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const handleClick = () => {
     onAdd()
     if (button.current) flyToBag(button.current)
-    setAdded(true)
-    window.clearTimeout(timer.current)
-    timer.current = window.setTimeout(() => setAdded(false), feedback.addedMs)
   }
 
   return (
     <button
       ref={button}
       type="button"
-      className={className}
-      aria-label={label}
-      data-added={added || undefined}
+      className={cx(className, styles.button)}
+      aria-label={quantity > 0 ? `${label}. Selected for cooking: ${quantity}` : label}
+      data-added={quantity > 0 || undefined}
       onClick={handleClick}
     >
-      <Icon name={added ? 'check' : 'add'} size={iconSize} />
+      <Icon name={quantity > 0 ? 'check' : 'add'} size={iconSize} />
+      {quantity > 0 && (
+        <span className={styles.count} aria-hidden="true">
+          {quantity}
+        </span>
+      )}
     </button>
   )
 }

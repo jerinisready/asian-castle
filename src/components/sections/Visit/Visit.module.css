@@ -142,3 +142,17 @@
     top: var(--space-xl);
   }
 }
+
+/* A slightly translucent wash under the row the pointer is on, so a long list is easy to follow. */
+.hoursRow {
+  margin-inline: calc(-1 * var(--space-sm));
+  padding-inline: var(--space-sm);
+  border-radius: var(--radius-card);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .hoursRow:hover {
+    background: color-mix(in oklab, var(--ac-champagne) 8%, transparent);
+  }
+}

@@ -70,7 +70,8 @@
 .showcase {
   position: relative;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
 }
 
 /* Story */
@@ -390,10 +391,11 @@
 
 /* Floating rating */
 .rating {
-  position: absolute;
-  bottom: calc(-1 * var(--inset-lg));
-  left: calc(-1 * var(--inset-lg));
-  display: none;
+  /* Sits under the arch, so it never covers the opening-status bar at the arch's foot. */
+  position: relative;
+  max-width: 100%;
+  margin-top: var(--space-md);
+  display: flex;
   align-items: center;
   gap: var(--space-sm);
   padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-sm);
@@ -402,7 +404,6 @@
   backdrop-filter: blur(var(--blur-xl));
   -webkit-backdrop-filter: blur(var(--blur-xl));
   box-shadow: var(--shadow-2xl);
-  animation: bounce var(--duration-ambient-float) infinite;
 }
 
 .ratingIcon {
@@ -441,24 +442,6 @@
 @keyframes pulse {
   50% {
     opacity: 0.5;
-  }
-}
-
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(-25%);
-    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
-  }
-  50% {
-    transform: none;
-    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
-  }
-}
-
-@media (min-width: 640px) {
-  .rating {
-    display: flex;
   }
 }
 

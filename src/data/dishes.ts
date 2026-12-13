@@ -45,10 +45,10 @@ export const chefSelections: ChefSelectionsContent = {
   badge: { icon: 'verified', label: 'Hand-crafted Daily in Limited Batches', verified: false },
   // PLACEHOLDER PICKS: stand-ins for the five dishes the old design featured. The client chooses the real ones.
   dishes: [
-    dish('dum-biriyani-chicken'),
+    dish('mandi-rice-with-charcoal-chicken-full'),
     dish('beef-coconut-fry'),
     dish('fish-pollichath'),
-    dish('mandi-rice-with-charcoal-chicken-full'),
+    dish('mandi-rice-with-beef-rib'),
     dish('chicken-paal-kaanthari'),
   ].map((d) => ({ ...d, highlight: undefined })),
 }

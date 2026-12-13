@@ -50,7 +50,7 @@ export const hero: HeroContent = {
     message: 'Salam Asian Castle I would like to reserve a table',
   },
   partners: {
-    label: 'Also order on:',
+    label: 'We are serving via:',
     items: site.deliveryPartners.map((partner) => ({ label: partner.name, href: partner.href })),
   },
   showcase: {
@@ -214,7 +214,7 @@ export const proximity: ProximityContent = {
     },
   },
   partners: {
-    title: 'Delivery partners',
+    title: 'We are serving via',
     description: 'Order Asian Castle on these apps.',
     openLabel: 'Open',
     appLabel: { ios: 'Get on App Store', android: 'Get on Google Play' },
@@ -375,7 +375,7 @@ export const doors: DoorsContent = {
       action: { icon: 'takeout_dining', label: 'Order Food', href: pageHref('/order') },
     },
   ],
-  partnersLabel: 'Delivery apps:',
+  partnersLabel: 'We are serving via:',
 }
 
 export const eventsStrip: EventsStripContent = {
