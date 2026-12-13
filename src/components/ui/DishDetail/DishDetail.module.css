@@ -29,7 +29,7 @@
 .close {
   position: absolute;
   top: var(--space-sm);
-  right: var(--space-sm);
+  inset-inline-end: var(--space-sm);
   width: var(--size-touch);
   height: var(--size-touch);
   display: flex;

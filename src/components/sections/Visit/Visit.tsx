@@ -8,6 +8,7 @@ import { Container } from '../../ui/Section/Container'
 import { Section } from '../../ui/Section/Section'
 import { ClickMap } from './ClickMap'
 import styles from './Visit.module.css'
+import { ui } from '../../../data/ui'
 
 interface VisitProps {
   id: string
@@ -83,7 +84,7 @@ export function Visit({ id, content, site, hours, directionsUrl, onAsk }: VisitP
               </ButtonLink>
               <Button variant="whatsapp" onClick={onAsk}>
                 <Icon name="chat" size="md" />
-                <span>WhatsApp</span>
+                <span>{ui.whatsapp}</span>
               </Button>
             </div>
           </section>

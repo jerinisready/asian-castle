@@ -1,4 +1,4 @@
-import { BASE } from './base'
+import { LOCALE, pagePathIn } from './locale'
 
 /** wa.me deep link with a prefilled message. `number` is digits only, with country code. */
 export function whatsappLink(number: string, message?: string): string {
@@ -14,9 +14,9 @@ export function formatPrice(amount: number, currency = 'AED'): string {
   return `${amount} ${currency}`
 }
 
-/** URL of a page of the site: '/menu' becomes '/menu/' on the domain and '/asian-castle/menu/' on github.io. */
+/** URL of a page of the site, in the language of this page: '/menu' becomes '/menu/' (or '/ar/menu/' in Arabic). */
 export function pageHref(path: string): string {
-  return path === '/' ? BASE : `${BASE}${path.replace(/^\//, '')}/`
+  return pagePathIn(LOCALE, path)
 }
 
 /** Adds the reference code as the last line of a message, so the owner can see where it came from. */

@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import type { Dish } from '../../../data/types'
+import { ui } from '../../../data/ui'
 import { cx } from '../../../utils/cx'
 import { formatPrice } from '../../../utils/links'
-import { clockLabel } from '../../../utils/menu'
+import { servedLabel } from '../../../utils/menu'
 import { duration, easing, reducedMotion } from '../../../utils/motion'
 import { useTableOrder } from '../../../features/table-order/useTableOrder'
 import { AddButton } from '../AddButton/AddButton'
@@ -69,21 +70,18 @@ export function DishDetail({ dish, origin, onAdd, onClose }: DishDetailProps) {
       <div ref={panel} className={styles.panel}>
         <div className={styles.media}>
           {dish.image && <CoverImage image={dish.image} />}
-          <button type="button" className={styles.close} aria-label="Close" onClick={close}>
+          <button type="button" className={styles.close} aria-label={ui.close} onClick={close}>
             <Icon name="close" size="md" />
           </button>
         </div>
         <div className={styles.body}>
           <h3 className={cx('type-headline-md', styles.name)}>{dish.name}</h3>
           <p className={cx('type-headline-sm', styles.price)}>
-            {dish.price === 'ask' ? "Ask for today's price" : formatPrice(dish.price)}
+            {dish.price === 'ask' ? ui.askPrice : formatPrice(dish.price)}
           </p>
-          {dish.window && !dish.note && (
-            <p className={cx('type-label-md', styles.muted)}>
-              {clockLabel(dish.window.from)} – {clockLabel(dish.window.to)}
-            </p>
+          {(dish.note ?? (dish.window ? servedLabel(dish.window) : null)) && (
+            <p className={cx('type-body-sm', styles.muted)}>{dish.note ?? (dish.window ? servedLabel(dish.window) : null)}</p>
           )}
-          {dish.note && <p className={cx('type-body-sm', styles.muted)}>{dish.note}</p>}
           {dish.description && <p className="type-body-md">{dish.description}</p>}
           {dish.price !== 'ask' && quantity > 0 && (
             <QuantityStepper

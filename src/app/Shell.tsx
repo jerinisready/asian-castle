@@ -2,6 +2,7 @@ import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } fr
 import { SkyScene } from '../components/effects/SkyScene/SkyScene'
 import { SiteFooter } from '../components/layout/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/layout/SiteHeader/SiteHeader'
+import { LanguageOffer } from '../components/ui/LanguageOffer/LanguageOffer'
 import { SkipLink } from '../components/layout/SkipLink/SkipLink'
 import { concierge } from '../data/concierge'
 import { WhatsAppProvider } from '../features/whatsapp/WhatsAppProvider'
@@ -30,6 +31,9 @@ import { ConciergeContext } from '../features/concierge/ConciergeContext'
 import { ConciergeSheet } from '../features/concierge/ConciergeSheet'
 import type { ConciergeIntent } from '../data/types'
 import { useRoute } from './router'
+import { ui } from '../data/ui'
+import { ARABIC_REVIEWED } from '../i18n/status'
+import { isRtl, pagePathIn } from '../utils/locale'
 import { publicHolidays } from '../data/holidays'
 import { formatMinute, parseHourOverride, zonedNow } from '../utils/sky'
 import { isLateHour, openStatus } from '../utils/hours'
@@ -56,6 +60,10 @@ const PAGE_VIEWS = {
  */
 export function Shell() {
   const route = useRoute()
+  // The same page in the other language (a plain link: it loads that address).
+  const other = isRtl ? ui.otherLanguage : ui.language
+  // English pages offer Arabic only once it has been reviewed (see i18n/status.ts); development always shows it.
+  const language = !isRtl && !(import.meta.env.DEV || ARABIC_REVIEWED) ? undefined : { href: pagePathIn(isRtl ? 'en' : 'ar', route.page.path) + (route.anchor ? `#${route.anchor}` : ''), ...other }
   const { page } = route
   const { itemCount, addItem, lines } = useTableOrder()
   const [conciergeOpen, setConciergeOpen] = useState(false)
@@ -155,6 +163,7 @@ export function Shell() {
         cartSheetId={orderSheetId}
         sound={{ playing: music.playing, onToggle: music.toggle }}
         theme={{ mode: themeMode, onCycle: cycleTheme }}
+        language={language}
       />
 
       <main id="main-content" className={styles.main} tabIndex={-1}>
@@ -171,7 +180,10 @@ export function Shell() {
         </Suspense>
       </main>
 
-      <SiteFooter site={site} content={footer} />
+      <SiteFooter site={site} content={footer} language={language} />
+      {language && !isRtl && (
+        <LanguageOffer href={language.href} text={ui.arabicOffer.text} linkLabel={ui.arabicOffer.link} dismissLabel={ui.arabicOffer.dismiss} />
+      )}
       <TableOrderToast />
       <OrderFab sheetOpen={orderOpen} sheetId={orderSheetId} onOpen={() => setOrderOpen(true)} />
       <TableOrderSheet

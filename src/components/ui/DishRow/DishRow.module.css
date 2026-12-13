@@ -46,7 +46,7 @@
   grid-area: price;
   justify-self: end;
   color: var(--color-secondary);
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
   font-variant-numeric: tabular-nums lining-nums;
 }

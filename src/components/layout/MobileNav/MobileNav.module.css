@@ -58,3 +58,14 @@
     display: none;
   }
 }
+
+/* Hidden from 640px, where the header carries the language switch. */
+.languageRow {
+  align-self: center;
+}
+
+@media (min-width: 640px) {
+  .languageRow {
+    display: none;
+  }
+}

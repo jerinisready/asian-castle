@@ -13,7 +13,7 @@
   margin: 0;
   padding: var(--space-md);
   border-radius: var(--radius-card);
-  border-top-left-radius: var(--space-xs);
+  border-start-start-radius: var(--space-xs);
   background: var(--color-surface-container-lowest);
   border: var(--border-accent);
   color: var(--color-on-surface);

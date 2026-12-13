@@ -35,7 +35,10 @@ export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryPro
     const chip = bar?.querySelector<HTMLElement>('[aria-current="true"]')
     if (!bar || !chip) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    bar.scrollTo({ left: chip.offsetLeft - (bar.clientWidth - chip.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' })
+    // Measured on screen, so it works the same left to right and right to left.
+    const barBox = bar.getBoundingClientRect()
+    const chipBox = chip.getBoundingClientRect()
+    bar.scrollBy({ left: chipBox.left + chipBox.width / 2 - (barBox.left + barBox.width / 2), behavior: reduce ? 'auto' : 'smooth' })
   }, [active])
 
   const laterText = (dish: Dish): string | undefined => {

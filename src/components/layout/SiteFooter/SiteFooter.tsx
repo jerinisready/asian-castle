@@ -6,15 +6,18 @@ import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import { telLink } from '../../../utils/links'
 import { Chip } from '../../ui/Chip/Chip'
 import { Icon } from '../../ui/Icon/Icon'
+import type { LanguageLinkProps } from '../../ui/LanguageLink/LanguageLink'
 import { MiniModal } from '../../ui/MiniModal/MiniModal'
 import styles from './SiteFooter.module.css'
+import { ui } from '../../../data/ui'
 
 interface SiteFooterProps {
   site: SiteInfo
   content: FooterContent
+  language?: LanguageLinkProps
 }
 
-export function SiteFooter({ site, content }: SiteFooterProps) {
+export function SiteFooter({ site, content, language }: SiteFooterProps) {
   const whatsapp = useWhatsApp()
   const [creditsOpen, setCreditsOpen] = useState(false)
   const emailClaim = { verified: site.privateDiningEmailVerified }
@@ -94,13 +97,18 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
         <div className={styles.bottom}>
           <span className={cx('type-body-sm', styles.copyright)}>{content.copyright}</span>
           {pageLinks.length > 0 && (
-            <nav aria-label="Pages" className={cx('type-label-sm', styles.legal)}>
+            <nav aria-label={ui.pages} className={cx('type-label-sm', styles.legal)}>
               {pageLinks.map((link) => (
                 <a key={link.label} href={link.href} className={styles.legalLink}>
                   {link.label}
                 </a>
               ))}
             </nav>
+          )}
+          {language && (
+            <a href={language.href} hrefLang={language.lang} lang={language.lang} className={cx('type-label-sm', styles.legalLink)}>
+              {language.label}
+            </a>
           )}
           <button type="button" className={cx('type-label-sm', styles.legalLink)} onClick={() => setCreditsOpen(true)}>
             {content.credits.label}
@@ -116,7 +124,7 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
             </a>
           )}
           {legalLinks.length > 0 && (
-            <nav aria-label="Legal" className={cx('type-label-sm', styles.legal)}>
+            <nav aria-label={ui.legal} className={cx('type-label-sm', styles.legal)}>
               {legalLinks.map((link) => (
                 <a key={link.label} href={link.href} className={styles.legalLink}>
                   {link.label}

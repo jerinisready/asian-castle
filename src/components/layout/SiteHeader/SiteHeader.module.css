@@ -136,7 +136,7 @@
   animation: count-settle var(--duration-medium) var(--ease-out);
   position: absolute;
   top: calc(-1 * var(--space-xs));
-  right: calc(-1 * var(--space-xs));
+  inset-inline-end: calc(-1 * var(--space-xs));
   width: var(--size-counter);
   height: var(--size-counter);
   display: flex;
@@ -186,5 +186,16 @@
 
   to {
     transform: scale(1);
+  }
+}
+
+/* The language switch sits in the header from 640px; below that it is in the navigation sheet. */
+.languageLink {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .languageLink {
+    display: inline-flex;
   }
 }

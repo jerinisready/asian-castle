@@ -89,7 +89,7 @@ export function HomePage({ hours, minute, weather, onAddItem, onAddDish }: PageC
         content={chefSelections}
         onAddDish={onAddDish}
         limit={2}
-        action={{ icon: 'menu_book', label: 'See the Full Menu', href: pageHref('/menu') }}
+        action={{ icon: 'menu_book', label: nowServing.action.label, href: pageHref('/menu') }}
       />
       <Story id={sectionIds.homeStory} content={homeStory} />
       <Doors id={sectionIds.doors} content={doors} partners={site.deliveryPartners} />

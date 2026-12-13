@@ -7,6 +7,7 @@ import { Icon } from '../../ui/Icon/Icon'
 import { Container } from '../../ui/Section/Container'
 import { Section } from '../../ui/Section/Section'
 import styles from './Privacy.module.css'
+import { ui } from '../../../data/ui'
 
 interface PrivacyProps {
   id: string
@@ -19,7 +20,7 @@ interface PrivacyProps {
 export function Privacy({ id, content, phoneDial, onAsk }: PrivacyProps) {
   const { allergen } = content
   return (
-    <Section id={id} tone="surface" aria-label="Privacy and allergens">
+    <Section id={id} tone="surface" aria-label={ui.privacySection}>
       <Container width="narrow" className={styles.stack}>
         <section className={cx(styles.block, styles.allergen)} aria-labelledby={`${id}-allergen`}>
           <h2 id={`${id}-allergen`} className={cx('type-headline-md', styles.heading)}>

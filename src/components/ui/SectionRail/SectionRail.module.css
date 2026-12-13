@@ -74,3 +74,12 @@
   opacity: 1;
   transform: none;
 }
+
+:global([dir='rtl']) .name {
+  transform: translateX(-4px);
+}
+
+:global([dir='rtl']) .tick:hover .name,
+:global([dir='rtl']) .tick:focus-visible .name {
+  transform: none;
+}
