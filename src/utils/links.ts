@@ -6,12 +6,6 @@ export function whatsappLink(number: string, message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base
 }
 
-/** whatsapp:// link that opens the installed WhatsApp desktop app. */
-export function whatsappDesktopLink(number: string, message?: string): string {
-  const base = `whatsapp://send?phone=${number}`
-  return message ? `${base}&text=${encodeURIComponent(message)}` : base
-}
-
 export function telLink(number: string): string {
   return `tel:${number}`
 }
