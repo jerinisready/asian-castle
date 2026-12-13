@@ -199,3 +199,79 @@
     display: inline-flex;
   }
 }
+
+/*
+ * Scroll-linked header (CSS only, where scroll-driven animation exists and motion is not reduced):
+ * clear glass at the top of a page that settles into the full glass over the first 160px, and a thin gold
+ * reading-progress line along its lower edge that fills as the page is read.
+ */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .header {
+      animation: header-settle linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 160px;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--color-accent));
+      transform-origin: left center;
+      animation: read-progress linear both;
+      animation-timeline: scroll(root block);
+      pointer-events: none;
+    }
+
+    :global([dir='rtl']) .header::after {
+      transform-origin: right center;
+      background: linear-gradient(to left, transparent, var(--color-accent));
+    }
+  }
+}
+
+@keyframes header-settle {
+  from {
+    background: color-mix(in srgb, var(--color-surface) 35%, transparent);
+    box-shadow: none;
+  }
+}
+
+@keyframes read-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* A gold line draws under the nav links on hover (the current link already has its own mark). */
+.navLink {
+  position: relative;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--space-md);
+  bottom: 0.125rem;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+:global([dir='rtl']) .navLink::after {
+  transform-origin: right center;
+}
+
+.navLink:not(.navLinkActive):hover::after,
+.navLink:not(.navLinkActive):focus-visible::after {
+  transform: scaleX(1);
+}

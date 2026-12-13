@@ -167,3 +167,18 @@
   padding: 0;
   list-style: none;
 }
+
+/* The same drawn gold underline as the header nav. */
+.legalLink {
+  background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat left bottom / 0 1px;
+  transition: color var(--duration-fast) var(--ease-standard), background-size var(--duration-medium) var(--ease-out);
+}
+
+:global([dir='rtl']) .legalLink {
+  background-position: right bottom;
+}
+
+.legalLink:hover,
+.legalLink:focus-visible {
+  background-size: 100% 1px;
+}

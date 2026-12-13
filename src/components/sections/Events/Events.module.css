@@ -302,3 +302,47 @@
     break-inside: avoid;
   }
 }
+
+/* Questions: a plus that turns into a cross as the answer opens, and the answer eases open where the browser can. */
+.summary {
+  justify-content: space-between;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::after {
+  content: '+';
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-secondary);
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.question[open] .summary::after {
+  transform: rotate(45deg);
+}
+
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .question {
+      interpolate-size: allow-keywords;
+    }
+
+    .question::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition:
+        block-size var(--duration-medium) var(--ease-out),
+        content-visibility var(--duration-medium) allow-discrete;
+    }
+
+    .question[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

@@ -30,3 +30,31 @@
 :global([dir='rtl']) .band {
   background: linear-gradient(to left, var(--color-surface-dim), transparent);
 }
+
+/* A fine gold rule closes the band and draws itself in once when the page opens. */
+.band::after {
+  content: '';
+  position: absolute;
+  inset-inline: var(--gutter);
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(to right, var(--color-accent), transparent);
+  transform-origin: left center;
+}
+
+:global([dir='rtl']) .band::after {
+  background: linear-gradient(to left, var(--color-accent), transparent);
+  transform-origin: right center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .band::after {
+    animation: rule-in var(--duration-slower) var(--ease-out) 200ms backwards;
+  }
+}
+
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
