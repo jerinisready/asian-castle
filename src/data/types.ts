@@ -102,6 +102,8 @@ export interface SiteInfo {
   tagline: string
   logo: ImageAsset
   addressLines: [string, string]
+  /** Exact position of the restaurant (given by the owner), for the map and search engines. */
+  geo: { latitude: number; longitude: number }
   /** Short readable table for the footer. Keep in step with `openingSchedule` and `publicHolidayWindow`. */
   hoursTable: Array<{ label: string; hours: string }>
   /** Shown under the hours until the client says what is served late. */

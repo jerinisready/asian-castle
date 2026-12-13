@@ -13,7 +13,9 @@ export const restaurantSchema = {
   name: 'Asian Castle',
   url: `${siteUrl}/`,
   telephone: '+971509075349',
-  servesCuisine: ['Kerala', 'Arabian'],
+  servesCuisine: ['Kerala', 'Arabian', 'Multi-cuisine'],
+  // Exact position from the owner (same as site.geo in site.ts).
+  geo: { '@type': 'GeoCoordinates', latitude: 25.3371528, longitude: 55.3987737 },
   address: {
     '@type': 'PostalAddress',
     streetAddress: '38th Street, Bu Shaghara',

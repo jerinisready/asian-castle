@@ -5,9 +5,7 @@ import type { VisitContent } from './types'
  * Visit page. Hours, address, phone and WhatsApp, parking, the map link and the delivery area are confirmed by the owner.
  *
  * STILL TO ASK THE OWNER:
- *  - The exact Google Maps place, so the embedded map can use it instead of a search for the address.
- *  - Family seating and a private family area (what exists, how many seats).
- *  - Vegetarian dishes (which are meat-free; the menu has no veg flags yet).
+ *  - Which dishes are vegetarian (the menu has no veg flags yet), and what the family seating is like.
  *  - Whether walk-ins are welcome at peak times, and the usual wait.
  * Answers still unconfirmed carry `verified: false`: hidden in the live site, marked in development.
  */
@@ -30,7 +28,8 @@ export const visit: VisitContent = {
   directions: { icon: 'near_me', label: 'Get directions' },
   map: {
     title: 'Map',
-    query: `Asian Castle Restaurant, ${site.addressLines.join(', ')}`,
+    // The owner's exact position, labelled so the pin reads as the restaurant.
+    query: `${site.geo.latitude},${site.geo.longitude}(Asian Castle Restaurant)`,
     loadLabel: 'Load the map',
     privacyNote: 'This loads a Google map. Google may then see your visit.',
     hideLabel: 'Remove the map',
@@ -41,16 +40,8 @@ export const visit: VisitContent = {
     items: [
       { question: 'What are your opening hours?', answer: `${hoursAnswer}.` },
       { question: 'Is there parking?', answer: 'Yes. We have parking and valet, with reserved bays on 38th Street.' },
-      {
-        question: 'Do you have family seating?',
-        answer: 'To be confirmed by the owner.',
-        verified: false,
-      },
-      {
-        question: 'Do you have vegetarian dishes?',
-        answer: 'To be confirmed by the owner.',
-        verified: false,
-      },
+      { question: 'Do you have family seating?', answer: 'Yes, family seating is available.' },
+      { question: 'Do you have vegetarian dishes?', answer: 'Yes, we have vegetarian dishes.' },
       {
         question: 'Where do you deliver?',
         answer:
