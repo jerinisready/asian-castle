@@ -109,3 +109,40 @@ After each implementation:
 5. Report remaining dependencies and assets.
 
 The objective is to make Asian Castle feel like an exceptionally luxurious dining destination, not a website demonstrating animation libraries.
+
+
+# Engineering Operating Rules
+
+## Model Strategy
+- Use Sonnet for implementation by default.
+- Escalate architectural ambiguity to Opus.
+- Use Haiku for lightweight exploration.
+- Never use Opus for routine code edits.
+
+## Frontend
+- Follow React and TypeScript best practices.
+- Prefer reusable, composable components.
+- Avoid unnecessary dependencies.
+- Prioritise performance, accessibility and responsive design.
+- Avoid generic AI-generated visual patterns.
+
+## UX / Motion
+- Use intentional microinteractions.
+- Prefer transform and opacity animations.
+- Respect prefers-reduced-motion.
+- Keep transitions purposeful and performant.
+- Avoid excessive animation.
+
+## Token Efficiency
+- Inspect only relevant files.
+- Never read entire directories unnecessarily.
+- Avoid repeating project context.
+- Return concise summaries from subagents.
+- Do not dump complete files into conversation.
+- Verify changes using targeted tests.
+
+## Execution
+- Plan before complex implementation.
+- Implement in small logical batches.
+- Run relevant tests after changes.
+- Report changed files and verification results.
