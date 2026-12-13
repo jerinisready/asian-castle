@@ -2,9 +2,16 @@ import { pageHref } from '../utils/links'
 import { menuItems } from './menu'
 import { images } from './images'
 import { site } from './site'
+import { events } from './bulk'
+import { story } from './story'
 import type {
   CommunityContent,
   DispatchContent,
+  DoorsContent,
+  EventsStripContent,
+  FindUsContent,
+  NowServingContent,
+  StoryContent,
   HeroContent,
   IntegrityContent,
   ProximityContent,
@@ -319,4 +326,67 @@ export const community: CommunityContent = {
   action: { icon: 'open_in_new', label: `Visit ${site.instagram.handle}` },
   // The QR image is a placeholder: hidden until it is replaced with a real code for the Instagram page.
   qr: { image: images.instagramQr, caption: 'Scan to Follow on Instagram', verified: false },
+}
+
+/*
+ * The homepage is seven calm moments; each hands the guest to the page that does the job.
+ * Hero → Now serving → Signature pot and chef picks → Story → Dine in or take home → Events → Find us.
+ */
+
+export const nowServing: NowServingContent = {
+  eyebrow: { icon: 'restaurant_menu', label: 'Serving Now' },
+  title: 'From the Kitchen at This Hour',
+  limit: 4,
+  askLabel: "Ask for today's price",
+  none: {
+    open: "The list changes through the day. Ask us what is ready tonight.",
+    closed: 'The kitchen is closed. Tomorrow it opens with fresh appams.',
+  },
+  action: { icon: 'menu_book', label: 'See the Full Menu', href: pageHref('/menu') },
+}
+
+/** A short cut of the story for the homepage: three lines, one picture, one link. */
+export const homeStory: StoryContent = {
+  eyebrow: { icon: 'castle', label: 'Our Story' },
+  title: 'Started by Three Friends',
+  image: story.image,
+  paragraphs: [
+    ['Asian Castle began in July 2026 with three friends and one wish: authentic taste on every plate.'],
+    ['Kerala and Arabian dishes lead a multi-cuisine menu, with grills and Chinatown favourites beside them.'],
+    ['Hand-picked fresh meat. No preservatives. No artificial colours.'],
+  ],
+  actions: [{ icon: 'castle', label: 'Read Our Story', href: pageHref('/story') }],
+}
+
+export const doors: DoorsContent = {
+  eyebrow: { icon: 'restaurant', label: 'Your Table, Your Way' },
+  title: 'Dine In or Take It Home',
+  doors: [
+    {
+      icon: 'event_seat',
+      title: 'Dine in',
+      text: 'Send a table request on WhatsApp. Your table is confirmed when we reply.',
+      action: { icon: 'event_seat', label: 'Reserve a Table', href: pageHref('/reserve') },
+    },
+    {
+      icon: 'takeout_dining',
+      title: 'Take it home',
+      text: 'Order on WhatsApp, or through a delivery app.',
+      action: { icon: 'takeout_dining', label: 'Order Food', href: pageHref('/order') },
+    },
+  ],
+  partnersLabel: 'Delivery apps:',
+}
+
+export const eventsStrip: EventsStripContent = {
+  eyebrow: { icon: 'villa', label: 'Weddings & Events' },
+  title: 'Weddings and Celebrations',
+  text: events.proof.text,
+  action: { icon: 'villa', label: 'Bulk Orders & Events', href: pageHref('/events') },
+}
+
+export const findUs: FindUsContent = {
+  eyebrow: { icon: 'location_on', label: 'Visit' },
+  title: 'Find Us in Bu Shaghara',
+  action: { icon: 'near_me', label: 'Hours, Parking & Directions', href: pageHref('/visit') },
 }

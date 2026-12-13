@@ -62,11 +62,11 @@ export { sectionIds }
 export const header: HeaderContent = {
   // `sections` also mark the item current while those homepage sections are in view.
   nav: [
-    { id: 'menu', label: 'Menu', href: pageHref('/menu'), sections: ['menu', sectionIds.signature, sectionIds.chefSelections] },
-    { id: 'order', label: 'Order', href: pageHref('/order') },
+    { id: 'menu', label: 'Menu', href: pageHref('/menu'), sections: ['menu', sectionIds.nowServing, sectionIds.signature, sectionIds.chefSelections] },
+    { id: 'order', label: 'Order', href: pageHref('/order'), sections: [sectionIds.doors] },
     { id: 'reserve', label: 'Reserve', href: pageHref('/reserve') },
-    { id: 'story', label: 'Our Story', href: pageHref('/story'), sections: ['story', sectionIds.integrity] },
-    { id: 'visit', label: 'Visit', href: pageHref('/visit') },
+    { id: 'story', label: 'Our Story', href: pageHref('/story'), sections: [sectionIds.homeStory] },
+    { id: 'visit', label: 'Visit', href: pageHref('/visit'), sections: [sectionIds.findUs] },
   ],
   more: [
     { id: 'bulk', label: 'Bulk Orders & Events', href: pageHref('/events') },

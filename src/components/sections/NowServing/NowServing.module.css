@@ -1,0 +1,26 @@
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.title {
+  margin-top: var(--space-xs);
+  color: var(--color-on-surface);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.none {
+  color: var(--color-on-surface-variant);
+}
+
+.action {
+  align-self: flex-start;
+}

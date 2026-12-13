@@ -49,3 +49,14 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
+
+.action {
+  align-self: flex-start;
+}
+
+/* A short list (the rest is on the menu) stays two across instead of stretching to five columns. */
+@media (min-width: 768px) {
+  .grid.partial {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
