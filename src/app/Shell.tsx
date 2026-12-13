@@ -31,8 +31,8 @@ import { ConciergeSheet } from '../features/concierge/ConciergeSheet'
 import type { ConciergeIntent } from '../data/types'
 import { useRoute } from './router'
 import { publicHolidays } from '../data/holidays'
-import { formatMinute, parseHourOverride } from '../utils/sky'
-import { isLateHour } from '../utils/hours'
+import { formatMinute, parseHourOverride, zonedNow } from '../utils/sky'
+import { isLateHour, openStatus } from '../utils/hours'
 
 const HOURS_RULES = { schedule: site.openingSchedule, holidayWindow: site.publicHolidayWindow, holidays: publicHolidays }
 
@@ -81,10 +81,14 @@ export function Shell() {
   const [debug] = useState(isDebugMode)
   const weather = useWeather(skyScene.latitude, skyScene.longitude)
   const openNow = useOpenStatus(HOURS_RULES, site.timeZone)
+  // With the dev hour override, open or closed follows the pretended hour too (so every hour can be tried).
+  const status = debugMinute === null ? openNow : { ...openStatus(HOURS_RULES, zonedNow(site.timeZone), debugMinute), minute: debugMinute }
   const hours = {
-    open: openNow.open,
-    late: isLateHour(openNow, openNow.minute),
-    timeLabel: `${openNow.open ? hero.showcase.status.closesPrefix : hero.showcase.status.opensPrefix} ${formatMinute(openNow.changeAt)}`,
+    open: status.open,
+    late: isLateHour(status, status.minute),
+    timeLabel: `${status.open ? hero.showcase.status.closesPrefix : hero.showcase.status.opensPrefix} ${formatMinute(status.changeAt)}`,
+    changeAt: status.changeAt,
+    changeInDays: status.changeInDays,
   }
   const { mode: themeMode, cycle: cycleTheme } = useTheme(site.timeZone, skyScene.latitude, skyScene.longitude, debugMinute)
   const music = useAmbientAudio(site.ambientAudio.sources, site.ambientAudio.volume)
@@ -158,6 +162,7 @@ export function Shell() {
         <View
           minute={debugMinute ?? openNow.minute}
           hours={hours}
+          weather={weather}
           pageId={page.id}
           onAddItem={addItem}
           onAddDish={addDish}

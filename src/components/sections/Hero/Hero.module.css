@@ -625,3 +625,26 @@
     display: none;
   }
 }
+
+/* The line for this hour, and a seasonal greeting when one is on. Quiet: text only, no motion. */
+.moment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.momentLine,
+.season {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-secondary);
+}
+
+.season {
+  color: var(--color-on-surface);
+}
+
+.here {
+  color: var(--color-on-surface-variant);
+}

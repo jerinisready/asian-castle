@@ -587,6 +587,55 @@ export interface NowServingContent {
   action: LinkAction
 }
 
+/* ── Time-aware copy and seasonal moments ──────────── */
+
+/** Words for the hour. Tokens in {braces} are filled from the hours and the menu windows. */
+export interface DaypartContent {
+  /** Open, before breakfast has started. */
+  beforeBreakfast: string
+  breakfast: string
+  /** Between breakfast and lunch. */
+  beforeLunch: string
+  lunch: string
+  chai: string
+  grill: string
+  /** Open, past the menu's last service hour. */
+  late: string
+  /** Closed; {opens} is the opening time. */
+  closed: string
+  closedTomorrow: string
+  /** For visitors in another time zone; {time} is the time in Sharjah. */
+  elsewhere: string
+}
+
+/** A festival or occasion. Only real offers or changed hours go in `offer` and `hours`: leave them out until supplied. */
+export interface SeasonalMoment {
+  id: string
+  label: string
+  /** The small drawing beside the greeting. */
+  mark: 'crescent' | 'lantern' | 'sparkle' | 'bloom' | 'star'
+  /** A short greeting. Never an offer. */
+  greeting: string
+  /** Dates it is shown, "YYYY-MM-DD" in Sharjah. Moon- and calendar-based occasions are entered by the client each year. */
+  dates: Array<{ from: string; to: string }>
+  /** Repeats on the same calendar days every year (fixed-date occasions), with days of lead-up shown before. */
+  yearly?: { month: number; day: number; lengthDays: number; leadDays: number }
+  /** A real offer, when the client provides one. */
+  offer?: string
+  /** Changed opening hours, when the client provides them. */
+  hours?: string
+  /** Show the iftar time (sunset in Sharjah) while it is on. */
+  iftar?: boolean
+}
+
+export interface SeasonsContent {
+  moments: SeasonalMoment[]
+  /** {time} is the sunset time. */
+  iftarLine: string
+  /** Weather-led order of "Serving now": {temp} is whole degrees. */
+  weatherNote: { hot: string; cool: string; rain: string }
+}
+
 export interface DoorsContent {
   eyebrow: IconLabel
   title: string

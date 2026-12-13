@@ -1,21 +1,34 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { SectionRail } from '../../components/ui/SectionRail/SectionRail'
 import { SnapContext } from '../../components/ui/Section/SnapContext'
 import { ChefSelections } from '../../components/sections/ChefSelections/ChefSelections'
 import { Doors } from '../../components/sections/Doors/Doors'
 import { EventsStrip } from '../../components/sections/EventsStrip/EventsStrip'
 import { FindUs } from '../../components/sections/FindUs/FindUs'
-import { Hero } from '../../components/sections/Hero/Hero'
+import { Hero, type HeroMoment } from '../../components/sections/Hero/Hero'
 import { NowServing } from '../../components/sections/NowServing/NowServing'
 import { SignaturePot } from '../../components/sections/SignaturePot/SignaturePot'
 import { Story } from '../../components/sections/Story/Story'
 import { chefSelections, dish } from '../../data/dishes'
+import { dayparts, seasons } from '../../data/moments'
+import { skyScene } from '../../data/sky'
 import { doors, eventsStrip, findUs, hero, homeStory, nowServing, signature } from '../../data/home'
 import { menuItems } from '../../data/menu'
 import { sectionIds, site } from '../../data/site'
 import { visit } from '../../data/visit'
 import { pageHref } from '../../utils/links'
 import { servingNow } from '../../utils/menu'
+import {
+  activeMoment,
+  daypartLine,
+  devDate,
+  elsewhereLine,
+  iftarLine,
+  visitorIsElsewhere,
+  weatherLead,
+  weatherNoteLine,
+} from '../../utils/moments'
+import { sunTimes, zonedNow } from '../../utils/sky'
 import type { PageContext } from './types'
 
 /** The sections of this page, in order (they get a tick each on the gold thread). */
@@ -34,17 +47,42 @@ const railIds = [
 const servingOrder = ['kerala', 'grill', 'chinatown', 'begin', 'sweet', 'morning', 'hot']
 
 /** Home: seven calm moments. Each hands the guest to the page that does the job. Section order lives here. */
-export function HomePage({ hours, minute, onAddItem, onAddDish }: PageContext) {
+export function HomePage({ hours, minute, weather, onAddItem, onAddDish }: PageContext) {
   // The home page is read one moment at a time: each section fills the screen and scrolling steps to the next.
   useEffect(() => {
     document.documentElement.classList.add('snap-sections')
     return () => document.documentElement.classList.remove('snap-sections')
   }, [])
-  const dishes = servingNow(menuItems, servingOrder, minute, nowServing.limit).map((item) => dish(item.id))
+  // Cool drinks lead in the heat, hot cups and soups lead when it is cool or raining; otherwise the usual order.
+  const { lead, kind } = weatherLead(weather)
+  const order = [...lead, ...servingOrder.filter((chapter) => !lead.includes(chapter))]
+  const dishes = servingNow(menuItems, order, minute, nowServing.limit).map((item) => dish(item.id))
+  const weatherNote = kind ? weatherNoteLine(seasons.weatherNote[kind], weather) : undefined
+
+  // The hour's line (it changes only when the period does), the visitor-elsewhere note, and any occasion.
+  const [elsewhere] = useState(() => visitorIsElsewhere(site.timeZone))
+  const moment: HeroMoment = {
+    line: daypartLine(dayparts, { minute, ...hours }),
+    here: elsewhere ? elsewhereLine(dayparts, minute) : undefined,
+  }
+  const today = (import.meta.env.DEV && devDate(window.location.search)) || zonedNow(site.timeZone)
+  const forced = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('moment') : null
+  const season = forced ? seasons.moments.find((m) => m.id === forced) : activeMoment(seasons.moments, today)
+  if (season) {
+    const sunset = sunTimes(today.year, today.month, today.day, skyScene.latitude, skyScene.longitude).set
+    moment.season = { moment: season, iftar: season.iftar ? iftarLine(seasons.iftarLine, sunset) : undefined }
+  }
   return (
     <SnapContext.Provider value>
-      <Hero id={sectionIds.arrival} content={hero} hours={hours} compact />
-      <NowServing id={sectionIds.nowServing} content={nowServing} dishes={dishes} open={hours.open} onAddDish={onAddDish} />
+      <Hero id={sectionIds.arrival} content={hero} hours={hours} compact moment={moment} />
+      <NowServing
+        id={sectionIds.nowServing}
+        content={nowServing}
+        dishes={dishes}
+        open={hours.open}
+        note={weatherNote}
+        onAddDish={onAddDish}
+      />
       <SignaturePot id={sectionIds.signature} content={signature} onAddItem={onAddItem} />
       <ChefSelections
         id={sectionIds.chefSelections}
