@@ -18,7 +18,6 @@ export interface PageDef {
 /*
  * The pages of the site. Each page has one job; its title and description feed the tab title and meta tag.
  * Each page is a real path (/menu/); the build writes an HTML file for each, so direct loads work on GitHub Pages.
- * Bulk orders, Our story, Visit and Privacy are still short: they are built in the following prompts.
  * This file imports nothing from the app, so the build (vite.config.ts) can read it to write one HTML file per page.
  */
 
@@ -67,20 +66,20 @@ export const pages: PageDef[] = [
     path: '/story',
     title: `Our Story · ${BRAND}`,
     description: 'Kerala and Arabian cooking from Asian Castle in Bu Shaghara, Sharjah, and what we promise in the kitchen.',
-    sections: ['story-promise'],
+    sections: ['story', 'story-promise'],
   },
   {
     id: 'visit',
     path: '/visit',
     title: `Visit · ${BRAND}`,
     description: 'Opening hours, address, parking and directions for Asian Castle, 38th Street, Bu Shaghara, Sharjah.',
-    sections: [],
+    sections: ['visit'],
   },
   {
     id: 'privacy',
     path: '/privacy',
     title: `Privacy & Allergens · ${BRAND}`,
     description: 'How Asian Castle handles your information, and how to ask about allergens.',
-    sections: [],
+    sections: ['privacy'],
   },
 ]

@@ -36,7 +36,7 @@ export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
   privacy: {
     eyebrow: { icon: 'lock', label: 'Privacy & Allergens' },
     title: 'Privacy & Allergens',
-    intro: 'This page is being written. For allergen questions, please ask us before you order.',
+    intro: 'What this site keeps in your browser, which other services it may contact, and how to ask us about allergens.',
   },
 }
 
