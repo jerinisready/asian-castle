@@ -47,3 +47,6 @@ WHEN YOU FINISH (every step)
        git mv docs/instructions/prompts-017.txt docs/instructions/prompts-017.txt-implemented
    If the work is only partly done, leave the name unchanged and write what remains at the bottom of this file under a
    heading "REMAINING".
+
+
+REMAINING (13 Dec 2026): see docs/final-qa-report.md. Not done: test on real GitHub Pages / custom domain, tool-based WCAG AA contrast audit, day/night sky re-check, real photographs.
