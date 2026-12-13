@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { ChefSelections } from '../../components/sections/ChefSelections/ChefSelections'
 import { Doors } from '../../components/sections/Doors/Doors'
 import { EventsStrip } from '../../components/sections/EventsStrip/EventsStrip'
@@ -20,6 +21,11 @@ const servingOrder = ['kerala', 'grill', 'chinatown', 'begin', 'sweet', 'morning
 
 /** Home: seven calm moments. Each hands the guest to the page that does the job. Section order lives here. */
 export function HomePage({ hours, minute, onAddItem, onAddDish }: PageContext) {
+  // The home page is read one moment at a time: each section fills the screen and scrolling steps to the next.
+  useEffect(() => {
+    document.documentElement.classList.add('snap-sections')
+    return () => document.documentElement.classList.remove('snap-sections')
+  }, [])
   const dishes = servingNow(menuItems, servingOrder, minute, nowServing.limit).map((item) => dish(item.id))
   return (
     <>
