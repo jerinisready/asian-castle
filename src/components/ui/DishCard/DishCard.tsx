@@ -79,6 +79,7 @@ export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
           {!onRequest && (
             <AddButton
               className={styles.add}
+              itemKey={dish.id}
               label={`Add ${dish.name} to your table order`}
               onAdd={() => onAdd(dish)}
             />

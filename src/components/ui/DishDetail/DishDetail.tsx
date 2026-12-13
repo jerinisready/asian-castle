@@ -84,6 +84,7 @@ export function DishDetail({ dish, origin, onAdd, onClose }: DishDetailProps) {
           {dish.price !== 'ask' && (
             <AddButton
               className={styles.add}
+              itemKey={dish.id}
               label={`Add ${dish.name} to your table order`}
               onAdd={() => onAdd(dish)}
             />

@@ -39,7 +39,7 @@ export function DishRow({ dish, later, askLabel, onAdd }: DishRowProps) {
       </span>
       <span className={styles.action} data-print="hide">
         {!later && !onRequest && (
-          <AddButton className={styles.add} label={`Add ${dish.name} to your table order`} onAdd={() => onAdd(dish)} />
+          <AddButton className={styles.add} itemKey={dish.id} label={`Add ${dish.name} to your table order`} onAdd={() => onAdd(dish)} />
         )}
       </span>
     </li>

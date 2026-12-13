@@ -309,7 +309,7 @@
   padding: var(--space-sm);
   border-radius: var(--radius-card);
   background: var(--color-surface-container);
-  border: var(--border-divider);
+  border: var(--border-accent);
 }
 
 .partnerName {

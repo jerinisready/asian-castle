@@ -23,25 +23,33 @@
 }
 
 /*
- * The gold thread: one thin line down each page edge, in the gutter where no content sits.
- * Where the browser supports scroll-driven animation it draws as you scroll; elsewhere, and with reduced
- * motion, it is simply fully drawn (still, complete).
+ * The gold thread: a thin line fixed down each page edge, in the gutter where no content sits, with a brighter
+ * stretch that travels down it as you scroll (where the browser supports scroll-driven animation).
+ * Elsewhere, and with reduced motion, the line simply stays, still and complete.
  */
 .thread {
-  position: absolute;
+  position: fixed;
   top: 0;
   bottom: 0;
   z-index: 1;
-  width: 1px;
+  width: 2px;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
     transparent,
-    var(--color-border-accent-strong) 6%,
-    var(--color-border-accent-strong) 94%,
+    color-mix(in oklab, var(--color-accent) 55%, transparent) 15%,
+    color-mix(in oklab, var(--color-accent) 55%, transparent) 85%,
     transparent
   );
-  transform-origin: top;
+}
+
+.thread::after {
+  content: '';
+  position: absolute;
+  inset: 0 -1px auto;
+  height: 30svh;
+  background: linear-gradient(to bottom, transparent, var(--color-accent), transparent);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--color-accent) 70%, transparent);
 }
 
 .threadStart {
@@ -54,16 +62,15 @@
 
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .thread {
-      transform: scaleY(0);
-      animation: thread-draw linear forwards;
+    .thread::after {
+      animation: thread-travel linear both;
       animation-timeline: scroll(root);
     }
   }
 }
 
-@keyframes thread-draw {
+@keyframes thread-travel {
   to {
-    transform: scaleY(1);
+    transform: translateY(70svh);
   }
 }

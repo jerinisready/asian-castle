@@ -81,6 +81,7 @@ export function WhatsAppDispatch({ id, content, onAddItem }: WhatsAppDispatchPro
                 {offer.addItem && (
                   <AddButton
                     className={styles.add}
+                    itemKey={offer.id}
                     label={`Add ${offer.addItem.name} to your table order`}
                     onAdd={() => offer.addItem && onAddItem({ id: offer.id, ...offer.addItem })}
                   />
