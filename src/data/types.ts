@@ -176,6 +176,8 @@ export interface Metric extends Claim {
 
 export interface HeroContent {
   pill: IconLabel
+  /** The pill on phones, short enough to stay on one line. */
+  pillShort: string
   headline: { lead: string; accent: string }
   /** One quiet line under the headline. */
   description: string

@@ -28,6 +28,7 @@ import type {
 
 export const hero: HeroContent = {
   pill: { icon: 'castle', label: 'Multi Cuisine Restaurant • Bu Shaghara' },
+  pillShort: site.tagline,
   headline: { lead: 'One Castle.', accent: 'Many Cuisines.' },
   description: footer.about.description,
   metrics: [

@@ -45,7 +45,8 @@ export function Hero({ id, content, hours, compact = false }: HeroProps) {
         <div className={styles.story}>
           <p className={styles.pill}>
             <Icon name={pill.icon} size="md" tone="accent" />
-            <span className={cx('type-label-eyebrow', styles.pillText)}>{pill.label}</span>
+            <span className={cx('type-label-eyebrow', styles.pillText, styles.pillLong)}>{pill.label}</span>
+            <span className={cx('type-label-eyebrow', styles.pillText, styles.pillShort)}>{content.pillShort}</span>
           </p>
 
           <div className={styles.headline}>

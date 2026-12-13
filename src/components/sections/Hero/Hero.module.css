@@ -610,3 +610,18 @@
     transform: translateY(-4px);
   }
 }
+
+/* Phones get the short pill (one line); from tablet width the full one. Only one is ever in the page's text. */
+.pillLong {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .pillLong {
+    display: inline;
+  }
+
+  .pillShort {
+    display: none;
+  }
+}
