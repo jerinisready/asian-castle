@@ -1,0 +1,35 @@
+/*
+ * Arabic (right to left). Same tokens, set again for Arabic: its own typefaces, no letter-spacing (spacing breaks
+ * the joined letters), and taller lines because Arabic has marks above and below the line.
+ * Layout itself mirrors through logical properties (inline-start / inline-end) in each component's CSS.
+ */
+html[lang='ar'] {
+  --font-display: 'Noto Naskh Arabic', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans Arabic', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heritage: 'Noto Naskh Arabic', 'Cinzel', Georgia, serif;
+  --font-serif: var(--font-display);
+
+  --leading-display: 1.35;
+  --leading-heading: 1.4;
+  --leading-title: 1.5;
+  --leading-body: 1.85;
+  --leading-label: 1.6;
+
+  --tracking-display: 0;
+  --tracking-heading: 0;
+  --tracking-label: 0;
+  --tracking-caps: 0;
+  --tracking-heritage: 0;
+}
+
+/* Spacing between letters would cut Arabic words apart, wherever a component sets its own. */
+html[lang='ar'] *,
+html[lang='ar'] *::before,
+html[lang='ar'] *::after {
+  letter-spacing: normal;
+}
+
+/* Western digits inside Arabic text: lining figures sit level with the Arabic, old-style ones bounce. */
+html[lang='ar'] body {
+  font-variant-numeric: lining-nums;
+}

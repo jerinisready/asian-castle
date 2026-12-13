@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import type { Dish } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { formatPrice } from '../../../utils/links'
+import { servedLabel } from '../../../utils/menu'
 import { AddButton } from '../AddButton/AddButton'
 import { CoverImage } from '../CoverImage/CoverImage'
 import { DishDetail } from '../DishDetail/DishDetail'
@@ -75,7 +76,7 @@ export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
         </div>
 
         <div className={styles.footer}>
-          <span className={cx('type-label-sm', styles.note)}>{dish.note}</span>
+          <span className={cx('type-label-sm', styles.note)}>{dish.note ?? (dish.window ? servedLabel(dish.window) : null)}</span>
           {!onRequest && (
             <AddButton
               className={styles.add}

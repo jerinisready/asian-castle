@@ -53,11 +53,11 @@
 }
 
 .threadStart {
-  left: var(--space-xs);
+  inset-inline-start: var(--space-xs);
 }
 
 .threadEnd {
-  right: var(--space-xs);
+  inset-inline-end: var(--space-xs);
 }
 
 @supports (animation-timeline: scroll()) {

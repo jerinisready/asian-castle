@@ -72,7 +72,7 @@
 
 .hoursRow dd {
   margin: 0;
-  text-align: right;
+  text-align: end;
 }
 
 .address {
@@ -126,7 +126,7 @@
 
 .mapRemove {
   position: absolute;
-  right: var(--space-sm);
+  inset-inline-end: var(--space-sm);
   bottom: var(--space-sm);
   background: var(--color-surface-container);
 }

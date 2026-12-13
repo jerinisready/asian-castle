@@ -39,14 +39,14 @@
 
 .glowBurgundy {
   top: -8rem;
-  left: -8rem;
+  inset-inline-start: -8rem;
   width: 24rem;
   height: 24rem;
   background: color-mix(in srgb, var(--color-primary-container) 20%, transparent);
 }
 
 .glowBrass {
-  right: 25%;
+  inset-inline-end: 25%;
   bottom: 2.5rem;
   width: 500px;
   height: 500px;
@@ -404,7 +404,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-sm);
+  padding-block: var(--space-sm);
+  padding-inline: var(--space-sm) var(--space-md);
   border-radius: var(--radius-card);
   background: var(--surface-glass-raised);
   backdrop-filter: blur(var(--blur-xl));

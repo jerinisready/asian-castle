@@ -54,7 +54,7 @@
 .tag {
   position: absolute;
   top: var(--inset-sm);
-  left: var(--inset-sm);
+  inset-inline-start: var(--inset-sm);
   display: flex;
   align-items: center;
   gap: var(--space-xs);
@@ -69,7 +69,7 @@
 .highlight {
   position: absolute;
   top: var(--inset-sm);
-  right: var(--inset-sm);
+  inset-inline-end: var(--inset-sm);
   padding: var(--space-2xs) var(--space-xs);
   border-radius: var(--radius-pill);
   font-weight: var(--weight-bold);
@@ -191,7 +191,7 @@
   padding: 0;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
 }
 
 .open:hover {

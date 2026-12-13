@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './typography.css';
+@import './rtl.css';
 
 /* ── Reset (mirrors the Tailwind preflight the approved design was built on) ── */
 *,

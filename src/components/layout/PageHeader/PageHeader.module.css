@@ -25,3 +25,8 @@
   gap: var(--space-sm);
   padding-top: var(--space-sm);
 }
+
+/* The wash fades away from the reading edge, so it flips in right-to-left pages. */
+:global([dir='rtl']) .band {
+  background: linear-gradient(to left, var(--color-surface-dim), transparent);
+}

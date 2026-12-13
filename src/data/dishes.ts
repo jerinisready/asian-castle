@@ -1,7 +1,7 @@
 import { BASE } from '../utils/base'
 import { pageHref } from '../utils/links'
 import { site } from './site'
-import { menuChapters, menuItems, UNTIL_CLOSE } from './menu'
+import { menuChapters, menuItems } from './menu'
 import type { ChefSelectionsContent, Dish, MenuItem, MenuRegistryContent } from './types'
 
 /*
@@ -11,12 +11,6 @@ import type { ChefSelectionsContent, Dish, MenuItem, MenuRegistryContent } from 
 
 const MENU_PHOTOS = `${BASE}menu/`
 
-const clock = (minutes: number): string => {
-  const h = Math.floor(minutes / 60)
-  const m = String(minutes % 60).padStart(2, '0')
-  return `${h % 12 || 12}:${m} ${h < 12 ? 'AM' : 'PM'}`
-}
-
 export const toDish = (item: MenuItem): Dish => ({
   id: item.id,
   name: item.name,
@@ -24,7 +18,6 @@ export const toDish = (item: MenuItem): Dish => ({
   category: item.chapter,
   image: item.image ? { src: MENU_PHOTOS + encodeURIComponent(item.image), alt: item.name } : undefined,
   tag: { label: item.category },
-  note: item.to === UNTIL_CLOSE ? `Served from ${clock(item.from)} until closing` : `Served ${clock(item.from)} – ${clock(item.to)}`,
   window: { from: item.from, to: item.to },
 })
 

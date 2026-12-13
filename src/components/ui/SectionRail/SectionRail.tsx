@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { reducedMotion } from '../../../utils/motion'
 import styles from './SectionRail.module.css'
+import { ui } from '../../../data/ui'
 
 interface SectionRailProps {
   /** Section ids in page order. Each tick is named after the section's own heading. */
@@ -37,7 +38,7 @@ export function SectionRail({ ids }: SectionRailProps) {
   }, [ids])
 
   return (
-    <nav className={styles.rail} aria-label="Sections" data-print="hide">
+    <nav className={styles.rail} aria-label={ui.sections} data-print="hide">
       <ul className={styles.list}>
         {ids.map((id) => (
           <li key={id}>

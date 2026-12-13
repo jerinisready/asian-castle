@@ -6,7 +6,7 @@
 .count {
   position: absolute;
   top: -0.25rem;
-  right: -0.25rem;
+  inset-inline-end: -0.25rem;
   min-width: 1.125rem;
   height: 1.125rem;
   padding-inline: 0.25rem;
@@ -73,6 +73,17 @@
   .wrap:has(:focus-visible) .stepper {
     opacity: 1;
     visibility: visible;
+    transform: none;
+  }
+}
+
+:global([dir='rtl']) .stepper {
+  transform: translateX(-0.5rem);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global([dir='rtl']) .wrap:hover .stepper,
+  :global([dir='rtl']) .wrap:has(:focus-visible) .stepper {
     transform: none;
   }
 }

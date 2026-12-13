@@ -1,3 +1,4 @@
+import { ui } from '../data/ui'
 import { formatMinute } from './sky'
 
 export const clockLabel = formatMinute
@@ -45,5 +46,11 @@ export function servingNow<T extends { chapter: string; price: number | 'ask'; f
 
 /** "7:30 AM – 11:00 AM", or "12:00 PM – Closing" for a dish served until the kitchen closes. */
 export function windowLabel(window: { from: number; to: number }): string {
-  return `${clockLabel(window.from)} – ${window.to > 1440 ? 'Closing' : clockLabel(window.to)}`
+  return `${clockLabel(window.from)} – ${window.to > 1440 ? ui.closing : clockLabel(window.to)}`
+}
+
+/** "Served 12:00 PM – 11:00 PM", or "Served from 12:00 PM until closing". */
+export function servedLabel(window: { from: number; to: number }): string {
+  const fill = (text: string) => text.replace('{from}', clockLabel(window.from)).replace('{to}', clockLabel(window.to))
+  return fill(window.to > 1440 ? ui.servedToClose : ui.served)
 }

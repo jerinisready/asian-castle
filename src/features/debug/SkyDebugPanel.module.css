@@ -1,7 +1,7 @@
 .panel,
 .fab {
   position: fixed;
-  right: var(--space-md);
+  inset-inline-end: var(--space-md);
   bottom: var(--space-md);
   z-index: var(--z-toast);
 }

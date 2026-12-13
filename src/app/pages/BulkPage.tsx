@@ -10,6 +10,7 @@ import { menuChapters, menuItems } from '../../data/menu'
 import { pageHeads } from '../../data/pageContent'
 import { sectionIds, site } from '../../data/site'
 import { useWhatsApp } from '../../features/whatsapp/WhatsAppContext'
+import { ui } from '../../data/ui'
 
 const dishGroups: DishGroup[] = menuChapters.map((chapter) => ({
   label: chapter.label,
@@ -27,7 +28,7 @@ export function BulkPage() {
           <>
             <ButtonLink href={`#${sectionIds.eventQuote}`} size="lg">
               <Icon name="send" size="md" tone="accent" />
-              <span>Build an estimate</span>
+              <span>{ui.buildEstimate}</span>
             </ButtonLink>
             <Button
               variant="whatsapp"
@@ -39,7 +40,7 @@ export function BulkPage() {
               }
             >
               <Icon name="chat" size="md" />
-              <span>Ask on WhatsApp</span>
+              <span>{ui.askWhatsApp}</span>
             </Button>
           </>
         }

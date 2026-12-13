@@ -5,8 +5,10 @@ import { isNavItemActive } from '../../../utils/nav'
 import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Icon } from '../../ui/Icon/Icon'
+import { LanguageLink, type LanguageLinkProps } from '../../ui/LanguageLink/LanguageLink'
 import { Sheet } from '../../ui/Sheet/Sheet'
 import styles from './MobileNav.module.css'
+import { ui } from '../../../data/ui'
 
 interface MobileNavProps {
   /** Referenced by the toggle's aria-controls. */
@@ -22,6 +24,8 @@ interface MobileNavProps {
   onWhatsApp: () => void
   /** Theme toggle for screens where the header has no room for it. */
   theme?: { label: string; modes: HeaderContent['theme']['modes']; mode: 'auto' | 'day' | 'dark'; onCycle: () => void }
+  /** The language switch, for screens where the header has no room for it. */
+  language?: LanguageLinkProps
 }
 
 /** Navigation sheet for screens below 1280px (where the capsule nav is hidden). */
@@ -35,6 +39,7 @@ export function MobileNav({
   reserve,
   onWhatsApp,
   theme,
+  language,
 }: MobileNavProps) {
   return (
     <Sheet
@@ -51,6 +56,7 @@ export function MobileNav({
             <Icon name={reserve.icon} size="md" tone="accent" />
             <span>{reserve.label}</span>
           </ButtonLink>
+          {language && <LanguageLink {...language} className={styles.languageRow} />}
           {theme && (
             <button type="button" className={cx('type-label-md', styles.themeRow)} onClick={theme.onCycle}>
               <Icon name={theme.modes[theme.mode].icon} size="md" tone="accent" />
@@ -64,7 +70,7 @@ export function MobileNav({
         </>
       }
     >
-      <nav aria-label="Primary">
+      <nav aria-label={ui.primary}>
         <ul className={styles.list}>
           {items.map((item) => {
             const active = isNavItemActive(item, activeSectionId)

@@ -1,6 +1,6 @@
 .toast {
   position: fixed;
-  right: var(--inset-lg);
+  inset-inline-end: var(--inset-lg);
   bottom: calc(var(--inset-lg) + var(--fab-clearance, 0rem));
   z-index: var(--z-header);
   display: flex;

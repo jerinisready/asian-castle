@@ -1,7 +1,7 @@
 .skip {
   position: fixed;
   top: var(--inset-md);
-  left: var(--inset-md);
+  inset-inline-start: var(--inset-md);
   z-index: var(--z-skip-link);
   min-height: var(--size-touch);
   display: inline-flex;
