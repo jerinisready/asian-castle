@@ -102,6 +102,8 @@ Prefer:
 - Canvas for lightweight particle effects.
 - HTML video for cinematic footage.
 - Three.js only when genuinely necessary.
+- Motion + GSAP + CSS/SVG. for intractions and motion graphics.
+
 
 Implement production-quality, responsive code rather than static mockups.
 

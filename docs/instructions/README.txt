@@ -65,7 +65,8 @@ THE PROMPTS
   prompts-014.txt  TIME-AWARE COPY AND SEASONAL MOMENTS
   prompts-015.txt  KERALA TODAY CARD (OPTIONAL)
   prompts-016.txt  ARABIC VERSION (RIGHT TO LEFT)
-  prompts-017.txt  FINAL QA, PERFORMANCE, SEO AND DEPLOY
+  prompts-017.txt  Improve intractions
+  prompts-018.txt  FINAL QA, PERFORMANCE, SEO AND DEPLOY
 
 SUGGESTED ORDER OF VALUE
   001, 002 (the background the owner loves) -> 003, 005, 006 (true facts and data) -> 004 (palette, needs approval)

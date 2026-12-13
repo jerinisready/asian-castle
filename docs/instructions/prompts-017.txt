@@ -12,27 +12,111 @@ BEFORE YOU START
 The product is the REAL Asian Castle restaurant website. Reference pages in docs/instructions/reference/ are samples to
 learn from; never ship them and never build a showcase site.
 ---------------------------------------------------------------------
-GOAL
-Make the whole site ready to publish on GitHub Pages and to be found.
+GOAL:
 
-WHAT TO DO
-1. Visual QA of every page at 375, 390, 768 and 1440 using the visual-qa skill: horizontal overflow, truncation, image
-   cropping, navigation, mobile menu, CTAs, animations, console errors, accessibility basics. Day and night looks of the
-   background.
-2. Performance on mobile: LCP under 2.5 s on a mid-range 4G profile, CLS under 0.1, total JS at or under 120 KB gzip.
-   Self-host the fonts (WOFF2) if the user approves; icons should not show raw text while loading.
-3. Images: hotlinked Google AI stand-ins must be replaced by real photographs when the client provides them; until then they
-   stay marked as placeholders. Add an OG image, real favicon and apple-touch icon, and a click-to-load map preview.
-4. SEO: unique titles and descriptions, canonical URLs, sitemap and robots (static files), Restaurant and FAQ JSON-LD from
-   confirmed data, and heading structure per page. Target Sharjah searches (Kerala restaurant Sharjah, Bu Shaghara, wedding
-   catering Sharjah).
-5. Reduced motion, keyboard, and contrast checks (WCAG AA). Run the accessibility-review skill if useful.
-6. Deployment: confirm the vite base path, the build on GitHub Pages, direct loads of every page, and that nothing in
-   public/ was moved. Never push or open a PR unless the user asks.
-7. Final authenticity table: which claims are confirmed, which remain gated (prompt 005), which content is still missing.
+# Motion Design & Microinteraction Enhancement
 
-ACCEPTANCE
-A written report: what passed, what failed, what depends on the client. Build size. Screenshots. No console errors.
+Act as a Senior Creative Frontend Engineer and Motion Design Specialist.
+
+I want to significantly elevate the motion design, visual richness, and microinteractions of this website without compromising its existing functionality, responsiveness, visual identity, or performance.
+
+## 1. Audit First
+- Inspect the existing frontend architecture, framework, dependencies, components and styling.
+- Identify existing animations and inconsistencies.
+- Evaluate React Bits, Aceternity UI, Motion and GSAP for applicable components.
+- Reuse existing dependencies wherever practical.
+- Do not rewrite the website or redesign its entire visual identity.
+
+## 2. Establish a Motion Design System
+Create reusable animation primitives and consistent motion tokens:
+- Smooth spring-based interactions.
+- Consistent easing curves and durations.
+- Staggered animations.
+- Scroll-triggered and scroll-linked transitions.
+- Reusable hover, focus, tap and reveal effects.
+- Coordinated page and component transitions.
+
+## 3. Upgrade the Hero Experience
+Pay particular attention to the first viewport.
+
+Explore:
+- Fluid, silky, organic gradient backgrounds.
+- Aurora and ambient lighting effects.
+- Layered SVG and CSS animations.
+- Subtle floating elements and atmospheric particles.
+- Cinematic typography and staggered text reveals.
+- Image depth, parallax and clip-path reveals.
+- Sophisticated CTA interactions.
+
+Avoid rectangular, static-looking decorative backgrounds.
+
+## 4. Implement Microinteractions Throughout
+Review every interactive element.
+
+Include appropriate effects for:
+- Navigation and active menu indicators.
+- Buttons, links and CTA elements.
+- Cards and image galleries.
+- Dropdowns, modals and mobile menus.
+- Forms, validation and submission feedback.
+- Tabs, accordions and carousels.
+- Floating action buttons.
+- Loading and success states.
+
+Explore magnetic buttons, subtle image zoom, directional reveals, animated underlines, cursor-responsive lighting and spring-based transitions.
+
+## 5. Scroll Experience
+Introduce meaningful scroll choreography:
+- Staggered section reveals.
+- Parallax image movement.
+- Scroll-linked visual transformations.
+- Sticky header transitions.
+- Animated section separators.
+- Reading progress indicators.
+- Seamless transitions between content sections.
+
+Use GSAP ScrollTrigger only for complex timelines and pinned storytelling where necessary.
+
+## 6. Technical Constraints
+- Prefer CSS/SVG for lightweight decorative effects.
+- Use Motion for React interactions and component transitions when compatible with the existing stack.
+- Use GSAP only where its timeline capabilities justify it.
+- Avoid overlapping animation libraries.
+- Prioritise transform and opacity animations.
+- Avoid unnecessary layout recalculations and expensive continuous JavaScript loops.
+- Lazy-load heavyweight animation assets.
+- Respect prefers-reduced-motion.
+- Maintain keyboard accessibility and touch-device compatibility.
+- Do not make hover the only way to access functionality.
+- Never sacrifice readability, navigation or content accessibility for visual effects.
+
+## 7. Design Direction
+The website should feel premium, immersive, tactile and professionally art-directed.
+
+Avoid:
+- Generic SaaS-style animations.
+- Excessive bouncing and scaling.
+- Unnecessary glowing borders everywhere.
+- Random floating particles across every section.
+- Overused scroll fade-ins.
+- Animation for the sake of animation.
+
+Every effect must have a visual or interaction purpose.
+
+## 8. Execution
+First produce a concise motion audit and implementation plan identifying:
+- Component/section.
+- Proposed effect.
+- Technology/library.
+- Expected visual impact.
+- Performance considerations.
+
+Then implement the improvements directly in the existing project.
+
+Test desktop, tablet and mobile layouts. Verify accessibility, build success and existing functionality.
+
+Do not stop after generating a plan. Deliver the actual implementation and report what changed.
+
 
 ---------------------------------------------------------------------
 WHEN YOU FINISH (every step)
