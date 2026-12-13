@@ -110,9 +110,9 @@ export async function fetchWeather(latitude: number, longitude: number): Promise
   }
 }
 
-export function readCachedWeather(): { weather: Weather; at: number } | null {
+export function readCachedWeather(key = CACHE_KEY): { weather: Weather; at: number } | null {
   try {
-    const raw = sessionStorage.getItem(CACHE_KEY)
+    const raw = sessionStorage.getItem(key)
     if (!raw) return null
     const parsed = JSON.parse(raw) as { weather: Weather; at: number }
     return typeof parsed.at === 'number' && parsed.weather ? parsed : null
@@ -121,9 +121,9 @@ export function readCachedWeather(): { weather: Weather; at: number } | null {
   }
 }
 
-export function writeCachedWeather(weather: Weather) {
+export function writeCachedWeather(weather: Weather, key = CACHE_KEY) {
   try {
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ weather, at: Date.now() }))
+    sessionStorage.setItem(key, JSON.stringify({ weather, at: Date.now() }))
   } catch {
     /* storage unavailable: carry on without a cache */
   }
@@ -133,15 +133,17 @@ export function writeCachedWeather(weather: Weather) {
  * Development only: ?weather=rain&temp=38&wind=25 pins the weather for testing (optional: feels, rainMm).
  * `weather` is one of the condition names. Returns null in production or when no override is given.
  */
-export function devWeatherOverride(search: string): Weather | null {
+export function devWeatherOverride(search: string, prefix = ''): Weather | null {
   if (!import.meta.env.DEV) return null
   const params = new URLSearchParams(search)
-  const kind = params.get('weather') as WeatherCondition | null
-  const hasAny = kind !== null || params.has('temp') || params.has('wind')
+  // With a prefix the names read ?keralaWeather=rain&keralaTemp=27 (so a second place can be pinned on its own).
+  const name = (key: string) => (prefix ? prefix + key[0].toUpperCase() + key.slice(1) : key)
+  const kind = params.get(name('weather')) as WeatherCondition | null
+  const hasAny = kind !== null || params.has(name('temp')) || params.has(name('wind'))
   if (!hasAny) return null
   const num = (key: string, fallback: number) => {
-    const value = Number(params.get(key))
-    return params.has(key) && Number.isFinite(value) ? value : fallback
+    const value = Number(params.get(name(key)))
+    return params.has(name(key)) && Number.isFinite(value) ? value : fallback
   }
   const condition: WeatherCondition = kind && kind in CLOUD_COVER ? kind : 'clear'
   const tempC = num('temp', CLEAR_WEATHER.tempC)

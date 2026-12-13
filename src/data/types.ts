@@ -587,6 +587,23 @@ export interface NowServingContent {
   action: LinkAction
 }
 
+/** The small card that shows the weather in Kerala today (Our story). */
+export interface KeralaTodayContent {
+  eyebrow: IconLabel
+  title: string
+  /** Named until the client says which town. */
+  place: string
+  latitude: number
+  longitude: number
+  tempLabel: string
+  feelsLabel: string
+  /** Words for the sky, by condition. */
+  sky: Record<'clear' | 'cloudy' | 'fog' | 'drizzle' | 'rain' | 'showers' | 'storm', string>
+  /** Said while it rains there. */
+  rainLine: string
+  credit?: { label: string; href: string }
+}
+
 /* ── Time-aware copy and seasonal moments ──────────── */
 
 /** Words for the hour. Tokens in {braces} are filled from the hours and the menu windows. */
