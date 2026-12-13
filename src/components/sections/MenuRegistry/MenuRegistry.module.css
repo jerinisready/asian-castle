@@ -27,10 +27,15 @@
   display: none;
 }
 
+/* A row that scrolls sideways: momentum on touch, soft snapping, and no pull on the page behind it. */
 .chips {
   display: flex;
   gap: var(--space-xs);
   overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--space-md);
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
@@ -40,6 +45,7 @@
 
 .chip {
   flex-shrink: 0;
+  scroll-snap-align: center;
   display: inline-flex;
   align-items: center;
   min-height: var(--size-touch);

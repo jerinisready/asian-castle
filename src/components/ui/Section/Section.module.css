@@ -1,4 +1,6 @@
 .section {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   padding-inline: var(--gutter);
 }
@@ -29,4 +31,15 @@
 
 .borders-both {
   border-block: var(--border-divider);
+}
+
+/* A soft burgundy glow where a section begins, so sections blend instead of meeting at a hard edge. */
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: var(--space-2xl);
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--ac-burgundy) 18%, transparent), transparent);
 }

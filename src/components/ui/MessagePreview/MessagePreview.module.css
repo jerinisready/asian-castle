@@ -20,3 +20,18 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Typed variant: the full text takes up the room (invisible) and the written part sits on top of it. */
+.typed {
+  display: grid;
+}
+
+.sizer,
+.writing {
+  grid-area: 1 / 1;
+  white-space: pre-wrap;
+}
+
+.sizer {
+  visibility: hidden;
+}

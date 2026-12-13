@@ -1,0 +1,79 @@
+.dialog {
+  width: min(100% - var(--space-lg), 28rem);
+  max-height: calc(100dvh - var(--space-lg));
+  padding: 0;
+  border: var(--border-accent);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-surface-container);
+  color: var(--color-on-surface);
+}
+
+.dialog::backdrop {
+  background: color-mix(in oklab, var(--ac-obsidian) 70%, transparent);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  transform-origin: top left;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-surface-container-highest);
+}
+
+.close {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: var(--size-touch);
+  height: var(--size-touch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--ac-obsidian) 60%, transparent);
+  color: var(--ac-ivory);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+}
+
+.name {
+  color: var(--color-on-surface);
+}
+
+.price {
+  color: var(--color-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--color-on-surface-variant);
+}
+
+.add {
+  width: var(--size-touch);
+  height: var(--size-touch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+}
+
+.add[data-added] {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+}

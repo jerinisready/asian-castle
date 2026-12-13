@@ -7,6 +7,7 @@
 
 /* The living sky: mounted once for every page, softened into the dark top of the page. */
 .sky {
+  view-transition-name: sky;
   position: absolute;
   inset: 0 0 auto;
   z-index: -1;
@@ -19,4 +20,50 @@
 
 .main:focus {
   outline: none;
+}
+
+/*
+ * The gold thread: one thin line down each page edge, in the gutter where no content sits.
+ * Where the browser supports scroll-driven animation it draws as you scroll; elsewhere, and with reduced
+ * motion, it is simply fully drawn (still, complete).
+ */
+.thread {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-border-accent-strong) 6%,
+    var(--color-border-accent-strong) 94%,
+    transparent
+  );
+  transform-origin: top;
+}
+
+.threadStart {
+  left: var(--space-xs);
+}
+
+.threadEnd {
+  right: var(--space-xs);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .thread {
+      transform: scaleY(0);
+      animation: thread-draw linear forwards;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes thread-draw {
+  to {
+    transform: scaleY(1);
+  }
 }

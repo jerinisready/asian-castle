@@ -1,4 +1,5 @@
 .header {
+  view-transition-name: header;
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-header);
@@ -132,6 +133,7 @@
 }
 
 .cartCount {
+  animation: count-settle var(--duration-medium) var(--ease-out);
   position: absolute;
   top: calc(-1 * var(--space-xs));
   right: calc(-1 * var(--space-xs));
@@ -174,5 +176,15 @@
 
   .menuToggle {
     display: none;
+  }
+}
+
+@keyframes count-settle {
+  from {
+    transform: scale(1.5);
+  }
+
+  to {
+    transform: scale(1);
   }
 }

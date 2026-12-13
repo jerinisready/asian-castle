@@ -18,7 +18,7 @@ interface DishRowProps {
 export function DishRow({ dish, later, askLabel, onAdd }: DishRowProps) {
   const onRequest = dish.price === 'ask'
   return (
-    <li className={cx(styles.row, later && styles.later)}>
+    <li className={cx(styles.row, later && styles.later)} data-flip={dish.id}>
       <span className={styles.photo} data-print="hide">
         {dish.image ? <CoverImage image={dish.image} className={styles.image} /> : <FoodPlaceholder />}
       </span>

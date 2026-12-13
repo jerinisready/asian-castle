@@ -112,13 +112,19 @@ export function SiteHeader({
           <button
             type="button"
             className={styles.cart}
+            data-cart-target
             aria-label={cartLabel}
             aria-haspopup="dialog"
             aria-controls={cartSheetId}
             onClick={onOpenCart}
           >
             <Icon name="shopping_bag" size="xl" tone="accent" />
-            {cartCount > 0 && <span className={cx('type-label-sm', styles.cartCount)}>{cartCount}</span>}
+            {cartCount > 0 && (
+              // Keyed by the count, so the number settles (a small pop) each time it changes.
+              <span key={cartCount} className={cx('type-label-sm', styles.cartCount)}>
+                {cartCount}
+              </span>
+            )}
           </button>
           <button
             type="button"

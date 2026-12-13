@@ -1,8 +1,10 @@
+import { useRef, useState } from 'react'
 import type { Dish } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { formatPrice } from '../../../utils/links'
 import { AddButton } from '../AddButton/AddButton'
 import { CoverImage } from '../CoverImage/CoverImage'
+import { DishDetail } from '../DishDetail/DishDetail'
 import { FoodPlaceholder } from '../FoodPlaceholder/FoodPlaceholder'
 import { Icon } from '../Icon/Icon'
 import styles from './DishCard.module.css'
@@ -19,6 +21,10 @@ interface DishCardProps {
 
 export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
   const onRequest = dish.price === 'ask'
+  const card = useRef<HTMLElement>(null)
+  const opener = useRef<HTMLButtonElement>(null)
+  /** Where the card was when it was opened; the detail grows out of it. Null while closed. */
+  const [origin, setOrigin] = useState<DOMRect | null>(null)
   const price = (
     <span className={cx('type-headline-sm', styles.price)}>
       {dish.price === 'ask' ? "Ask for today's price" : formatPrice(dish.price)}
@@ -26,7 +32,7 @@ export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
   )
 
   return (
-    <article className={cx(styles.card, styles[variant])}>
+    <article ref={card} className={cx(styles.card, styles[variant])} data-glow>
       <div className={styles.media}>
         {dish.image ? (
           <CoverImage image={dish.image} className={styles.image} />
@@ -51,7 +57,17 @@ export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
       <div className={styles.body}>
         <div className={styles.summary}>
           <div className={styles.titleRow}>
-            <h3 className={cx('type-headline-sm', styles.name)}>{dish.name}</h3>
+            <h3 className={cx('type-headline-sm', styles.name)}>
+              <button
+                ref={opener}
+                type="button"
+                className={styles.open}
+                aria-haspopup="dialog"
+                onClick={() => card.current && setOrigin(card.current.getBoundingClientRect())}
+              >
+                {dish.name}
+              </button>
+            </h3>
             {variant === 'registry' && price}
           </div>
           {variant === 'feature' && price}
@@ -69,6 +85,18 @@ export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
           )}
         </div>
       </div>
+      {origin && (
+        <DishDetail
+          dish={dish}
+          origin={origin}
+          onAdd={onAdd}
+          onClose={() => {
+            setOrigin(null)
+            // After the dialog has left the page, so focus can return to the name that opened it.
+            requestAnimationFrame(() => opener.current?.focus())
+          }}
+        />
+      )}
     </article>
   )
 }

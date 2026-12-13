@@ -1,4 +1,5 @@
 import type { Dish, NowServingContent } from '../../../data/types'
+import { useFlip } from '../../../hooks/useFlip'
 import { cx } from '../../../utils/cx'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { DishRow } from '../../ui/DishRow/DishRow'
@@ -20,6 +21,7 @@ interface NowServingProps {
 
 /** A handful of dishes for this hour, with prices, and one way on to the whole menu. */
 export function NowServing({ id, content, dishes, open, onAddDish }: NowServingProps) {
+  const list = useFlip<HTMLUListElement>()
   return (
     <Section id={id} tone="surface" aria-labelledby={`${id}-title`}>
       <Container width="narrow" className={styles.inner}>
@@ -32,7 +34,7 @@ export function NowServing({ id, content, dishes, open, onAddDish }: NowServingP
           </h2>
         </div>
         {dishes.length > 0 ? (
-          <ul className={styles.list}>
+          <ul ref={list} className={styles.list}>
             {dishes.map((dish) => (
               <DishRow key={dish.id} dish={dish} askLabel={content.askLabel} onAdd={onAddDish} />
             ))}

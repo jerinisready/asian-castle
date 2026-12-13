@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Dish, MenuRegistryContent } from '../../../data/types'
+import { useFlip } from '../../../hooks/useFlip'
 import { useActiveSection } from '../../../hooks/useActiveSection'
 import { cx } from '../../../utils/cx'
 import { availability, clockLabel } from '../../../utils/menu'
@@ -25,6 +26,8 @@ export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryPro
   const chapterIds = useMemo(() => content.chapters.map((chapter) => `${id}-${chapter.id}`), [content.chapters, id])
   const active = useActiveSection(chapterIds, chapterIds[0], id)
   const chipBar = useRef<HTMLDivElement>(null)
+  // Dishes slide to their new place when "Serving now" brings the ready ones to the top of each group.
+  const flip = useFlip<HTMLDivElement>()
 
   // Keep the active chapter's chip in view inside the scrolling chip bar.
   useEffect(() => {
@@ -41,6 +44,13 @@ export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryPro
     if (status.now) return undefined
     const { from, tomorrow } = content.servingNow.unavailable
     return `${status.tomorrow ? tomorrow : from} ${clockLabel(status.startsAt)}`
+  }
+
+  /** With "Serving now" on, dishes served at this hour come first in their group; the others keep their order below. */
+  const readyFirst = (list: Dish[]): Dish[] => {
+    if (!servingNow || minute === undefined) return list
+    const ready = (dish: Dish) => !dish.window || availability(dish.window, minute).now
+    return [...list.filter(ready), ...list.filter((dish) => !ready(dish))]
   }
 
   const index = (variant: 'bar' | 'side') => (
@@ -80,7 +90,7 @@ export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryPro
         <div className={styles.layout}>
           {index('side')}
 
-          <div className={styles.content}>
+          <div ref={flip} className={styles.content}>
             <div className={styles.tools} data-print="hide">
               <p className={cx('type-body-sm', styles.note)}>{content.priceNote}</p>
               {minute !== undefined && (
@@ -119,7 +129,7 @@ export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryPro
                     <div key={group.label} className={styles.group}>
                       {groups.length > 1 && <h3 className={cx('type-label-eyebrow', styles.groupTitle)}>{group.label}</h3>}
                       <ul className={styles.list}>
-                        {group.dishes.map((dish) => (
+                        {readyFirst(group.dishes).map((dish) => (
                           <DishRow key={dish.id} dish={dish} later={laterText(dish)} askLabel="Ask for today's price" onAdd={onAddDish} />
                         ))}
                       </ul>

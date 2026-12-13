@@ -5,5 +5,5 @@ export type ButtonProps = ButtonStyleProps & Omit<ButtonHTMLAttributes<HTMLButto
 
 /** Pill button for actions. Icons go in `children`. For navigation use <ButtonLink>. */
 export function Button({ variant, size, className, type = 'button', ...rest }: ButtonProps) {
-  return <button type={type} className={buttonClassName({ variant, size, className })} {...rest} />
+  return <button data-lean type={type} className={buttonClassName({ variant, size, className })} {...rest} />
 }

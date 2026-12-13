@@ -160,3 +160,40 @@
   background: var(--color-secondary);
   color: var(--color-on-secondary);
 }
+
+/* Warm light that follows the cursor on fine pointers (set by startPointerEffects). */
+.card {
+  position: relative;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    14rem circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    color-mix(in oklab, var(--ac-champagne) 16%, transparent),
+    transparent 70%
+  );
+  transition: opacity var(--duration-medium) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* The dish name opens the details. */
+.open {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.open:hover {
+  color: var(--color-secondary);
+}

@@ -199,7 +199,7 @@ export function Reservation({ id, formId, content, timeZone, concierge, open = t
 
         {draft && (
           <div ref={previewRef} tabIndex={-1} className={styles.preview}>
-            <MessagePreview label={concierge.previewLabel} text={draft} />
+            <MessagePreview key={draft} label={concierge.previewLabel} text={draft} typed />
             <div className={styles.previewActions}>
               <Button type="button" variant="whatsapp" size="lg" onClick={openWhatsApp}>
                 <Icon name="chat" size="md" />
