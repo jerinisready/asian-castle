@@ -28,7 +28,7 @@ export function BulkPage() {
               <span>Build an estimate</span>
             </ButtonLink>
             <ButtonLink
-              href={whatsappLink(site.whatsappNumber, `Salam Asian Castle, I would like to ask about catering for an event. [${events.quote.proforma.code}]`)}
+              href={whatsappLink(site.whatsappNumber, `Salam Asian Castle, I would like to ask about catering for an event.\n\nRef: ${events.quote.proforma.code}`)}
               variant="whatsapp"
               size="lg"
               external

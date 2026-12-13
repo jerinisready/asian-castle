@@ -5,6 +5,7 @@ import { whatsappLink } from '../../../utils/links'
 import { isNavItemActive } from '../../../utils/nav'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Icon } from '../../ui/Icon/Icon'
+import { useConcierge } from '../../../features/concierge/ConciergeContext'
 import { MobileNav } from '../MobileNav/MobileNav'
 import styles from './SiteHeader.module.css'
 
@@ -44,6 +45,7 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const [navOpen, setNavOpen] = useState(false)
   const navSheetId = useId()
+  const concierge = useConcierge()
   const closeNav = useCallback(() => setNavOpen(false), [])
 
   const cartLabel =
@@ -143,6 +145,14 @@ export function SiteHeader({
         reserve={content.reserve}
         theme={theme && { ...content.theme, mode: theme.mode, onCycle: theme.onCycle }}
         whatsappHref={whatsappLink(site.whatsappNumber, content.mobileNav.whatsapp.message)}
+        onWhatsApp={
+          concierge
+            ? () => {
+                closeNav()
+                concierge.open('ask')
+              }
+            : undefined
+        }
       />
     </header>
   )

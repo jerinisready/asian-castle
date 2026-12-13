@@ -44,7 +44,11 @@ export function setOrderQuantity(lines: OrderLine[], key: string, quantity: numb
 }
 
 /** Plain-text WhatsApp order: greeting, "2 × Dish — 52 AED" lines, total, closing. */
-export function buildOrderMessage(lines: OrderLine[], template: TableOrderContent['whatsappMessage']): string {
+export function buildOrderMessage(
+  lines: OrderLine[],
+  template: TableOrderContent['whatsappMessage'],
+  extras: { lines?: string[]; code?: string } = {},
+): string {
   const rows = lines.map((line) => `${line.quantity} × ${line.name} — ${formatPrice(line.price * line.quantity)}`)
   return [
     template.greeting,
@@ -52,7 +56,9 @@ export function buildOrderMessage(lines: OrderLine[], template: TableOrderConten
     ...rows,
     '',
     `${template.totalLabel}: ${formatPrice(orderTotal(lines))}`,
+    ...(extras.lines ?? []),
     template.closing,
+    ...(extras.code ? [`Ref: ${extras.code}`] : []),
   ].join('\n')
 }
 

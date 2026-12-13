@@ -5,6 +5,8 @@ export interface PageContext {
   /** Minutes after midnight in Dubai now (the dev hour override applies). */
   minute: number
   hours: { open: boolean; late: boolean; timeLabel: string }
+  pageId: string
+  onOpenOrder: () => void
   onAddItem: (item: TableItem) => void
   onAddDish: (dish: Dish) => void
 }

@@ -2,6 +2,7 @@ import { mediaQueries } from '../../../design-system/tokens'
 import type { HeaderContent, LinkAction, NavItem } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { isNavItemActive } from '../../../utils/nav'
+import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Icon } from '../../ui/Icon/Icon'
 import { Sheet } from '../../ui/Sheet/Sheet'
@@ -18,6 +19,8 @@ interface MobileNavProps {
   content: HeaderContent['mobileNav']
   reserve: LinkAction
   whatsappHref: string
+  /** When set, the WhatsApp action opens the concierge instead of linking straight to WhatsApp. */
+  onWhatsApp?: () => void
   /** Theme toggle for screens where the header has no room for it. */
   theme?: { label: string; modes: HeaderContent['theme']['modes']; mode: 'auto' | 'day' | 'dark'; onCycle: () => void }
 }
@@ -32,6 +35,7 @@ export function MobileNav({
   content,
   reserve,
   whatsappHref,
+  onWhatsApp,
   theme,
 }: MobileNavProps) {
   return (
@@ -55,10 +59,17 @@ export function MobileNav({
               <span>{theme.modes[theme.mode].label}</span>
             </button>
           )}
-          <ButtonLink href={whatsappHref} variant="whatsapp" size="lg" external className={styles.action}>
-            <Icon name={content.whatsapp.icon} size="md" />
-            <span>{content.whatsapp.label}</span>
-          </ButtonLink>
+          {onWhatsApp ? (
+            <Button variant="whatsapp" size="lg" className={styles.action} onClick={onWhatsApp}>
+              <Icon name={content.whatsapp.icon} size="md" />
+              <span>{content.whatsapp.label}</span>
+            </Button>
+          ) : (
+            <ButtonLink href={whatsappHref} variant="whatsapp" size="lg" external className={styles.action}>
+              <Icon name={content.whatsapp.icon} size="md" />
+              <span>{content.whatsapp.label}</span>
+            </ButtonLink>
+          )}
         </>
       }
     >

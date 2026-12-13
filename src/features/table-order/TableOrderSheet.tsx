@@ -1,3 +1,4 @@
+import { concierge } from '../../data/concierge'
 import { useRef, useState } from 'react'
 import { Button } from '../../components/ui/Button/Button'
 import { ButtonLink } from '../../components/ui/Button/ButtonLink'
@@ -27,7 +28,7 @@ interface TableOrderSheetProps {
 export function TableOrderSheet({ id, open, onClose, content, whatsappNumber }: TableOrderSheetProps) {
   const { lines, total, setQuantity, removeItem, clear } = useTableOrder()
   const copy = content.sheet
-  const message = buildOrderMessage(lines, content.whatsappMessage)
+  const message = buildOrderMessage(lines, content.whatsappMessage, { code: concierge.intents.order.code })
   /** The message last opened in WhatsApp; the notice shows only while the order still matches it. */
   const [sentMessage, setSentMessage] = useState<string | null>(null)
   const isEmpty = lines.length === 0

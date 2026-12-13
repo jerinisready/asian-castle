@@ -51,7 +51,6 @@ export function proformaText(rows: ProformaRow[], template: Template): string {
     row.list ? [`${row.label}:`, ...row.list.map((dish) => `- ${dish}`)] : [`${row.label}: ${row.value}`],
   )
   return [
-    `[${template.code}]`,
     template.greeting,
     '',
     `${template.heading.toUpperCase()} (${template.badge.toLowerCase()})`,
@@ -59,5 +58,6 @@ export function proformaText(rows: ProformaRow[], template: Template): string {
     '',
     template.disclaimer,
     template.closing,
+    `Ref: ${template.code}`,
   ].join('\n')
 }

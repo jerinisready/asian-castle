@@ -2,6 +2,8 @@ import type { HeroContent } from '../../../data/types'
 import { claimMark, isShown, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
 import { whatsappLink } from '../../../utils/links'
+import { useConcierge } from '../../../features/concierge/ConciergeContext'
+import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Chip } from '../../ui/Chip/Chip'
 import { CoverImage } from '../../ui/CoverImage/CoverImage'
@@ -18,6 +20,7 @@ interface HeroProps {
 
 /** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
 export function Hero({ id, content, whatsappNumber, hours }: HeroProps) {
+  const concierge = useConcierge()
   const { pill, headline, metrics, parking, partners, showcase, rating } = content
 
   return (
@@ -85,10 +88,17 @@ export function Hero({ id, content, whatsappNumber, hours }: HeroProps) {
               <Icon name={content.menuAction.icon} size="lg" />
               <span>{content.menuAction.label}</span>
             </ButtonLink>
-            <ButtonLink href={whatsappLink(whatsappNumber, content.whatsappAction.message)} variant="quiet" external>
-              <Icon name={content.whatsappAction.icon} size="sm" tone="accent" />
-              <span>{content.whatsappAction.label}</span>
-            </ButtonLink>
+            {concierge ? (
+              <Button variant="quiet" onClick={() => concierge.open('ask')}>
+                <Icon name={content.whatsappAction.icon} size="sm" tone="accent" />
+                <span>{content.whatsappAction.label}</span>
+              </Button>
+            ) : (
+              <ButtonLink href={whatsappLink(whatsappNumber, content.whatsappAction.message)} variant="quiet" external>
+                <Icon name={content.whatsappAction.icon} size="sm" tone="accent" />
+                <span>{content.whatsappAction.label}</span>
+              </ButtonLink>
+            )}
           </div>
 
           <div className={styles.partners}>
