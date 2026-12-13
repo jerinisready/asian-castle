@@ -256,9 +256,8 @@ export const reservation: ReservationContent = {
   submit: { icon: 'send', label: 'Request Table on WhatsApp' },
   confirmation: {
     icon: 'chat',
-    title: 'Your request is ready in WhatsApp',
-    message:
-      'Press send in WhatsApp to share it with our team. Your table is confirmed once we reply. Nothing has been booked yet.',
+    title: 'Opened in WhatsApp',
+    message: "Press send there to share your request with our team. We'll confirm by WhatsApp. Nothing is booked until we reply.",
     reopenLabel: 'Open WhatsApp again',
   },
   whatsappMessage: {

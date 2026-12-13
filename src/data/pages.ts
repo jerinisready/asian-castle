@@ -45,7 +45,7 @@ export const pages: PageDef[] = [
     path: '/order',
     title: `Order · ${BRAND}`,
     description: 'Order Asian Castle food on WhatsApp, or take it home through our delivery partners in Bu Shaghara.',
-    sections: [sectionIds.directRing, sectionIds.dispatchHub],
+    sections: [sectionIds.orderDesk, sectionIds.directRing, sectionIds.dispatchHub],
   },
   {
     id: 'reserve',

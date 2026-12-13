@@ -1,7 +1,8 @@
 import { useId, useState } from 'react'
 import type { DeliveryPartner, ProximityContent, SiteInfo } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { whatsappLink } from '../../../utils/links'
+import { concierge } from '../../../data/concierge'
+import { whatsappLink, withRef } from '../../../utils/links'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
 import { Icon } from '../../ui/Icon/Icon'
@@ -98,7 +99,7 @@ export function ProximityHub({ id, content, parkingMapUrl, whatsappNumber, partn
                 </p>
                 {result === 'inside' && (
                   <ButtonLink
-                    href={whatsappLink(whatsappNumber, ownDelivery.inside.action.message)}
+                    href={whatsappLink(whatsappNumber, withRef(ownDelivery.inside.action.message, concierge.intents.order.code))}
                     size="sm"
                     external
                     className={styles.resultAction}
@@ -119,12 +120,14 @@ export function ProximityHub({ id, content, parkingMapUrl, whatsappNumber, partn
                 <li key={partner.name} className={styles.partnerCard}>
                   <span className={cx('type-label-md', styles.partnerName)}>{partner.name}</span>
                   <span className={styles.partnerActions}>
-                    <ButtonLink href={partner.href} variant="secondary" size="sm" external>
-                      <span>
-                        {content.partners.openLabel} {partner.name}
-                      </span>
-                      <Icon name="open_in_new" size="sm" />
-                    </ButtonLink>
+                    {partner.href && (
+                      <ButtonLink href={partner.href} variant="secondary" size="sm" external>
+                        <span>
+                          {content.partners.openLabel} {partner.name}
+                        </span>
+                        <Icon name="open_in_new" size="sm" />
+                      </ButtonLink>
+                    )}
                     {partner.app?.ios && (
                       <ButtonLink href={partner.app.ios} variant="ghost" size="sm" external>
                         <span>{content.partners.appLabel.ios}</span>

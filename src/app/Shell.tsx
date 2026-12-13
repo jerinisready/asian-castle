@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { SkyScene } from '../components/effects/SkyScene/SkyScene'
 import { SiteFooter } from '../components/layout/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/layout/SiteHeader/SiteHeader'
 import { SkipLink } from '../components/layout/SkipLink/SkipLink'
-import { hero, tableOrderCopy } from '../data/home'
+import { concierge } from '../data/concierge'
+import { hero, reservation, tableOrderCopy } from '../data/home'
 import { skyDebug, skyScene } from '../data/sky'
 import { footer, header, sectionIds, site } from '../data/site'
 import type { Dish } from '../data/types'
@@ -21,6 +22,9 @@ import { navSectionIds } from '../utils/nav'
 import { pageHref } from '../utils/links'
 import styles from './Shell.module.css'
 import { BulkPage, HomePage, MenuPage, OrderPage, ReservePage, StoryPage, VisitPage, PrivacyPage } from './pages'
+import { ConciergeContext } from '../features/concierge/ConciergeContext'
+import { ConciergeSheet } from '../features/concierge/ConciergeSheet'
+import type { ConciergeIntent } from '../data/types'
 import { useRoute } from './router'
 import { publicHolidays } from '../data/holidays'
 import { formatMinute, parseHourOverride } from '../utils/sky'
@@ -49,7 +53,18 @@ const PAGE_VIEWS = {
 export function Shell() {
   const route = useRoute()
   const { page } = route
-  const { itemCount, addItem } = useTableOrder()
+  const { itemCount, addItem, lines } = useTableOrder()
+  const [conciergeOpen, setConciergeOpen] = useState(false)
+  const [conciergeIntent, setConciergeIntent] = useState<ConciergeIntent>('ask')
+  const conciergeApi = useMemo(
+    () => ({
+      open: (intent: ConciergeIntent = 'ask') => {
+        setConciergeIntent(intent)
+        setConciergeOpen(true)
+      },
+    }),
+    [],
+  )
   const activeSection = useActiveSection(TRACKED_SECTIONS, sectionIds.arrival, page.id)
   const currentNavId = page.id === 'home' ? activeSection : page.id
   const pageChanged = useRef(false)
@@ -100,6 +115,7 @@ export function Shell() {
   const View = PAGE_VIEWS[page.id]
 
   return (
+    <ConciergeContext.Provider value={conciergeApi}>
     <div className={styles.shell}>
       <div className={styles.sky} aria-hidden="true" data-print="hide">
         <SkyScene content={skyScene} timeZone={site.timeZone} minuteOverride={debugMinute} weather={weather} />
@@ -128,7 +144,14 @@ export function Shell() {
       />
 
       <main id="main-content" className={styles.main} tabIndex={-1}>
-        <View minute={debugMinute ?? openNow.minute} hours={hours} onAddItem={addItem} onAddDish={addDish} />
+        <View
+          minute={debugMinute ?? openNow.minute}
+          hours={hours}
+          pageId={page.id}
+          onAddItem={addItem}
+          onAddDish={addDish}
+          onOpenOrder={() => setOrderOpen(true)}
+        />
       </main>
 
       <SiteFooter site={site} content={footer} />
@@ -140,6 +163,25 @@ export function Shell() {
         content={tableOrderCopy}
         whatsappNumber={site.whatsappNumber}
       />
+      <ConciergeSheet
+        open={conciergeOpen}
+        onClose={() => setConciergeOpen(false)}
+        intent={conciergeIntent}
+        onIntentChange={setConciergeIntent}
+        content={concierge}
+        reservation={reservation}
+        orderTemplate={tableOrderCopy.whatsappMessage}
+        lines={lines}
+        pageId={page.id}
+        whatsappNumber={site.whatsappNumber}
+        timeZone={site.timeZone}
+        hoursOpen={hours.open}
+        onChangeOrder={() => {
+          setConciergeOpen(false)
+          setOrderOpen(true)
+        }}
+      />
     </div>
+    </ConciergeContext.Provider>
   )
 }

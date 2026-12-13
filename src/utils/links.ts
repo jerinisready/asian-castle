@@ -18,3 +18,8 @@ export function formatPrice(amount: number, currency = 'AED'): string {
 export function pageHref(path: string): string {
   return path === '/' ? BASE : `${BASE}${path.replace(/^\//, '')}/`
 }
+
+/** Adds the reference code as the last line of a message, so the owner can see where it came from. */
+export function withRef(message: string, code: string): string {
+  return `${message}\n\nRef: ${code}`
+}

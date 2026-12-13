@@ -10,5 +10,6 @@ export const sectionIds = {
   reservations: 'reservations',
   reservationForm: 'reservation-form',
   eventQuote: 'event-quote',
+  orderDesk: 'order-desk',
 } as const
 

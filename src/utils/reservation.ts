@@ -46,11 +46,21 @@ export function todayInTimeZone(timeZone: string, now: Date = new Date()): strin
   return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
 }
 
+/** True when an ISO date is before today in the restaurant's time zone. Read fresh each time, so it holds across midnight. */
+export function isPastDate(isoDate: string, timeZone: string, now: Date = new Date()): boolean {
+  return isoDate < todayInTimeZone(timeZone, now)
+}
+
 /** Plain-text WhatsApp message: greeting, one "Label: value" line per field, closing. */
-export function buildReservationMessage(request: ReservationRequest, template: ReservationMessageTemplate): string {
-  const lines = FIELDS.map((field) => {
+export function buildReservationMessage(
+  request: ReservationRequest,
+  template: ReservationMessageTemplate,
+  /** Reference code, put on the last line so the owner can see where the message came from. */
+  code?: string,
+): string {
+  const lines = FIELDS.filter((field) => request[field].trim() !== '').map((field) => {
     const value = field === 'date' ? formatReservationDate(request.date) : request[field]
     return `${template.labels[field]}: ${value}`
   })
-  return [template.greeting, '', ...lines, '', template.closing].join('\n')
+  return [template.greeting, '', ...lines, '', template.closing, ...(code ? [`Ref: ${code}`] : [])].join('\n')
 }

@@ -1,0 +1,249 @@
+import { useId, useState } from 'react'
+import { MessagePreview } from '../../components/ui/MessagePreview/MessagePreview'
+import { Button } from '../../components/ui/Button/Button'
+import { ButtonLink } from '../../components/ui/Button/ButtonLink'
+import { Icon } from '../../components/ui/Icon/Icon'
+import { formatPrice, pageHref, whatsappLink } from '../../utils/links'
+import { cx } from '../../utils/cx'
+import { conciergeErrors, conciergeMessage, emptyValues, type ConciergeValues } from '../../utils/concierge'
+import { orderTotal, type OrderLine } from '../../utils/order'
+import { todayInTimeZone } from '../../utils/reservation'
+import { events } from '../../data/bulk'
+import type { ConciergeContent, ConciergeIntent, ReservationContent, TableOrderContent } from '../../data/types'
+import styles from './Concierge.module.css'
+
+interface ConciergeFormProps {
+  intent: ConciergeIntent
+  content: ConciergeContent
+  reservation: ReservationContent
+  orderTemplate: TableOrderContent['whatsappMessage']
+  lines: OrderLine[]
+  pageId: string
+  whatsappNumber: string
+  timeZone: string
+  /** False outside opening hours: "We reply from 7 AM." is shown beside the send button. */
+  open: boolean
+  /** Opens the table-order sheet, to change items. */
+  onChangeOrder?: () => void
+}
+
+/** Two or three fields, the whole message written out, then WhatsApp. Nothing is stored or sent by us. */
+export function ConciergeForm({
+  intent,
+  content,
+  reservation,
+  orderTemplate,
+  lines,
+  pageId,
+  whatsappNumber,
+  timeZone,
+  open,
+  onChangeOrder,
+}: ConciergeFormProps) {
+  const uid = useId()
+  const [values, setValues] = useState<ConciergeValues>(() => emptyValues(reservation))
+  const [attempted, setAttempted] = useState(false)
+  const [sent, setSent] = useState(false)
+  const context = { content, reservation, orderTemplate, lines, pageId, timeZone }
+
+  const message = conciergeMessage(intent, values, context)
+  const errors = conciergeErrors(intent, values, context)
+  const shown = (key: keyof ConciergeValues) => (attempted ? errors[key] : undefined)
+
+  const set = <K extends keyof ConciergeValues>(key: K, value: ConciergeValues[K]) => {
+    setSent(false)
+    setValues((previous) => ({ ...previous, [key]: value }))
+  }
+
+  const send = () => {
+    // Read at the moment of sending, so a date that became "yesterday" at midnight is caught.
+    const current = conciergeErrors(intent, values, context, new Date())
+    const first = Object.keys(current)[0]
+    if (first) {
+      setAttempted(true)
+      document.getElementById(`${uid}-${first}`)?.focus()
+      return
+    }
+    window.open(whatsappLink(whatsappNumber, message), '_blank', 'noopener,noreferrer')
+    setSent(true)
+  }
+
+  const field = (key: keyof ConciergeValues, label: string, control: (props: Record<string, unknown>) => React.ReactNode) => {
+    const error = shown(key)
+    return (
+      <div className={styles.field}>
+        <label htmlFor={`${uid}-${key}`} className={cx('type-label-sm', styles.label)}>
+          {label}
+        </label>
+        {control({
+          id: `${uid}-${key}`,
+          'aria-invalid': error ? true : undefined,
+          'aria-describedby': error ? `${uid}-${key}-error` : undefined,
+          className: cx('type-body-sm', styles.control, error && styles.invalid),
+        })}
+        {error && (
+          <p id={`${uid}-${key}-error`} role="alert" className={cx('type-label-sm', styles.error)}>
+            {error}
+          </p>
+        )}
+      </div>
+    )
+  }
+
+  const select = (key: 'partySize' | 'timeSlot' | 'eventType', options: string[], placeholder?: string) => (props: Record<string, unknown>) => (
+    <select {...props} value={values[key]} onChange={(event) => set(key, event.target.value)}>
+      {placeholder !== undefined && <option value="">{placeholder}</option>}
+      {options.map((option) => (
+        <option key={option} value={option}>
+          {option}
+        </option>
+      ))}
+    </select>
+  )
+
+  return (
+    <div className={styles.form}>
+      {intent === 'reserve' && (
+        <>
+          {field('partySize', reservation.fields.partySize.label, select('partySize', reservation.fields.partySize.options))}
+          {field('date', reservation.fields.date.label, (props) => (
+            <input
+              {...props}
+              type="date"
+              min={todayInTimeZone(timeZone)}
+              value={values.date}
+              onChange={(event) => set('date', event.target.value)}
+            />
+          ))}
+          {field('timeSlot', reservation.fields.timeSlot.label, select('timeSlot', reservation.fields.timeSlot.options))}
+        </>
+      )}
+
+      {intent === 'order' && (
+        <>
+          {lines.length > 0 ? (
+            <div className={styles.summary}>
+              <p className={cx('type-label-md', styles.label)}>{content.order.summaryLabel}</p>
+              <ul className={cx('type-body-sm', styles.lines)}>
+                {lines.map((line) => (
+                  <li key={line.key}>
+                    {line.quantity} × {line.name}
+                  </li>
+                ))}
+              </ul>
+              <p className="type-label-md">{formatPrice(orderTotal(lines))}</p>
+              {onChangeOrder && (
+                <Button type="button" variant="quiet" onClick={onChangeOrder}>
+                  <span>{content.order.changeLabel}</span>
+                </Button>
+              )}
+            </div>
+          ) : (
+            <p className={cx('type-body-sm', styles.label)}>
+              {content.order.emptyNote}{' '}
+              <a href={pageHref('/menu')} className={styles.inline}>
+                Menu
+              </a>
+            </p>
+          )}
+          <fieldset className={styles.choice}>
+            <legend className={cx('type-label-sm', styles.label)}>{content.order.fulfilment.label}</legend>
+            {(['pickup', 'delivery'] as const).map((value) => (
+              <label key={value} className={cx('type-body-sm', styles.radio)}>
+                <input
+                  type="radio"
+                  name={`${uid}-fulfilment`}
+                  checked={values.fulfilment === value}
+                  onChange={() => set('fulfilment', value)}
+                />
+                <span>{content.order.fulfilment[value]}</span>
+              </label>
+            ))}
+          </fieldset>
+          {values.fulfilment === 'delivery' &&
+            field('area', content.order.area.label, (props) => (
+              <input
+                {...props}
+                value={values.area}
+                placeholder={content.order.area.placeholder}
+                autoComplete="street-address"
+                onChange={(event) => set('area', event.target.value)}
+              />
+            ))}
+          {field('wish', content.order.wish.label, (props) => (
+            <textarea
+              {...props}
+              rows={2}
+              value={values.wish}
+              placeholder={content.order.wish.placeholder}
+              onChange={(event) => set('wish', event.target.value)}
+            />
+          ))}
+        </>
+      )}
+
+      {intent === 'events' && (
+        <>
+          {field('eventType', content.events.typeLabel, select('eventType', eventTypeOptions, 'Choose'))}
+          {field('guests', content.events.guestsLabel, (props) => (
+            <input
+              {...props}
+              type="number"
+              min={1}
+              inputMode="numeric"
+              value={values.guests}
+              onChange={(event) => set('guests', event.target.value)}
+            />
+          ))}
+          {field('eventDate', content.events.dateLabel, (props) => (
+            <input
+              {...props}
+              type="date"
+              min={todayInTimeZone(timeZone)}
+              value={values.eventDate}
+              onChange={(event) => set('eventDate', event.target.value)}
+            />
+          ))}
+          <a href={pageHref('/events')} className={cx('type-label-md', styles.inline)}>
+            {content.events.estimateLink}
+          </a>
+        </>
+      )}
+
+      {intent === 'ask' &&
+        field('question', content.ask.label, (props) => (
+          <textarea
+            {...props}
+            rows={3}
+            value={values.question}
+            placeholder={content.ask.placeholder}
+            onChange={(event) => set('question', event.target.value)}
+          />
+        ))}
+
+      <MessagePreview label={content.previewLabel} text={message} />
+
+      <div className={styles.send}>
+        <Button type="button" variant="whatsapp" size="lg" onClick={send}>
+          <Icon name="chat" size="md" />
+          <span>{content.sendLabel}</span>
+        </Button>
+        {!open && <p className={cx('type-label-sm', styles.closed)}>{content.closedNote}</p>}
+      </div>
+
+      {sent && (
+        <div role="status" className={styles.sent}>
+          <p className="type-label-md">{content.sent.title}</p>
+          <p className="type-body-sm">{content.sent.message}</p>
+          <ButtonLink href={whatsappLink(whatsappNumber, message)} variant="ghost" external>
+            <Icon name="open_in_new" size="sm" />
+            <span>{content.sendLabel}</span>
+          </ButtonLink>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Occasions, from the events page content. */
+const eventTypeOptions = events.kinds.items

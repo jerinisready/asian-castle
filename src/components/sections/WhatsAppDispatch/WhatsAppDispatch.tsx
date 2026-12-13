@@ -1,6 +1,7 @@
 import type { DispatchContent, TableItem } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { whatsappLink } from '../../../utils/links'
+import { concierge } from '../../../data/concierge'
+import { whatsappLink, withRef } from '../../../utils/links'
 import { AddButton } from '../../ui/AddButton/AddButton'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
@@ -26,7 +27,7 @@ export function WhatsAppDispatch({ id, content, whatsappNumber, onAddItem }: Wha
           gap="md"
           aside={
             <ButtonLink
-              href={whatsappLink(whatsappNumber, content.cta.message)}
+              href={whatsappLink(whatsappNumber, withRef(content.cta.message, concierge.intents.order.code))}
               variant="whatsapp"
               size="lg"
               external
@@ -65,7 +66,7 @@ export function WhatsAppDispatch({ id, content, whatsappNumber, onAddItem }: Wha
 
               <div className={styles.offerActions}>
                 <ButtonLink
-                  href={whatsappLink(whatsappNumber, offer.action.message)}
+                  href={whatsappLink(whatsappNumber, withRef(offer.action.message, concierge.intents.order.code))}
                   external
                   className={styles.offerCta}
                 >

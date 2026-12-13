@@ -322,7 +322,8 @@ export interface DispatchContent {
 /** One delivery app. `app` store links render as "Get the app" buttons only when provided. */
 export interface DeliveryPartner {
   name: string
-  href: string
+  /** Without a confirmed link the partner shows as a plain label, never a dead button. */
+  href?: string
   app?: { ios?: string; android?: string }
 }
 
@@ -486,4 +487,35 @@ export interface EventsContent {
     }
     actions: { whatsapp: string; print: string; copy: string; copied: string }
   }
+}
+
+/* ── WhatsApp concierge ───────────────────────────── */
+
+export type ConciergeIntent = 'reserve' | 'order' | 'events' | 'ask'
+
+export interface ConciergeContent {
+  title: string
+  intro: string
+  intentLabel: string
+  intents: Record<ConciergeIntent, { label: string; icon: IconName; code: string }>
+  /** Reference code of an "ask" message is WEB-<PAGE>-ASK; this is the pattern's prefix and suffix. */
+  askCode: { prefix: string; suffix: string }
+  previewLabel: string
+  sendLabel: string
+  /** Shown beside the send button when the restaurant is closed. Never promises an instant reply. */
+  closedNote: string
+  sent: { title: string; message: string }
+  errors: { required: string; pastDate: string; guests: string }
+  order: {
+    fulfilment: { label: string; pickup: string; delivery: string }
+    area: { label: string; placeholder: string }
+    wish: { label: string; placeholder: string }
+    summaryLabel: string
+    emptyNote: string
+    changeLabel: string
+    greetingAdd: string
+  }
+  reserve: { greeting: string; closing: string }
+  events: { greeting: string; closing: string; typeLabel: string; guestsLabel: string; dateLabel: string; estimateLink: string }
+  ask: { greeting: string; label: string; placeholder: string }
 }
