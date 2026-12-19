@@ -26,3 +26,11 @@ playwright-report/
 *.njsproj
 *.sln
 *.sw?
+
+# claude
+.claude
+.agents
+.playwright-mcp
+node_modules
+
+docs
