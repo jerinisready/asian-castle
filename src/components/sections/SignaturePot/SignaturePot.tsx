@@ -28,7 +28,7 @@ export function SignaturePot({ id, content, onAddItem }: SignaturePotProps) {
     <Section id={id} tone="surface" spacing="xl" className={styles.section} aria-labelledby="signature-title">
       <Container className={styles.grid}>
         <div className={styles.mediaColumn}>
-          <figure className={styles.frame}>
+          <figure className={cx(styles.frame, 'slow-drift')}>
             <CoverImage image={content.image} className={styles.image} />
             <div className={styles.steamLayer}>
               <DumSteam />

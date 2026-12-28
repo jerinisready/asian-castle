@@ -57,6 +57,28 @@
   }
 }
 
+/* The narrowest phones: the name must read in full, so the spacing around it gives way first. */
+@media (max-width: 389px) {
+  .bar,
+  .brand {
+    gap: var(--space-xs);
+  }
+
+  .actions {
+    gap: var(--space-xs);
+  }
+
+  .brandName {
+    letter-spacing: normal;
+  }
+}
+
+@media (max-width: 339px) {
+  .logo {
+    display: none;
+  }
+}
+
 .brandTagline {
   margin-top: var(--space-xs);
   color: var(--color-secondary-muted);

@@ -36,7 +36,7 @@ export function Cuisines({ id, content }: CuisinesProps) {
         <ul className={styles.mosaic}>
           {content.tiles.map((tile) => (
             <li key={tile.chapter} className={styles.cell} data-chapter={tile.chapter}>
-              <a href={tile.href} className={cx(styles.tile, tile.chapter === 'kerala' && 'slow-drift')}>
+              <a href={tile.href} className={cx(styles.tile, 'slow-drift')}>
                 <img src={tile.image.src} alt="" loading="lazy" decoding="async" className={styles.photo} />
                 <span className={styles.words}>
                   <span className={cx('type-headline-sm', styles.name)}>{tile.title}</span>

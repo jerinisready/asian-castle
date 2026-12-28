@@ -266,12 +266,6 @@ html.theme-fade *::after {
       animation-range: entry 10% cover 30%;
     }
 
-    html.arrivals #signature-pot figure img {
-      animation: settle linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-
     html.arrivals #home-story figure {
       animation: arch-reveal linear backwards;
       animation-timeline: view();
@@ -284,12 +278,6 @@ html.theme-fade *::after {
   from {
     opacity: 0;
     transform: translateY(12px);
-  }
-}
-
-@keyframes settle {
-  from {
-    transform: scale(1.04);
   }
 }
 
@@ -313,9 +301,19 @@ html.theme-fade *::after {
     animation: rule-sweep calc(var(--duration-ambient-float) * 2) var(--ease-in-out) infinite;
   }
 
-  /* A photograph that breathes in and out, inside a frame that clips it. */
+  /* A photograph that slowly pushes in and draws back, inside a frame that clips it. */
   .slow-drift img {
-    animation: drift calc(var(--duration-ambient-float) * 5) var(--ease-in-out) infinite alternate;
+    animation: drift calc(var(--duration-ambient-float) * 3) var(--ease-in-out) infinite alternate;
+  }
+
+  /* Neighbours move in turn, not as one. */
+  .slow-drift:nth-of-type(even) img {
+    animation-delay: calc(var(--duration-ambient-float) * -1.5);
+  }
+
+  .slow-drift[data-away] img,
+  [data-idle][data-away] > * {
+    animation-play-state: paused;
   }
 
   /* Something live: the list for this hour, the open door. */
@@ -374,12 +372,14 @@ html.theme-fade *::after {
   }
 }
 
+/* `scale` and `translate`, so a hover `transform` on the same photograph still works. */
 @keyframes drift {
   from {
-    transform: scale(1);
+    scale: 1;
   }
   to {
-    transform: scale(1.08) translate(-1%, -1%);
+    scale: 1.14;
+    translate: -1.5% -1.5%;
   }
 }
 

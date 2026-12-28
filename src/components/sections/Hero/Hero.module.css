@@ -143,6 +143,10 @@
   color: var(--color-on-surface-variant);
 }
 
+.cuisines {
+  color: var(--color-on-surface);
+}
+
 /* The live state, the line for this hour, and a seasonal greeting when one is on. */
 .moment {
   display: flex;
@@ -321,6 +325,10 @@
 }
 
 @media (min-width: 640px) {
+  .cuisines {
+    display: none;
+  }
+
   .description {
     display: block;
   }
@@ -379,6 +387,7 @@
   }
 
   .intro .moment,
+  .intro .cuisines,
   .intro .description {
     animation: rise-fade var(--duration-slow) var(--ease-out) 640ms both;
   }

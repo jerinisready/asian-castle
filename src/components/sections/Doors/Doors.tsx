@@ -31,7 +31,9 @@ export function Doors({ id, content, partners }: DoorsProps) {
         <div className={styles.doors}>
           {content.doors.map((door) => (
             <div key={door.title} className={styles.door} data-glow>
-              <img src={door.image.src} alt={door.image.alt} loading="lazy" decoding="async" className={styles.photo} />
+              <div className={cx(styles.frame, 'slow-drift')}>
+                <img src={door.image.src} alt={door.image.alt} loading="lazy" decoding="async" className={styles.photo} />
+              </div>
               <h3 className={cx('type-headline-md', styles.doorTitle)}>{door.title}</h3>
               <p className={cx('type-body-md', styles.text)}>{door.text}</p>
               <ButtonLink href={door.action.href} className={styles.doorAction}>
