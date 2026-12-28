@@ -67,6 +67,7 @@ export const header: HeaderContent = {
   ],
   more: [
     { id: 'bulk', label: 'Bulk Orders & Events', href: pageHref('/events') },
+    { id: 'faq', label: 'FAQ', href: pageHref('/faq') },
     { id: 'privacy', label: 'Privacy & Allergens', href: pageHref('/privacy') },
   ],
   reserve: { label: 'Reserve Table', icon: 'calendar_today', href: pageHref('/reserve') },
@@ -123,6 +124,7 @@ export const footer: FooterContent = {
     { label: 'Bulk Orders & Events', href: pageHref('/events') },
     { label: 'Our Story', href: pageHref('/story') },
     { label: 'Visit Us', href: pageHref('/visit') },
+    { label: 'FAQ', href: pageHref('/faq') },
   ],
   legalLinks: [{ label: 'Privacy & Allergens', href: pageHref('/privacy') }],
   // Required by the free Open-Meteo licence. Remove when a paid key or another source is chosen (see utils/weather.ts).

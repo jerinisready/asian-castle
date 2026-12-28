@@ -1,6 +1,6 @@
 import { sectionIds } from './sectionIds.ts'
 
-export type PageId = 'home' | 'menu' | 'order' | 'reserve' | 'bulk' | 'story' | 'visit' | 'privacy'
+export type PageId = 'home' | 'menu' | 'order' | 'reserve' | 'bulk' | 'story' | 'visit' | 'faq' | 'privacy'
 
 export interface PageDef {
   id: PageId
@@ -88,6 +88,14 @@ export const pages: PageDef[] = [
     title: 'Hours, Parking & Directions · Asian Castle, Bu Shaghara',
     description: 'Asian Castle, 38th Street, Bu Shaghara (Abu Shagara), Sharjah. Open late: until midnight Monday to Thursday, 2 AM Friday to Sunday.',
     sections: ['visit'],
+  },
+  {
+    id: 'faq',
+    path: '/faq',
+    label: 'FAQ',
+    title: 'Questions & Answers · Asian Castle, Bu Shaghara, Sharjah',
+    description: 'Opening hours, breakfast, halal, vegetarian food, allergies, parking, delivery in Bu Shaghara, booking and catering, answered.',
+    sections: ['faq'],
   },
   {
     id: 'privacy',

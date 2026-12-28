@@ -33,6 +33,11 @@ export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
     title: 'Find Us',
     intro: `${site.addressLines.join(', ')}.`,
   },
+  faq: {
+    eyebrow: { icon: 'forum', label: 'Good to Know' },
+    title: 'Questions & Answers',
+    intro: 'Search, or browse by topic. If yours is not here, ask us on WhatsApp.',
+  },
   privacy: {
     eyebrow: { icon: 'lock', label: 'Privacy & Allergens' },
     title: 'Privacy & Allergens',

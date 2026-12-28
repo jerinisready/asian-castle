@@ -1,6 +1,7 @@
 /** Dynamic imports for the pages that are not in the first-load chunk. */
 export const loaders = {
   bulk: () => import('./BulkPage').then((m) => ({ default: m.BulkPage })),
+  faq: () => import('./FaqPage').then((m) => ({ default: m.FaqPage })),
   menu: () => import('./MenuPage').then((m) => ({ default: m.MenuPage })),
   order: () => import('./OrderPage').then((m) => ({ default: m.OrderPage })),
   privacy: () => import('./PrivacyPage').then((m) => ({ default: m.PrivacyPage })),

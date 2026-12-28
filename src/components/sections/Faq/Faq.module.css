@@ -1,0 +1,7 @@
+.search {
+  border: var(--border-divider);
+}
+
+.ask {
+  align-self: flex-start;
+}

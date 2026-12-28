@@ -1,3 +1,4 @@
+import { pageHref } from '../utils/links'
 import { site } from './site'
 import type { VisitContent } from './types'
 
@@ -7,10 +8,7 @@ import type { VisitContent } from './types'
  * STILL TO ASK THE OWNER:
  *  - Which dishes are vegetarian (the menu has no veg flags yet), and what the family seating is like.
  *  - Whether walk-ins are welcome at peak times, and the usual wait.
- * Answers still unconfirmed carry `verified: false`: hidden in the live site, marked in development.
  */
-const hoursAnswer = site.hoursTable.map((row) => `${row.label}: ${row.hours}`).join('. ')
-
 export const visit: VisitContent = {
   status: { open: 'Open now', closed: 'Closed now' },
   hours: {
@@ -34,23 +32,5 @@ export const visit: VisitContent = {
     privacyNote: 'This loads a Google map. Google may then see your visit.',
     hideLabel: 'Remove the map',
   },
-  faq: {
-    eyebrow: { icon: 'forum', label: 'Good to know' },
-    title: 'Before You Come',
-    items: [
-      { question: 'What are your opening hours?', answer: `${hoursAnswer}.` },
-      { question: 'Is there parking?', answer: 'Yes. We have parking and valet, with reserved bays on 38th Street.' },
-      { question: 'Do you have family seating?', answer: 'Yes, family seating is available.' },
-      { question: 'Do you have vegetarian dishes?', answer: 'Yes, we have vegetarian dishes.' },
-      {
-        question: 'Where do you deliver?',
-        answer:
-          'We deliver ourselves inside Bu Shaghara. Anywhere else, you can order from us on our delivery partners’ apps.',
-      },
-      {
-        question: 'How do I reserve a table?',
-        answer: 'Send a table request on WhatsApp from the Reserve page. Your table is confirmed when we reply.',
-      },
-    ],
-  },
+  faqLink: { icon: 'forum', label: 'Questions and answers', href: pageHref('/faq') },
 }

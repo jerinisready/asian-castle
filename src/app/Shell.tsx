@@ -24,7 +24,7 @@ import { useWeather } from '../hooks/useWeather'
 import { navSectionIds } from '../utils/nav'
 import { pageHref } from '../utils/links'
 import styles from './Shell.module.css'
-import { BulkPage, HomePage, MenuPage, OrderPage, ReservePage, StoryPage, VisitPage, PrivacyPage } from './pages'
+import { BulkPage, HomePage, MenuPage, OrderPage, ReservePage, StoryPage, VisitPage, PrivacyPage, FaqPage } from './pages'
 import { preloadPages } from './pages/preloadPages'
 import { startPointerEffects } from '../utils/motion'
 import { ConciergeContext } from '../features/concierge/ConciergeContext'
@@ -48,6 +48,7 @@ const PAGE_VIEWS = {
   bulk: BulkPage,
   story: StoryPage,
   visit: VisitPage,
+  faq: FaqPage,
   privacy: PrivacyPage,
 }
 
