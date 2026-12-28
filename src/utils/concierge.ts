@@ -3,7 +3,7 @@ import { allTimes, bookingTimes, nextBooking, tradingNow } from './booking'
 import { buildOrderMessage, type OrderLine } from './order'
 import { ASAP, chosenTime, orderTimes, timeText } from './orderTimes'
 import { tableOrderCopy } from '../data/home'
-import { buildReservationMessage, formatReservationDate, isPastDate } from './reservation'
+import { buildReservationMessage, formatReservationDate, isPastDate, isPhone } from './reservation'
 
 /** What the guest has filled in, for every intent (each intent reads its own part). */
 export interface ConciergeValues {
@@ -13,6 +13,8 @@ export interface ConciergeValues {
   fulfilment: 'pickup' | 'delivery'
   area: string
   name: string
+  /** A number to call back on (reserve and events). */
+  contact: string
   /** Empty means the soonest there is. */
   orderTime: string
   wish: string
@@ -31,6 +33,7 @@ export const emptyValues = (reservation: ReservationContent): ConciergeValues =>
   fulfilment: 'pickup',
   area: '',
   name: '',
+  contact: '',
   orderTime: '',
   wish: '',
   eventType: '',
@@ -91,6 +94,11 @@ export function conciergeErrors(
     if (!(Number(values.guests) > 0)) found.guests = errors.guests
     if (values.eventDate && isPastDate(values.eventDate, context.timeZone, now)) found.eventDate = errors.pastDate
   }
+  if (intent === 'reserve' || intent === 'events') {
+    if (!values.name.trim()) found.name = errors.required
+    if (!values.contact.trim()) found.contact = errors.required
+    else if (!isPhone(values.contact)) found.contact = errors.phone
+  }
   if (intent === 'ask' && !values.question.trim()) found.question = errors.required
   return found
 }
@@ -101,7 +109,7 @@ export function conciergeMessage(intent: ConciergeIntent, values: ConciergeValue
   const code = conciergeCode(intent, context)
   if (intent === 'reserve') {
     return buildReservationMessage(
-      { name: '', contact: '', partySize: values.partySize, date: values.date, timeSlot: values.timeSlot, preference: '' },
+      { name: values.name.trim(), contact: values.contact.trim(), partySize: values.partySize, date: values.date, timeSlot: values.timeSlot, preference: '' },
       { ...context.reservation.whatsappMessage, greeting: content.reserve.greeting, closing: content.reserve.closing },
       code,
     )
@@ -128,6 +136,8 @@ export function conciergeMessage(intent: ConciergeIntent, values: ConciergeValue
     return [
       content.events.greeting,
       '',
+      `${context.reservation.fields.name.label}: ${values.name.trim() || '…'}`,
+      `${context.reservation.fields.contact.label}: ${values.contact.trim() || '…'}`,
       `${content.events.typeLabel}: ${values.eventType || '…'}`,
       `${content.events.guestsLabel}: ${values.guests || '…'}`,
       ...(values.eventDate ? [`${content.events.dateLabel.replace(/ \(.*\)$/, '')}: ${formatReservationDate(values.eventDate)}`] : []),

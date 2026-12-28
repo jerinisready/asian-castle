@@ -118,6 +118,17 @@ export function ConciergeForm({
     </select>
   )
 
+  const whoFields = (
+    <>
+      {field('name', reservation.fields.name.label, (props) => (
+        <input {...props} value={values.name} autoComplete="name" onChange={(event) => set('name', event.target.value)} />
+      ))}
+      {field('contact', reservation.fields.contact.label, (props) => (
+        <input {...props} type="tel" value={values.contact} autoComplete="tel" onChange={(event) => set('contact', event.target.value)} />
+      ))}
+    </>
+  )
+
   return (
     <div className={styles.form}>
       {intent === 'reserve' && (
@@ -131,6 +142,7 @@ export function ConciergeForm({
               <TimeOptions groups={times} none={reservation.fields.timeSlot.none} />
             </select>
           ))}
+          {whoFields}
         </>
       )}
 
@@ -239,6 +251,7 @@ export function ConciergeForm({
               onChange={(event) => set('eventDate', event.target.value)}
             />
           ))}
+          {whoFields}
           <a href={pageHref('/events')} className={cx('type-label-md', styles.inline)}>
             {content.events.estimateLink}
           </a>
