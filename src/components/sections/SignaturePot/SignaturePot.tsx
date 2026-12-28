@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { notServedNow } from '../../../utils/orderTimes'
 import type { SignatureContent, TableItem } from '../../../data/types'
 import { claimMark, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
@@ -57,7 +58,7 @@ export function SignaturePot({ id, content, onAddItem }: SignaturePotProps) {
           </h2>
           <p className={cx('type-label-md', styles.served)}>
             <Icon name="schedule" size="sm" tone="accent" />
-            <span>{content.served}</span>
+            <span>{notServedNow(addAction.item.name) ?? content.served}</span>
           </p>
 
           <ul className={styles.specs}>

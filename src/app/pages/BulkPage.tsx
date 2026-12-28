@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { PhotoStrip } from '../../components/sections/PhotoStrip/PhotoStrip'
 import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
+import { quoteDraft } from '../../components/sections/Events/quoteDraft'
 import { EventsFaq } from '../../components/sections/Events/EventsFaq'
 import { EventsOverview } from '../../components/sections/Events/EventsOverview'
 import { QuoteBuilder, type DishGroup } from '../../components/sections/Events/QuoteBuilder'
@@ -25,7 +26,10 @@ const dishGroups: DishGroup[] = menuChapters.map((chapter) => ({
 /** Bulk orders and events: calm introduction, the proforma estimate, and questions. */
 export function BulkPage() {
   const whatsapp = useWhatsApp()
-  const [occasion, setOccasion] = useState('')
+  const [occasion, setOccasion] = useState(quoteDraft.occasion)
+  useEffect(() => {
+    quoteDraft.occasion = occasion
+  }, [occasion])
   /** An occasion card starts the estimate with that occasion filled in. */
   const choose = (kind: string) => {
     setOccasion(kind)

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react'
+import { useBackClose } from '../../../hooks/useBackClose'
 import type { IconName } from '../../../design-system/iconNames'
 import { cx } from '../../../utils/cx'
 import { Icon } from '../Icon/Icon'
@@ -46,6 +47,7 @@ export function Sheet({ id, open, onClose, title, closeLabel, closeIcon = 'close
   }, [open, closeWhen])
 
   const close = () => dialogRef.current?.close()
+  useBackClose(open, close)
 
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
     // A click on the dialog element itself is a click on the backdrop.

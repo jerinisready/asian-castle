@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
 import type { Dish } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { priceNumber, windowLabel } from '../../../utils/menu'
+import { SIZE, priceNumber, windowLabel } from '../../../utils/menu'
+import { notServedNow } from '../../../utils/orderTimes'
 import { AddButton } from '../AddButton/AddButton'
 import { AskPrice } from '../AskPrice/AskPrice'
 import { DishDetail } from '../DishDetail/DishDetail'
@@ -21,9 +22,6 @@ interface DishRowProps {
   onAdd: (dish: Dish) => void
 }
 
-/** "Charcoal Grill Half" → "Charcoal Grill" and "Half". */
-export const SIZE = / (Half|Full)$/
-
 /** One dish as a menu line: photo, name, price, Add; its hours only when they limit the order. Tapping the line opens the dish. */
 export function DishRow({ dish, later, until, sizes, closed, onAdd }: DishRowProps) {
   const onRequest = dish.price === 'ask'
@@ -33,9 +31,10 @@ export function DishRow({ dish, later, until, sizes, closed, onAdd }: DishRowPro
   const [origin, setOrigin] = useState<DOMRect | null>(null)
   const canAdd = !later && !closed
   // A dish served till closing needs no words; one that stops earlier does.
-  const hoursText = later ?? until ?? (dish.window && dish.window.to <= 1440 ? windowLabel(dish.window) : null)
+  // With no time picked in the menu, the row still says if the dish cannot be had right now.
+  const hoursText = later ?? notServedNow(dish.id) ?? until ?? (dish.window && dish.window.to <= 1440 ? windowLabel(dish.window) : null)
   return (
-    <li ref={row} className={cx(styles.row, later && styles.later)} data-flip={dish.id}>
+    <li ref={row} className={styles.row} data-flip={dish.id}>
       {dish.image && (
         <span className={styles.photo} data-print="hide">
           <CoverImage image={dish.image} className={styles.image} />
@@ -69,7 +68,7 @@ export function DishRow({ dish, later, until, sizes, closed, onAdd }: DishRowPro
                   <span>{label}</span>
                 </AddButton>
               ) : (
-                <span key={size.id} className={cx('type-label-md', styles.when)}>
+                <span key={size.id} className={cx('type-label-md', styles.price)}>
                   {label}
                 </span>
               )
@@ -98,6 +97,7 @@ export function DishRow({ dish, later, until, sizes, closed, onAdd }: DishRowPro
       {origin && (
         <DishDetail
           dish={dish}
+          sizes={sizes}
           origin={origin}
           onAdd={onAdd}
           canAdd={canAdd}

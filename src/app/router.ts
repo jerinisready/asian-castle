@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { onOverlayEntry } from '../hooks/useBackClose'
 import { reducedMotion } from '../utils/motion'
 import { pages } from '../data/pages'
 import type { PageDef } from '../data/types'
@@ -70,12 +71,28 @@ export function useRoute(): Route {
 
   useEffect(() => {
     const update = () => setRoute(parse())
+    // Back to the same place (closing a sheet does this) leaves the page and its scroll alone.
+    const onPop = () =>
+      setRoute((before) => {
+        const next = parse()
+        return next.page === before.page && next.anchor === before.anchor ? before : next
+      })
     const onClick = (event: MouseEvent) => {
+      // A link inside an open sheet takes over the sheet's history entry, so Back skips the closed sheet.
+      const overlay = onOverlayEntry()
       const url = isPageLink(event)
-      if (!url) return
+      if (!url) {
+        const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+        if (overlay && !event.defaultPrevented && link?.hash && link.pathname === window.location.pathname) {
+          event.preventDefault()
+          window.location.replace(link.href)
+        }
+        return
+      }
       event.preventDefault()
+      if (overlay) window.history.replaceState(null, '')
       const go = () => {
-        window.history.pushState(null, '', url.pathname + url.search + url.hash)
+        window.history[overlay ? 'replaceState' : 'pushState'](null, '', url.pathname + url.search + url.hash)
         update()
       }
       // The next page opens through the arch where the browser supports View Transitions; elsewhere it just changes.
@@ -86,11 +103,11 @@ export function useRoute(): Route {
         transition.finished.catch(() => {})
       } else go()
     }
-    window.addEventListener('popstate', update)
+    window.addEventListener('popstate', onPop)
     window.addEventListener('hashchange', update)
     document.addEventListener('click', onClick)
     return () => {
-      window.removeEventListener('popstate', update)
+      window.removeEventListener('popstate', onPop)
       window.removeEventListener('hashchange', update)
       document.removeEventListener('click', onClick)
     }

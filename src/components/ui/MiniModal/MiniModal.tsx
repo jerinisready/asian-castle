@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from 'react'
+import { useBackClose } from '../../../hooks/useBackClose'
 import { cx } from '../../../utils/cx'
 import { Icon } from '../Icon/Icon'
 import styles from './MiniModal.module.css'
@@ -22,6 +23,8 @@ export function MiniModal({ open, onClose, title, closeLabel, children }: MiniMo
     if (open && !dialog.open) dialog.showModal()
     if (!open && dialog.open) dialog.close()
   }, [open])
+
+  useBackClose(open, () => ref.current?.close())
 
   const onBackdrop = (event: MouseEvent<HTMLDialogElement>) => {
     if (event.target === event.currentTarget) ref.current?.close()

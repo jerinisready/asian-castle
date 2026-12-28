@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { EventsContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
@@ -11,6 +11,7 @@ import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
 import { Icon } from '../../ui/Icon/Icon'
 import { Container } from '../../ui/Section/Container'
 import { Section } from '../../ui/Section/Section'
+import { quoteDraft } from './quoteDraft'
 import styles from './Events.module.css'
 
 export interface DishGroup {
@@ -29,28 +30,29 @@ interface QuoteBuilderProps {
   onOccasion: (occasion: string) => void
 }
 
-const EMPTY: Omit<QuoteRequest, 'dishes'> = { name: '', contact: '', eventType: '', date: '', guests: '', location: '', notes: '' }
+/** Which step holds each field that can be wrong. */
+const STEP_OF: Record<string, number> = { eventType: 0, date: 0, guests: 0, name: 2, contact: 2, location: 2 }
 
 /**
  * Proforma estimate for an event. Nothing is stored or sent by this website: the guest sends the
  * written estimate on WhatsApp, prints it, or copies it. It always says it is an estimate.
  */
-/** Which step holds each field that can be wrong. */
-const STEP_OF: Record<string, number> = { eventType: 0, date: 0, guests: 0, name: 2, contact: 2, location: 2 }
-
 export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, occasion, onOccasion }: QuoteBuilderProps) {
   const whatsapp = useWhatsApp()
   const fieldId = useId()
-  const [stored, setFields] = useState(EMPTY)
+  const [stored, setFields] = useState(quoteDraft.fields)
   const fields = { ...stored, eventType: occasion }
-  const [step, setStep] = useState(0)
-  const [picked, setPicked] = useState<Set<string>>(new Set())
+  const [step, setStep] = useState(quoteDraft.step)
+  const [picked, setPicked] = useState<Set<string>>(quoteDraft.picked)
   const [copied, setCopied] = useState(false)
   const today = todayInTimeZone(timeZone)
   // A field's error shows once the guest has left it, or has tried to send.
   const [touched, setTouched] = useState<Partial<Record<QuoteField, boolean>>>({})
   const [attempted, setAttempted] = useState(false)
   const { fields: labels, proforma, actions, builder } = content
+  useEffect(() => {
+    Object.assign(quoteDraft, { fields: stored, step, picked })
+  }, [stored, step, picked])
 
   const names = useMemo(() => {
     const byId = new Map(dishGroups.flatMap((group) => group.dishes.map((dish) => [dish.id, dish.name] as const)))
@@ -62,7 +64,7 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
   const text = proformaText(rows, proforma)
   const errors = quoteErrors(request, today, content.errors)
   const ready = Object.keys(errors).length === 0
-  const errorFor = (key: keyof typeof EMPTY) =>
+  const errorFor = (key: keyof typeof stored) =>
     key in errors && (attempted || touched[key as QuoteField]) ? errors[key as QuoteField] : undefined
   /** Runs `action` if the estimate is complete; otherwise shows what is missing and goes to the first of it. */
   const when = (action: () => void) => () => {
@@ -76,7 +78,7 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
     document.getElementById(`${fieldId}-${found.find((key) => STEP_OF[key] === first)}`)?.focus()
   }
 
-  const set = (key: keyof typeof EMPTY) => (event: { target: { value: string } }) => {
+  const set = (key: keyof typeof stored) => (event: { target: { value: string } }) => {
     setCopied(false)
     setFields((previous) => ({ ...previous, [key]: event.target.value }))
   }
@@ -108,7 +110,7 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
     picked.size > 0 && `${picked.size} ${picked.size === 1 ? 'dish' : 'dishes'}`,
   ].filter((part) => part && part !== proforma.empty)
 
-  const input = (key: keyof typeof EMPTY, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+  const input = (key: keyof typeof stored, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div className={styles.field}>
       <label htmlFor={`${fieldId}-${key}`} className={cx('type-label-sm', styles.label)}>
         {label}

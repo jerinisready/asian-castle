@@ -3,6 +3,7 @@ import type { Dish } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { formatPrice } from '../../../utils/links'
 import { servedLabel } from '../../../utils/menu'
+import { notServedNow } from '../../../utils/orderTimes'
 import { AddButton } from '../AddButton/AddButton'
 import { AskPrice } from '../AskPrice/AskPrice'
 import { CoverImage } from '../CoverImage/CoverImage'
@@ -74,7 +75,7 @@ export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
         </div>
 
         <div className={styles.footer}>
-          <span className={cx('type-label-sm', styles.note)}>{dish.note ?? (dish.window ? servedLabel(dish.window) : null)}</span>
+          <span className={cx('type-label-sm', styles.note)}>{notServedNow(dish.id) ?? dish.note ?? (dish.window ? servedLabel(dish.window) : null)}</span>
           {!onRequest && (
             <AddButton
               className={styles.add}
