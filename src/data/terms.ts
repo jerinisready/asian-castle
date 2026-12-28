@@ -8,6 +8,15 @@ import type { PrivacyContent } from './types'
 export const terms: PrivacyContent = {
   sections: [
     {
+      icon: 'chat',
+      title: 'Talking to us',
+      intro: 'Message us with your requirements and you will get a call or a message back.',
+      items: [
+        'This site helps you draft the message. You check it and send it yourself.',
+        'Details, availability and price are settled in that conversation.',
+      ],
+    },
+    {
       icon: 'send',
       title: 'Orders and bookings are requests',
       intro: 'An order, table or event sent from this site is a request.',

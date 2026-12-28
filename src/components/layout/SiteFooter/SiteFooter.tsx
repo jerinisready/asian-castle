@@ -91,6 +91,11 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
           </div>
         </div>
 
+        <p className={cx('type-body-sm', styles.notice)}>
+          <Icon name={content.contact.whatsappIcon} size="md" tone="accent" />
+          <span>{content.notice}</span>
+        </p>
+
         {/* Who the guest is dealing with: name, address and, once supplied, the licence. Contact is above. */}
         <p className={cx('type-body-sm', styles.copyright)}>
           {site.legalName} · {site.addressLines.join(', ')}

@@ -185,3 +185,11 @@
 .legalLink:focus-visible {
   background-size: 100% 1px;
 }
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  max-width: var(--container-prose);
+  color: var(--color-on-surface);
+}
