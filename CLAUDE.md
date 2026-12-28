@@ -30,6 +30,9 @@ Rules: minimal diffs, no new dependencies without asking, test at 375/390/768/14
 9. Mobile responsiveness is mandatory.
 10. Avoid unnecessary dependencies.
 
+## Shipping (owner's standing instruction)
+After every change: commit, push to `dev`, then deploy with `bash scripts/deploy.sh dev`. Never push or merge to `main`.
+
 ## Change management
 - Modify only requested components.
 - Do not rewrite unrelated files.
