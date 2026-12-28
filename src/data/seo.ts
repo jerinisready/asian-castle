@@ -10,15 +10,18 @@ export const siteUrl = 'https://asiancastlerestaurant.com'
 export const restaurantSchema = {
   '@context': 'https://schema.org',
   '@type': 'Restaurant',
+  // One id, so Home and Visit describe the same place.
+  '@id': `${siteUrl}/#restaurant`,
   name: 'Asian Castle',
   url: `${siteUrl}/`,
-  servesCuisine: ['Kerala', 'Arabian', 'Multi-cuisine'],
+  servesCuisine: ['Multi-cuisine', 'Kerala', 'Arabian', 'Indian', 'Chinese'],
   // Exact position from the owner (same as site.geo in site.ts).
   geo: { '@type': 'GeoCoordinates', latitude: 25.3371528, longitude: 55.3987737 },
   address: {
     '@type': 'PostalAddress',
     streetAddress: '38th Street, Bu Shaghara',
     addressLocality: 'Sharjah',
+    addressRegion: 'Sharjah',
     addressCountry: 'AE',
   },
   sameAs: ['https://www.instagram.com/asiancastlerestaurant'],

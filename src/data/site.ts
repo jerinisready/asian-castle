@@ -139,6 +139,8 @@ export const footer: FooterContent = {
     { label: 'Privacy & Allergens', href: pageHref('/privacy') },
     { label: 'Terms', href: pageHref('/terms') },
     { label: 'Food Safety', href: pageHref('/food-safety') },
+    // A plain page written by the build, not one of the app's pages (see src/aiContent.ts).
+    { label: 'For AI Assistants', href: pageHref('/ai') },
   ],
   // Required by the free Open-Meteo licence. Remove when a paid key or another source is chosen (see utils/weather.ts).
   weatherCredit: { label: 'Weather data by Open-Meteo.com', href: 'https://open-meteo.com/' },
