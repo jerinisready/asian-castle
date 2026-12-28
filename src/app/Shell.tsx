@@ -136,7 +136,8 @@ export function Shell() {
     return () => waiting?.disconnect()
   }, [route, page.id])
 
-  const addDish = (dish: Dish) => dish.price !== 'ask' && addItem({ id: dish.id, name: dish.name, price: dish.price })
+  const addDish = (dish: Dish) =>
+    addItem({ id: dish.id, name: dish.name, ...(dish.price === 'ask' ? { price: 0, daily: true } : { price: dish.price }) })
 
   const View = PAGE_VIEWS[page.id]
 

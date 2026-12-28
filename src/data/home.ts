@@ -336,6 +336,7 @@ export const tableOrderCopy: TableOrderContent = {
       message: 'Press send in WhatsApp to share it with our team. Nothing is ordered until we reply.',
     },
   },
+  daily: { label: 'Daily price', note: 'Selected item(s) contain daily-updating prices, which will be reflected on the actual bill.' },
   whatsappMessage: {
     greeting: 'Hello Asian Castle, I would like to order:',
     totalLabel: 'Estimated total',

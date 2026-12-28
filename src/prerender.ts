@@ -39,14 +39,14 @@ const faq = (items: ReadonlyArray<{ question: string; answer: string }>) =>
 const hours = () => list(site.hoursTable.map((row) => `${row.label}: ${row.hours}`))
 
 const served = (item: MenuItem) => `${formatMinute(item.from)} to ${item.to >= UNTIL_CLOSE ? 'closing' : formatMinute(item.to)}`
-const price = (item: MenuItem) => (item.price === 'ask' ? "ask for today's price" : `${item.price} AED`)
+const price = (item: MenuItem) => (item.price === 'ask' ? 'price updated daily' : `${item.price} AED`)
 
 const menuList = () =>
   menuChapters
     .map(
       (chapter) =>
         el('h2', chapter.label) +
-        list(menuItems.filter((item) => item.chapter === chapter.id).map((item) => `${item.name}, ${price(item)} (${served(item)})`)),
+        list(menuItems.filter((item) => item.course === chapter.id).map((item) => `${item.name}, ${price(item)} (${served(item)})`)),
     )
     .join('')
 
@@ -99,7 +99,7 @@ const menuSchema = () => ({
     '@type': 'MenuSection',
     name: chapter.label,
     hasMenuItem: menuItems
-      .filter((item) => item.chapter === chapter.id)
+      .filter((item) => item.course === chapter.id)
       .map((item) => ({
         '@type': 'MenuItem',
         name: item.name,

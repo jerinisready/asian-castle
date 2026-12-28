@@ -5,11 +5,11 @@ import { formatPrice } from '../../../utils/links'
 import { servedLabel } from '../../../utils/menu'
 import { notServedNow } from '../../../utils/orderTimes'
 import { AddButton } from '../AddButton/AddButton'
-import { AskPrice } from '../AskPrice/AskPrice'
 import { CoverImage } from '../CoverImage/CoverImage'
 import { DishDetail } from '../DishDetail/DishDetail'
 import { FoodPlaceholder } from '../FoodPlaceholder/FoodPlaceholder'
 import { Icon } from '../Icon/Icon'
+import { ui } from '../../../data/ui'
 import styles from './DishCard.module.css'
 
 interface DishCardProps {
@@ -23,13 +23,12 @@ interface DishCardProps {
 }
 
 export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
-  const onRequest = dish.price === 'ask'
   const card = useRef<HTMLElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
   /** Where the card was when it was opened; the detail grows out of it. Null while closed. */
   const [origin, setOrigin] = useState<DOMRect | null>(null)
   const price =
-    dish.price === 'ask' ? <AskPrice name={dish.name} /> : <span className={cx('type-headline-sm', styles.price)}>{formatPrice(dish.price)}</span>
+    <span className={cx('type-headline-sm', styles.price)}>{dish.price === 'ask' ? ui.dailyPrice : formatPrice(dish.price)}</span>
 
   return (
     <article ref={card} className={cx(styles.card, styles[variant])} data-glow data-chapter={dish.category}>
@@ -76,14 +75,12 @@ export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
 
         <div className={styles.footer}>
           <span className={cx('type-label-sm', styles.note)}>{notServedNow(dish.id) ?? dish.note ?? (dish.window ? servedLabel(dish.window) : null)}</span>
-          {!onRequest && (
-            <AddButton
-              className={styles.add}
-              itemKey={dish.id}
-              label={`Add ${dish.name} to your table order`}
-              onAdd={() => onAdd(dish)}
-            />
-          )}
+          <AddButton
+            className={styles.add}
+            itemKey={dish.id}
+            label={`Add ${dish.name} to your table order`}
+            onAdd={() => onAdd(dish)}
+          />
         </div>
       </div>
       {origin && (
