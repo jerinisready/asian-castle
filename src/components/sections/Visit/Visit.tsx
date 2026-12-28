@@ -1,6 +1,6 @@
 import type { SiteInfo, VisitContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { telLink } from '../../../utils/links'
+import { PhoneReveal } from '../../ui/PhoneReveal/PhoneReveal'
 import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Icon } from '../../ui/Icon/Icon'
@@ -78,10 +78,7 @@ export function Visit({ id, content, site, hours, directionsUrl, onAsk }: VisitP
               <span>{content.contact.title}</span>
             </h2>
             <div className={styles.actions}>
-              <ButtonLink href={telLink(site.phone.dial)}>
-                <Icon name="call" size="md" tone="accent" />
-                <span>{site.phone.display}</span>
-              </ButtonLink>
+              <PhoneReveal label={content.contact.call} variant="primary" />
               <Button variant="whatsapp" onClick={onAsk}>
                 <Icon name="chat" size="md" />
                 <span>{ui.whatsapp}</span>

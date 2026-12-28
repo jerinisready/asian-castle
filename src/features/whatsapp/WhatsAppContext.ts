@@ -6,6 +6,8 @@ export interface WhatsAppApi {
    * `onOpen` runs once it has been opened.
    */
   send: (message?: string, onOpen?: () => void) => void
+  /** Opens the dish catalogue inside WhatsApp. */
+  catalogue: () => void
 }
 
 export const WhatsAppContext = createContext<WhatsAppApi | null>(null)

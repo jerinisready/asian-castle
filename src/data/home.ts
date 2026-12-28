@@ -48,12 +48,12 @@ export const hero: HeroContent = {
   menuAction: { icon: 'menu_book', label: 'See the Menu', href: pageHref('/menu') },
   whatsappAction: {
     icon: 'chat',
-    label: `WhatsApp: ${site.phone.display}`,
+    label: 'Ask on WhatsApp',
     message: 'Salam Asian Castle I would like to reserve a table',
   },
   partners: {
     label: 'We are serving via:',
-    items: site.deliveryPartners.map((partner) => ({ label: partner.name, href: partner.href })),
+    items: site.deliveryPartners,
   },
   showcase: {
     image: images.diningSanctuary,
@@ -139,7 +139,7 @@ export const dispatch: DispatchContent = {
     'Message us to order for delivery in Bu Shaghara. We reply to confirm your order and the time.',
   cta: {
     icon: 'forum',
-    label: `Chat on WhatsApp (${site.phone.display})`,
+    label: 'Chat on WhatsApp',
     message: 'Salam Asian Castle I would like to order directly',
   },
   offers: [

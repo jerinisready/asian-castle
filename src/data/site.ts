@@ -5,7 +5,7 @@ import { sectionIds } from './sectionIds'
 import type { FooterContent, HeaderContent, SiteInfo } from './types'
 
 /*
- * Business details. Phone, Instagram, map link and delivery-app links were given by the owner on 12 Dec 2026.
+ * Business details (the phone number is in phone.ts). Phone, Instagram, map link and delivery-app links were given by the owner on 12 Dec 2026.
  * WhatsApp number confirmed by the owner (same as the phone). STILL TO CONFIRM: the private-dining email.
  */
 /** Served from public/stream. BASE is '/' on the domain and '/asian-castle/' on github.io. */
@@ -31,9 +31,6 @@ export const site: SiteInfo = {
     { days: [5, 6, 0], open: 7 * 60, close: 26 * 60 },
   ],
   publicHolidayWindow: { open: 7 * 60, close: 26 * 60 },
-  phone: { display: '+971 50 907 5349', dial: '+971509075349' },
-  // Confirmed by the owner 13 Dec 2026: WhatsApp is the same number as the phone.
-  whatsappNumber: '971509075349',
   instagram: { handle: '@asiancastlerestaurant', url: 'https://www.instagram.com/asiancastlerestaurant' },
   privateDiningEmail: 'private@asiancastle.ae',
   // Not confirmed by the client: hidden in the live site until this is set to true.
@@ -43,7 +40,7 @@ export const site: SiteInfo = {
     { name: 'Talabat', href: 'https://www.talabat.com/uae/city/sharjah' },
     { name: 'Noon Minutes', href: 'https://minutes.noon.com/uae-en/search/?q=ASIAN%20CASTLE' },
     { name: 'Smiles', href: 'https://smiles.ae/en/food/delivery-pickup.html' },
-    { name: 'Whatsapp Us', href: 'https://wa.me/c/971509075349' },
+    { name: 'Whatsapp Us', whatsapp: true },
     // Website links are enough for now. Optional later: app: { ios, android } on a partner adds "Get the app" buttons.
   ],
   parkingMapUrl: 'https://maps.app.goo.gl/bo26Enj3zPokNd7j8',
@@ -107,6 +104,7 @@ export const footer: FooterContent = {
   hours: { heading: 'Opening Hours', icon: 'schedule' },
   contact: {
     heading: 'Contact Us',
+    phoneLabel: 'Show number',
     phoneIcon: 'call',
     whatsappLabel: 'Chat on WhatsApp',
     whatsappIcon: 'chat',

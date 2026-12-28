@@ -1,7 +1,7 @@
 import type { DeliveryPartner, DoorsContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
-import { Chip } from '../../ui/Chip/Chip'
+import { PartnerChip } from '../../ui/PartnerChip/PartnerChip'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
 import { Icon } from '../../ui/Icon/Icon'
 import { Container } from '../../ui/Section/Container'
@@ -44,9 +44,7 @@ export function Doors({ id, content, partners }: DoorsProps) {
         <div className={styles.partners}>
           <span className={cx('type-label-sm', styles.text)}>{content.partnersLabel}</span>
           {partners.map((partner) => (
-            <Chip key={partner.name} href={partner.href}>
-              {partner.name}
-            </Chip>
+            <PartnerChip key={partner.name} partner={partner} />
           ))}
         </div>
       </Container>

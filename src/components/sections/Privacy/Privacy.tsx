@@ -1,8 +1,7 @@
 import type { PrivacyContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { telLink } from '../../../utils/links'
+import { PhoneReveal } from '../../ui/PhoneReveal/PhoneReveal'
 import { Button } from '../../ui/Button/Button'
-import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Icon } from '../../ui/Icon/Icon'
 import { Container } from '../../ui/Section/Container'
 import { Section } from '../../ui/Section/Section'
@@ -12,12 +11,11 @@ import { ui } from '../../../data/ui'
 interface PrivacyProps {
   id: string
   content: PrivacyContent
-  phoneDial: string
   onAsk: () => void
 }
 
 /** One short page: the allergen note, what the site stores, and which outside services it may contact. */
-export function Privacy({ id, content, phoneDial, onAsk }: PrivacyProps) {
+export function Privacy({ id, content, onAsk }: PrivacyProps) {
   const { allergen } = content
   return (
     <Section id={id} tone="surface" aria-label={ui.privacySection}>
@@ -33,10 +31,7 @@ export function Privacy({ id, content, phoneDial, onAsk }: PrivacyProps) {
               <Icon name="chat" size="md" />
               <span>{allergen.ask}</span>
             </Button>
-            <ButtonLink href={telLink(phoneDial)}>
-              <Icon name="call" size="md" tone="accent" />
-              <span>{allergen.call}</span>
-            </ButtonLink>
+            <PhoneReveal label={allergen.call} variant="primary" />
           </div>
         </section>
 

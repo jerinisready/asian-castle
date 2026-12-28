@@ -6,7 +6,7 @@ import { LanternGlints } from '../../effects/LanternGlints/LanternGlints'
 import { useConcierge } from '../../../features/concierge/ConciergeContext'
 import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
-import { Chip } from '../../ui/Chip/Chip'
+import { PartnerChip } from '../../ui/PartnerChip/PartnerChip'
 import { CoverImage } from '../../ui/CoverImage/CoverImage'
 import { Icon } from '../../ui/Icon/Icon'
 import { SeasonalMark } from '../../ui/SeasonalMark/SeasonalMark'
@@ -155,9 +155,7 @@ export function Hero({ id, content, hours, compact = false, moment }: HeroProps)
             <span className={cx('type-label-sm', styles.partnersLabel)}>{partners.label}</span>
             <div className={styles.partnerList}>
               {partners.items.map((partner) => (
-                <Chip key={partner.label} tone="highest" href={partner.href}>
-                  {partner.label}
-                </Chip>
+                <PartnerChip key={partner.name} partner={partner} tone="highest" />
               ))}
             </div>
           </div>

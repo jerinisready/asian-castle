@@ -122,8 +122,6 @@ export interface SiteInfo {
   openingSchedule: OpeningWindow[]
   /** Hours on a listed public holiday (dates live in data/holidays.ts). */
   publicHolidayWindow: { open: number; close: number }
-  phone: { display: string; dial: string }
-  whatsappNumber: string
   instagram: { handle: string; url: string }
   privateDiningEmail: string
   /** False until the client confirms the address; the footer hides it meanwhile. */
@@ -187,7 +185,7 @@ export interface HeroContent {
   menuAction: LinkAction
   whatsappAction: WhatsAppAction
   /** Delivery platforms. Each chip links to Asian Castle's listing once its URL is confirmed. */
-  partners: { label: string; items: OptionalLink[] }
+  partners: { label: string; items: DeliveryPartner[] }
   showcase: {
     image: ImageAsset
     crestIcon: IconName
@@ -351,6 +349,8 @@ export interface DispatchContent {
 /** One delivery app. `app` store links render as "Get the app" buttons only when provided. */
 export interface DeliveryPartner {
   name: string
+  /** Opens the restaurant's own WhatsApp catalogue (the number is not written into a link). */
+  whatsapp?: boolean
   /** Without a confirmed link the partner shows as a plain label, never a dead button. */
   href?: string
   app?: { ios?: string; android?: string }
@@ -432,7 +432,7 @@ export interface CommunityContent {
 export interface FooterContent {
   about: { icon: IconName; description: string; eyebrow: string }
   hours: { heading: string; icon: IconName }
-  contact: { heading: string; phoneIcon: IconName; whatsappLabel: string; whatsappIcon: IconName; emailLabel: string }
+  contact: { heading: string; phoneLabel: string; phoneIcon: IconName; whatsappLabel: string; whatsappIcon: IconName; emailLabel: string }
   partners: { heading: string; description: string }
   copyright: string
   /** Links without `href` are hidden until the page exists. */
@@ -575,7 +575,7 @@ export interface VisitContent {
   hours: { icon: IconName; title: string; note: string }
   address: { icon: IconName; title: string }
   parking: { icon: IconName; title: string; text: string }
-  contact: { icon: IconName; title: string }
+  contact: { icon: IconName; title: string; call: string }
   directions: { icon: IconName; label: string }
   map: {
     title: string

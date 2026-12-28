@@ -24,7 +24,7 @@ export const visit: VisitContent = {
     title: 'Parking',
     text: 'Parking and valet, with reserved bays on 38th Street.',
   },
-  contact: { icon: 'call', title: 'Call or message' },
+  contact: { icon: 'call', title: 'Call or message', call: 'Call' },
   directions: { icon: 'near_me', label: 'Get directions' },
   map: {
     title: 'Map',

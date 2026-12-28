@@ -57,11 +57,10 @@ export function pageFiles(): Plugin {
               '  </head>',
           )
         if (page.id === 'bulk') {
-          // Without JavaScript the estimate cannot be built; offer a plain WhatsApp message instead.
-          const wa = `https://wa.me/${restaurantSchema.telephone.replace(/\D/g, '')}`
+          // Without JavaScript the estimate cannot be built. No phone number in the page, so point at Instagram.
           html = html.replace(
             '<div id="root"></div>',
-            `<div id="root"></div>\n    <noscript><p>The estimate builder needs JavaScript. To ask about catering for your event, <a href="${wa}">message us on WhatsApp</a>.</p></noscript>`,
+            `<div id="root"></div>\n    <noscript><p>The estimate builder needs JavaScript. To ask about catering for your event, <a href="${restaurantSchema.sameAs[0]}">message us on Instagram</a> or visit us on ${restaurantSchema.address.streetAddress}, ${restaurantSchema.address.addressLocality}.</p></noscript>`,
           )
         }
         const dir = page.path === '/' ? outDir : join(outDir, page.path)
