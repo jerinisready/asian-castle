@@ -7,6 +7,7 @@ import { servedLabel } from '../../../utils/menu'
 import { duration, easing, reducedMotion } from '../../../utils/motion'
 import { useTableOrder } from '../../../features/table-order/useTableOrder'
 import { AddButton } from '../AddButton/AddButton'
+import { AskPrice } from '../AskPrice/AskPrice'
 import { QuantityStepper } from '../QuantityStepper/QuantityStepper'
 import { CoverImage } from '../CoverImage/CoverImage'
 import { Icon } from '../Icon/Icon'
@@ -17,12 +18,16 @@ interface DishDetailProps {
   /** Where the card was on screen: the detail grows out of it and returns to it. */
   origin: DOMRect
   onAdd: (dish: Dish) => void
+  /** False where the dish cannot be ordered at the hour shown. */
+  canAdd?: boolean
   /** Called once the detail has closed (after it has shrunk back into the card). */
   onClose: () => void
 }
 
 /** A dish card opened into its details, from its own position. Mount it to open; it calls `onClose` when done. */
-export function DishDetail({ dish, origin, onAdd, onClose }: DishDetailProps) {
+export function DishDetail({ dish, origin, onAdd, canAdd = true, onClose }: DishDetailProps) {
+  const photo = dish.image && !dish.image.captioned ? dish.image : null
+  const served = dish.note ?? (dish.window ? servedLabel(dish.window) : null)
   const dialog = useRef<HTMLDialogElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const { lines, setQuantity } = useTableOrder()
@@ -68,22 +73,19 @@ export function DishDetail({ dish, origin, onAdd, onClose }: DishDetailProps) {
       }}
     >
       <div ref={panel} className={styles.panel}>
-        <div className={styles.media}>
-          {dish.image && <CoverImage image={dish.image} />}
+        <div className={photo ? styles.media : styles.bare}>
+          {photo && <CoverImage image={photo} />}
           <button type="button" className={styles.close} aria-label={ui.close} onClick={close}>
             <Icon name="close" size="md" />
           </button>
         </div>
         <div className={styles.body}>
           <h3 className={cx('type-headline-md', styles.name)}>{dish.name}</h3>
-          <p className={cx('type-headline-sm', styles.price)}>
-            {dish.price === 'ask' ? ui.askPrice : formatPrice(dish.price)}
-          </p>
-          {(dish.note ?? (dish.window ? servedLabel(dish.window) : null)) && (
-            <p className={cx('type-body-sm', styles.muted)}>{dish.note ?? (dish.window ? servedLabel(dish.window) : null)}</p>
-          )}
+          {dish.price !== 'ask' && <p className={cx('type-headline-sm', styles.price)}>{formatPrice(dish.price)}</p>}
+          {served && <p className={cx('type-body-sm', styles.muted)}>{served}</p>}
           {dish.description && <p className="type-body-md">{dish.description}</p>}
-          {dish.price !== 'ask' && quantity > 0 && (
+          {dish.price === 'ask' && <AskPrice name={dish.name} className={styles.ask} />}
+          {canAdd && dish.price !== 'ask' && quantity > 0 && (
             <QuantityStepper
               className={styles.stepper}
               name={dish.name}
@@ -92,7 +94,7 @@ export function DishDetail({ dish, origin, onAdd, onClose }: DishDetailProps) {
               onIncrease={() => onAdd(dish)}
             />
           )}
-          {dish.price !== 'ask' && quantity === 0 && (
+          {canAdd && dish.price !== 'ask' && quantity === 0 && (
             <AddButton
               className={styles.add}
               itemKey={dish.id}

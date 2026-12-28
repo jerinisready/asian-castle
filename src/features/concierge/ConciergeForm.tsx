@@ -7,6 +7,8 @@ import { formatPrice, pageHref } from '../../utils/links'
 import { cx } from '../../utils/cx'
 import { conciergeErrors, conciergeMessage, emptyValues, type ConciergeValues } from '../../utils/concierge'
 import { orderTotal, type OrderLine } from '../../utils/order'
+import { TimeOptions } from '../../components/ui/TimeOptions/TimeOptions'
+import { allTimes, bookingTimes, tradingNow } from '../../utils/booking'
 import { todayInTimeZone } from '../../utils/reservation'
 import { events } from '../../data/bulk'
 import type { ConciergeContent, ConciergeIntent, ReservationContent, TableOrderContent } from '../../data/types'
@@ -57,6 +59,15 @@ export function ConciergeForm({
     setValues((previous) => ({ ...previous, [key]: value }))
   }
 
+  const slots = reservation.fields.timeSlot
+  const times = bookingTimes(slots.periods, values.date, slots.afterMidnight)
+  /** A new date keeps the time if it is still on offer, and otherwise takes the first one. */
+  const setDate = (date: string) => {
+    const open = allTimes(bookingTimes(slots.periods, date, slots.afterMidnight))
+    setSent(false)
+    setValues((previous) => ({ ...previous, date, timeSlot: open.includes(previous.timeSlot) ? previous.timeSlot : (open[0] ?? '') }))
+  }
+
   const send = () => {
     // Read at the moment of sending, so a date that became "yesterday" at midnight is caught.
     const current = conciergeErrors(intent, values, context, new Date())
@@ -91,7 +102,7 @@ export function ConciergeForm({
     )
   }
 
-  const select = (key: 'partySize' | 'timeSlot' | 'eventType', options: string[], placeholder?: string) => (props: Record<string, unknown>) => (
+  const select = (key: 'partySize' | 'eventType', options: string[], placeholder?: string) => (props: Record<string, unknown>) => (
     <select {...props} value={values[key]} onChange={(event) => set(key, event.target.value)}>
       {placeholder !== undefined && <option value="">{placeholder}</option>}
       {options.map((option) => (
@@ -108,15 +119,13 @@ export function ConciergeForm({
         <>
           {field('partySize', reservation.fields.partySize.label, select('partySize', reservation.fields.partySize.options))}
           {field('date', reservation.fields.date.label, (props) => (
-            <input
-              {...props}
-              type="date"
-              min={todayInTimeZone(timeZone)}
-              value={values.date}
-              onChange={(event) => set('date', event.target.value)}
-            />
+            <input {...props} type="date" min={tradingNow().date} value={values.date} onChange={(event) => setDate(event.target.value)} />
           ))}
-          {field('timeSlot', reservation.fields.timeSlot.label, select('timeSlot', reservation.fields.timeSlot.options))}
+          {field('timeSlot', reservation.fields.timeSlot.label, (props) => (
+            <select {...props} value={values.timeSlot} onChange={(event) => set('timeSlot', event.target.value)}>
+              <TimeOptions groups={times} none={reservation.fields.timeSlot.none} />
+            </select>
+          ))}
         </>
       )}
 

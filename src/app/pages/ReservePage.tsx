@@ -15,7 +15,6 @@ export function ReservePage({ hours }: PageContext) {
         id={sectionIds.reservations}
         formId={sectionIds.reservationForm}
         content={reservation}
-        timeZone={site.timeZone}
         concierge={concierge}
         open={hours.open}
       >

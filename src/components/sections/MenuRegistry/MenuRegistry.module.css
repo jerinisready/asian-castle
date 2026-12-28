@@ -12,19 +12,69 @@
   display: none;
 }
 
-/* Chapter index. A chip bar under the header on small screens, a side list from 1024px. */
-.bar {
+/* Chapter index: the side list from 1024px; on small screens the finder's chapter list does the job. */
+.side {
+  display: none;
+}
+
+/* Search, chapter list and quick filters stay in reach under the header. */
+.anchor {
+  margin-bottom: calc(var(--space-xl) * -1);
+}
+
+.finder {
   position: sticky;
   top: var(--header-height);
   z-index: var(--z-content);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
   margin-inline: calc(var(--gutter) * -1);
   padding: var(--space-xs) var(--gutter);
   background: var(--surface-glass-deep);
   backdrop-filter: blur(var(--blur-md));
 }
 
-.side {
-  display: none;
+.searchRow {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.search,
+.jump {
+  min-height: var(--size-touch);
+  padding-inline: var(--space-md);
+  border: var(--border-divider);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+}
+
+.search {
+  flex: 1;
+  min-width: 0;
+}
+
+.jump {
+  max-width: 48%;
+}
+
+.filter {
+  border: var(--border-divider);
+}
+
+.count {
+  margin-bottom: calc(var(--space-md) * -1);
+  color: var(--color-on-surface-variant);
+}
+
+.count:empty {
+  position: absolute;
+}
+
+.clear {
+  align-self: flex-start;
+  margin-bottom: calc(var(--space-md) * -1);
 }
 
 /* A row that scrolls sideways: momentum on touch, soft snapping, and no pull on the page behind it. */
@@ -134,8 +184,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  /* Clear the fixed header and the chip bar when a chapter link scrolls here. */
-  scroll-margin-top: calc(var(--header-height) + 4.5rem);
+  /* Clear the finder when a chapter link scrolls here (the page's scroll padding already clears the header). */
+  scroll-margin-top: 7.5rem;
 }
 
 .chapterTitle {
@@ -168,8 +218,13 @@
 }
 
 @media (min-width: 1024px) {
-  .bar {
+  .jump {
     display: none;
+  }
+
+  .finder {
+    margin-inline: 0;
+    padding-inline: 0;
   }
 
   .layout {
@@ -192,10 +247,6 @@
 
   .side .chip {
     border-radius: var(--radius-card);
-  }
-
-  .chapter {
-    scroll-margin-top: calc(var(--header-height) + var(--space-md));
   }
 }
 

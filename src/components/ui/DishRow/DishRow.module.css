@@ -11,7 +11,7 @@
 /* Every row has a photo slot; a dish without a photo shows the pot placeholder, so names line up. */
 .photo {
   grid-area: photo;
-  width: 3.5rem;
+  width: 5rem;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: var(--radius-card);
@@ -34,8 +34,21 @@
 }
 
 .name {
+  padding: 0;
   color: var(--color-on-surface);
+  text-align: start;
   overflow-wrap: anywhere;
+}
+
+/* The whole line opens the dish; Add and the price question sit above it. */
+.name::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.name:hover {
+  color: var(--color-secondary);
 }
 
 .about {
@@ -56,10 +69,14 @@
 }
 
 .ask {
-  color: var(--color-secondary);
+  position: relative;
+  z-index: 1;
+  margin-block-start: var(--space-xs);
 }
 
 .action {
+  position: relative;
+  z-index: 1;
   grid-area: action;
   display: flex;
   justify-content: center;
@@ -128,6 +145,7 @@
 
 /* A slightly translucent wash under the row the pointer is on, so a long list is easy to follow. */
 .row {
+  position: relative;
   margin-inline: calc(-1 * var(--space-sm));
   padding-inline: var(--space-sm);
   border-radius: var(--radius-card);
@@ -137,5 +155,22 @@
 @media (hover: hover) {
   .row:hover {
     background: color-mix(in oklab, var(--ac-champagne) 8%, transparent);
+  }
+}
+
+@media (min-width: 640px) {
+  .photo {
+    width: 6rem;
+  }
+}
+
+/* A printed list shows every dish plainly. */
+@media print {
+  .later .photo,
+  .later .name,
+  .later .price,
+  .later .when {
+    opacity: 1;
+    filter: none;
   }
 }

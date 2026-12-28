@@ -26,6 +26,7 @@ export const concierge: ConciergeContent = {
   errors: {
     required: 'Please fill this in.',
     pastDate: 'Choose today or a later date.',
+    pastTime: 'That time has passed. Please choose another.',
     guests: 'Enter the number of guests.',
   },
   order: {
