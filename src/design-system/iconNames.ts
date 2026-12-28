@@ -27,7 +27,6 @@ export const ICON_NAMES = [
   'health_and_safety',
   'hotel_class',
   'hourglass_top',
-  'language',
   'light_mode',
   'local_fire_department',
   'local_parking',

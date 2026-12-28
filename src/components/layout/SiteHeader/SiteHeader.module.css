@@ -189,17 +189,6 @@
   }
 }
 
-/* The language switch sits in the header from 640px; below that it is in the navigation sheet. */
-.languageLink {
-  display: none;
-}
-
-@media (min-width: 640px) {
-  .languageLink {
-    display: inline-flex;
-  }
-}
-
 /*
  * Scroll-linked header (CSS only, where scroll-driven animation exists and motion is not reduced):
  * clear glass at the top of a page that settles into the full glass over the first 160px, and a thin gold
