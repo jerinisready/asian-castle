@@ -570,6 +570,14 @@ export interface StoryContent {
   actions: Array<{ icon: IconName; label: string; href: string }>
 }
 
+export interface FaqPageContent {
+  searchLabel: string
+  searchPlaceholder: string
+  noMatch: string
+  ask: string
+  groups: Array<{ id: string; title: string; items: Array<{ question: string; answer: string } & Claim> }>
+}
+
 export interface VisitContent {
   status: { open: string; closed: string }
   hours: { icon: IconName; title: string; note: string }
@@ -585,7 +593,8 @@ export interface VisitContent {
     privacyNote: string
     hideLabel: string
   }
-  faq: FaqContent
+  /** The way on to the FAQ page. */
+  faqLink: LinkAction
 }
 
 /* ── Homepage moments ─────────────────────────────── */

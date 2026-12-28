@@ -7,6 +7,7 @@ export { HomePage } from './HomePage'
 
 
 export const BulkPage = lazy(loaders.bulk)
+export const FaqPage = lazy(loaders.faq)
 export const MenuPage = lazy(loaders.menu)
 export const OrderPage = lazy(loaders.order)
 export const PrivacyPage = lazy(loaders.privacy)

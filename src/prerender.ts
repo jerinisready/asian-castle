@@ -4,6 +4,7 @@
  * in a browser the app replaces it as soon as it starts. It reads the same data as the app, so there is one copy.
  */
 import { events } from './data/bulk'
+import { faq as faqPage } from './data/faq'
 import { hero, signature } from './data/home'
 import { menuChapters, menuItems, UNTIL_CLOSE } from './data/menu'
 import { pageHeads } from './data/pageContent'
@@ -61,7 +62,8 @@ const BODY: Record<string, () => string> = {
   bulk: () => el('p', events.proof.text) + el('h2', events.kinds.title) + list(events.kinds.items) + el('h2', events.faq.title) + faq(events.faq.items),
   story: () => paragraphs(story),
   visit: () =>
-    el('h2', visit.hours.title) + hours() + el('p', visit.parking.text) + el('h2', visit.faq.title) + faq(visit.faq.items),
+    el('h2', visit.hours.title) + hours() + el('p', visit.parking.text),
+  faq: () => faqPage.groups.map((group) => el('h2', group.title) + faq(group.items)).join(''),
   privacy: () =>
     el('h2', privacy.allergen.title) +
     el('p', privacy.allergen.text) +
@@ -123,6 +125,7 @@ export function pageSchemas(id: string): object[] {
   if (id === 'home' || id === 'visit') schemas.push(restaurant)
   if (id === 'menu') schemas.push(menuSchema())
   if (id === 'bulk') schemas.push(faqSchema(events.faq.items))
+  if (id === 'faq') schemas.push(faqSchema(faqPage.groups.flatMap((group) => group.items)))
   if (id !== 'home') {
     schemas.push({
       '@context': 'https://schema.org',
