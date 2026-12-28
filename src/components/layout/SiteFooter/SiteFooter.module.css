@@ -131,6 +131,9 @@
 
 .legalLink {
   transition: color var(--duration-fast) var(--ease-standard);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
 }
 
 .legalLink:hover {

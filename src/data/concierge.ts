@@ -37,14 +37,14 @@ export const concierge: ConciergeContent = {
     summaryLabel: 'From your table order',
     emptyNote: 'Your table order is empty. Add dishes from the menu, or write what you would like.',
     changeLabel: 'Change items',
-    greetingAdd: 'Salam Asian Castle, I would like to order:',
+    greetingAdd: 'Hello Asian Castle, I would like to order:',
   },
   reserve: {
-    greeting: 'Salam Asian Castle, I would like to reserve a table.',
+    greeting: 'Hello Asian Castle, I would like to reserve a table.',
     closing: 'Please confirm availability. Thank you.',
   },
   events: {
-    greeting: 'Salam Asian Castle, I would like to ask about food for an event.',
+    greeting: 'Hello Asian Castle, I would like to ask about food for an event.',
     closing: 'Please reply with a quote. Thank you.',
     typeLabel: 'Occasion',
     guestsLabel: 'Number of guests',
@@ -52,7 +52,7 @@ export const concierge: ConciergeContent = {
     estimateLink: 'Prefer a full estimate? Build one',
   },
   ask: {
-    greeting: 'Salam Asian Castle, I have a question.',
+    greeting: 'Hello Asian Castle, I have a question.',
     label: 'Your question',
     placeholder: 'Type your question',
   },

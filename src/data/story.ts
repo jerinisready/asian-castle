@@ -24,7 +24,7 @@ export const story: StoryContent = {
       'Asian Castle was started in July 2026 by three friends, Vitty Thomas, Abey Philip and Aneesh John, who wanted authentic taste on every plate.',
     ],
     [
-      'We are a multi-cuisine restaurant. Kerala and Arabian dishes lead the menu, with grills and Chinatown favourites beside them. The day begins with fresh appams and ends with grills late at night.',
+      'We are a multi-cuisine restaurant. Kerala and Arabian dishes lead the menu, with grills and Chinatown favourites beside them. The day begins with breakfast and ends with grills late at night.',
     ],
     [
       'Everything starts with hand-picked fresh meat. Sending back meat that is not good enough costs us, but not as much as a disappointed guest. Our best dish is the ',

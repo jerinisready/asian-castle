@@ -56,7 +56,7 @@ export const events: EventsContent = {
       badge: 'Estimate only',
       disclaimer: 'This is an estimate to be confirmed by the Asian Castle team. It is not an invoice and not a booking.',
       code: 'WEB-EVENTS-QUOTE',
-      greeting: 'Salam Asian Castle, I would like a quote for an event.',
+      greeting: 'Hello Asian Castle, I would like a quote for an event.',
       preparedLabel: 'Prepared',
       menuLabel: 'Dishes',
       menuOpen: 'Please suggest a menu',

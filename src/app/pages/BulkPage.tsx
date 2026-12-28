@@ -35,7 +35,7 @@ export function BulkPage() {
               size="lg"
               onClick={() =>
                 whatsapp.send(
-                  `Salam Asian Castle, I would like to ask about catering for an event.\n\nRef: ${events.quote.proforma.code}`,
+                  `Hello Asian Castle, I would like to ask about catering for an event.\n\nRef: ${events.quote.proforma.code}`,
                 )
               }
             >
