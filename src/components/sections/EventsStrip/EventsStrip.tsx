@@ -23,6 +23,7 @@ export function EventsStrip({ id, content }: EventsStripProps) {
         <h2 id={`${id}-title`} className={cx('type-headline-lg', styles.title)}>
           {content.title}
         </h2>
+        <span className="gold-rule" aria-hidden="true" />
         <p className={cx('type-body-lg', styles.text)}>{content.text}</p>
         <ButtonLink href={content.action.href} variant="secondary">
           <Icon name={content.action.icon} size="md" tone="accent" />

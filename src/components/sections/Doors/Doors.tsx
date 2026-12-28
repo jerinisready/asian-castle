@@ -26,6 +26,7 @@ export function Doors({ id, content, partners }: DoorsProps) {
           <h2 id={`${id}-title`} className={cx('type-headline-lg', styles.title)}>
             {content.title}
           </h2>
+          <span className="gold-rule" aria-hidden="true" />
         </div>
         <div className={styles.doors}>
           {content.doors.map((door) => (

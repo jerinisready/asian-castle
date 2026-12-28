@@ -36,6 +36,7 @@ export function NowServing({ id, content, dishes, closedIntro, change, note, onA
         <div>
           <Eyebrow icon={(closed ? content.closed : content).eyebrow.icon} iconSize="md">
             {(closed ? content.closed : content).eyebrow.label}
+            {!closed && <span className="live-pulse" aria-hidden="true" />}
           </Eyebrow>
           <h2 id={`${id}-title`} className={cx('type-headline-lg', styles.title)}>
             {closed ? content.closed.title : content.title}
