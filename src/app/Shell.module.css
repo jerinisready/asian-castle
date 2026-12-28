@@ -34,11 +34,19 @@
   z-index: 1;
   width: 2px;
   pointer-events: none;
+  /* Barely there at rest; the travelling light is what you see. */
   background: linear-gradient(
     to bottom,
     transparent,
-    color-mix(in oklab, var(--color-accent) 55%, transparent) 15%,
-    color-mix(in oklab, var(--color-accent) 55%, transparent) 85%,
+    color-mix(in oklab, var(--color-accent) 1%, transparent) 10%,
+    color-mix(in oklab, var(--color-accent) 3%, transparent) 20%,
+    color-mix(in oklab, var(--color-accent) 6%, transparent) 30%,
+    color-mix(in oklab, var(--color-accent) 11%, transparent) 40%,
+    color-mix(in oklab, var(--color-accent) 18%, transparent) 50%,
+    color-mix(in oklab, var(--color-accent) 11%, transparent) 60%,
+    color-mix(in oklab, var(--color-accent) 6%, transparent) 70%,
+    color-mix(in oklab, var(--color-accent) 3%, transparent) 80%,
+    color-mix(in oklab, var(--color-accent) 1%, transparent) 90%,
     transparent
   );
 }
@@ -47,9 +55,21 @@
   content: '';
   position: absolute;
   inset: 0 -1px auto;
-  height: 30svh;
-  background: linear-gradient(to bottom, transparent, var(--color-accent), transparent);
-  box-shadow: 0 0 10px color-mix(in oklab, var(--color-accent) 70%, transparent);
+  height: 40svh;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--color-accent) 5%, transparent) 10%,
+    color-mix(in oklab, var(--color-accent) 14%, transparent) 20%,
+    color-mix(in oklab, var(--color-accent) 27%, transparent) 30%,
+    color-mix(in oklab, var(--color-accent) 46%, transparent) 40%,
+    color-mix(in oklab, var(--color-accent) 75%, transparent) 50%,
+    color-mix(in oklab, var(--color-accent) 46%, transparent) 60%,
+    color-mix(in oklab, var(--color-accent) 27%, transparent) 70%,
+    color-mix(in oklab, var(--color-accent) 14%, transparent) 80%,
+    color-mix(in oklab, var(--color-accent) 5%, transparent) 90%,
+    transparent
+  );
 }
 
 .threadStart {
@@ -71,7 +91,7 @@
 
 @keyframes thread-travel {
   to {
-    transform: translateY(70svh);
+    transform: translateY(60svh);
   }
 }
 

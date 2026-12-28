@@ -81,7 +81,11 @@
   background: radial-gradient(
     14rem circle at var(--glow-x, 50%) var(--glow-y, 50%),
     color-mix(in oklab, var(--ac-champagne) 16%, transparent),
-    transparent 70%
+    color-mix(in oklab, var(--ac-champagne) 10%, transparent) 14%,
+    color-mix(in oklab, var(--ac-champagne) 6%, transparent) 28%,
+    color-mix(in oklab, var(--ac-champagne) 3%, transparent) 45%,
+    color-mix(in oklab, var(--ac-champagne) 1%, transparent) 65%,
+    transparent 90%
   );
   transition: opacity var(--duration-medium) var(--ease-standard);
 }

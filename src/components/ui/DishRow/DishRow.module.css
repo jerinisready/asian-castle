@@ -115,7 +115,7 @@
 
 @media (hover: hover) {
   .row:hover {
-    background: color-mix(in oklab, var(--ac-champagne) 8%, transparent);
+    background: color-mix(in oklab, var(--ac-champagne) 5%, transparent);
   }
 }
 

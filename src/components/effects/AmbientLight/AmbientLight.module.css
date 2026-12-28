@@ -1,7 +1,7 @@
 /* Over the page, under the header and every sheet. Faint enough to read through; clicks pass straight through. */
 .layer {
   --light: color-mix(in srgb, var(--ac-champagne) 12%, transparent);
-  --lantern: color-mix(in srgb, var(--ac-champagne) 24%, transparent);
+  --lantern: color-mix(in srgb, var(--ac-champagne) 36%, transparent);
   position: fixed;
   inset: 0;
   z-index: var(--z-content);
@@ -12,7 +12,7 @@
 /* Champagne all but vanishes on ivory, so the day theme is lit with the deeper gold. */
 :global(html[data-theme='day']) .layer {
   --light: color-mix(in srgb, var(--ac-gold) 22%, transparent);
-  --lantern: color-mix(in srgb, var(--ac-gold) 34%, transparent);
+  --lantern: color-mix(in srgb, var(--ac-gold) 46%, transparent);
 }
 
 .layer > span {
@@ -21,9 +21,27 @@
   left: 0;
 }
 
+/* The mask halves the strength at even steps outwards (a logarithmic fade), so no circle shows an edge. */
+.wide,
+.far,
+.lantern {
+  mask-image: radial-gradient(
+    closest-side,
+    #000,
+    rgb(0 0 0 / 0.71) 12%,
+    rgb(0 0 0 / 0.5) 24%,
+    rgb(0 0 0 / 0.33) 37%,
+    rgb(0 0 0 / 0.2) 50%,
+    rgb(0 0 0 / 0.11) 63%,
+    rgb(0 0 0 / 0.05) 76%,
+    rgb(0 0 0 / 0.015) 88%,
+    transparent
+  );
+}
+
 .wide,
 .far {
-  background: radial-gradient(closest-side, var(--light), transparent);
+  background: var(--light);
 }
 
 .wide {
@@ -52,7 +70,7 @@
   width: 45rem;
   height: 45rem;
   margin: -22.5rem 0 0 -22.5rem;
-  background: radial-gradient(closest-side, var(--lantern), transparent);
+  background: var(--lantern);
   opacity: 0;
   transition:
     translate var(--duration-slow) var(--ease-out),

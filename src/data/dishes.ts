@@ -106,7 +106,7 @@ export const menuRegistry: MenuRegistryContent = {
       { id: 'evening', label: 'Evening', minute: 19 * 60 },
       { id: 'late', label: 'Late', minute: 23 * 60 + 30 },
     ],
-    hint: 'What is served then comes first. The rest stays below with its time.',
+    hint: 'The menu keeps its order. Dishes not served then show their time.',
     until: 'until {time}',
     untilClose: 'until closing',
     from: 'from {time}',
