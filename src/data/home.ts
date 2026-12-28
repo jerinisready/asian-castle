@@ -47,7 +47,7 @@ export const hero: HeroContent = {
     from: 'from {time}',
     groups: [
       { from: 7 * 60, ids: ['dosa-set', 'idiyappam', 'poori-bhaji-set'] },
-      { from: 12 * 60, ids: ['shappu-meen-curry', 'chicken-paal-kaanthari', 'naadan-chicken-curry'] },
+      { from: 12 * 60, ids: ['shappu-meen-curry', 'chicken-paal-kaanthari', 'pidiyum-kozhiyum'] },
       { from: 18 * 60, ids: ['honey-glazed-chicken', 'chilli-beef', 'chemeen-manga-curry'] },
     ],
   },

@@ -13,10 +13,10 @@ export function searchTerms(query: string, spellings: Record<string, string>): s
 export function matchesDish(dish: Dish, terms: string[], filter?: MenuFilter): boolean {
   const name = dish.name.toLowerCase()
   const category = dish.tag?.label ?? ''
-  const text = `${name} ${category.toLowerCase()}`
+  const text = `${name} ${category.toLowerCase()} ${dish.content?.join(' ') ?? ''}`
   if (!terms.every((term) => text.includes(term))) return false
   if (!filter) return true
   return Boolean(
-    filter.words?.some((word) => name.includes(word)) || filter.categories?.includes(category) || filter.chapters?.includes(dish.category),
+    filter.content?.some((kind) => dish.content?.includes(kind)) || filter.words?.some((word) => name.includes(word)) || filter.categories?.includes(category) || filter.chapters?.includes(dish.category),
   )
 }

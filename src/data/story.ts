@@ -54,7 +54,7 @@ export const day = {
   menuLink: { icon: 'menu_book', label: 'See these on the menu', href: pageHref('/menu') },
   stops: [
     { at: 7 * 60, time: '7 AM', title: 'The doors open', text: 'Tea, coffee and sulaimani, from opening until closing.', dishIds: ['sulaimani', 'bru-coffee', 'ginger-tea'] },
-    { at: 7 * 60 + 30, time: '7:30 AM', title: 'Breakfast', text: 'Idiyappam, porotta, dosa and idli sets with curries, until 12 PM.', dishIds: ['idiyappam', 'dosa-set', 'chicken-stew'] },
+    { at: 7 * 60 + 30, time: '7:30 AM', title: 'Breakfast', text: 'Idiyappam, porotta, dosa and idli sets with curries, until 11 AM.', dishIds: ['idiyappam', 'dosa-set', 'chicken-stew'] },
     { at: 12 * 60, time: '12 PM', title: 'Dum biryani and lunch', text: 'The dum biryani is served from noon until 6 PM.', dishIds: ['dum-biriyani-chicken', 'kizhi-biriyani-chicken', 'thenga-pori-chicken'] },
     { at: 18 * 60, time: '6 PM', title: 'The charcoal grill', text: 'Grills and mandi join the table until closing.', dishIds: ['pepper-charcoal-grill-full', 'charcoal-grill-full', 'chilli-chicken'] },
     { at: 23 * 60, time: '11 PM', title: 'Late at night', text: 'Whatever is served at 11 PM carries on until closing: midnight, or 2 AM from Friday to Sunday.', dishIds: ['shappu-meen-curry', 'noodles-chicken', 'castle-mini-falooda'] },

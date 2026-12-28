@@ -7,6 +7,7 @@ import { AddButton } from '../AddButton/AddButton'
 import { AskPrice } from '../AskPrice/AskPrice'
 import { DishDetail } from '../DishDetail/DishDetail'
 import { Icon } from '../Icon/Icon'
+import { ContentMarks } from '../ContentMark/ContentMark'
 import { CoverImage } from '../CoverImage/CoverImage'
 import styles from './DishRow.module.css'
 
@@ -49,6 +50,7 @@ export function DishRow({ dish, later, until, sizes, onAdd }: DishRowProps) {
           {sizes ? dish.name.replace(SIZE, '') : dish.name}
         </button>
         {dish.description && <span className={cx('type-body-sm', styles.about)}>{dish.description}</span>}
+        {dish.content && <ContentMarks content={dish.content} />}
         {hoursText && (
           <span className={cx('type-label-sm', styles.when)}>
             <Icon name="schedule" size="sm" />

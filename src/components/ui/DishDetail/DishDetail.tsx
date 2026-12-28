@@ -11,6 +11,7 @@ import { useTableOrder } from '../../../features/table-order/useTableOrder'
 import { AddButton } from '../AddButton/AddButton'
 import { AskPrice } from '../AskPrice/AskPrice'
 import { QuantityStepper } from '../QuantityStepper/QuantityStepper'
+import { ContentMarks } from '../ContentMark/ContentMark'
 import { CoverImage } from '../CoverImage/CoverImage'
 import { Icon } from '../Icon/Icon'
 import styles from './DishDetail.module.css'
@@ -92,6 +93,7 @@ export function DishDetail({ dish, sizes, origin, onAdd, onClose }: DishDetailPr
           ) : (
             served && <p className={cx('type-body-sm', styles.muted)}>{served}</p>
           )}
+          {dish.content && <ContentMarks content={dish.content} />}
           {dish.description && <p className="type-body-md">{dish.description}</p>}
           {dish.price === 'ask' && <AskPrice name={dish.name} className={styles.ask} />}
           {choices.map((choice) => {
