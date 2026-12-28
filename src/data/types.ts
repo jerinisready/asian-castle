@@ -72,6 +72,9 @@ export interface TableOrderContent {
       comment: { label: string; placeholder: string }
       required: string
       pastTime: string
+      /** Said under a dish that is not being served now; {window} is filled in. */
+      served: string
+      clash: string
       message: { type: string; name: string; time: string; area: string; comment: string }
     }
     note: string
@@ -381,7 +384,8 @@ export interface DispatchOffer extends Claim {
   description: string
   perks: string[]
   action: WhatsAppAction
-  addItem?: TableItem
+  /** `servedAs` is the menu id whose serving hours the offer follows. */
+  addItem?: TableItem & { servedAs?: string }
   /** A quieter link under the action, e.g. to a page. */
   link?: LinkAction
 }

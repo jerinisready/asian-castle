@@ -1,6 +1,7 @@
 import type { TableOrderContent } from '../../data/types'
 import { cx } from '../../utils/cx'
-import { ASAP, defaultTime, type OrderDetails, type OrderTimes, type OrderType } from './orderDetails'
+import { ASAP, chosenTime, type OrderTimes } from '../../utils/orderTimes'
+import type { OrderDetails, OrderType } from './orderDetails'
 import styles from './TableOrderSheet.module.css'
 
 export type OrderErrors = Partial<Record<'name' | 'area' | 'time', string>>
@@ -77,18 +78,25 @@ export function OrderFields({ copy, details, slots, errors, onChange }: OrderFie
         </span>
         <select
           className={cx('type-body-md', styles.control, errors.time && styles.invalid)}
-          value={details.time || defaultTime(slots)}
+          value={chosenTime(details.time, slots)}
           aria-invalid={Boolean(errors.time)}
           onChange={(event) => onChange({ time: event.target.value })}
         >
           {slots.asap && <option value={ASAP}>{copy.time.asap}</option>}
+          {!slots.asap && !slots.times.length && <option value="">–</option>}
           {slots.times.map((time) => (
             <option key={time} value={time}>
               {time}
             </option>
           ))}
         </select>
-        {error('time')}
+        {!slots.asap && !slots.times.length ? (
+          <span role="alert" className={cx('type-body-sm', styles.error)}>
+            {copy.clash}
+          </span>
+        ) : (
+          error('time')
+        )}
       </label>
 
       <label className={styles.field}>

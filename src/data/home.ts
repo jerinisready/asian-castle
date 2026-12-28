@@ -153,7 +153,7 @@ export const dispatch: DispatchContent = {
         label: 'Order on WhatsApp',
         message: `Hello Asian Castle, I would like to order the Malabar Dum Biryani Pot (${biryaniPrice} AED)`,
       },
-      addItem: { name: 'Malabar Dum Biryani Pot', price: biryaniPrice },
+      addItem: { name: 'Malabar Dum Biryani Pot', price: biryaniPrice, servedAs: 'dum-biriyani-chicken' },
     },
     {
       id: 'family-hearth-feast',
@@ -326,6 +326,8 @@ export const tableOrderCopy: TableOrderContent = {
       comment: { label: 'Note (optional)', placeholder: 'Allergies, spice level, anything else' },
       required: 'Please fill this in.',
       pastTime: 'That time has passed. Please choose another.',
+      served: 'Served {window}',
+      clash: 'These dishes are not served at the same time. Remove one to send your order.',
       message: { type: 'Order type', name: 'Name', time: 'Time', area: 'Delivery area (Bu Shaghara)', comment: 'Note' },
     },
     note: 'Prices in AED. Your order is sent as a WhatsApp message; we confirm by reply.',

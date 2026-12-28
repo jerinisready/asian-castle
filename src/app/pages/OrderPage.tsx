@@ -44,7 +44,15 @@ export function OrderPage({ onAddItem, onOpenOrder, hours, pageId }: PageContext
           />
         </Container>
       </Section>
-      <WhatsAppDispatch id={sectionIds.directRing} content={dispatch} onAddItem={onAddItem} />
+      <WhatsAppDispatch
+        id={sectionIds.directRing}
+        content={dispatch}
+        onAddItem={onAddItem}
+        onOrderItem={(item) => {
+          if (!lines.some((line) => line.key === item.id)) onAddItem(item)
+          onOpenOrder()
+        }}
+      />
       <ProximityHub
         id={sectionIds.dispatchHub}
         content={proximity}

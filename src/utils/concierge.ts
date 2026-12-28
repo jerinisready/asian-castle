@@ -1,6 +1,8 @@
 import type { ConciergeContent, ConciergeIntent, ReservationContent, TableOrderContent } from '../data/types'
 import { allTimes, bookingTimes, nextBooking, tradingNow } from './booking'
 import { buildOrderMessage, type OrderLine } from './order'
+import { ASAP, chosenTime, orderTimes, timeText } from './orderTimes'
+import { tableOrderCopy } from '../data/home'
 import { buildReservationMessage, formatReservationDate, isPastDate } from './reservation'
 
 /** What the guest has filled in, for every intent (each intent reads its own part). */
@@ -10,6 +12,9 @@ export interface ConciergeValues {
   timeSlot: string
   fulfilment: 'pickup' | 'delivery'
   area: string
+  name: string
+  /** Empty means the soonest there is. */
+  orderTime: string
   wish: string
   eventType: string
   guests: string
@@ -25,6 +30,8 @@ export const emptyValues = (reservation: ReservationContent): ConciergeValues =>
   timeSlot: next.time,
   fulfilment: 'pickup',
   area: '',
+  name: '',
+  orderTime: '',
   wish: '',
   eventType: '',
   guests: '',
@@ -72,6 +79,11 @@ export function conciergeErrors(
   }
   if (intent === 'order') {
     if (values.fulfilment === 'delivery' && !values.area.trim()) found.area = errors.required
+    if (!values.name.trim()) found.name = errors.required
+    const slots = orderTimes(context.lines.map((line) => line.key), now)
+    const time = values.orderTime || chosenTime('', slots)
+    if (!slots.asap && !slots.times.length) found.orderTime = tableOrderCopy.sheet.details.clash
+    else if (!(time === ASAP ? slots.asap : slots.times.includes(time))) found.orderTime = errors.pastTime
     if (context.lines.length === 0 && !values.wish.trim()) found.wish = errors.required
   }
   if (intent === 'events') {
@@ -99,13 +111,18 @@ export function conciergeMessage(intent: ConciergeIntent, values: ConciergeValue
     const how = delivery
       ? `${content.order.fulfilment.delivery}: ${values.area.trim() || '…'}`
       : content.order.fulfilment.pickup
+    const { message } = tableOrderCopy.sheet.details
+    const who = [
+      `${message.name}: ${values.name.trim() || '…'}`,
+      `${message.time}: ${timeText(values.orderTime, orderTimes(context.lines.map((line) => line.key)))}`,
+    ]
     if (context.lines.length) {
       return buildOrderMessage(context.lines, context.orderTemplate, {
-        lines: [how, ...(values.wish.trim() ? [values.wish.trim()] : [])],
+        lines: [how, ...who, ...(values.wish.trim() ? [values.wish.trim()] : [])],
         code,
       })
     }
-    return [content.order.greetingAdd, '', values.wish.trim() || '…', how, '', context.orderTemplate.closing, `Ref: ${code}`].join('\n')
+    return [content.order.greetingAdd, '', values.wish.trim() || '…', how, ...who, '', context.orderTemplate.closing, `Ref: ${code}`].join('\n')
   }
   if (intent === 'events') {
     return [

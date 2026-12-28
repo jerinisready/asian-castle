@@ -39,7 +39,14 @@ export function tradingNow(now: Date = new Date()): { date: string; minute: numb
 const timeLabel = (minute: number, afterMidnight: string) => `${formatMinute(minute % 1440)}${minute >= 1440 ? ` ${afterMidnight}` : ''}`
 
 /** The times still open for a table on a trading day, grouped by meal. Empty when none are left. */
-export function bookingTimes(periods: BookingPeriod[], date: string, afterMidnight: string, now: Date = new Date()): BookingTimes[] {
+export function bookingTimes(
+  periods: BookingPeriod[],
+  date: string,
+  afterMidnight: string,
+  now: Date = new Date(),
+  /** A further test of each half hour, e.g. whether what was ordered is served then. */
+  allowed: (minute: number) => boolean = () => true,
+): BookingTimes[] {
   const window = date ? windowFor(hoursRules, baseOf(date), 0) : null
   const today = tradingNow(now)
   if (!window || date < today.date) return []
@@ -49,7 +56,7 @@ export function bookingTimes(periods: BookingPeriod[], date: string, afterMidnig
     const times: string[] = []
     const to = Math.min(period.to ?? lastTable, lastTable)
     for (let minute = period.from; minute <= to; minute += STEP) {
-      if (minute >= earliest && minute >= window.open) times.push(timeLabel(minute, afterMidnight))
+      if (minute >= earliest && minute >= window.open && allowed(minute)) times.push(timeLabel(minute, afterMidnight))
     }
     return times.length ? [{ period: period.label, times }] : []
   })

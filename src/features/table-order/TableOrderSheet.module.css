@@ -70,6 +70,10 @@
   color: var(--color-on-surface-variant);
 }
 
+.served {
+  color: var(--color-warning);
+}
+
 .lineTotal {
   flex-shrink: 0;
   color: var(--color-secondary);
