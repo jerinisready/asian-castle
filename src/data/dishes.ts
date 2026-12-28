@@ -40,6 +40,7 @@ export const toDish = (item: MenuItem): Dish => ({
   price: item.price,
   description: item.description,
   content: item.content,
+  tags: item.tags,
   category: item.chapter,
   image: item.image
     ? { src: MENU_PHOTOS + encodeURIComponent(item.image), alt: item.name, captioned: captionedPhotos.has(item.image) }
@@ -47,6 +48,9 @@ export const toDish = (item: MenuItem): Dish => ({
   tag: { label: item.category },
   window: { from: item.from, to: item.to },
 })
+
+/** One quick filter for each word in the sheet's TAGS column. */
+const tagFilters = [...new Set(menuItems.flatMap((item) => item.tags ?? []))].map((tag) => ({ id: `tag-${tag.toLowerCase()}`, label: tag, tags: [tag] }))
 
 const dishById = new Map(menuItems.map((item) => [item.id, toDish(item)]))
 
@@ -77,6 +81,7 @@ export const menuRegistry: MenuRegistryContent = {
       { id: 'rice', label: 'Rice', words: ['rice', 'biriyani', 'choru', 'mandi'] },
       { id: 'breads', label: 'Breads', words: ['porotta', 'chapathi', 'kallappam', 'poori', 'bhatura'], categories: ['Breads'] },
       { id: 'drinks', label: 'Drinks', chapters: ['hot'], categories: ['Ice Cream & Shakes', 'Juices & Mojito', 'Lassi'] },
+      ...tagFilters,
     ],
     spellings: { biryani: 'biriyani', briyani: 'biriyani', paratha: 'porotta', parotta: 'porotta', chapati: 'chapathi', prawns: 'prawn', chemeen: 'chemmeen', vegetarian: 'veg' },
     count: '{count} dishes',

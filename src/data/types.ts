@@ -268,7 +268,7 @@ export interface SignatureContent {
 
 /* ── Dishes ───────────────────────────────────────── */
 
-export type MenuCategoryId = 'morning' | 'begin' | 'kerala' | 'grill' | 'chinatown' | 'sweet' | 'hot'
+export type MenuCategoryId = 'morning' | 'begin' | 'kerala' | 'grill' | 'chinatown' | 'sweet' | 'hot' | (string & {}) // any SECTION in the sheet
 
 export interface MenuChapter {
   id: MenuCategoryId
@@ -282,6 +282,7 @@ export interface MenuFilter {
   words?: string[]
   categories?: string[]
   content?: DishContent[]
+  tags?: string[]
   chapters?: MenuCategoryId[]
 }
 
@@ -302,6 +303,7 @@ export interface MenuItem {
   to: number
   content?: DishContent[]
   description?: string
+  tags?: string[]
   /** File name in public/menu/. */
   image?: string
 }
@@ -314,6 +316,7 @@ export interface Dish {
   /** From the sheet's DESCRIPTION column. */
   description?: string
   content?: DishContent[]
+  tags?: string[]
   /** Items without a photo show a quiet no-photo state. */
   image?: ImageAsset
   category: MenuCategoryId

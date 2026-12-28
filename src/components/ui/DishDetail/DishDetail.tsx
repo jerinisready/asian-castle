@@ -94,6 +94,7 @@ export function DishDetail({ dish, sizes, origin, onAdd, onClose }: DishDetailPr
             served && <p className={cx('type-body-sm', styles.muted)}>{served}</p>
           )}
           {dish.content && <ContentMarks content={dish.content} />}
+          {dish.tags && <p className={cx('type-label-sm', styles.muted)}>{dish.tags.join(' · ')}</p>}
           {dish.description && <p className="type-body-md">{dish.description}</p>}
           {dish.price === 'ask' && <AskPrice name={dish.name} className={styles.ask} />}
           {choices.map((choice) => {
