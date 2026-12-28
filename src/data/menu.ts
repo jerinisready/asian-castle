@@ -7,6 +7,7 @@ import type { MenuChapter, MenuItem } from './types'
  * price   AED, or 'ask' where the sheet says APS (ask for today's price).
  * from/to Serving window as minutes after midnight (e.g. 750 = 12:30 PM). A dish on the sheet until 11 PM is served
  *         until closing (owner, 13 Dec 2026): its `to` is UNTIL_CLOSE.
+ *         Hot cups run from opening (7 AM) to closing, and breakfast until 12 PM (to be confirmed with the kitchen).
  * image   File name in public/menu/. Matched by name; items without one show a quiet no-photo state.
  *         PHOTO OWNERSHIP IS NOT CONFIRMED: check the client has the rights before launch.
  *
@@ -28,14 +29,14 @@ export const menuChapters: MenuChapter[] = [
 ]
 
 export const menuItems: MenuItem[] = [
-  { id: 'idiyappam', name: 'Idiyappam', category: 'Breakfast', chapter: 'morning', price: 1.5, from: 450, to: 660, image: 'idiyappam.jpeg' },
-  { id: 'kerala-porotta', name: 'Kerala Porotta', category: 'Breakfast', chapter: 'morning', price: 1.5, from: 450, to: 660, image: 'kerala porotta.jpeg' },
-  { id: 'idli-set', name: 'Idli Set', category: 'Breakfast', chapter: 'morning', price: 6, from: 450, to: 660, image: 'idli set.jpeg' },
-  { id: 'dosa-set', name: 'Dosa Set', category: 'Breakfast', chapter: 'morning', price: 6, from: 450, to: 660, image: 'dosa set.jpeg' },
-  { id: 'poori-bhaji-set', name: 'Poori Bhaji Set', category: 'Breakfast', chapter: 'morning', price: 6, from: 450, to: 660, image: 'poori bhaji set.jpeg' },
-  { id: 'chicken-stew', name: 'Chicken Stew', category: 'Breakfast Curry', chapter: 'morning', price: 8, from: 450, to: 660, image: 'chicken stew.jpeg' },
-  { id: 'egg-roast', name: 'Egg Roast', category: 'Breakfast Curry', chapter: 'morning', price: 5, from: 450, to: 660, image: 'egg roast.jpeg' },
-  { id: 'green-peas-curry', name: 'Green Peas Curry', category: 'Breakfast Curry', chapter: 'morning', price: 5, from: 450, to: 660, image: 'green peas curry.jpeg' },
+  { id: 'idiyappam', name: 'Idiyappam', category: 'Breakfast', chapter: 'morning', price: 1.5, from: 450, to: 720, image: 'idiyappam.jpeg' },
+  { id: 'kerala-porotta', name: 'Kerala Porotta', category: 'Breakfast', chapter: 'morning', price: 1.5, from: 450, to: 720, image: 'kerala porotta.jpeg' },
+  { id: 'idli-set', name: 'Idli Set', category: 'Breakfast', chapter: 'morning', price: 6, from: 450, to: 720, image: 'idli set.jpeg' },
+  { id: 'dosa-set', name: 'Dosa Set', category: 'Breakfast', chapter: 'morning', price: 6, from: 450, to: 720, image: 'dosa set.jpeg' },
+  { id: 'poori-bhaji-set', name: 'Poori Bhaji Set', category: 'Breakfast', chapter: 'morning', price: 6, from: 450, to: 720, image: 'poori bhaji set.jpeg' },
+  { id: 'chicken-stew', name: 'Chicken Stew', category: 'Breakfast Curry', chapter: 'morning', price: 8, from: 450, to: 720, image: 'chicken stew.jpeg' },
+  { id: 'egg-roast', name: 'Egg Roast', category: 'Breakfast Curry', chapter: 'morning', price: 5, from: 450, to: 720, image: 'egg roast.jpeg' },
+  { id: 'green-peas-curry', name: 'Green Peas Curry', category: 'Breakfast Curry', chapter: 'morning', price: 5, from: 450, to: 720, image: 'green peas curry.jpeg' },
   { id: 'chef-special-soup-chicken', name: 'Chef Special Soup Chicken', category: 'Soup', chapter: 'begin', price: 9, from: 720, to: UNTIL_CLOSE },
   { id: 'garden-salad', name: 'Garden Salad', category: 'Salads', chapter: 'begin', price: 8, from: 720, to: UNTIL_CLOSE, image: 'garden salad.jpeg' },
   { id: 'raw-mango-salad', name: 'Raw Mango Salad', category: 'Salads', chapter: 'begin', price: 10, from: 720, to: UNTIL_CLOSE, image: 'raw mango salad.jpeg' },
@@ -122,12 +123,12 @@ export const menuItems: MenuItem[] = [
   { id: 'honey-singh', name: 'Honey Singh', category: 'Lassi', chapter: 'sweet', price: 7, from: 720, to: UNTIL_CLOSE, image: 'honey singh.jpeg' },
   { id: 'hohabath', name: 'Hohabath', category: 'Lassi', chapter: 'sweet', price: 7, from: 720, to: UNTIL_CLOSE, image: 'mohabath.jpeg' },
   { id: 'mazzee', name: 'Mazzee', category: 'Lassi', chapter: 'sweet', price: 7, from: 720, to: UNTIL_CLOSE, image: 'mazzee.jpeg' },
-  { id: 'sulaimani', name: 'Sulaimani', category: 'Hot Beverages', chapter: 'hot', price: 1, from: 900, to: UNTIL_CLOSE, image: 'sulaimani.jpeg' },
-  { id: 'ginger-tea', name: 'Ginger Tea', category: 'Hot Beverages', chapter: 'hot', price: 1.5, from: 900, to: UNTIL_CLOSE, image: 'ginger tea.jpeg' },
-  { id: 'fresh-chai', name: 'Fresh Chai', category: 'Hot Beverages', chapter: 'hot', price: 1.5, from: 900, to: UNTIL_CLOSE, image: 'fresh chai.jpeg' },
-  { id: 'booster-chai', name: 'Booster Chai', category: 'Hot Beverages', chapter: 'hot', price: 3.5, from: 900, to: UNTIL_CLOSE, image: 'booster chai.jpeg' },
-  { id: 'bru-coffee', name: 'Bru Coffee', category: 'Hot Beverages', chapter: 'hot', price: 3, from: 900, to: UNTIL_CLOSE, image: 'bru coffee.jpeg' },
-  { id: 'green-tea', name: 'Green Tea', category: 'Hot Beverages', chapter: 'hot', price: 2, from: 900, to: UNTIL_CLOSE, image: 'green tea.jpeg' },
-  { id: 'chukku-kappi', name: 'Chukku Kappi', category: 'Hot Beverages', chapter: 'hot', price: 3, from: 900, to: UNTIL_CLOSE, image: 'chukku kappi.jpeg' },
-  { id: 'lemon-tea', name: 'Lemon Tea', category: 'Hot Beverages', chapter: 'hot', price: 1.5, from: 900, to: UNTIL_CLOSE, image: 'lemon tea.jpeg' },
+  { id: 'sulaimani', name: 'Sulaimani', category: 'Hot Beverages', chapter: 'hot', price: 1, from: 420, to: UNTIL_CLOSE, image: 'sulaimani.jpeg' },
+  { id: 'ginger-tea', name: 'Ginger Tea', category: 'Hot Beverages', chapter: 'hot', price: 1.5, from: 420, to: UNTIL_CLOSE, image: 'ginger tea.jpeg' },
+  { id: 'fresh-chai', name: 'Fresh Chai', category: 'Hot Beverages', chapter: 'hot', price: 1.5, from: 420, to: UNTIL_CLOSE, image: 'fresh chai.jpeg' },
+  { id: 'booster-chai', name: 'Booster Chai', category: 'Hot Beverages', chapter: 'hot', price: 3.5, from: 420, to: UNTIL_CLOSE, image: 'booster chai.jpeg' },
+  { id: 'bru-coffee', name: 'Bru Coffee', category: 'Hot Beverages', chapter: 'hot', price: 3, from: 420, to: UNTIL_CLOSE, image: 'bru coffee.jpeg' },
+  { id: 'green-tea', name: 'Green Tea', category: 'Hot Beverages', chapter: 'hot', price: 2, from: 420, to: UNTIL_CLOSE, image: 'green tea.jpeg' },
+  { id: 'chukku-kappi', name: 'Chukku Kappi', category: 'Hot Beverages', chapter: 'hot', price: 3, from: 420, to: UNTIL_CLOSE, image: 'chukku kappi.jpeg' },
+  { id: 'lemon-tea', name: 'Lemon Tea', category: 'Hot Beverages', chapter: 'hot', price: 1.5, from: 420, to: UNTIL_CLOSE, image: 'lemon tea.jpeg' },
 ]

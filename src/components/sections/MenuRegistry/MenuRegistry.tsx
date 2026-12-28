@@ -3,30 +3,45 @@ import type { Dish, MenuRegistryContent } from '../../../data/types'
 import { useFlip } from '../../../hooks/useFlip'
 import { useActiveSection } from '../../../hooks/useActiveSection'
 import { cx } from '../../../utils/cx'
-import { availability, clockLabel } from '../../../utils/menu'
+import { availability } from '../../../utils/menu'
+import { changeoverLine, shortTime } from '../../../utils/moments'
+import { useConcierge } from '../../../features/concierge/ConciergeContext'
+import type { PageContext } from '../../../app/pages/types'
+import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { DishRow } from '../../ui/DishRow/DishRow'
 import { Icon } from '../../ui/Icon/Icon'
 import { Container } from '../../ui/Section/Container'
 import { Section } from '../../ui/Section/Section'
 import styles from './MenuRegistry.module.css'
+import { ui } from '../../../data/ui'
 
 interface MenuRegistryProps {
   id: string
   content: MenuRegistryContent
   onAddDish: (dish: Dish) => void
-  /** Minutes after midnight in Dubai now. Needed for "Serving now"; without it the toggle is not shown. */
-  minute?: number
+  /** Minutes after midnight in Dubai now. */
+  minute: number
+  /** Whether the door is open now, and when that changes. */
+  hours: NonNullable<PageContext['hours']>
 }
 
 /** Dishes in the order of the price list: by chapter, then by the list's own category, one row each. */
-export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryProps) {
-  const [servingNow, setServingNow] = useState(false)
+export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegistryProps) {
+  const [picked, setPicked] = useState('all')
+  const concierge = useConcierge()
+  const { picker } = content
+  const option = picker.options.find((entry) => entry.id === picked)
+  // The time the menu is shown for: undefined is the whole list, "Now" follows the clock.
+  const at = picked === 'all' ? undefined : (option?.minute ?? minute)
+  // Nothing is served behind a shut door, whatever a dish's own window says.
+  const shut = picked === 'now' && !hours.open
+  const change = changeoverLine({ minute, ...hours })
   const chapterId = (chapter: string) => `${id}-${chapter}`
   const chapterIds = useMemo(() => content.chapters.map((chapter) => `${id}-${chapter.id}`), [content.chapters, id])
   const active = useActiveSection(chapterIds, chapterIds[0], id)
   const chipBar = useRef<HTMLDivElement>(null)
-  // Dishes slide to their new place when "Serving now" brings the ready ones to the top of each group.
+  // Dishes slide to their new place when a picked time brings the served ones to the top.
   const flip = useFlip<HTMLDivElement>()
 
   // Keep the active chapter's chip in view inside the scrolling chip bar.
@@ -35,26 +50,29 @@ export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryPro
     const chip = bar?.querySelector<HTMLElement>('[aria-current="true"]')
     if (!bar || !chip) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    // Measured on screen, so it works the same left to right and right to left.
     const barBox = bar.getBoundingClientRect()
     const chipBox = chip.getBoundingClientRect()
     bar.scrollBy({ left: chipBox.left + chipBox.width / 2 - (barBox.left + barBox.width / 2), behavior: reduce ? 'auto' : 'smooth' })
   }, [active])
 
+  const isReady = (dish: Dish) => at === undefined || (!shut && (!dish.window || availability(dish.window, at).now))
+
+  const timeText = (template: string, time: number) => template.replace('{time}', shortTime(time % 1440))
+
   const laterText = (dish: Dish): string | undefined => {
-    if (!servingNow || minute === undefined || !dish.window) return undefined
-    const status = availability(dish.window, minute)
-    if (status.now) return undefined
-    const { from, tomorrow } = content.servingNow.unavailable
-    return `${status.tomorrow ? tomorrow : from} ${clockLabel(status.startsAt)}`
+    if (at === undefined || isReady(dish) || !dish.window) return undefined
+    const status = availability(dish.window, at)
+    return timeText(picked === 'now' && status.tomorrow ? picker.tomorrow : picker.from, status.startsAt)
   }
 
-  /** With "Serving now" on, dishes served at this hour come first in their group; the others keep their order below. */
-  const readyFirst = (list: Dish[]): Dish[] => {
-    if (!servingNow || minute === undefined) return list
-    const ready = (dish: Dish) => !dish.window || availability(dish.window, minute).now
-    return [...list.filter(ready), ...list.filter((dish) => !ready(dish))]
+  const untilText = (dish: Dish): string | undefined => {
+    if (at === undefined || !isReady(dish) || !dish.window) return undefined
+    return dish.window.to > 1440 ? picker.untilClose : timeText(picker.until, dish.window.to)
   }
+
+  /** Served dishes first, and chapters that have any before those that have none; the rest keep their order. */
+  const readyFirst = <T,>(list: T[], ready: (item: T) => boolean): T[] => [...list.filter(ready), ...list.filter((item) => !ready(item))]
+  const chapters = readyFirst(content.chapters, (chapter) => content.dishes.some((dish) => dish.category === chapter.id && isReady(dish)))
 
   const index = (variant: 'bar' | 'side') => (
     <nav
@@ -63,7 +81,7 @@ export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryPro
       data-print="hide"
     >
       <div ref={variant === 'bar' ? chipBar : undefined} className={styles.chips}>
-        {content.chapters.map((chapter) => {
+        {chapters.map((chapter) => {
           const current = chapterId(chapter.id) === active
           return (
             <a
@@ -96,24 +114,33 @@ export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryPro
           <div ref={flip} className={styles.content}>
             <div className={styles.tools} data-print="hide">
               <p className={cx('type-body-sm', styles.note)}>{content.priceNote}</p>
-              {minute !== undefined && (
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={servingNow}
-                  className={cx('type-label-md', styles.toggle, servingNow && styles.toggleOn)}
-                  onClick={() => setServingNow((on) => !on)}
-                >
-                  <span className={styles.track} aria-hidden="true">
-                    <span className={styles.thumb} />
-                  </span>
-                  {content.servingNow.label}
-                </button>
+              <div role="group" aria-label={picker.label} className={styles.picker}>
+                {picker.options.map((entry) => (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    aria-pressed={picked === entry.id}
+                    className={cx('type-label-md', styles.pick, picked === entry.id && styles.pickOn)}
+                    onClick={() => setPicked(entry.id)}
+                  >
+                    {entry.label}
+                  </button>
+                ))}
+              </div>
+              {change && <p className={cx('type-label-md', styles.change)}>{change}</p>}
+              {shut && (
+                <p className={cx('type-body-md', styles.shut)}>
+                  <span>{picker.closed.replace('{opens}', shortTime(hours.changeAt))}</span>
+                  <Button variant="whatsapp" size="sm" onClick={() => concierge?.open('order')}>
+                    <Icon name={picker.preorder.icon} size="sm" />
+                    <span>{picker.preorder.label}</span>
+                  </Button>
+                </p>
               )}
-              {servingNow && <p className={cx('type-label-sm', styles.hint)}>{content.servingNow.hint}</p>}
+              {at !== undefined && !shut && <p className={cx('type-label-sm', styles.hint)}>{picker.hint}</p>}
             </div>
 
-            {content.chapters.map((chapter) => {
+            {chapters.map((chapter) => {
               const dishes = content.dishes.filter((dish) => dish.category === chapter.id)
               // The price list's own categories, kept in order, as small headings inside the chapter.
               const groups = dishes.reduce<Array<{ label: string; dishes: Dish[] }>>((all, dish) => {
@@ -132,8 +159,8 @@ export function MenuRegistry({ id, content, onAddDish, minute }: MenuRegistryPro
                     <div key={group.label} className={styles.group}>
                       {groups.length > 1 && <h3 className={cx('type-label-eyebrow', styles.groupTitle)}>{group.label}</h3>}
                       <ul className={styles.list}>
-                        {readyFirst(group.dishes).map((dish) => (
-                          <DishRow key={dish.id} dish={dish} later={laterText(dish)} nowMinute={servingNow ? minute : undefined} askLabel="Ask for today's price" onAdd={onAddDish} />
+                        {readyFirst(group.dishes, isReady).map((dish) => (
+                          <DishRow key={dish.id} dish={dish} later={laterText(dish)} until={untilText(dish)} nowMinute={at} askLabel={ui.askPrice} onAdd={onAddDish} />
                         ))}
                       </ul>
                     </div>

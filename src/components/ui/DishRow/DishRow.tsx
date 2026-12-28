@@ -9,16 +9,18 @@ import styles from './DishRow.module.css'
 
 interface DishRowProps {
   dish: Dish
-  /** Set when "Serving now" is on and the dish is not served at this time. */
+  /** Set when a time is picked and the dish is not served then. */
   later?: string
-  /** Minutes after midnight now. When given ("Serving now" is on), a mini time bar shows when the dish is served. */
+  /** Set when a time is picked and the dish is served then ("until 12 PM"). */
+  until?: string
+  /** The picked minute after midnight. When given, a mini time bar shows when the dish is served. */
   nowMinute?: number
   askLabel: string
   onAdd: (dish: Dish) => void
 }
 
 /** One dish as a menu line: name, serving window, price, and an Add button. A photo only when there is one. */
-export function DishRow({ dish, later, nowMinute, askLabel, onAdd }: DishRowProps) {
+export function DishRow({ dish, later, until, nowMinute, askLabel, onAdd }: DishRowProps) {
   const onRequest = dish.price === 'ask'
   const bar = nowMinute !== undefined && dish.window ? timeBar(dish.window, nowMinute) : null
   return (
@@ -29,7 +31,7 @@ export function DishRow({ dish, later, nowMinute, askLabel, onAdd }: DishRowProp
       <span className={styles.text}>
         <span className={cx('type-headline-sm', styles.name)}>{dish.name}</span>
         <span className={cx('type-label-sm', styles.when)}>
-          {later ?? (dish.window ? windowLabel(dish.window) : null)}
+          {later ?? until ?? (dish.window ? windowLabel(dish.window) : null)}
         </span>
         {bar && (
           <span

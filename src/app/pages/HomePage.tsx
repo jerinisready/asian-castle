@@ -10,7 +10,7 @@ import { NowServing } from '../../components/sections/NowServing/NowServing'
 import { SignaturePot } from '../../components/sections/SignaturePot/SignaturePot'
 import { Story } from '../../components/sections/Story/Story'
 import { chefSelections, dish } from '../../data/dishes'
-import { dayparts, seasons } from '../../data/moments'
+import { dayBoundaries, dayparts, seasons } from '../../data/moments'
 import { skyScene } from '../../data/sky'
 import { doors, eventsStrip, findUs, hero, homeStory, nowServing, signature } from '../../data/home'
 import { menuItems } from '../../data/menu'
@@ -20,6 +20,8 @@ import { pageHref } from '../../utils/links'
 import { servingNow } from '../../utils/menu'
 import {
   activeMoment,
+  changeoverLine,
+  shortTime,
   daypartLine,
   devDate,
   elsewhereLine,
@@ -56,8 +58,19 @@ export function HomePage({ hours, minute, weather, onAddItem, onAddDish }: PageC
   // Cool drinks lead in the heat, hot cups and soups lead when it is cool or raining; otherwise the usual order.
   const { lead, kind } = weatherLead(weather)
   const order = [...lead, ...servingOrder.filter((chapter) => !lead.includes(chapter))]
-  const dishes = servingNow(menuItems, order, minute, nowServing.limit).map((item) => dish(item.id))
-  const weatherNote = kind ? weatherNoteLine(seasons.weatherNote[kind], weather) : undefined
+  // Behind a shut door nothing is "now": show what comes out first when it opens, cups and breakfast.
+  const dishes = (
+    hours.open
+      ? servingNow(menuItems, order, minute, nowServing.limit)
+      : servingNow(menuItems, ['morning', 'hot'], dayBoundaries.breakfastFrom, nowServing.limit)
+  ).map((item) => dish(item.id))
+  const weatherNote = kind && hours.open ? weatherNoteLine(seasons.weatherNote[kind], weather) : undefined
+  const change = changeoverLine({ minute, ...hours })
+  const closedIntro = hours.open
+    ? undefined
+    : (hours.changeInDays > 0 ? nowServing.closed.introTomorrow : nowServing.closed.intro)
+        .replace('{opens}', shortTime(hours.changeAt))
+        .replace('{breakfast}', shortTime(dayBoundaries.breakfastFrom))
 
   // The hour's line (it changes only when the period does), the visitor-elsewhere note, and any occasion.
   const [elsewhere] = useState(() => visitorIsElsewhere(site.timeZone))
@@ -79,7 +92,8 @@ export function HomePage({ hours, minute, weather, onAddItem, onAddDish }: PageC
         id={sectionIds.nowServing}
         content={nowServing}
         dishes={dishes}
-        open={hours.open}
+        closedIntro={closedIntro}
+        change={change}
         note={weatherNote}
         onAddDish={onAddDish}
       />

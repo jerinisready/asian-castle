@@ -53,10 +53,23 @@ export const menuRegistry: MenuRegistryContent = {
   dishes: menuItems.map(toDish),
   priceNote: 'All prices are in AED.',
   indexLabel: 'Menu chapters',
-  servingNow: {
-    label: 'Serving now',
-    hint: 'Dishes that start later stay on the list, dimmed, with their time.',
-    unavailable: { from: 'from', tomorrow: 'tomorrow from' },
+  picker: {
+    label: 'Show the menu for',
+    options: [
+      { id: 'all', label: 'All day' },
+      { id: 'now', label: 'Now' },
+      { id: 'breakfast', label: 'Breakfast', minute: 8 * 60 },
+      { id: 'lunch', label: 'Lunch', minute: 13 * 60 },
+      { id: 'evening', label: 'Evening', minute: 19 * 60 },
+      { id: 'late', label: 'Late', minute: 23 * 60 + 30 },
+    ],
+    hint: 'What is served then comes first. The rest stays below, dimmed, with its time.',
+    until: 'until {time}',
+    untilClose: 'until closing',
+    from: 'from {time}',
+    tomorrow: 'tomorrow from {time}',
+    closed: 'We are closed now and open at {opens}.',
+    preorder: { icon: 'chat', label: 'Pre-order on WhatsApp' },
   },
   closing: {
     text: 'Ordering for an event?',

@@ -348,7 +348,15 @@ export const nowServing: NowServingContent = {
   askLabel: "Ask for today's price",
   none: {
     open: "The list changes through the day. Ask us what is ready tonight.",
-    closed: 'The kitchen is closed. Tomorrow it opens with fresh appams.',
+    closed: 'The kitchen is closed.',
+  },
+  closed: {
+    eyebrow: { icon: 'schedule', label: 'Closed Now' },
+    title: 'First Out of the Kitchen',
+    /** {opens} is the opening time; "tomorrow" is added when it is another day. */
+    intro: 'We open at {opens}. Hot cups come first, breakfast from {breakfast}.',
+    introTomorrow: 'We open tomorrow at {opens}. Hot cups come first, breakfast from {breakfast}.',
+    preorder: { icon: 'chat', label: 'Pre-order on WhatsApp' },
   },
   action: { icon: 'menu_book', label: 'See the Full Menu', href: pageHref('/menu') },
 }

@@ -96,45 +96,38 @@
   flex-basis: 100%;
 }
 
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  flex-basis: 100%;
+}
+
+.pick {
   min-height: var(--size-touch);
+  padding-inline: var(--space-md);
+  border: var(--border-divider);
+  border-radius: var(--radius-pill);
   color: var(--color-on-surface-variant);
+  transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
 }
 
-.toggleOn {
-  color: var(--color-on-surface);
-}
-
-.track {
-  position: relative;
-  width: 2.5rem;
-  height: 1.5rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-container-highest);
-  transition: background-color var(--duration-fast) var(--ease-standard);
-}
-
-.thumb {
-  position: absolute;
-  top: 0.25rem;
-  inset-inline-start: 0.25rem;
-  width: 1rem;
-  height: 1rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-on-surface-variant);
-  transition: transform var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
-}
-
-.toggleOn .track {
+.pickOn {
   background: var(--color-secondary-container);
+  color: var(--color-secondary);
 }
 
-.toggleOn .thumb {
-  transform: translateX(1rem);
-  background: var(--color-secondary);
+.change {
+  flex-basis: 100%;
+  color: var(--color-secondary);
+}
+
+.shut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  flex-basis: 100%;
 }
 
 .chapter {
@@ -234,8 +227,4 @@
   .groupTitle {
     break-after: avoid;
   }
-}
-
-:global([dir='rtl']) .toggleOn .thumb {
-  transform: translateX(-1rem);
 }

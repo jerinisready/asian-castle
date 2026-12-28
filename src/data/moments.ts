@@ -9,7 +9,7 @@ import { menuItems } from './menu'
  * - whatever is served at 11 PM carries on to closing (2 AM or midnight, by day), so the grill line runs to close;
  * - there are no festival offers; `hours` stays empty unless the hours really change;
  * - Ramadan, Eid and similar dates are TENTATIVE (the moon decides): enter them each year and expect a day's shift.
- * STILL TO CONFIRM: what is served between 11 AM and 12 PM.
+ * STILL TO CONFIRM: that hot cups are served from 7 AM and breakfast until 12 PM.
  */
 
 /** The first start and last end among a chapter's serving windows, in minutes after midnight. */
@@ -20,21 +20,23 @@ function span(chapter: string): { from: number; to: number } {
 
 const breakfast = span('morning')
 const lunch = span('kerala')
-const hotCups = span('hot')
 const grill = span('grill')
+
+/** When the hour's line turns to chai. Hot cups are served all day; this is only the afternoon habit. */
+const CHAI_FROM = 15 * 60
 
 /** The day's turning points, taken from the menu so the words always match what is actually served. */
 export const dayBoundaries = {
   breakfastFrom: breakfast.from,
   breakfastTo: breakfast.to,
   lunchFrom: lunch.from,
-  chaiFrom: hotCups.from,
+  chaiFrom: CHAI_FROM,
   grillFrom: grill.from,
   grillTo: grill.to,
 }
 
 export const dayparts: DaypartContent = {
-  beforeBreakfast: 'Breakfast starts at {breakfastFrom}',
+  beforeBreakfast: 'Hot cups are ready. Breakfast starts at {breakfastFrom}',
   breakfast: 'Breakfast is on until {breakfastTo}',
   beforeLunch: 'Lunch starts at {lunchFrom}',
   lunch: 'Lunch is being served',
@@ -44,6 +46,19 @@ export const dayparts: DaypartContent = {
   closed: 'We open at {opens}',
   closedTomorrow: 'We open tomorrow at {opens}',
   elsewhere: 'It is {time} in Sharjah',
+}
+
+/** Shown in the last half hour before the menu (or the door) changes. {min} is the minutes left. */
+export const changeovers = {
+  withinMinutes: 30,
+  menu: [
+    { at: breakfast.from, text: 'Breakfast starts in {min} min' },
+    { at: breakfast.to, text: 'Breakfast ends and lunch starts in {min} min' },
+    { at: 15 * 60, text: 'Lunch meals finish in {min} min' },
+    { at: grill.from, text: 'Biriyani finishes and the charcoal grill starts in {min} min' },
+  ],
+  opening: 'We open in {min} min',
+  closing: 'We close in {min} min',
 }
 
 export const seasons: SeasonsContent = {
