@@ -8,29 +8,23 @@
 
 /* Founders */
 .founders {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-md);
+  color: var(--color-on-surface);
+  font-style: italic;
 }
 
 .founder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-sm);
-  text-align: center;
+  white-space: nowrap;
 }
 
-.door {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  max-width: 6rem;
-  aspect-ratio: 3 / 4;
-  border: var(--border-accent);
-  border-radius: 999px 999px var(--radius-card) var(--radius-card);
-  background: linear-gradient(to top, color-mix(in oklab, var(--ac-gold) 34%, transparent), transparent 75%);
-  color: var(--color-secondary);
+.gem {
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--color-accent);
+  transform: rotate(45deg);
 }
 
 /* How a request travels */

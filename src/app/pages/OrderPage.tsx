@@ -3,7 +3,6 @@ import { OrderRoutes, type OrderRoute } from '../../components/sections/OrderRou
 import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
 import { ProximityHub } from '../../components/sections/ProximityHub/ProximityHub'
 import { WhatsAppDispatch } from '../../components/sections/WhatsAppDispatch/WhatsAppDispatch'
-import { Eyebrow } from '../../components/ui/Eyebrow/Eyebrow'
 import { Container } from '../../components/ui/Section/Container'
 import { Section } from '../../components/ui/Section/Section'
 import { concierge } from '../../data/concierge'
@@ -13,7 +12,6 @@ import { sectionIds, site } from '../../data/site'
 import { ConciergeForm } from '../../features/concierge/ConciergeForm'
 import conciergeStyles from '../../features/concierge/Concierge.module.css'
 import { useTableOrder } from '../../features/table-order/useTableOrder'
-import { cx } from '../../utils/cx'
 import type { PageContext } from './types'
 
 /** Old links to a part of this page open the route that holds it. */
@@ -38,20 +36,15 @@ export function OrderPage({ onAddItem, onOpenOrder, hours, pageId }: PageContext
   }, [])
   return (
     <>
-      <PageHeader content={pageHeads.order}>
+      <PageHeader content={pageHeads.order} compact>
         <OrderRoutes value={route} onChange={setRoute} />
       </PageHeader>
       <div hidden={route !== 'whatsapp'}>
-      <Section id={sectionIds.orderDesk} tone="surface" aria-labelledby={`${sectionIds.orderDesk}-title`}>
-        <Container width="narrow" className={conciergeStyles.deskHead}>
-          <div>
-            <Eyebrow icon={concierge.intents.order.icon} iconSize="md">
-              {concierge.intents.order.label}
-            </Eyebrow>
-            <h2 id={`${sectionIds.orderDesk}-title`} className={cx('type-headline-lg', conciergeStyles.deskTitle)}>
-              {concierge.title}
-            </h2>
-          </div>
+      <Section id={sectionIds.orderDesk} tone="surface" className={conciergeStyles.deskSection} aria-labelledby={`${sectionIds.orderDesk}-title`}>
+        <Container width="narrow" className={conciergeStyles.desk}>
+          <h2 id={`${sectionIds.orderDesk}-title`} className="sr-only">
+            {concierge.title}
+          </h2>
           <ConciergeForm
             intent="order"
             content={concierge}

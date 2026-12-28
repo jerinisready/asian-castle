@@ -12,7 +12,9 @@ import { story } from '../../data/story'
 export function StoryPage({ minute }: PageContext) {
   return (
     <>
-      <PageHeader content={pageHeads.story} aside={<Founders />} />
+      <PageHeader content={pageHeads.story}>
+        <Founders />
+      </PageHeader>
       <Story id="story" content={story} />
       <DayTimeline minute={minute} />
       <IntegrityCode id="story-promise" content={integrity} />

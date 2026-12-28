@@ -1,53 +1,43 @@
 .routes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
   padding: 0;
   border: 0;
 }
 
-/* Two doors: arched at the top, like the building's. The chosen one lights from below. */
+/* One switch, two ways: the chosen side fills. */
+.switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xs);
+  max-width: var(--container-prose);
+  padding: var(--space-2xs);
+  border: var(--border-width) solid var(--color-on-surface-muted);
+  border-radius: var(--radius-pill);
+}
+
 .route {
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-md);
-  padding: var(--space-md);
-  border: var(--border-divider-strong);
-  border-radius: var(--radius-panel);
-  background: var(--surface-tint);
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--size-touch);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-surface);
   cursor: pointer;
-  overflow: hidden;
-  transition:
-    border-color var(--duration-medium) var(--ease-out),
-    transform var(--duration-fast) var(--ease-standard);
-}
-
-.route::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 70%;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 100%, color-mix(in oklab, var(--ac-gold) 30%, transparent), transparent 70%);
-  opacity: 0;
-  transition: opacity var(--duration-medium) var(--ease-out);
-}
-
-.route:active {
-  transform: scale(var(--press-scale));
+  transition: background-color var(--duration-medium) var(--ease-out);
 }
 
 .route:has(.input:checked) {
-  border-color: var(--color-accent);
-}
-
-.route:has(.input:checked)::after {
-  opacity: 1;
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
 }
 
 .route:has(.input:focus-visible) {
-  box-shadow: var(--focus-ring-inset);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .input {
@@ -57,44 +47,6 @@
   cursor: pointer;
 }
 
-.icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 3.25rem;
-  height: 3.75rem;
-  border: var(--border-accent);
-  border-radius: 999px 999px var(--radius-card) var(--radius-card);
-}
-
-.text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-}
-
-.title {
-  color: var(--color-on-surface);
-}
-
 .line {
   color: var(--color-on-surface-variant);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .route:has(.input:checked)::after {
-    animation: glow 4s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes glow {
-  to {
-    opacity: 0.55;
-  }
-}
-
-@media (min-width: 768px) {
-  .routes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }

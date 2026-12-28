@@ -46,10 +46,10 @@
   width: 100%;
   min-height: var(--size-touch);
   padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid var(--color-on-surface-muted);
   border-radius: var(--radius-pill);
   background: var(--color-surface-container-lowest);
   color: var(--color-on-surface);
-  color-scheme: dark;
 }
 
 .control::placeholder {
@@ -58,8 +58,9 @@
 
 .control:focus,
 .control:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring-inset);
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .formFooter {
@@ -224,10 +225,6 @@
   color: var(--color-on-surface);
 }
 
-.later {
-  padding-top: var(--space-xs);
-}
-
 .dateInput {
   max-width: 14rem;
 }
@@ -244,4 +241,22 @@
 
 .ticketLabel {
   color: var(--color-secondary);
+}
+
+.dateInput[hidden] {
+  display: none;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--size-touch);
+  color: var(--color-on-surface);
+}
+
+.tick input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--color-primary-container);
 }

@@ -10,14 +10,16 @@
   align-items: center;
   gap: var(--space-sm);
   padding-inline: var(--space-lg);
-  border: var(--border-accent);
+  border: var(--border-width) solid var(--color-on-surface-muted);
   border-radius: var(--radius-pill);
   background: var(--color-surface-container-lowest);
   box-shadow: var(--shadow-2xl);
 }
 
 .searchBox:focus-within {
-  box-shadow: var(--focus-ring-inset);
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .search {

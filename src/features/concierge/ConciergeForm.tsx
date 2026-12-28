@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { MessagePreview } from '../../components/ui/MessagePreview/MessagePreview'
 import { Button } from '../../components/ui/Button/Button'
 import { Icon } from '../../components/ui/Icon/Icon'
@@ -10,7 +10,8 @@ import { orderTotal, type OrderLine } from '../../utils/order'
 import { TimeOptions } from '../../components/ui/TimeOptions/TimeOptions'
 import { allTimes, bookingTimes, tradingNow } from '../../utils/booking'
 import { todayInTimeZone } from '../../utils/reservation'
-import { chosenTime, orderTimes, ASAP } from '../../utils/orderTimes'
+import { orderTimes } from '../../utils/orderTimes'
+import { OrderFields } from '../table-order/OrderFields'
 import { tableOrderCopy } from '../../data/home'
 import { events } from '../../data/bulk'
 import type { ConciergeContent, ConciergeIntent, ReservationContent, TableOrderContent } from '../../data/types'
@@ -46,6 +47,7 @@ export function ConciergeForm({
   showPreview = true,
 }: ConciergeFormProps) {
   const uid = useId()
+  const root = useRef<HTMLDivElement>(null)
   const whatsapp = useWhatsApp()
   const [values, setValues] = useState<ConciergeValues>(() => emptyValues(reservation))
   const [attempted, setAttempted] = useState(false)
@@ -72,6 +74,8 @@ export function ConciergeForm({
 
   const orderSlots = intent === 'order' ? orderTimes(lines.map((line) => line.key)) : null
   const orderCopy = tableOrderCopy.sheet.details
+  // One button name for an order, wherever it is sent from.
+  const sendLabel = intent === 'order' ? tableOrderCopy.sheet.send.label : content.sendLabel
 
   const send = () => {
     // Read at the moment of sending, so a date that became "yesterday" at midnight is caught.
@@ -79,7 +83,8 @@ export function ConciergeForm({
     const first = Object.keys(current)[0]
     if (first) {
       setAttempted(true)
-      document.getElementById(`${uid}-${first}`)?.focus()
+      // The order fields carry no ids of their own: go to the first one marked wrong once it is drawn.
+      requestAnimationFrame(() => (root.current?.querySelector<HTMLElement>('[aria-invalid="true"]') ?? document.getElementById(`${uid}-${first}`))?.focus())
       return
     }
     whatsapp.send(message, () => setSent(true))
@@ -130,7 +135,7 @@ export function ConciergeForm({
   )
 
   return (
-    <div className={styles.form}>
+    <div ref={root} className={styles.form}>
       {intent === 'reserve' && (
         <>
           {field('partySize', reservation.fields.partySize.label, select('partySize', reservation.fields.partySize.options))}
@@ -147,7 +152,7 @@ export function ConciergeForm({
       )}
 
       {intent === 'order' && (
-        <>
+        <div className={styles.order}>
           {lines.length > 0 ? (
             <div className={styles.summary}>
               <p className={cx('type-label-md', styles.label)}>{content.order.summaryLabel}</p>
@@ -173,60 +178,27 @@ export function ConciergeForm({
               </a>
             </p>
           )}
-          <fieldset className={styles.choice}>
-            <legend className={cx('type-label-sm', styles.label)}>{content.order.fulfilment.label}</legend>
-            {(['pickup', 'delivery'] as const).map((value) => (
-              <label key={value} className={cx('type-body-sm', styles.radio)}>
-                <input
-                  type="radio"
-                  name={`${uid}-fulfilment`}
-                  checked={values.fulfilment === value}
-                  onChange={() => set('fulfilment', value)}
-                />
-                <span>{content.order.fulfilment[value]}</span>
-              </label>
-            ))}
-          </fieldset>
-          {values.fulfilment === 'delivery' &&
-            field('area', content.order.area.label, (props) => (
-              <input
-                {...props}
-                value={values.area}
-                placeholder={content.order.area.placeholder}
-                autoComplete="street-address"
-                onChange={(event) => set('area', event.target.value)}
-              />
-            ))}
-          {values.fulfilment === 'delivery' && (
-            <a href={orderCopy.area.elsewhere.href} className={cx('type-body-sm', styles.inline)}>
-              {orderCopy.area.elsewhere.label}
-            </a>
-          )}
-          {field('name', orderCopy.name.label, (props) => (
-            <input {...props} value={values.name} autoComplete="name" onChange={(event) => set('name', event.target.value)} />
-          ))}
-          {orderSlots &&
-            field('orderTime', `${orderCopy.time.label} · ${orderSlots.dayLabel}`, (props) => (
-              <select {...props} value={chosenTime(values.orderTime, orderSlots)} onChange={(event) => set('orderTime', event.target.value)}>
-                {orderSlots.asap && <option value={ASAP}>{orderCopy.time.asap}</option>}
-                {!orderSlots.asap && !orderSlots.times.length && <option value="">{orderCopy.clash}</option>}
-                {orderSlots.times.map((time) => (
-                  <option key={time} value={time}>
-                    {time}
-                  </option>
-                ))}
-              </select>
-            ))}
-          {field('wish', lines.length > 0 ? content.order.notes.label : content.order.wish.label, (props) => (
-            <textarea
-              {...props}
-              rows={2}
-              value={values.wish}
-              placeholder={lines.length > 0 ? content.order.notes.placeholder : content.order.wish.placeholder}
-              onChange={(event) => set('wish', event.target.value)}
+          {orderSlots && (
+            <OrderFields
+              copy={orderCopy}
+              slots={orderSlots}
+              details={{ type: values.orderType, name: values.name, time: values.orderTime, area: values.area, comment: values.wish }}
+              comment={lines.length > 0 ? undefined : content.order.wish}
+              errors={{ name: shown('name'), area: shown('area'), time: shown('orderTime'), comment: shown('wish') }}
+              onChange={(change) => {
+                setSent(false)
+                const { type, time, comment, ...same } = change
+                setValues((previous) => ({
+                  ...previous,
+                  ...same,
+                  ...(type !== undefined && { orderType: type }),
+                  ...(time !== undefined && { orderTime: time }),
+                  ...(comment !== undefined && { wish: comment }),
+                }))
+              }}
             />
-          ))}
-        </>
+          )}
+        </div>
       )}
 
       {intent === 'events' && (
@@ -274,7 +246,7 @@ export function ConciergeForm({
       <div className={styles.send}>
         <Button type="button" variant="whatsapp" size="lg" onClick={send}>
           <Icon name="chat" size="md" />
-          <span>{content.sendLabel}</span>
+          <span>{sendLabel}</span>
         </Button>
         {!open && <p className={cx('type-label-sm', styles.closed)}>{content.closedNote}</p>}
       </div>
@@ -285,7 +257,7 @@ export function ConciergeForm({
           <p className="type-body-sm">{content.sent.message}</p>
           <Button type="button" variant="ghost" onClick={() => whatsapp.send(message)}>
             <Icon name="open_in_new" size="sm" />
-            <span>{content.sendLabel}</span>
+            <span>{sendLabel}</span>
           </Button>
         </div>
       )}

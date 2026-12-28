@@ -1,7 +1,8 @@
 import type { ConciergeContent, ConciergeIntent, ReservationContent, TableOrderContent } from '../data/types'
 import { allTimes, bookingTimes, nextBooking, tradingNow } from './booking'
 import { buildOrderMessage, type OrderLine } from './order'
-import { ASAP, chosenTime, orderTimes, timeText } from './orderTimes'
+import { ASAP, chosenTime, orderTimes } from './orderTimes'
+import { detailLines, type OrderType } from '../features/table-order/orderDetails'
 import { tableOrderCopy } from '../data/home'
 import { buildReservationMessage, formatReservationDate, isPastDate, isPhone } from './reservation'
 
@@ -10,7 +11,7 @@ export interface ConciergeValues {
   partySize: string
   date: string
   timeSlot: string
-  fulfilment: 'pickup' | 'delivery'
+  orderType: OrderType
   area: string
   name: string
   /** A number to call back on (reserve and events). */
@@ -30,7 +31,7 @@ export const emptyValues = (reservation: ReservationContent): ConciergeValues =>
   partySize: reservation.fields.partySize.options[0],
   date: next.date,
   timeSlot: next.time,
-  fulfilment: 'pickup',
+  orderType: 'takeaway',
   area: '',
   name: '',
   contact: '',
@@ -81,7 +82,7 @@ export function conciergeErrors(
     }
   }
   if (intent === 'order') {
-    if (values.fulfilment === 'delivery' && !values.area.trim()) found.area = errors.required
+    if (values.orderType === 'delivery' && !values.area.trim()) found.area = errors.required
     if (!values.name.trim()) found.name = errors.required
     const slots = orderTimes(context.lines.map((line) => line.key), now)
     const time = values.orderTime || chosenTime('', slots)
@@ -115,22 +116,15 @@ export function conciergeMessage(intent: ConciergeIntent, values: ConciergeValue
     )
   }
   if (intent === 'order') {
-    const delivery = values.fulfilment === 'delivery'
-    const how = delivery
-      ? `${content.order.fulfilment.delivery}: ${values.area.trim() || '…'}`
-      : content.order.fulfilment.pickup
-    const { message } = tableOrderCopy.sheet.details
-    const who = [
-      `${message.name}: ${values.name.trim() || '…'}`,
-      `${message.time}: ${timeText(values.orderTime, orderTimes(context.lines.map((line) => line.key)))}`,
-    ]
+    // The same lines the table-order sheet writes.
+    const copy = tableOrderCopy.sheet.details
+    const slots = orderTimes(context.lines.map((line) => line.key))
+    const details = { type: values.orderType, name: values.name, time: values.orderTime, area: values.area, comment: values.wish }
     if (context.lines.length) {
-      return buildOrderMessage(context.lines, context.orderTemplate, {
-        lines: [how, ...who, ...(values.wish.trim() ? [values.wish.trim()] : [])],
-        code,
-      })
+      return buildOrderMessage(context.lines, context.orderTemplate, { lines: detailLines(details, slots, copy), code })
     }
-    return [content.order.greetingAdd, '', values.wish.trim() || '…', how, ...who, '', context.orderTemplate.closing, `Ref: ${code}`].join('\n')
+    const extra = detailLines({ ...details, comment: '' }, slots, copy)
+    return [content.order.greetingAdd, '', values.wish.trim() || '…', ...extra, context.orderTemplate.closing, `Ref: ${code}`].join('\n')
   }
   if (intent === 'events') {
     return [

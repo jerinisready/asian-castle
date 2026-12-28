@@ -1,0 +1,15 @@
+.follow {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-md) var(--gutter);
+}
+
+.follow a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--size-touch);
+  color: var(--color-on-surface-variant);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

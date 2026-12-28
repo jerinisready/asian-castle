@@ -18,10 +18,10 @@
   width: 100%;
   min-height: var(--size-touch);
   padding: var(--space-sm) var(--space-md);
+  border: var(--border-width) solid var(--color-on-surface-muted);
   border-radius: var(--radius-pill);
   background: var(--color-surface-container-lowest);
   color: var(--color-on-surface);
-  color-scheme: dark;
 }
 
 textarea.control {
@@ -31,8 +31,9 @@ textarea.control {
 
 .control:focus,
 .control:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring-inset);
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .invalid {
@@ -63,28 +64,6 @@ textarea.control {
 .intentActive {
   background: var(--color-secondary-container);
   color: var(--color-secondary);
-}
-
-.choice {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: 0;
-  border: 0;
-}
-
-.radio {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: var(--size-touch);
-  color: var(--color-on-surface);
-}
-
-.radio input {
-  width: 1.25rem;
-  height: 1.25rem;
-  accent-color: var(--color-secondary);
 }
 
 .summary {
@@ -132,13 +111,34 @@ textarea.control {
   background: var(--surface-accent-tint);
 }
 
-.deskHead {
+.order {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-md);
 }
 
-.deskTitle {
-  margin-top: var(--space-xs);
-  color: var(--color-on-surface);
+.deskSection {
+  padding-top: var(--space-lg);
+}
+
+.desk .order > :last-child {
+  padding-top: 0;
+}
+
+/* On the order page the summary sits beside the fields on wide screens. */
+@media (min-width: 1024px) {
+  .desk .order {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: var(--space-xl);
+  }
+
+  .desk .order > :first-child {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-lg));
+    padding: var(--space-md);
+    border-radius: var(--radius-card);
+    background: var(--color-surface-container);
+  }
 }

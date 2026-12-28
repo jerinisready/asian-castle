@@ -1,7 +1,7 @@
-import { useRef, useState, type CSSProperties } from 'react'
+import { useRef, useState } from 'react'
 import type { Dish } from '../../../data/types'
 import { cx } from '../../../utils/cx'
-import { priceNumber, timeBar, windowLabel } from '../../../utils/menu'
+import { priceNumber, windowLabel } from '../../../utils/menu'
 import { AddButton } from '../AddButton/AddButton'
 import { AskPrice } from '../AskPrice/AskPrice'
 import { DishDetail } from '../DishDetail/DishDetail'
@@ -14,22 +14,26 @@ interface DishRowProps {
   later?: string
   /** Set when a time is picked and the dish is served then ("until 12 PM"). */
   until?: string
-  /** The picked minute after midnight. When given, a mini time bar shows when the dish is served. */
-  nowMinute?: number
+  /** The same dish in more than one size, smallest price first: one row with a price button each. */
+  sizes?: Dish[]
   /** True while nothing can be added, e.g. before opening. */
   closed?: boolean
   onAdd: (dish: Dish) => void
 }
 
-/** One dish as a menu line: photo, name, serving window, price, Add. Tapping the line opens the dish. */
-export function DishRow({ dish, later, until, nowMinute, closed, onAdd }: DishRowProps) {
+/** "Charcoal Grill Half" → "Charcoal Grill" and "Half". */
+export const SIZE = / (Half|Full)$/
+
+/** One dish as a menu line: photo, name, price, Add; its hours only when they limit the order. Tapping the line opens the dish. */
+export function DishRow({ dish, later, until, sizes, closed, onAdd }: DishRowProps) {
   const onRequest = dish.price === 'ask'
   const row = useRef<HTMLLIElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
   /** Where the row was when tapped; the dish sheet grows out of it. Null while closed. */
   const [origin, setOrigin] = useState<DOMRect | null>(null)
   const canAdd = !later && !closed
-  const bar = nowMinute !== undefined && dish.window ? timeBar(dish.window, nowMinute) : null
+  // A dish served till closing needs no words; one that stops earlier does.
+  const hoursText = later ?? until ?? (dish.window && dish.window.to <= 1440 ? windowLabel(dish.window) : null)
   return (
     <li ref={row} className={cx(styles.row, later && styles.later)} data-flip={dish.id}>
       {dish.image && (
@@ -37,7 +41,7 @@ export function DishRow({ dish, later, until, nowMinute, closed, onAdd }: DishRo
           <CoverImage image={dish.image} className={styles.image} />
         </span>
       )}
-      <span className={cx(styles.text, !dish.image && styles.wide)}>
+      <span className={cx(styles.text, !dish.image && styles.wide, sizes && styles.span)}>
         <button
           ref={opener}
           type="button"
@@ -45,37 +49,52 @@ export function DishRow({ dish, later, until, nowMinute, closed, onAdd }: DishRo
           aria-haspopup="dialog"
           onClick={() => row.current && setOrigin(row.current.getBoundingClientRect())}
         >
-          {dish.name}
+          {sizes ? dish.name.replace(SIZE, '') : dish.name}
         </button>
         {dish.description && <span className={cx('type-body-sm', styles.about)}>{dish.description}</span>}
-        <span className={cx('type-label-sm', styles.when)}>
-          {later ?? until ?? (dish.window ? windowLabel(dish.window) : null)}
-        </span>
-        {bar && (
-          <span
-            className={styles.bar}
-            aria-hidden="true"
-            style={{ '--bar-start': `${bar.start}%`, '--bar-end': `${bar.end}%`, '--bar-now': `${bar.now ?? 0}%` } as CSSProperties}
-          >
-            <span className={styles.barSpan} />
-            {bar.now !== null && <span className={styles.barNow} />}
+        {hoursText && <span className={cx('type-label-sm', styles.when)}>{hoursText}</span>}
+        {sizes && (
+          <span className={styles.sizes}>
+            {sizes.map((size) => {
+              const label = `${size.name.match(SIZE)?.[1]} · ${size.price === 'ask' ? '?' : priceNumber(size.price)}`
+              return canAdd ? (
+                <AddButton
+                  key={size.id}
+                  className={cx('type-label-md', styles.size)}
+                  iconSize="md"
+                  itemKey={size.id}
+                  label={`Add ${size.name} to your table order`}
+                  onAdd={() => onAdd(size)}
+                >
+                  <span>{label}</span>
+                </AddButton>
+              ) : (
+                <span key={size.id} className={cx('type-label-md', styles.when)}>
+                  {label}
+                </span>
+              )
+            })}
           </span>
         )}
         {onRequest && <AskPrice name={dish.name} className={styles.ask} />}
       </span>
-      <span className={cx('type-headline-sm', styles.price)}>
-        {dish.price !== 'ask' && (
-          <>
-            {priceNumber(dish.price)}
-            <span className="sr-only"> AED</span>
-          </>
-        )}
-      </span>
-      <span className={styles.action} data-print="hide">
-        {canAdd && !onRequest && (
-          <AddButton className={styles.add} itemKey={dish.id} label={`Add ${dish.name} to your table order`} onAdd={() => onAdd(dish)} />
-        )}
-      </span>
+      {!sizes && (
+        <>
+          <span className={cx('type-headline-sm', styles.price)}>
+            {dish.price !== 'ask' && (
+              <>
+                {priceNumber(dish.price)}
+                <span className="sr-only"> AED</span>
+              </>
+            )}
+          </span>
+          <span className={styles.action} data-print="hide">
+            {canAdd && !onRequest && (
+              <AddButton className={styles.add} itemKey={dish.id} label={`Add ${dish.name} to your table order`} onAdd={() => onAdd(dish)} />
+            )}
+          </span>
+        </>
+      )}
       {origin && (
         <DishDetail
           dish={dish}

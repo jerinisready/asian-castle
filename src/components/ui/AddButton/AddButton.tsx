@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type ReactNode } from 'react'
 import { type IconSize } from '../../../design-system/tokens'
 import { useTableOrder } from '../../../features/table-order/useTableOrder'
 import { tableOrderCopy } from '../../../data/home'
@@ -18,13 +18,15 @@ interface AddButtonProps {
   /** Visual style comes from the caller; `[data-added]` is set while the check shows. */
   className?: string
   iconSize?: IconSize
+  /** Words before the icon, e.g. a size and its price. */
+  children?: ReactNode
 }
 
 /**
  * Icon-only "+". Once the dish is on the table order it stays a check, with the count, so the guest can see
  * what is selected for cooking; pressing it again adds another. The toast announces each addition.
  */
-export function AddButton({ label, onAdd, itemKey, className, iconSize = 'lg' }: AddButtonProps) {
+export function AddButton({ label, onAdd, itemKey, className, iconSize = 'lg', children }: AddButtonProps) {
   const { lines, setQuantity } = useTableOrder()
   const quantity = lines.find((line) => line.key === itemKey)?.quantity ?? 0
   const button = useRef<HTMLButtonElement>(null)
@@ -47,6 +49,7 @@ export function AddButton({ label, onAdd, itemKey, className, iconSize = 'lg' }:
       data-added={quantity > 0 || undefined}
       onClick={handleClick}
     >
+      {children}
       <span key={quantity > 0 ? 'on' : 'off'} className={styles.icon}>
         <Icon name={quantity > 0 ? 'check' : 'add'} size={iconSize} />
       </span>

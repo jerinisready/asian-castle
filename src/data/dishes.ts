@@ -65,15 +65,6 @@ export const menuRegistry: MenuRegistryContent = {
   title: 'Choose a Course',
   chapters: menuChapters,
   dishes: menuItems.map(toDish),
-  leads: {
-    morning: ['idiyappam', 'dosa-set', 'chicken-stew'],
-    begin: ['honey-glazed-chicken', 'raw-mango-salad', 'thenga-pori-chicken'],
-    kerala: ['dum-biriyani-chicken', 'shappu-meen-curry', 'chemeen-manga-curry'],
-    grill: ['mandi-rice-with-charcoal-chicken-full', 'pepper-charcoal-grill-full', 'honey-chilli-charcoal-grill-full'],
-    chinatown: ['noodles-chicken', 'chilli-chicken', 'chilli-beef'],
-    sweet: ['castle-mini-falooda', 'tender-coconut-pudding', 'kerala-to-sharjah'],
-    hot: ['sulaimani', 'booster-chai', 'ginger-tea'],
-  },
   finder: {
     searchLabel: 'Search the menu',
     placeholder: 'Search dishes',

@@ -4,7 +4,7 @@ import { ASAP, chosenTime, type OrderTimes } from '../../utils/orderTimes'
 import type { OrderDetails, OrderType } from './orderDetails'
 import styles from './TableOrderSheet.module.css'
 
-export type OrderErrors = Partial<Record<'name' | 'area' | 'time', string>>
+export type OrderErrors = Partial<Record<'name' | 'area' | 'time' | 'comment', string>>
 
 interface OrderFieldsProps {
   copy: TableOrderContent['sheet']['details']
@@ -12,12 +12,14 @@ interface OrderFieldsProps {
   slots: OrderTimes
   errors: OrderErrors
   onChange: (change: Partial<OrderDetails>) => void
+  /** Words for the free-text box when it holds the order itself (nothing added from the menu yet). */
+  comment?: { label: string; placeholder: string }
 }
 
 const TYPES: OrderType[] = ['takeaway', 'dineIn', 'delivery']
 
 /** How, who and when: the few things the kitchen needs with an order. */
-export function OrderFields({ copy, details, slots, errors, onChange }: OrderFieldsProps) {
+export function OrderFields({ copy, details, slots, errors, onChange, comment = copy.comment }: OrderFieldsProps) {
   const error = (key: keyof OrderErrors) =>
     errors[key] && (
       <span role="alert" className={cx('type-body-sm', styles.error)}>
@@ -100,14 +102,16 @@ export function OrderFields({ copy, details, slots, errors, onChange }: OrderFie
       </label>
 
       <label className={styles.field}>
-        <span className={cx('type-label-sm', styles.label)}>{copy.comment.label}</span>
+        <span className={cx('type-label-sm', styles.label)}>{comment.label}</span>
         <textarea
-          className={cx('type-body-md', styles.control)}
+          className={cx('type-body-md', styles.control, errors.comment && styles.invalid)}
           rows={2}
           value={details.comment}
-          placeholder={copy.comment.placeholder}
+          placeholder={comment.placeholder}
+          aria-invalid={Boolean(errors.comment)}
           onChange={(event) => onChange({ comment: event.target.value })}
         />
+        {error('comment')}
       </label>
     </div>
   )
