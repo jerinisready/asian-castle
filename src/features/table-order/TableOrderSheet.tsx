@@ -10,8 +10,11 @@ import { cx } from '../../utils/cx'
 import { useWhatsApp } from '../whatsapp/WhatsAppContext'
 import { formatPrice } from '../../utils/links'
 import { MAX_LINE_QUANTITY, buildOrderMessage } from '../../utils/order'
+import { windowLabel } from '../../utils/menu'
+import { ASAP, chosenTime, orderTimes, servedAt, servingWindow } from '../../utils/orderTimes'
+import { tradingNow } from '../../utils/booking'
 import { OrderFields, type OrderErrors } from './OrderFields'
-import { ASAP, EMPTY_DETAILS, defaultTime, detailLines, orderTimes, type OrderDetails } from './orderDetails'
+import { EMPTY_DETAILS, detailLines, type OrderDetails } from './orderDetails'
 import styles from './TableOrderSheet.module.css'
 import { useTableOrder } from './useTableOrder'
 
@@ -37,7 +40,7 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
   const [errors, setErrors] = useState<OrderErrors>({})
   const isEmpty = lines.length === 0
   const compose = () => {
-    const slots = orderTimes(copy.details)
+    const slots = orderTimes(lines.map((line) => line.key))
     const message = buildOrderMessage(lines, content.whatsappMessage, {
       lines: detailLines(details, slots, copy.details),
       code: concierge.intents.order.code,
@@ -90,12 +93,12 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
     const { slots, message } = compose()
     const { required, pastTime } = copy.details
     // The time on screen may have passed while the sheet stayed open.
-    const shown = details.time || (current ? defaultTime(current.slots) : '')
+    const shown = current ? chosenTime(details.time, current.slots) : ''
     const stale = !(shown === ASAP ? slots.asap : slots.times.includes(shown))
     const found: OrderErrors = {
       ...(details.type === 'delivery' && !details.area.trim() && { area: required }),
       ...(!details.name.trim() && { name: required }),
-      ...(stale && { time: pastTime }),
+      ...(stale && { time: slots.asap || slots.times.length ? pastTime : copy.details.clash }),
     }
     setErrors(found)
     if (stale) setDetails((before) => ({ ...before, time: '' }))
@@ -104,6 +107,13 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
       return
     }
     requestAnimationFrame(() => bodyRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
+  }
+
+  /** A dish that is not being served now says when it is. */
+  const servedNote = (key: string) => {
+    const window = current && servingWindow(key)
+    if (!window || servedAt(window, tradingNow().minute)) return null
+    return <span className={cx('type-body-sm', styles.served)}>{copy.details.served.replace('{window}', windowLabel(window))}</span>
   }
 
   const footer = isEmpty ? undefined : (
@@ -172,6 +182,7 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
                     <span className={cx('type-body-sm', 'type-numeric', styles.unitPrice)}>
                       {formatPrice(line.price)}
                     </span>
+                    {servedNote(line.key)}
                   </span>
                   <span className={cx('type-label-md', 'type-numeric', styles.lineTotal)}>
                     {formatPrice(line.price * line.quantity)}

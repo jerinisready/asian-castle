@@ -9,9 +9,7 @@
   padding: var(--space-md);
   border-radius: var(--radius-card);
   border: var(--border-accent);
-  background: var(--surface-glass-raised);
-  backdrop-filter: blur(var(--blur-xl));
-  -webkit-backdrop-filter: blur(var(--blur-xl));
+  background: var(--color-surface);
   box-shadow: var(--shadow-2xl);
   opacity: 0;
   transform: translateY(var(--toast-offset));

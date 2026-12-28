@@ -1,5 +1,5 @@
 import type { EventsContent } from '../data/types'
-import { formatReservationDate } from './reservation'
+import { formatReservationDate, isPhone } from './reservation'
 
 type Template = EventsContent['quote']['proforma']
 
@@ -15,6 +15,19 @@ export interface QuoteRequest {
   notes: string
   /** Names of the dishes picked from the menu. */
   dishes: string[]
+}
+
+export type QuoteField = 'name' | 'contact' | 'date' | 'guests'
+
+/** What stops an estimate from being sent, field by field. `today` is the date in the restaurant's zone. */
+export function quoteErrors(request: QuoteRequest, today: string, copy: EventsContent['quote']['errors']): Partial<Record<QuoteField, string>> {
+  const guests = request.guests.trim()
+  return {
+    ...(!request.name.trim() && { name: copy.required }),
+    ...(!request.contact.trim() ? { contact: copy.required } : !isPhone(request.contact) && { contact: copy.phone }),
+    ...(!request.date ? { date: copy.required } : request.date < today && { date: copy.pastDate }),
+    ...(!(/^\d+$/.test(guests) && Number(guests) >= 1) && { guests: copy.guests }),
+  }
 }
 
 export interface ProformaRow {

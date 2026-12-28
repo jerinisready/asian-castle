@@ -51,8 +51,8 @@ export interface TableOrderContent {
   maxHint: string
   /** Accessible state of a dish already on the order. */
   selectedLabel: string
-  /** The floating order button and its preview of what is selected. */
-  fab: { label: string; peekLabel: string; more: string; open: string }
+  /** The order bar at the foot of the screen; `added` leads the line naming the dish just added. */
+  fab: { label: string; added: string; open: string }
   sheet: {
     title: string
     closeLabel: string
@@ -72,6 +72,9 @@ export interface TableOrderContent {
       comment: { label: string; placeholder: string }
       required: string
       pastTime: string
+      /** Said under a dish that is not being served now; {window} is filled in. */
+      served: string
+      clash: string
       message: { type: string; name: string; time: string; area: string; comment: string }
     }
     note: string
@@ -381,7 +384,8 @@ export interface DispatchOffer extends Claim {
   description: string
   perks: string[]
   action: WhatsAppAction
-  addItem?: TableItem
+  /** `servedAs` is the menu id whose serving hours the offer follows. */
+  addItem?: TableItem & { servedAs?: string }
   /** A quieter link under the action, e.g. to a page. */
   link?: LinkAction
 }
@@ -564,8 +568,9 @@ export interface EventsContent {
       notes: string
       notesPlaceholder: string
     }
-    /** Needs these two to build the estimate. */
+    /** Shown until the estimate can be sent. */
     missingHint: string
+    errors: { required: string; phone: string; pastDate: string; guests: string }
     proforma: {
       heading: string
       badge: string
@@ -601,7 +606,7 @@ export interface ConciergeContent {
   /** Shown beside the send button when the restaurant is closed. Never promises an instant reply. */
   closedNote: string
   sent: { title: string; message: string }
-  errors: { required: string; pastDate: string; pastTime: string; guests: string }
+  errors: { required: string; pastDate: string; pastTime: string; guests: string; phone: string }
   order: {
     fulfilment: { label: string; pickup: string; delivery: string }
     area: { label: string; placeholder: string }

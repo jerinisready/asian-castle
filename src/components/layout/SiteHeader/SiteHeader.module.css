@@ -3,9 +3,8 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-header);
-  background: var(--surface-header);
-  backdrop-filter: blur(var(--blur-xl));
-  -webkit-backdrop-filter: blur(var(--blur-xl));
+  /* Solid: nothing reads through it. */
+  background: var(--color-surface);
   box-shadow: var(--shadow-header);
 }
 
@@ -219,8 +218,8 @@
 
 /*
  * Scroll-linked header (CSS only, where scroll-driven animation exists and motion is not reduced):
- * clear glass at the top of a page that settles into the full glass over the first 160px, and a thin gold
- * reading-progress line along its lower edge that fills as the page is read.
+ * the shadow settles in over the first 160px, and a thin gold reading-progress line along its lower edge
+ * fills as the page is read.
  */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -252,7 +251,6 @@
 
 @keyframes header-settle {
   from {
-    background: color-mix(in srgb, var(--color-surface) 35%, transparent);
     box-shadow: none;
   }
 }

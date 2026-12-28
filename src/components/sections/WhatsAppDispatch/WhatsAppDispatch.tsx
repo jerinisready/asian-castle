@@ -18,10 +18,12 @@ interface WhatsAppDispatchProps {
   id: string
   content: DispatchContent
   onAddItem: (item: TableItem) => void
+  /** Puts a dish on the order and opens it, where the name and time are asked for. */
+  onOrderItem: (item: TableItem) => void
 }
 
 /** Order-direct offers, each opening a prefilled WhatsApp chat. */
-export function WhatsAppDispatch({ id, content, onAddItem }: WhatsAppDispatchProps) {
+export function WhatsAppDispatch({ id, content, onAddItem, onOrderItem }: WhatsAppDispatchProps) {
   const whatsapp = useWhatsApp()
   return (
     <Section id={id} tone="lowest" borders="both" aria-labelledby={`${id}-title`}>
@@ -69,7 +71,11 @@ export function WhatsAppDispatch({ id, content, onAddItem }: WhatsAppDispatchPro
               <div className={styles.offerActions}>
                 <Button
                   className={styles.offerCta}
-                  onClick={() => whatsapp.send(withRef(offer.action.message, concierge.intents.order.code))}
+                  onClick={() =>
+                    offer.addItem
+                      ? onOrderItem({ id: offer.id, ...offer.addItem })
+                      : whatsapp.send(withRef(offer.action.message, concierge.intents.order.code))
+                  }
                 >
                   <Icon name={offer.action.icon} size="md" tone="accent" />
                   <span>{offer.action.label}</span>

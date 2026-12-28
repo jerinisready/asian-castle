@@ -10,6 +10,8 @@ import { orderTotal, type OrderLine } from '../../utils/order'
 import { TimeOptions } from '../../components/ui/TimeOptions/TimeOptions'
 import { allTimes, bookingTimes, tradingNow } from '../../utils/booking'
 import { todayInTimeZone } from '../../utils/reservation'
+import { chosenTime, orderTimes, ASAP } from '../../utils/orderTimes'
+import { tableOrderCopy } from '../../data/home'
 import { events } from '../../data/bulk'
 import type { ConciergeContent, ConciergeIntent, ReservationContent, TableOrderContent } from '../../data/types'
 import styles from './Concierge.module.css'
@@ -67,6 +69,9 @@ export function ConciergeForm({
     setSent(false)
     setValues((previous) => ({ ...previous, date, timeSlot: open.includes(previous.timeSlot) ? previous.timeSlot : (open[0] ?? '') }))
   }
+
+  const orderSlots = intent === 'order' ? orderTimes(lines.map((line) => line.key)) : null
+  const orderCopy = tableOrderCopy.sheet.details
 
   const send = () => {
     // Read at the moment of sending, so a date that became "yesterday" at midnight is caught.
@@ -179,6 +184,26 @@ export function ConciergeForm({
                 autoComplete="street-address"
                 onChange={(event) => set('area', event.target.value)}
               />
+            ))}
+          {values.fulfilment === 'delivery' && (
+            <a href={orderCopy.area.elsewhere.href} className={cx('type-body-sm', styles.inline)}>
+              {orderCopy.area.elsewhere.label}
+            </a>
+          )}
+          {field('name', orderCopy.name.label, (props) => (
+            <input {...props} value={values.name} autoComplete="name" onChange={(event) => set('name', event.target.value)} />
+          ))}
+          {orderSlots &&
+            field('orderTime', `${orderCopy.time.label} · ${orderSlots.dayLabel}`, (props) => (
+              <select {...props} value={chosenTime(values.orderTime, orderSlots)} onChange={(event) => set('orderTime', event.target.value)}>
+                {orderSlots.asap && <option value={ASAP}>{orderCopy.time.asap}</option>}
+                {!orderSlots.asap && !orderSlots.times.length && <option value="">{orderCopy.clash}</option>}
+                {orderSlots.times.map((time) => (
+                  <option key={time} value={time}>
+                    {time}
+                  </option>
+                ))}
+              </select>
             ))}
           {field('wish', lines.length > 0 ? content.order.notes.label : content.order.wish.label, (props) => (
             <textarea

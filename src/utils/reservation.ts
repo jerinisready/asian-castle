@@ -27,6 +27,13 @@ export function readReservationForm(form: HTMLFormElement): ReservationRequest {
   }
 }
 
+/** A number someone could be called back on: 8 to 15 digits, with the usual spaces, brackets, dashes and a leading +. */
+export function isPhone(value: string): boolean {
+  const trimmed = value.trim()
+  const digits = trimmed.replace(/\D/g, '').length
+  return /^\+?[\d\s().-]+$/.test(trimmed) && digits >= 8 && digits <= 15
+}
+
 /** "2026-11-20" → "Fri, 20 Nov 2026". Read as a calendar date, so no time-zone shift. */
 export function formatReservationDate(isoDate: string, locale = 'en-GB'): string {
   const [year, month, day] = isoDate.split('-').map(Number)

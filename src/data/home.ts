@@ -153,7 +153,7 @@ export const dispatch: DispatchContent = {
         label: 'Order on WhatsApp',
         message: `Hello Asian Castle, I would like to order the Malabar Dum Biryani Pot (${biryaniPrice} AED)`,
       },
-      addItem: { name: 'Malabar Dum Biryani Pot', price: biryaniPrice },
+      addItem: { name: 'Malabar Dum Biryani Pot', price: biryaniPrice, servedAs: 'dum-biriyani-chicken' },
     },
     {
       id: 'family-hearth-feast',
@@ -250,8 +250,10 @@ export const reservation: ReservationContent = {
     timeSlot: {
       label: 'Arrival Time',
       periods: [
-        { label: 'Breakfast', from: 7 * 60 + 30, to: 11 * 60 },
-        { label: 'Lunch', from: 12 * 60 + 30, to: 15 * 60 + 30 },
+        // No gaps: a table can be asked for every half hour the doors are open.
+        { label: 'Breakfast', from: 7 * 60, to: 11 * 60 + 30 },
+        { label: 'Lunch', from: 12 * 60, to: 15 * 60 + 30 },
+        { label: 'Afternoon', from: 16 * 60, to: 17 * 60 + 30 },
         { label: 'Evening', from: 18 * 60, to: 20 * 60 + 30 },
         { label: 'Late night', from: 21 * 60 },
       ],
@@ -295,7 +297,7 @@ export const tableOrderCopy: TableOrderContent = {
   undoLabel: 'Undo',
   maxHint: 'Most per order is',
   selectedLabel: 'Selected for cooking',
-  fab: { label: 'Your table order', peekLabel: 'In your order', more: 'more', open: 'Open your order' },
+  fab: { label: 'Your table order', added: 'Added', open: 'Open your order' },
   sheet: {
     title: 'Your Table Order',
     closeLabel: 'Close table order',
@@ -324,6 +326,8 @@ export const tableOrderCopy: TableOrderContent = {
       comment: { label: 'Note (optional)', placeholder: 'Allergies, spice level, anything else' },
       required: 'Please fill this in.',
       pastTime: 'That time has passed. Please choose another.',
+      served: 'Served {window}',
+      clash: 'These dishes are not served at the same time. Remove one to send your order.',
       message: { type: 'Order type', name: 'Name', time: 'Time', area: 'Delivery area (Bu Shaghara)', comment: 'Note' },
     },
     note: 'Prices in AED. Your order is sent as a WhatsApp message; we confirm by reply.',
