@@ -30,6 +30,7 @@ export const captionedPhotos = new Set([
   'mushroom pepper fry.jpeg',
   'pothi choru.jpeg',
   'theen muttai falooda.jpeg',
+  'veg kuruma.jpeg',
   'veg friedrice.jpeg',
   'veg noodles.jpeg',
 ])
@@ -98,6 +99,7 @@ export const menuRegistry: MenuRegistryContent = {
     },
   },
   priceNote: 'All prices are in AED.',
+  barKey: 'The bar under each dish is the day, 7 AM to midnight: gold when it is served, the mark is now.',
   indexLabel: 'Menu chapters',
   picker: {
     label: 'Show the menu for',
