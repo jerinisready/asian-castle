@@ -91,6 +91,12 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
           </div>
         </div>
 
+        {/* Who the guest is dealing with: name, address and, once supplied, the licence. Contact is above. */}
+        <p className={cx('type-body-sm', styles.copyright)}>
+          {site.legalName} · {site.addressLines.join(', ')}
+          {site.licenceNumber && ` · ${content.licenceLabel} ${site.licenceNumber}`}
+        </p>
+
         <div className={styles.bottom}>
           <span className={cx('type-body-sm', styles.copyright)}>{content.copyright}</span>
           {pageLinks.length > 0 && (

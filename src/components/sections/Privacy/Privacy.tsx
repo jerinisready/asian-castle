@@ -14,26 +14,28 @@ interface PrivacyProps {
   onAsk: () => void
 }
 
-/** One short page: the allergen note, what the site stores, and which outside services it may contact. */
+/** A short policy page (privacy, terms, food safety): an optional callout on top, then plain sections. */
 export function Privacy({ id, content, onAsk }: PrivacyProps) {
   const { allergen } = content
   return (
-    <Section id={id} tone="surface" aria-label={ui.privacySection}>
+    <Section id={id} tone="surface" aria-label={ui.policySection}>
       <Container width="narrow" className={styles.stack}>
-        <section className={cx(styles.block, styles.allergen)} aria-labelledby={`${id}-allergen`}>
-          <h2 id={`${id}-allergen`} className={cx('type-headline-md', styles.heading)}>
-            <Icon name={allergen.icon} size="lg" tone="accent" />
-            <span>{allergen.title}</span>
-          </h2>
-          <p className="type-body-lg">{allergen.text}</p>
-          <div className={styles.actions}>
-            <Button variant="whatsapp" onClick={onAsk}>
-              <Icon name="chat" size="md" />
-              <span>{allergen.ask}</span>
-            </Button>
-            <PhoneReveal label={allergen.call} variant="primary" />
-          </div>
-        </section>
+        {allergen && (
+          <section className={cx(styles.block, styles.allergen)} aria-labelledby={`${id}-allergen`}>
+            <h2 id={`${id}-allergen`} className={cx('type-headline-md', styles.heading)}>
+              <Icon name={allergen.icon} size="lg" tone="accent" />
+              <span>{allergen.title}</span>
+            </h2>
+            <p className="type-body-lg">{allergen.text}</p>
+            <div className={styles.actions}>
+              <Button variant="whatsapp" onClick={onAsk}>
+                <Icon name="chat" size="md" />
+                <span>{allergen.ask}</span>
+              </Button>
+              <PhoneReveal label={allergen.call} variant="primary" />
+            </div>
+          </section>
+        )}
 
         {content.sections.map((section, index) => (
           <section key={section.title} className={styles.block} aria-labelledby={`${id}-${index}`}>

@@ -14,7 +14,7 @@ export const ui = {
   pages: 'Pages',
   legal: 'Legal',
   close: 'Close',
-  privacySection: 'Privacy and allergens',
+  policySection: 'Policy',
   buildEstimate: 'Build an estimate',
   askWhatsApp: 'Ask on WhatsApp',
   whatsapp: 'WhatsApp',
