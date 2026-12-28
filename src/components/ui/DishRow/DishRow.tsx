@@ -51,6 +51,7 @@ export function DishRow({ dish, later, until, sizes, onAdd }: DishRowProps) {
         </button>
         {dish.description && <span className={cx('type-body-sm', styles.about)}>{dish.description}</span>}
         {dish.content && <ContentMarks content={dish.content} />}
+        {dish.tags && <span className={cx('type-label-sm', styles.about)}>{dish.tags.join(' · ')}</span>}
         {hoursText && (
           <span className={cx('type-label-sm', styles.when)}>
             <Icon name="schedule" size="sm" />
