@@ -78,6 +78,6 @@ export const menuRegistry: MenuRegistryContent = {
   },
   print: {
     heading: 'Asian Castle · Menu',
-    details: `${site.addressLines.join(', ')} · ${site.phone.display} · Prices in AED`,
+    details: `${site.addressLines.join(', ')} · Prices in AED`,
   },
 }

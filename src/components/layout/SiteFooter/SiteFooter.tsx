@@ -3,8 +3,8 @@ import type { FooterContent, SiteInfo } from '../../../data/types'
 import { claimMark, isShown, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
 import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
-import { telLink } from '../../../utils/links'
-import { Chip } from '../../ui/Chip/Chip'
+import { PhoneReveal } from '../../ui/PhoneReveal/PhoneReveal'
+import { PartnerChip } from '../../ui/PartnerChip/PartnerChip'
 import { Icon } from '../../ui/Icon/Icon'
 import { MiniModal } from '../../ui/MiniModal/MiniModal'
 import styles from './SiteFooter.module.css'
@@ -60,10 +60,11 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
 
           <div className={styles.column}>
             <h2 className={cx('type-label-eyebrow', styles.accent)}>{content.contact.heading}</h2>
-            <a className={cx('type-body-sm', styles.contactLink)} href={telLink(site.phone.dial)}>
-              <Icon name={content.contact.phoneIcon} size="sm" tone="accent" />
-              <span>{site.phone.display}</span>
-            </a>
+            <PhoneReveal
+              label={content.contact.phoneLabel}
+              icon={content.contact.phoneIcon}
+              className={cx('type-body-sm', styles.contactLink)}
+            />
             <button type="button" className={cx('type-body-sm', styles.contactLink)} onClick={() => whatsapp.send()}>
               <Icon name={content.contact.whatsappIcon} size="sm" tone="accent" />
               <span>{content.contact.whatsappLabel}</span>
@@ -84,9 +85,7 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
             <p className={cx('type-body-sm', styles.about)}>{content.partners.description}</p>
             <div className={styles.partnerList}>
               {site.deliveryPartners.map((partner) => (
-                <Chip key={partner.name} href={partner.href}>
-                  {partner.name}
-                </Chip>
+                <PartnerChip key={partner.name} partner={partner} />
               ))}
             </div>
           </div>

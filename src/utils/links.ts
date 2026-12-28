@@ -6,10 +6,6 @@ export function whatsappLink(number: string, message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base
 }
 
-export function telLink(number: string): string {
-  return `tel:${number}`
-}
-
 export function formatPrice(amount: number, currency = 'AED'): string {
   return `${amount} ${currency}`
 }

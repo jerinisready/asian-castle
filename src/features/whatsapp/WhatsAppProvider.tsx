@@ -1,27 +1,27 @@
 import { useMemo, type ReactNode } from 'react'
+import { phoneDigits } from '../../data/phone'
 import { whatsappLink } from '../../utils/links'
 import { WhatsAppContext, type WhatsAppApi } from './WhatsAppContext'
 
-interface WhatsAppProviderProps {
-  /** Digits only, with country code. The only place the number is read from. */
-  number: string
-  children: ReactNode
-}
+const open = (url: string) => window.open(url, '_blank', 'noopener,noreferrer')
 
 /**
- * Holds the WhatsApp number; every WhatsApp button on the site goes through `send`.
+ * Every WhatsApp button on the site goes through here, so the number is put together only when one is tapped.
  * Planned later: ask first how to open it (browser, desktop app or QR code) in a modal. That choice
  * belongs inside `send`, so no button needs to change.
  */
-export function WhatsAppProvider({ number, children }: WhatsAppProviderProps) {
+export function WhatsAppProvider({ children }: { children: ReactNode }) {
   const api = useMemo<WhatsAppApi>(
     () => ({
       send: (message, onOpen) => {
-        window.open(whatsappLink(number, message), '_blank', 'noopener,noreferrer')
+        open(whatsappLink(phoneDigits(), message))
         onOpen?.()
       },
+      catalogue: () => {
+        open(whatsappLink(`c/${phoneDigits()}`))
+      },
     }),
-    [number],
+    [],
   )
   return <WhatsAppContext.Provider value={api}>{children}</WhatsAppContext.Provider>
 }

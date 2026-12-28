@@ -127,7 +127,7 @@ export function Shell() {
   const View = PAGE_VIEWS[page.id]
 
   return (
-    <WhatsAppProvider number={site.whatsappNumber}>
+    <WhatsAppProvider>
     <ConciergeContext.Provider value={conciergeApi}>
     <div className={styles.shell}>
       <div className={styles.sky} aria-hidden="true" data-print="hide">
