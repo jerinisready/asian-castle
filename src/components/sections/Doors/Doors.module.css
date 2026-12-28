@@ -20,10 +20,21 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-sm);
-  padding: var(--space-lg);
+  padding: 0 var(--space-lg) var(--space-lg);
+  overflow: hidden;
   border: var(--border-accent);
   border-radius: var(--radius-card);
   background: var(--color-surface-container);
+}
+
+/* The photograph runs to the card's edges. */
+.photo {
+  align-self: stretch;
+  width: calc(100% + 2 * var(--space-lg));
+  max-width: none;
+  margin-inline: calc(-1 * var(--space-lg));
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .doorTitle {

@@ -1,11 +1,13 @@
 import { pageHref } from '../utils/links'
 import { menuItems } from './menu'
+import { dish } from './dishes'
 import { images } from './images'
-import { footer, site } from './site'
-import { events } from './bulk'
-import { story } from './story'
+import { sectionIds } from './sectionIds'
+import { servedLabel } from '../utils/menu'
+import { site } from './site'
 import type {
   CommunityContent,
+  CuisinesContent,
   DispatchContent,
   DoorsContent,
   EventsStripContent,
@@ -13,6 +15,7 @@ import type {
   NowServingContent,
   StoryContent,
   HeroContent,
+  MenuCategoryId,
   IntegrityContent,
   ProximityContent,
   ReservationContent,
@@ -30,51 +33,41 @@ export const hero: HeroContent = {
   pill: { icon: 'castle', label: 'Multi Cuisine Restaurant • Bu Shaghara' },
   pillShort: site.tagline,
   headline: { lead: 'One Castle.', accent: 'Many Cuisines.' },
-  description: footer.about.description,
-  metrics: [
-    { icon: 'local_fire_department', value: '12h', label: 'Slow-cooked Dum' },
-    { icon: 'verified', value: '100%', label: 'Chilled Halal Meat' },
-    // Owner marked "18 min" as not yet confirmed.
-    { icon: 'timer', value: '18 min', label: 'Hot Food, Fast', verified: false },
-  ],
-  parking: {
-    icon: 'local_parking',
-    title: 'Parking & Valet',
-    subtitle: 'Reserved bays on 38th Street',
-    action: { icon: 'near_me', label: 'Navigate' },
-    href: site.parkingMapUrl,
-  },
+  description: 'Biryani, mandi, charcoal grill and Chinatown favourites in Bu Shaghara, Sharjah. From breakfast till late.',
   reserveAction: { icon: 'restaurant', label: 'Reserve a Table', href: pageHref('/reserve') },
   menuAction: { icon: 'menu_book', label: 'See the Menu', href: pageHref('/menu') },
-  whatsappAction: {
-    icon: 'chat',
-    label: 'Ask on WhatsApp',
-    message: 'Hello Asian Castle, I would like to reserve a table',
+  // Three plates for the time of day, so the first thing a guest sees is food they could eat now.
+  // Only dishes with a large enough photo are listed; the grill and mandi photos are too small to show this big.
+  plates: {
+    label: 'On the menu now',
+    soonLabel: 'Coming up',
+    closedLabel: 'When we open',
+    pickLabel: 'Show another dish',
+    until: 'until {time}',
+    untilClose: 'until closing',
+    from: 'from {time}',
+    groups: [
+      { from: 7 * 60, ids: ['dosa-set', 'idiyappam', 'poori-bhaji-set'] },
+      { from: 12 * 60, ids: ['shappu-meen-curry', 'chicken-paal-kaanthari', 'naadan-chicken-curry'] },
+      { from: 18 * 60, ids: ['honey-glazed-chicken', 'chilli-beef', 'chemeen-manga-curry'] },
+    ],
   },
-  partners: {
-    label: 'We are serving via:',
-    items: site.deliveryPartners,
-  },
-  showcase: {
-    image: images.diningSanctuary,
-    crestIcon: 'villa',
-    status: {
-      title: 'Kitchen Open',
-      closedTitle: 'Kitchen Closed',
-      subtitle: 'Bu Shaghara • Dine-In & Takeaway',
-      lateSubtitle: site.lateHoursNote,
-      icon: 'alarm',
-      closesPrefix: 'Till',
-      opensPrefix: 'Opens',
-    },
-  },
-  rating: {
-    icon: 'star',
-    value: '4.7',
-    valueIcon: 'grade',
-    label: '10,000+ Guests Welcomed',
-    source: 'Google rating from 37 reviews. Reviewed on other sites too.',
-  },
+  status: { open: 'Open now', closed: 'Closed now', closesPrefix: 'Till', opensPrefix: 'Opens' },
+  rating: { icon: 'star', value: '4.7', label: 'on Google, from 37 reviews', guests: '10,000+ guests welcomed' },
+}
+
+/** The kitchens under one roof. Counts and "from" prices are worked out from the price list. */
+export const cuisines: CuisinesContent = {
+  eyebrow: { icon: 'restaurant_menu', label: 'Many Cuisines' },
+  title: 'One Kitchen, Many Tables',
+  countLabel: '{count} dishes · from {price} AED',
+  tiles: ([
+    { chapter: 'kerala', title: 'The Kerala Table', photo: 'king-fish-tawa-fry' },
+    { chapter: 'grill', title: 'Charcoal Grill & Mandi', photo: 'mandi-rice-with-charcoal-chicken-full' },
+    { chapter: 'chinatown', title: 'Chinatown', photo: 'noodles-chicken' },
+    { chapter: 'morning', title: 'Breakfast', photo: 'idli-set' },
+    { chapter: 'sweet', title: 'Juices, Falooda & Sweets', photo: 'then-muttai-falooda' },
+  ] satisfies Array<{ chapter: MenuCategoryId; title: string; photo: string }>).map(({ chapter, title, photo }) => ({ chapter, title, image: dish(photo).image!, href: `${pageHref('/menu')}#${sectionIds.menu}-${chapter}` })),
 }
 
 export const integrity: IntegrityContent = {
@@ -97,8 +90,12 @@ export const integrity: IntegrityContent = {
 /** Chicken dum biriyani, priced from the price list (menu.ts). */
 const biryaniPrice = Number(menuItems.find((item) => item.id === 'dum-biriyani-chicken')?.price)
 
+/** The dish the signature section is about. */
+export const signatureDishId = 'dum-biriyani-chicken'
+
 export const signature: SignatureContent = {
-  image: images.dumBiryani,
+  image: { src: dish('dum-biriyani-chicken').image!.src, alt: 'Chicken dum biriyani with fried onions on a banana leaf' },
+  served: servedLabel(dish('dum-biriyani-chicken').window!),
   panel: {
     icon: 'soup_kitchen',
     title: 'Kaima Jeerakasala Grain',
@@ -159,6 +156,8 @@ export const dispatch: DispatchContent = {
     },
     {
       id: 'family-hearth-feast',
+      // The price and the dishes are not on the price list: hidden until the owner confirms them.
+      verified: false,
       tag: { label: 'Family Meal', tone: 'primary' },
       price: '115 AED',
       title: 'Family Feast',
@@ -345,7 +344,8 @@ export const nowServing: NowServingContent = {
   eyebrow: { icon: 'restaurant_menu', label: 'Serving Now' },
   title: 'From the Kitchen at This Hour',
   limit: 4,
-  askLabel: "Ask for today's price",
+  // Picked first when they are being served, so the four large photographs are ones worth stopping for.
+  favourites: ['kizhi-biriyani-chicken', 'butter-chicken', 'chilli-chicken', 'thenga-pori-chicken', 'noodles-chicken', 'dum-biriyani-beef', 'mandi-rice-with-charcoal-chicken-half', 'idiyappam', 'dosa-set', 'fresh-chai'],
   none: {
     open: "The list changes through the day. Ask us what is ready tonight.",
     closed: 'The kitchen is closed.',
@@ -365,7 +365,7 @@ export const nowServing: NowServingContent = {
 export const homeStory: StoryContent = {
   eyebrow: { icon: 'castle', label: 'Our Story' },
   title: 'Started by Three Friends',
-  image: story.image,
+  image: { src: dish('pidiyum-kozhiyum').image!.src, alt: 'Pidiyum kozhiyum: rice dumplings with chicken curry' },
   paragraphs: [
     ['Asian Castle began in July 2026 with three friends and one wish: authentic taste on every plate.'],
     ['Kerala and Arabian dishes lead a multi-cuisine menu, with grills and Chinatown favourites beside them.'],
@@ -380,12 +380,14 @@ export const doors: DoorsContent = {
   doors: [
     {
       icon: 'event_seat',
+      image: { src: dish('beef-coconut-fry').image!.src, alt: '' },
       title: 'Dine in',
       text: 'Send a table request on WhatsApp. Your table is confirmed when we reply.',
       action: { icon: 'event_seat', label: 'Reserve a Table', href: pageHref('/reserve') },
     },
     {
       icon: 'takeout_dining',
+      image: { src: dish('kizhi-biriyani-chicken').image!.src, alt: '' },
       title: 'Take it home',
       text: 'Order on WhatsApp, or through a delivery app.',
       action: { icon: 'takeout_dining', label: 'Order Food', href: pageHref('/order') },
@@ -396,9 +398,12 @@ export const doors: DoorsContent = {
 
 export const eventsStrip: EventsStripContent = {
   eyebrow: { icon: 'villa', label: 'Weddings & Events' },
-  title: 'Weddings and Celebrations',
-  text: events.proof.text,
-  action: { icon: 'villa', label: 'Bulk Orders & Events', href: pageHref('/events') },
+  title: 'Feeding Your Whole Celebration',
+  figure: '500 – 2,000',
+  figureLabel: 'plates, the size of events we have catered',
+  text: 'Weddings, nikah, birthdays, company lunches and Ramadan iftar.',
+  image: { src: dish('dum-biriyani-beef').image!.src, alt: 'Beef dum biriyani topped with fried onions' },
+  action: { icon: 'villa', label: 'Build an Estimate', href: pageHref('/events') },
 }
 
 export const findUs: FindUsContent = {

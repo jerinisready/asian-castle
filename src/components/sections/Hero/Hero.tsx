@@ -1,16 +1,16 @@
-import { useState } from 'react'
-import type { HeroContent, SeasonalMoment } from '../../../data/types'
-import { claimMark, isShown, shown } from '../../../utils/claims'
+import { useEffect, useState } from 'react'
+import { dish } from '../../../data/dishes'
+import type { Dish, HeroContent, SeasonalMoment } from '../../../data/types'
+import { claimMark, isShown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
+import { availability, nowLabel, priceNumber } from '../../../utils/menu'
+import { reducedMotion } from '../../../utils/motion'
+import { DumSteam } from '../../effects/DumSteam/DumSteam'
 import { LanternGlints } from '../../effects/LanternGlints/LanternGlints'
-import { useConcierge } from '../../../features/concierge/ConciergeContext'
-import { Button } from '../../ui/Button/Button'
+import { AddButton } from '../../ui/AddButton/AddButton'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
-import { PartnerChip } from '../../ui/PartnerChip/PartnerChip'
-import { CoverImage } from '../../ui/CoverImage/CoverImage'
 import { Icon } from '../../ui/Icon/Icon'
 import { SeasonalMark } from '../../ui/SeasonalMark/SeasonalMark'
-import { useSnap } from '../../ui/Section/SnapContext'
 import styles from './Hero.module.css'
 
 /** What the hour and the season have to say. Every part is optional and silent when missing. */
@@ -25,42 +25,65 @@ export interface HeroMoment {
 interface HeroProps {
   id: string
   content: HeroContent
-  /** Live open state in Sharjah time. Omit to show the open look without a time. */
-  /** Homepage view: headline, status and two actions only. Metrics, parking, WhatsApp and partners move to their pages. */
-  compact?: boolean
   moment?: HeroMoment
-  hours?: { open: boolean; late: boolean; timeLabel: string }
+  /** Live open state in Sharjah time. */
+  hours: { open: boolean; timeLabel: string }
+  /** Minutes after midnight in Sharjah. */
+  minute: number
+  onAddDish: (dish: Dish) => void
 }
 
-/** Chapter 1 — Arrival. Narrative, key facts and actions beside the arched dining-room portal. */
+/** How long each plate stays before the next one. */
+const PLATE_MS = 6000
+
 /** The arrival choreography plays on the first visit to the page only, not when coming back to it. */
 let introPlayed = false
 
-export function Hero({ id, content, hours, compact = false, moment }: HeroProps) {
-  const snap = useSnap()
+/** The plates for this time of day; while closed, the first ones out in the morning. */
+function platesFor(content: HeroContent, minute: number, open: boolean) {
+  const { groups } = content.plates
+  const group = open ? ([...groups].reverse().find((entry) => minute >= entry.from) ?? groups[groups.length - 1]) : groups[0]
+  return group.ids.map(dish)
+}
+
+/** Chapter 1 — Arrival. The name, what is cooking right now, and two ways on. The food is on the first screen. */
+export function Hero({ id, content, hours, minute, moment, onAddDish }: HeroProps) {
   const [intro] = useState(() => {
     const first = !introPlayed
     introPlayed = true
     return first
   })
-  const concierge = useConcierge()
-  const { pill, headline, metrics, parking, partners, showcase, rating } = content
+  const [step, setStep] = useState(0)
+  const [held, setHeld] = useState(false)
+  const { pill, headline, plates, status, rating } = content
+  const dishes = platesFor(content, minute, hours.open)
+  const current = dishes[step % dishes.length]
+  const served = hours.open && (!current.window || availability(current.window, minute).now)
+
+  // The plates turn over by themselves, unless the guest is on them or has asked for stillness.
+  useEffect(() => {
+    if (held || reducedMotion()) return
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setStep((n) => n + 1)
+    }, PLATE_MS)
+    return () => window.clearInterval(timer)
+  }, [held])
 
   return (
-    <section id={id} className={cx(styles.hero, snap && styles.snap, intro && styles.intro)} aria-labelledby={`${id}-title`}>
+    <section id={id} className={cx(styles.hero, intro && styles.intro)} aria-labelledby={`${id}-title`}>
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.glowBurgundy} aria-hidden="true" />
       <div className={styles.glowBrass} aria-hidden="true" />
 
       <div className={styles.grid}>
-        <div className={styles.story}>
+        <div className={styles.lead}>
           <p className={styles.pill}>
             <Icon name={pill.icon} size="md" tone="accent" />
             <span className={cx('type-label-eyebrow', styles.pillText, styles.pillLong)}>{pill.label}</span>
             <span className={cx('type-label-eyebrow', styles.pillText, styles.pillShort)}>{content.pillShort}</span>
           </p>
 
-          <div className={styles.headline}>
+          <div>
             <h1 id={`${id}-title`} className={cx('type-display-hero', styles.title)}>
               <span className={styles.line}>
                 <span className={styles.lineInner}>{headline.lead}</span>
@@ -69,145 +92,113 @@ export function Hero({ id, content, hours, compact = false, moment }: HeroProps)
                 <span className={styles.lineInner}>{headline.accent}</span>
               </span>
             </h1>
-            <div className={styles.rule} aria-hidden="true" />
+            <div className={cx('gold-rule', styles.rule)} aria-hidden="true" />
           </div>
 
           <p className={cx('type-body-lg', styles.description)}>{content.description}</p>
 
-          {(moment?.line || moment?.season) && (
-            <div className={styles.moment}>
-              {moment.line && (
-                <p className={cx('type-label-md', styles.momentLine)}>
-                  <Icon name="schedule" size="sm" tone="accent" />
-                  <span>
-                    {moment.line}
-                    {moment.here && <span className={styles.here}> · {moment.here}</span>}
-                  </span>
-                </p>
-              )}
-              {moment.season && (
-                <p className={cx('type-label-md', styles.season)}>
-                  <SeasonalMark mark={moment.season.moment.mark} />
-                  <span>
-                    {moment.season.moment.greeting}
-                    {moment.season.iftar && <span className={styles.here}> {moment.season.iftar}.</span>}
-                    {moment.season.moment.hours && <span className={styles.here}> {moment.season.moment.hours}</span>}
-                  </span>
-                </p>
-              )}
-            </div>
-          )}
-
-          {!compact && (
-          <ul className={styles.metrics}>
-            {shown(metrics).map((metric) => (
-              <li key={metric.label} className={styles.metric} {...claimMark(metric)}>
-                <span className={styles.metricIcon}>
-                  <Icon name={metric.icon} size="lg" tone="accent" />
+          <div className={styles.moment}>
+            <p className={cx('type-label-md', styles.status)} data-closed={hours.open ? undefined : 'true'}>
+              {hours.open && <span className="live-pulse" aria-hidden="true" />}
+              <strong>{hours.open ? status.open : status.closed}</strong>
+              <span>· {hours.timeLabel}</span>
+            </p>
+            {moment?.line && (
+              <p className={cx('type-label-md', styles.momentLine)}>
+                <Icon name="schedule" size="sm" tone="accent" />
+                <span>
+                  {moment.line}
+                  {moment.here && <span className={styles.here}> · {moment.here}</span>}
                 </span>
-                <span className={styles.metricText}>
-                  <span className={cx('type-headline-sm', styles.metricValue)}>{metric.value}</span>
-                  <span className={cx('type-label-sm', styles.metricLabel)}>{metric.label}</span>
+              </p>
+            )}
+            {moment?.season && (
+              <p className={cx('type-label-md', styles.season)}>
+                <SeasonalMark mark={moment.season.moment.mark} />
+                <span>
+                  {moment.season.moment.greeting}
+                  {moment.season.iftar && <span className={styles.here}> {moment.season.iftar}.</span>}
+                  {moment.season.moment.hours && <span className={styles.here}> {moment.season.moment.hours}</span>}
                 </span>
-              </li>
-            ))}
-            {isShown(parking) && (
-              <li className={styles.parkingItem} {...claimMark(parking)}>
-                <a href={parking.href} target="_blank" rel="noopener noreferrer" className={styles.parking}>
-                  <span className={styles.parkingMain}>
-                    <span className={cx(styles.metricIcon, styles.parkingIcon)}>
-                      <Icon name={parking.icon} size="md" tone="accent" />
-                    </span>
-                    <span className={styles.metricText}>
-                      <span className={cx('type-label-sm', styles.parkingTitle)}>{parking.title}</span>
-                      <span className={cx('type-label-sm', styles.metricLabel)}>{parking.subtitle}</span>
-                    </span>
-                  </span>
-                  <span className={cx('type-label-sm', styles.navigate)}>
-                    <span>{parking.action.label}</span>
-                    <Icon name={parking.action.icon} size="xs" />
-                  </span>
-                </a>
-              </li>
+              </p>
             )}
-          </ul>
-          )}
-
-          <div className={styles.actions}>
-            <ButtonLink href={content.reserveAction.href} size="lg" className={styles.reserveButton}>
-              <Icon name={content.reserveAction.icon} size="lg" tone="accent" className={styles.reserveIcon} />
-              <span>{content.reserveAction.label}</span>
-              <Icon name="arrow_forward" size="md" />
-            </ButtonLink>
-            <ButtonLink href={content.menuAction.href} variant="secondary" className={styles.menuButton}>
-              <Icon name={content.menuAction.icon} size="lg" />
-              <span>{content.menuAction.label}</span>
-            </ButtonLink>
-            {!compact && (
-              <Button variant="quiet" onClick={() => concierge?.open('ask')}>
-                <Icon name={content.whatsappAction.icon} size="sm" tone="accent" />
-                <span>{content.whatsappAction.label}</span>
-              </Button>
-            )}
-          </div>
-
-          <div className={styles.partners}>
-            <span className={cx('type-label-sm', styles.partnersLabel)}>{partners.label}</span>
-            <div className={styles.partnerList}>
-              {partners.items.map((partner) => (
-                <PartnerChip key={partner.name} partner={partner} tone="highest" />
-              ))}
-            </div>
           </div>
         </div>
 
-        <div className={styles.showcase}>
+        <div
+          className={styles.showcase}
+          onPointerEnter={() => setHeld(true)}
+          onPointerLeave={() => setHeld(false)}
+          onFocus={() => setHeld(true)}
+          onBlur={() => setHeld(false)}
+        >
           <figure className={cx(styles.arch, 'slow-drift')}>
-            <CoverImage image={showcase.image} priority className={styles.archImage} />
+            {dishes.map((plate) => (
+              <img
+                key={plate.id}
+                src={plate.image?.src}
+                alt={plate.id === current.id ? plate.name : ''}
+                aria-hidden={plate.id === current.id ? undefined : true}
+                className={cx(styles.plate, plate.id === current.id && styles.plateOn)}
+                fetchPriority={plate.id === dishes[0].id ? 'high' : 'low'}
+                decoding="async"
+              />
+            ))}
             <div className={styles.archShade} aria-hidden="true" />
-            <LanternGlints />
-            <div className={styles.crest} aria-hidden="true">
-              <span className={styles.crestBadge}>
-                <Icon name={showcase.crestIcon} size="3xl" tone="accent" />
-              </span>
+            <div className={styles.steam} aria-hidden="true">
+              <DumSteam />
             </div>
-            <figcaption className={styles.status}>
-              <span className={styles.statusMain}>
-                <span
-                  className={styles.liveDot}
-                  aria-hidden="true"
-                  data-closed={hours && !hours.open ? 'true' : undefined}
-                />
-                <span className={styles.statusText}>
-                  <span className={cx('type-label-sm', styles.statusTitle)}>
-                    {hours && !hours.open ? showcase.status.closedTitle : showcase.status.title}
-                  </span>
-                  <span className={cx('type-body-sm', styles.statusSubtitle)}>
-                    {hours?.late ? showcase.status.lateSubtitle : showcase.status.subtitle}
-                  </span>
+            <LanternGlints />
+            <figcaption className={styles.card}>
+              <span className={styles.cardText}>
+                <span className={cx('type-label-eyebrow', styles.cardLabel)}>{!hours.open ? plates.closedLabel : served ? plates.label : plates.soonLabel}</span>
+                <span className={cx('type-headline-sm', styles.cardName)}>{current.name}</span>
+                <span className={cx('type-label-sm', styles.cardWhen)}>
+                  {current.price !== 'ask' && <strong className={styles.cardPrice}>{priceNumber(current.price)} AED</strong>}
+                  {current.window && ` · ${nowLabel(current.window, minute, hours.open, plates)}`}
                 </span>
               </span>
-              <span className={styles.statusTime}>
-                <Icon name={showcase.status.icon} size="sm" />
-                <span className={cx('type-label-sm', styles.statusTimeText)}>{hours?.timeLabel}</span>
-              </span>
+              {served && current.price !== 'ask' && (
+                <AddButton className={styles.add} itemKey={current.id} label={`Add ${current.name} to your table order`} onAdd={() => onAddDish(current)} />
+              )}
             </figcaption>
           </figure>
 
+          <div className={styles.picks} role="group" aria-label={plates.pickLabel}>
+            {dishes.map((plate, index) => (
+              <button
+                key={plate.id}
+                type="button"
+                className={cx(styles.pick, plate.id === current.id && styles.pickOn)}
+                aria-pressed={plate.id === current.id}
+                aria-label={plate.name}
+                onClick={() => setStep(index)}
+              >
+                <img src={plate.image?.src} alt="" loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.foot}>
+          <div className={styles.actions}>
+            <ButtonLink href={content.menuAction.href} size="lg">
+              <Icon name={content.menuAction.icon} size="lg" tone="accent" />
+              <span>{content.menuAction.label}</span>
+              <Icon name="arrow_forward" size="md" />
+            </ButtonLink>
+            <ButtonLink href={content.reserveAction.href} variant="secondary" size="lg">
+              <Icon name={content.reserveAction.icon} size="lg" />
+              <span>{content.reserveAction.label}</span>
+            </ButtonLink>
+          </div>
           {isShown(rating) && (
-            <div className={styles.rating} {...claimMark(rating)}>
-              <span className={styles.ratingIcon}>
-                <Icon name={rating.icon} size="3xl" />
+            <p className={cx('type-body-sm', styles.rating)} {...claimMark(rating)}>
+              <Icon name={rating.icon} size="sm" tone="accent" />
+              <span>
+                <strong>{rating.value}</strong> {rating.label} · {rating.guests}
               </span>
-              <span className={styles.ratingText}>
-                <span className={styles.ratingValueRow}>
-                  <span className={cx('type-headline-sm', styles.ratingValue)}>{rating.value}</span>
-                  <Icon name={rating.valueIcon} size="sm" />
-                </span>
-                <span className={cx('type-label-sm', styles.ratingLabel)}>{rating.label}</span>
-                {rating.source && <span className={cx('type-label-sm', styles.ratingLabel)}>{rating.source}</span>}
-              </span>
-            </div>
+            </p>
           )}
         </div>
       </div>

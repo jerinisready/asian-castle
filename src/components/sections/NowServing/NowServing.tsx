@@ -4,7 +4,7 @@ import { useFlip } from '../../../hooks/useFlip'
 import { cx } from '../../../utils/cx'
 import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
-import { DishRow } from '../../ui/DishRow/DishRow'
+import { DishCard } from '../../ui/DishCard/DishCard'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
 import { Icon } from '../../ui/Icon/Icon'
 import { Container } from '../../ui/Section/Container'
@@ -25,14 +25,14 @@ interface NowServingProps {
   onAddDish: (dish: Dish) => void
 }
 
-/** A handful of dishes for this hour, with prices, and one way on to the whole menu. */
+/** A handful of dishes for this hour, large, with prices, and one way on to the whole menu. */
 export function NowServing({ id, content, dishes, closedIntro, change, note, onAddDish }: NowServingProps) {
   const concierge = useConcierge()
   const closed = closedIntro !== undefined
   const list = useFlip<HTMLUListElement>()
   return (
-    <Section id={id} tone="surface" aria-labelledby={`${id}-title`}>
-      <Container width="narrow" className={styles.inner}>
+    <Section id={id} tone="surface" spacing="xl" aria-labelledby={`${id}-title`}>
+      <Container className={styles.inner}>
         <div>
           <Eyebrow icon={(closed ? content.closed : content).eyebrow.icon} iconSize="md">
             {(closed ? content.closed : content).eyebrow.label}
@@ -46,9 +46,11 @@ export function NowServing({ id, content, dishes, closedIntro, change, note, onA
           {note && <p className={cx('type-body-sm', styles.note)}>{note}</p>}
         </div>
         {dishes.length > 0 ? (
-          <ul ref={list} className={styles.list}>
+          <ul ref={list} className={styles.shelf}>
             {dishes.map((dish) => (
-              <DishRow key={dish.id} dish={dish} askLabel={content.askLabel} onAdd={onAddDish} />
+              <li key={dish.id} data-flip={dish.id} className={styles.plate}>
+                <DishCard dish={dish} variant="feature" onAdd={onAddDish} />
+              </li>
             ))}
           </ul>
         ) : (

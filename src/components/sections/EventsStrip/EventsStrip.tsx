@@ -12,23 +12,30 @@ interface EventsStripProps {
   content: EventsStripContent
 }
 
-/** A quiet strip for weddings and large orders: one line of proof and one link. */
+/** Weddings and large orders: a banana-leaf meal, the number that makes the case, and one way to ask. */
 export function EventsStrip({ id, content }: EventsStripProps) {
   return (
-    <Section id={id} tone="surface" aria-labelledby={`${id}-title`}>
-      <Container width="narrow" className={styles.inner}>
-        <Eyebrow icon={content.eyebrow.icon} iconSize="md">
-          {content.eyebrow.label}
-        </Eyebrow>
-        <h2 id={`${id}-title`} className={cx('type-headline-lg', styles.title)}>
-          {content.title}
-        </h2>
-        <span className="gold-rule" aria-hidden="true" />
-        <p className={cx('type-body-lg', styles.text)}>{content.text}</p>
-        <ButtonLink href={content.action.href} variant="secondary">
-          <Icon name={content.action.icon} size="md" tone="accent" />
-          <span>{content.action.label}</span>
-        </ButtonLink>
+    <Section id={id} tone="surface" spacing="xl" aria-labelledby={`${id}-title`}>
+      <Container className={styles.band}>
+        <div className={styles.copy}>
+          <Eyebrow icon={content.eyebrow.icon} iconSize="md">
+            {content.eyebrow.label}
+          </Eyebrow>
+          <h2 id={`${id}-title`} className={cx('type-headline-lg', styles.title)}>
+            {content.title}
+          </h2>
+          <p className={styles.proof}>
+            <span className={cx('type-display-hero', styles.figure)}>{content.figure}</span>
+            <span className={cx('type-body-md', styles.text)}>{content.figureLabel}</span>
+          </p>
+          <span className="gold-rule" aria-hidden="true" />
+          <p className={cx('type-body-lg', styles.text)}>{content.text}</p>
+          <ButtonLink href={content.action.href}>
+            <Icon name={content.action.icon} size="md" tone="accent" />
+            <span>{content.action.label}</span>
+          </ButtonLink>
+        </div>
+        <img src={content.image.src} alt={content.image.alt} loading="lazy" decoding="async" className={styles.photo} />
       </Container>
     </Section>
   )

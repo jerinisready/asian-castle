@@ -90,7 +90,7 @@ export function Shell() {
   const hours = {
     open: status.open,
     late: isLateHour(status, status.minute),
-    timeLabel: `${status.open ? hero.showcase.status.closesPrefix : hero.showcase.status.opensPrefix} ${formatMinute(status.changeAt)}`,
+    timeLabel: `${status.open ? hero.status.closesPrefix : hero.status.opensPrefix} ${formatMinute(status.changeAt)}`,
     changeAt: status.changeAt,
     changeInDays: status.changeInDays,
   }

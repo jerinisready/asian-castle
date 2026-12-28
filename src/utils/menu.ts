@@ -44,6 +44,16 @@ export function servingNow<T extends { chapter: string; price: number | 'ask'; f
   return picked
 }
 
+/** "until 6 PM" / "until closing" while a dish is served, "from 6 PM" while it is not. */
+export function nowLabel(window: { from: number; to: number }, minute: number, open: boolean, words: { until: string; untilClose: string; from: string }): string {
+  if (open && availability(window, minute).now) {
+    return window.to > 1440 ? words.untilClose : words.until.replace('{time}', shortLabel(window.to))
+  }
+  return words.from.replace('{time}', shortLabel(window.from))
+}
+
+const shortLabel = (minute: number) => formatMinute(minute % 1440).replace(':00', '')
+
 /** "7:30 AM – 11:00 AM", or "12:00 PM – Closing" for a dish served until the kitchen closes. */
 export function windowLabel(window: { from: number; to: number }): string {
   return `${clockLabel(window.from)} – ${window.to > 1440 ? ui.closing : clockLabel(window.to)}`

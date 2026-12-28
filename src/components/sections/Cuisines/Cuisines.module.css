@@ -1,0 +1,74 @@
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.title {
+  margin-block: var(--space-xs) var(--space-sm);
+  color: var(--color-on-surface);
+}
+
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.cell:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.tile {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-container);
+  box-shadow: var(--shadow-lg);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slower) var(--ease-out);
+}
+
+.tile:hover .photo,
+.tile:focus-visible .photo {
+  transform: scale(var(--hover-zoom));
+}
+
+.words {
+  /* On a photograph, so it keeps the night colours in both themes. */
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-xl) var(--space-md) var(--space-sm);
+  background: linear-gradient(to top, color-mix(in srgb, var(--ac-obsidian) 92%, transparent) 40%, transparent);
+}
+
+.name {
+  color: var(--ac-ivory);
+  line-height: 1.15;
+}
+
+.count {
+  color: var(--ac-champagne);
+}
+
+@media (min-width: 900px) {
+  .mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+}

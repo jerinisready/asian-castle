@@ -25,7 +25,7 @@ export function SignaturePot({ id, content, onAddItem }: SignaturePotProps) {
   const sidesId = useId()
 
   return (
-    <Section id={id} tone="surface" className={styles.section} aria-labelledby="signature-title">
+    <Section id={id} tone="surface" spacing="xl" className={styles.section} aria-labelledby="signature-title">
       <Container className={styles.grid}>
         <div className={styles.mediaColumn}>
           <figure className={styles.frame}>
@@ -55,6 +55,10 @@ export function SignaturePot({ id, content, onAddItem }: SignaturePotProps) {
             <br />
             <span className={styles.titleAccent}>{title.accent}</span>
           </h2>
+          <p className={cx('type-label-md', styles.served)}>
+            <Icon name="schedule" size="sm" tone="accent" />
+            <span>{content.served}</span>
+          </p>
 
           <ul className={styles.specs}>
             {shown(specs).map((spec) => (

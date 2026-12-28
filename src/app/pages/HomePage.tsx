@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Cuisines } from '../../components/sections/Cuisines/Cuisines'
 import { SectionRail } from '../../components/ui/SectionRail/SectionRail'
-import { SnapContext } from '../../components/ui/Section/SnapContext'
-import { ChefSelections } from '../../components/sections/ChefSelections/ChefSelections'
 import { Doors } from '../../components/sections/Doors/Doors'
 import { EventsStrip } from '../../components/sections/EventsStrip/EventsStrip'
 import { FindUs } from '../../components/sections/FindUs/FindUs'
@@ -9,14 +8,13 @@ import { Hero, type HeroMoment } from '../../components/sections/Hero/Hero'
 import { NowServing } from '../../components/sections/NowServing/NowServing'
 import { SignaturePot } from '../../components/sections/SignaturePot/SignaturePot'
 import { Story } from '../../components/sections/Story/Story'
-import { chefSelections, dish } from '../../data/dishes'
+import { dish } from '../../data/dishes'
 import { dayBoundaries, dayparts, seasons } from '../../data/moments'
 import { skyScene } from '../../data/sky'
-import { doors, eventsStrip, findUs, hero, homeStory, nowServing, signature } from '../../data/home'
+import { cuisines, doors, eventsStrip, findUs, hero, homeStory, nowServing, signature, signatureDishId } from '../../data/home'
 import { menuItems } from '../../data/menu'
 import { sectionIds, site } from '../../data/site'
 import { visit } from '../../data/visit'
-import { pageHref } from '../../utils/links'
 import { servingNow } from '../../utils/menu'
 import {
   activeMoment,
@@ -37,8 +35,8 @@ import type { PageContext } from './types'
 const railIds = [
   sectionIds.arrival,
   sectionIds.nowServing,
-  sectionIds.signature,
-  sectionIds.chefSelections,
+  sectionIds.signature, signatureDishId,
+  sectionIds.cuisines,
   sectionIds.homeStory,
   sectionIds.doors,
   sectionIds.eventsStrip,
@@ -48,21 +46,25 @@ const railIds = [
 /** Which chapters "Now serving" draws from first: the dishes people come for, then starters, sweets and breakfast. */
 const servingOrder = ['kerala', 'grill', 'chinatown', 'begin', 'sweet', 'morning', 'hot']
 
-/** Home: seven calm moments. Each hands the guest to the page that does the job. Section order lives here. */
+/** Home: the food first, then each moment hands the guest to the page that does the job. Section order lives here. */
 export function HomePage({ hours, minute, weather, onAddItem, onAddDish }: PageContext) {
-  // The home page is read one moment at a time: each section fills the screen and scrolling steps to the next.
+  // Sections rise into view as the guest scrolls to them (see global.css).
   useEffect(() => {
-    document.documentElement.classList.add('snap-sections')
-    return () => document.documentElement.classList.remove('snap-sections')
+    document.documentElement.classList.add('arrivals')
+    return () => document.documentElement.classList.remove('arrivals')
   }, [])
   // Cool drinks lead in the heat, hot cups and soups lead when it is cool or raining; otherwise the usual order.
   const { lead, kind } = weatherLead(weather)
   const order = [...lead, ...servingOrder.filter((chapter) => !lead.includes(chapter))]
   // Behind a shut door nothing is "now": show what comes out first when it opens, cups and breakfast.
+  // Shown large, so only dishes with a photo, the favourites first, and none the hero or the signature already shows.
+  const shownAbove = new Set([...hero.plates.groups.flatMap((group) => group.ids), signatureDishId])
+  const rank = (id: string) => (nowServing.favourites.includes(id) ? nowServing.favourites.indexOf(id) : nowServing.favourites.length)
+  const pictured = menuItems.filter((item) => item.image && !shownAbove.has(item.id)).sort((a, b) => rank(a.id) - rank(b.id))
   const dishes = (
     hours.open
-      ? servingNow(menuItems, order, minute, nowServing.limit)
-      : servingNow(menuItems, ['morning', 'hot'], dayBoundaries.breakfastFrom, nowServing.limit)
+      ? servingNow(pictured, order, minute, nowServing.limit)
+      : servingNow(pictured, ['morning', 'hot'], dayBoundaries.breakfastFrom, nowServing.limit)
   ).map((item) => dish(item.id))
   const weatherNote = kind && hours.open ? weatherNoteLine(seasons.weatherNote[kind], weather) : undefined
   const change = changeoverLine({ minute, ...hours })
@@ -86,8 +88,8 @@ export function HomePage({ hours, minute, weather, onAddItem, onAddDish }: PageC
     moment.season = { moment: season, iftar: season.iftar ? iftarLine(seasons.iftarLine, sunset) : undefined }
   }
   return (
-    <SnapContext.Provider value>
-      <Hero id={sectionIds.arrival} content={hero} hours={hours} compact moment={moment} />
+    <>
+      <Hero id={sectionIds.arrival} content={hero} hours={hours} minute={minute} moment={moment} onAddDish={onAddDish} />
       <NowServing
         id={sectionIds.nowServing}
         content={nowServing}
@@ -98,18 +100,12 @@ export function HomePage({ hours, minute, weather, onAddItem, onAddDish }: PageC
         onAddDish={onAddDish}
       />
       <SignaturePot id={sectionIds.signature} content={signature} onAddItem={onAddItem} />
-      <ChefSelections
-        id={sectionIds.chefSelections}
-        content={chefSelections}
-        onAddDish={onAddDish}
-        limit={2}
-        action={{ icon: 'menu_book', label: nowServing.action.label, href: pageHref('/menu') }}
-      />
+      <Cuisines id={sectionIds.cuisines} content={cuisines} />
       <Story id={sectionIds.homeStory} content={homeStory} />
       <Doors id={sectionIds.doors} content={doors} partners={site.deliveryPartners} />
       <EventsStrip id={sectionIds.eventsStrip} content={eventsStrip} />
       <FindUs id={sectionIds.findUs} content={findUs} visit={visit} site={site} hours={hours} />
       <SectionRail ids={railIds} />
-    </SnapContext.Provider>
+    </>
   )
 }

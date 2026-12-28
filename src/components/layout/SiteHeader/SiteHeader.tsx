@@ -43,6 +43,8 @@ export function SiteHeader({
   sound,
   theme,
 }: SiteHeaderProps) {
+  // Phones have room for the first half of the tagline only.
+  const [cuisine, area] = site.tagline.split(' • ')
   const [navOpen, setNavOpen] = useState(false)
   const navSheetId = useId()
   const concierge = useConcierge()
@@ -58,7 +60,10 @@ export function SiteHeader({
           <img className={styles.logo} src={site.logo.src} alt={site.logo.alt} width={40} height={40} />
           <span className={styles.brandText}>
             <span className={cx('type-headline-sm', styles.brandName)}>{site.name}</span>
-            <span className={cx('type-label-sm', styles.brandTagline)}>{site.tagline}</span>
+            <span className={cx('type-label-sm', styles.brandTagline)}>
+              {cuisine}
+              <span className={styles.brandArea}> • {area}</span>
+            </span>
           </span>
         </a>
 
