@@ -14,12 +14,14 @@ import { pages } from './data/pages'
 import { privacy } from './data/privacy'
 import { restaurantSchema, siteUrl } from './data/seo'
 import { site } from './data/site'
+import { shareImages } from './data/share'
 import { story } from './data/story'
 import { visit } from './data/visit'
 import type { MenuItem, PrivacyContent, StoryContent } from './data/types'
 import { formatMinute } from './utils/sky'
 
-export { pages, siteUrl }
+export { pages, shareImages, siteUrl }
+export { aiMarkdown, aiPage, aiPageBody, llmsText } from './aiContent'
 
 export const escape = (value: string): string =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -116,17 +118,35 @@ const faqSchema = (items: ReadonlyArray<{ question: string; answer: string }>) =
   })),
 })
 
+const prices = menuItems.flatMap((item) => (item.price === 'ask' ? [] : [item.price]))
+
+/** The name Google shows above a result ("site name"). Home page only. */
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  name: 'Asian Castle',
+  alternateName: ['Asian Castle Restaurant', 'Asian Castle Sharjah'],
+  url: `${siteUrl}/`,
+  inLanguage: 'en',
+  publisher: { '@id': `${siteUrl}/#restaurant` },
+}
+
 /** The structured data of one page: the restaurant on Home and Visit, the menu, the questions, and breadcrumbs. */
 export function pageSchemas(id: string): object[] {
   const page = pages.find((candidate) => candidate.id === id)!
   const restaurant = {
     ...restaurantSchema,
-    image: [`${siteUrl}/og-image.png`, `${siteUrl}/menu/chicken%20biriyani.jpeg`],
+    image: [`${siteUrl}/${shareImages.home.file}`, `${siteUrl}/menu/chicken%20biriyani.jpeg`, `${siteUrl}/menu/shappu%20meen%20curry.jpeg`],
+    logo: `${siteUrl}/apple-touch-icon.png`,
+    priceRange: `AED ${Math.min(...prices)} - ${Math.max(...prices)}`,
+    hasMenu: addressOf('/menu'),
     hasMap: `https://www.google.com/maps/search/?api=1&query=${site.geo.latitude},${site.geo.longitude}`,
     menu: addressOf('/menu'),
     acceptsReservations: addressOf('/reserve'),
   }
   const schemas: object[] = []
+  if (id === 'home') schemas.push(websiteSchema)
   if (id === 'home' || id === 'visit') schemas.push(restaurant)
   if (id === 'menu') schemas.push(menuSchema())
   if (id === 'bulk') schemas.push(faqSchema(events.faq.items))
