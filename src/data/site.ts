@@ -38,10 +38,10 @@ export const site: SiteInfo = {
   // Not confirmed by the client: hidden in the live site until this is set to true.
   privateDiningEmailVerified: false,
   deliveryPartners: [
-    // Keeta, Talabat and Smiles open a general page, not Asian Castle's own listing, so their buttons say so
-    // (partnerGeneralNote). Set `general` to false once the owner sends the direct store links.
+    // Talabat opens Asian Castle's own listing (link from the owner). Keeta and Smiles open a general page, so their
+    // buttons say so (partnerGeneralNote); set `general` to false once the owner sends those direct store links.
     { name: 'Keeta', general: true, href: 'https://www.keeta-global.com/' },
-    { name: 'Talabat', general: true, href: 'https://www.talabat.com/uae/city/sharjah' },
+    { name: 'Talabat', href: 'https://www.talabat.com/uae/restaurant/1123538/asian-castle-restaurant-abu-shagara?aid=1584' },
     { name: 'Noon Minutes', href: 'https://minutes.noon.com/uae-en/search/?q=ASIAN%20CASTLE' },
     { name: 'Smiles', general: true, href: 'https://smiles.ae/en/food/delivery-pickup.html' },
     { name: 'Whatsapp Us', whatsapp: true },
@@ -103,6 +103,8 @@ export const header: HeaderContent = {
 }
 
 export const footer: FooterContent = {
+  notice:
+    'This site helps you write your WhatsApp message to us, for quick and comfortable conversation. Send us what you need and we will call or message you back.',
   about: {
     icon: 'castle',
     description: 'Multi-cuisine food in the heart of Bu Shaghara, Sharjah.',

@@ -78,7 +78,7 @@ export const faq: FaqPageContent = {
         {
           question: 'Which delivery apps can I use?',
           answer:
-            'Keeta, Talabat, Noon Minutes and Smiles. Some of our buttons open the app’s own site, where you search for Asian Castle.',
+            'Keeta, Talabat, Noon Minutes and Smiles. The Talabat button opens our own page there. Keeta and Smiles open the app’s own site, where you search for Asian Castle.',
         },
         { question: 'How can I pay?', answer: 'By cash or card, at the restaurant or on delivery.', verified: false },
       ],

@@ -500,6 +500,8 @@ export interface CommunityContent {
 /* ── Footer ───────────────────────────────────────── */
 
 export interface FooterContent {
+  /** How messaging works, on every page. */
+  notice: string
   about: { icon: IconName; description: string; eyebrow: string }
   hours: { heading: string; icon: IconName }
   licenceLabel: string
