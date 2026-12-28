@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { Dish, MenuCategoryId, MenuRegistryContent } from '../../../data/types'
+import type { Dish, MenuRegistryContent } from '../../../data/types'
 import { useFlip } from '../../../hooks/useFlip'
 import { useActiveSection } from '../../../hooks/useActiveSection'
 import { cx } from '../../../utils/cx'
@@ -76,17 +76,8 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
     return dish.window.to > 1440 ? undefined : timeText(picker.until, dish.window.to)
   }
 
-  /** Served dishes first, and chapters that have any before those that have none; the rest keep their order. */
-  const readyFirst = <T,>(list: T[], ready: (item: T) => boolean): T[] => [...list.filter(ready), ...list.filter((item) => !ready(item))]
-  // The chapters that suit the hour come to the top: breakfast in the morning, the grill in the evening.
-  const lead = at === undefined ? [] : ([...picker.leading].reverse().find((entry) => at >= entry.from) ?? picker.leading[picker.leading.length - 1]).chapters
-  const rank = (chapter: MenuCategoryId) => (lead.includes(chapter) ? lead.indexOf(chapter) : lead.length)
-  const chapters = readyFirst(
-    content.chapters
-      .filter((chapter) => found.some((dish) => dish.category === chapter.id))
-      .sort((a, b) => rank(a.id) - rank(b.id)),
-    (chapter) => content.dishes.some((dish) => dish.category === chapter.id && isReady(dish)),
-  )
+  // Always in the menu's own order, morning first: the hour changes what each row says, never where it sits.
+  const chapters = content.chapters.filter((chapter) => found.some((dish) => dish.category === chapter.id))
   /** Half and Full of one dish share a row; the price list keeps them as two, so an order still names the size. */
   const rows = (dishes: Dish[]) => {
     const bySize = new Map<string, Dish[]>()
@@ -274,7 +265,7 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
                     <div key={group.label} className={styles.group}>
                       {groups.length > 1 && <h3 className={cx('type-label-eyebrow', styles.groupTitle)}>{group.label}</h3>}
                       <ul className={styles.list}>
-                        {rows(readyFirst(group.dishes, isReady)).map((sizes) => {
+                        {rows(group.dishes).map((sizes) => {
                           const dish = sizes[sizes.length - 1]
                           return (
                             <DishRow
