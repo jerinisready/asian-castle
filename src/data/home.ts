@@ -49,7 +49,7 @@ export const hero: HeroContent = {
   whatsappAction: {
     icon: 'chat',
     label: 'Ask on WhatsApp',
-    message: 'Salam Asian Castle I would like to reserve a table',
+    message: 'Hello Asian Castle, I would like to reserve a table',
   },
   partners: {
     label: 'We are serving via:',
@@ -88,7 +88,7 @@ export const integrity: IntegrityContent = {
     { icon: 'set_meal', value: '100% Halal', title: 'Chilled Fresh Meat', description: 'Chilled halal meat, always fresh' },
     { icon: 'local_parking', value: 'Parking & Valet', title: 'Easy Arrival', description: 'Parking at Bu Shaghara' },
     { icon: 'hourglass_top', value: '2h Rule', title: 'Fresh Dum Rule', description: 'Re-sealed pots discarded promptly' },
-    { icon: 'schedule', value: '7 AM – Late', title: 'Breakfast to Late Night', description: 'Fresh Appams to late night Grills' },
+    { icon: 'schedule', value: '7 AM – Late', title: 'Breakfast to Late Night', description: 'Breakfast to late-night grills' },
     // Not confirmed by the client.
     { icon: 'health_and_safety', value: 'Zero MSG', title: '12h Bone Broth', description: 'Naturally umami-reduced stocks', verified: false },
   ],
@@ -140,7 +140,7 @@ export const dispatch: DispatchContent = {
   cta: {
     icon: 'forum',
     label: 'Chat on WhatsApp',
-    message: 'Salam Asian Castle I would like to order directly',
+    message: 'Hello Asian Castle, I would like to order directly',
   },
   offers: [
     {
@@ -153,7 +153,7 @@ export const dispatch: DispatchContent = {
       action: {
         icon: 'send',
         label: 'Order on WhatsApp',
-        message: `Salam Asian Castle I would like to order the Malabar Dum Biryani Pot (${biryaniPrice} AED)`,
+        message: `Hello Asian Castle, I would like to order the Malabar Dum Biryani Pot (${biryaniPrice} AED)`,
       },
       addItem: { name: 'Malabar Dum Biryani Pot', price: biryaniPrice },
     },
@@ -167,7 +167,7 @@ export const dispatch: DispatchContent = {
       action: {
         icon: 'send',
         label: 'Order on WhatsApp',
-        message: 'Salam Asian Castle I would like to order the Family Feast (115 AED)',
+        message: 'Hello Asian Castle, I would like to order the Family Feast (115 AED)',
       },
       addItem: { name: 'Family Feast', price: 115 },
     },
@@ -182,7 +182,7 @@ export const dispatch: DispatchContent = {
       action: {
         icon: 'chat',
         label: 'Chat With Us',
-        message: 'Salam Asian Castle I would like to discuss a custom order',
+        message: 'Hello Asian Castle, I would like to discuss a custom order',
       },
       link: { icon: 'villa', label: 'Planning an event? Build an estimate', href: pageHref('/events') },
     },
@@ -207,7 +207,7 @@ export const proximity: ProximityContent = {
       action: {
         icon: 'send',
         label: 'Order on WhatsApp',
-        message: 'Salam Asian Castle I would like to order delivery to Bu Shaghara',
+        message: 'Hello Asian Castle, I would like to order delivery to Bu Shaghara',
       },
     },
     outside: {
@@ -236,7 +236,7 @@ export const reservation: ReservationContent = {
   badge: { icon: 'chat', label: 'Booking Through WhatsApp' },
   fields: {
     name: { label: 'Your Name', placeholder: 'Your name' },
-    contact: { label: 'Contact (UAE Mobile)', placeholder: '+971 50 ...' },
+    contact: { label: 'Your mobile number', placeholder: 'With country code' },
     partySize: {
       label: 'Party Size',
       options: [
@@ -270,7 +270,7 @@ export const reservation: ReservationContent = {
     reopenLabel: 'Open WhatsApp again',
   },
   whatsappMessage: {
-    greeting: 'Salam Asian Castle, I would like to reserve a table.',
+    greeting: 'Hello Asian Castle, I would like to reserve a table.',
     labels: {
       name: 'Name',
       contact: 'Mobile',
@@ -316,7 +316,7 @@ export const tableOrderCopy: TableOrderContent = {
     },
   },
   whatsappMessage: {
-    greeting: 'Salam Asian Castle, I would like to order:',
+    greeting: 'Hello Asian Castle, I would like to order:',
     totalLabel: 'Estimated total',
     closing: 'Please confirm availability and timing. Thank you.',
   },

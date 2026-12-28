@@ -38,6 +38,10 @@
   overflow-wrap: anywhere;
 }
 
+.about {
+  color: var(--color-on-surface);
+}
+
 .when {
   color: var(--color-on-surface-variant);
 }

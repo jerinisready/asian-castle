@@ -273,7 +273,7 @@ export interface Dish {
   name: string
   /** AED, or 'ask' for items priced on the day. */
   price: number | 'ask'
-  /** Not in the price list; shown only when the client supplies it. */
+  /** A plain-words explanation of an unfamiliar name (data/dishNotes.ts). */
   description?: string
   /** Items without a photo show a quiet no-photo state. */
   image?: ImageAsset

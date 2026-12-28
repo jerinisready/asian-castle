@@ -1,6 +1,7 @@
 import { BASE } from '../utils/base'
 import { pageHref } from '../utils/links'
 import { site } from './site'
+import { dishNotes } from './dishNotes'
 import { menuChapters, menuItems } from './menu'
 import type { ChefSelectionsContent, Dish, MenuItem, MenuRegistryContent } from './types'
 
@@ -15,6 +16,7 @@ export const toDish = (item: MenuItem): Dish => ({
   id: item.id,
   name: item.name,
   price: item.price,
+  description: dishNotes[item.id],
   category: item.chapter,
   image: item.image ? { src: MENU_PHOTOS + encodeURIComponent(item.image), alt: item.name } : undefined,
   tag: { label: item.category },

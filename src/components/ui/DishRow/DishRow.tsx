@@ -30,6 +30,7 @@ export function DishRow({ dish, later, until, nowMinute, askLabel, onAdd }: Dish
       </span>
       <span className={styles.text}>
         <span className={cx('type-headline-sm', styles.name)}>{dish.name}</span>
+        {dish.description && <span className={cx('type-body-sm', styles.about)}>{dish.description}</span>}
         <span className={cx('type-label-sm', styles.when)}>
           {later ?? until ?? (dish.window ? windowLabel(dish.window) : null)}
         </span>

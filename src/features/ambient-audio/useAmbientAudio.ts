@@ -2,12 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AmbientAudioSource } from '../../data/types'
 
 /*
- * Background music.
+ * Background music: off until the guest turns it on. The choice (on/off) is remembered in this browser only.
  *
- * Browsers only allow sound after the visitor has interacted with the page (or when the
- * site has earned autoplay, e.g. Chrome's media engagement). So we try to play on load;
- * if the browser refuses, playback starts on the first tap, click or key press.
- * The visitor's choice (on/off) is remembered in this browser only.
+ * Browsers only allow sound after the visitor has interacted with the page, so for a guest who had it on we try to
+ * play on load; if the browser refuses, playback starts on their first tap, click or key press.
  */
 const STORAGE_KEY = 'asian-castle:ambient-audio:v1'
 const UNLOCK_EVENTS = ['pointerdown', 'keydown', 'touchend'] as const
@@ -17,9 +15,9 @@ const AMBIENT_TOGGLE_ATTR = 'data-ambient-toggle'
 
 function loadEnabled(): boolean {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) !== 'off'
+    return window.localStorage.getItem(STORAGE_KEY) === 'on'
   } catch {
-    return true
+    return false
   }
 }
 

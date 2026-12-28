@@ -86,7 +86,7 @@ export const header: HeaderContent = {
     whatsapp: {
       icon: 'chat',
       label: 'Chat on WhatsApp',
-      message: 'Salam Asian Castle I would like to reserve a table',
+      message: 'Hello Asian Castle, I would like to reserve a table',
     },
   },
   theme: {
