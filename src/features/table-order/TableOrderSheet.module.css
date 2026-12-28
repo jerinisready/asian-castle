@@ -188,3 +188,57 @@
     background: color-mix(in oklab, var(--ac-champagne) 8%, transparent);
   }
 }
+
+/* The details sent with the order; the fields look like the other forms on the site. */
+.form {
+  composes: form from '../concierge/Concierge.module.css';
+  padding-top: var(--space-lg);
+}
+
+.field {
+  composes: field from '../concierge/Concierge.module.css';
+}
+
+.label {
+  composes: label from '../concierge/Concierge.module.css';
+}
+
+.control {
+  composes: control from '../concierge/Concierge.module.css';
+}
+
+.invalid {
+  composes: invalid from '../concierge/Concierge.module.css';
+}
+
+.error {
+  composes: error from '../concierge/Concierge.module.css';
+}
+
+.formTitle {
+  color: var(--color-secondary);
+}
+
+.types {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.type {
+  flex: 1;
+  min-height: var(--size-touch);
+  border: var(--border-divider);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-surface-variant);
+}
+
+.type[aria-pressed='true'] {
+  background: var(--color-secondary-container);
+  color: var(--color-secondary);
+}
+
+.elsewhere {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

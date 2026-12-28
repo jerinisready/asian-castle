@@ -10,6 +10,8 @@ import { cx } from '../../utils/cx'
 import { useWhatsApp } from '../whatsapp/WhatsAppContext'
 import { formatPrice } from '../../utils/links'
 import { MAX_LINE_QUANTITY, buildOrderMessage } from '../../utils/order'
+import { OrderFields, type OrderErrors } from './OrderFields'
+import { ASAP, EMPTY_DETAILS, defaultTime, detailLines, orderTimes, type OrderDetails } from './orderDetails'
 import styles from './TableOrderSheet.module.css'
 import { useTableOrder } from './useTableOrder'
 
@@ -19,7 +21,6 @@ interface TableOrderSheetProps {
   open: boolean
   onClose: () => void
   content: TableOrderContent
-  /** Digits only, with country code. */
 }
 
 /**
@@ -32,10 +33,21 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
   // Remaining lines slide up into the gap when one is removed.
   const list = useFlip<HTMLUListElement>()
   const copy = content.sheet
-  const message = buildOrderMessage(lines, content.whatsappMessage, { code: concierge.intents.order.code })
+  const [details, setDetails] = useState<OrderDetails>(EMPTY_DETAILS)
+  const [errors, setErrors] = useState<OrderErrors>({})
+  const isEmpty = lines.length === 0
+  const compose = () => {
+    const slots = orderTimes(copy.details)
+    const message = buildOrderMessage(lines, content.whatsappMessage, {
+      lines: detailLines(details, slots, copy.details),
+      code: concierge.intents.order.code,
+    })
+    return { slots, message }
+  }
+  // The clock is only read while the sheet is open with something on it.
+  const current = open && !isEmpty ? compose() : null
   /** The message last opened in WhatsApp; the notice shows only while the order still matches it. */
   const [sentMessage, setSentMessage] = useState<string | null>(null)
-  const isEmpty = lines.length === 0
   const bodyRef = useRef<HTMLDivElement>(null)
 
   /**
@@ -69,6 +81,31 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
     keepFocusAfterRemoving(0)
   }
 
+  const change = (patch: Partial<OrderDetails>) => {
+    setDetails((before) => ({ ...before, ...patch }))
+    setErrors({})
+  }
+
+  const send = () => {
+    const { slots, message } = compose()
+    const { required, pastTime } = copy.details
+    // The time on screen may have passed while the sheet stayed open.
+    const shown = details.time || (current ? defaultTime(current.slots) : '')
+    const stale = !(shown === ASAP ? slots.asap : slots.times.includes(shown))
+    const found: OrderErrors = {
+      ...(details.type === 'delivery' && !details.area.trim() && { area: required }),
+      ...(!details.name.trim() && { name: required }),
+      ...(stale && { time: pastTime }),
+    }
+    setErrors(found)
+    if (stale) setDetails((before) => ({ ...before, time: '' }))
+    if (Object.keys(found).length === 0) {
+      whatsapp.send(message, () => setSentMessage(message))
+      return
+    }
+    requestAnimationFrame(() => bodyRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
+  }
+
   const footer = isEmpty ? undefined : (
     <>
       <p className={styles.totalRow}>
@@ -79,7 +116,7 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
       </p>
       <p className={cx('type-body-sm', styles.note)}>{copy.note}</p>
 
-      {sentMessage === message && (
+      {current && sentMessage === current.message && (
         <div role="status" className={styles.sent}>
           <Icon name={copy.sentNotice.icon} size="lg" tone="gold" />
           <span className={styles.sentText}>
@@ -93,7 +130,7 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
         variant="whatsapp"
         size="lg"
         className={styles.wide}
-        onClick={() => whatsapp.send(message, () => setSentMessage(message))}
+        onClick={send}
       >
         <Icon name={copy.send.icon} size="md" />
         <span>{copy.send.label}</span>
@@ -179,6 +216,7 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
             ))}
           </ul>
         )}
+        {current && <OrderFields copy={copy.details} details={details} slots={current.slots} errors={errors} onChange={change} />}
       </div>
     </Sheet>
   )

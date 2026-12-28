@@ -6,7 +6,6 @@ import { AddButton } from '../AddButton/AddButton'
 import { AskPrice } from '../AskPrice/AskPrice'
 import { DishDetail } from '../DishDetail/DishDetail'
 import { CoverImage } from '../CoverImage/CoverImage'
-import { FoodPlaceholder } from '../FoodPlaceholder/FoodPlaceholder'
 import styles from './DishRow.module.css'
 
 interface DishRowProps {
@@ -33,10 +32,12 @@ export function DishRow({ dish, later, until, nowMinute, closed, onAdd }: DishRo
   const bar = nowMinute !== undefined && dish.window ? timeBar(dish.window, nowMinute) : null
   return (
     <li ref={row} className={cx(styles.row, later && styles.later)} data-flip={dish.id}>
-      <span className={styles.photo} data-print="hide">
-        {dish.image ? <CoverImage image={dish.image} className={styles.image} /> : <FoodPlaceholder />}
-      </span>
-      <span className={styles.text}>
+      {dish.image && (
+        <span className={styles.photo} data-print="hide">
+          <CoverImage image={dish.image} className={styles.image} />
+        </span>
+      )}
+      <span className={cx(styles.text, !dish.image && styles.wide)}>
         <button
           ref={opener}
           type="button"

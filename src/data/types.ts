@@ -62,6 +62,18 @@ export interface TableOrderContent {
     increaseLabel: string
     removeLabel: string
     totalLabel: string
+    /** What the kitchen needs to know; sent with the order. */
+    details: {
+      title: string
+      type: { label: string; takeaway: string; dineIn: string; delivery: string }
+      name: { label: string; placeholder: string }
+      time: { label: string; asap: string; today: string; tomorrow: string; afterMidnight: string }
+      area: { label: string; placeholder: string; elsewhere: { label: string; href: string } }
+      comment: { label: string; placeholder: string }
+      required: string
+      pastTime: string
+      message: { type: string; name: string; time: string; area: string; comment: string }
+    }
     note: string
     send: IconLabel
     clearLabel: string
@@ -325,6 +337,10 @@ export interface MenuRegistryContent {
     countOne: string
     none: string
     clear: string
+    /** The button that shows the time picker and quick filters. */
+    toggleLabel: string
+    /** A search for one of these words offers a person instead of "no match". {query} is filled in the message. */
+    ask: { words: string[]; title: string; text: string; action: IconLabel; message: string }
   }
   /** Said once, so rows can show bare numbers. */
   priceNote: string

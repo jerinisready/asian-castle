@@ -309,6 +309,22 @@ export const tableOrderCopy: TableOrderContent = {
     increaseLabel: 'One more',
     removeLabel: 'Remove',
     totalLabel: 'Estimated total',
+    details: {
+      title: 'Your details',
+      type: { label: 'How would you like it?', takeaway: 'Takeaway', dineIn: 'Dine in', delivery: 'Delivery' },
+      name: { label: 'Your name', placeholder: 'Name' },
+      time: { label: 'When', asap: 'As soon as possible', today: 'Today', tomorrow: 'Tomorrow', afterMidnight: '(after midnight)' },
+      // Our own delivery covers Bu Shaghara only; everywhere else goes through the partner apps.
+      area: {
+        label: 'Delivery area (Bu Shaghara only)',
+        placeholder: 'Building or street',
+        elsewhere: { label: 'Outside Bu Shaghara? Use a delivery app', href: pageHref('/order') },
+      },
+      comment: { label: 'Note (optional)', placeholder: 'Allergies, spice level, anything else' },
+      required: 'Please fill this in.',
+      pastTime: 'That time has passed. Please choose another.',
+      message: { type: 'Order type', name: 'Name', time: 'Time', area: 'Delivery area (Bu Shaghara)', comment: 'Note' },
+    },
     note: 'Prices in AED. Your order is sent as a WhatsApp message; we confirm by reply.',
     send: { icon: 'send', label: 'Send Order on WhatsApp' },
     clearLabel: 'Clear order',

@@ -9,12 +9,14 @@ interface PageHeaderProps {
   content: PageHead
   /** Buttons under the intro. */
   actions?: ReactNode
+  /** On phones, drop the intro so what the page is for shows on the first screen. */
+  compact?: boolean
 }
 
 /** Opening band of every page except Home. Transparent, so the living sky shows behind it. */
-export function PageHeader({ content, actions }: PageHeaderProps) {
+export function PageHeader({ content, actions, compact }: PageHeaderProps) {
   return (
-    <header className={styles.band} data-print="hide">
+    <header className={cx(styles.band, compact && styles.compact)} data-print="hide">
       <Container width="narrow" className={styles.inner}>
         <Eyebrow icon={content.eyebrow.icon} iconSize="md">
           {content.eyebrow.label}

@@ -79,6 +79,7 @@ export const menuRegistry: MenuRegistryContent = {
     placeholder: 'Search dishes',
     chapterLabel: 'Go to chapter',
     filterLabel: 'Quick filters',
+    toggleLabel: 'Filter',
     filters: [
       { id: 'chicken', label: 'Chicken', words: ['chicken', 'kozhi'] },
       { id: 'beef', label: 'Beef', words: ['beef', 'pothu'] },
@@ -93,6 +94,14 @@ export const menuRegistry: MenuRegistryContent = {
     countOne: '1 dish',
     none: 'No dish matches that.',
     clear: 'Clear search',
+    // The price list marks nothing for diet, heat or allergens, so these searches go to a person.
+    ask: {
+      words: ['veg', 'vegetarian', 'vegan', 'spicy', 'spice', 'mild', 'allergy', 'allergies', 'allergic', 'allergen', 'allergens', 'nut', 'nuts', 'gluten', 'dairy'],
+      title: 'Ask us before you choose',
+      text: 'Our menu does not mark vegetarian dishes, spice levels or allergens. Tell us what you need and we will answer on WhatsApp.',
+      action: { icon: 'chat', label: 'Ask on WhatsApp' },
+      message: 'Hello Asian Castle, I have a question about the menu: {query}\n\nRef: WEB-ASK',
+    },
   },
   priceNote: 'All prices are in AED.',
   indexLabel: 'Menu chapters',

@@ -5,8 +5,10 @@ import { useActiveSection } from '../../../hooks/useActiveSection'
 import { cx } from '../../../utils/cx'
 import { availability } from '../../../utils/menu'
 import { matchesDish, searchTerms } from '../../../utils/menuSearch'
+import { reducedMotion } from '../../../utils/motion'
 import { changeoverLine, shortTime } from '../../../utils/moments'
 import { useConcierge } from '../../../features/concierge/ConciergeContext'
+import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import type { PageContext } from '../../../app/pages/types'
 import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
@@ -33,7 +35,11 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
   const [picked, setPicked] = useState('now')
   const [query, setQuery] = useState('')
   const [filterId, setFilterId] = useState('')
+  // The time picker and quick filters stay behind one button, so dishes are on the first screen.
+  const [filtering, setFiltering] = useState(false)
   const concierge = useConcierge()
+  const whatsapp = useWhatsApp()
+  const tabs = useRef<HTMLElement>(null)
   const { picker, finder } = content
   const option = picker.options.find((entry) => entry.id === picked)
   // Nothing is served behind a shut door: before opening, "Now" leads with what comes out first in the morning.
@@ -51,6 +57,9 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
   const terms = searchTerms(query, finder.spellings)
   const searching = terms.length > 0 || Boolean(filter)
   const found = searching ? content.dishes.filter((dish) => matchesDish(dish, terms, filter)) : content.dishes
+  // Diet and allergen words are answered by a person; any dish with the word in its name still shows below.
+  const diet = terms.some((term) => finder.ask.words.includes(term))
+  const chosen = [picked !== 'now' && option?.label, filter?.label].filter(Boolean).join(' · ')
 
   // A new search starts at its first result, not wherever the longer list had been scrolled to.
   useEffect(() => {
@@ -90,7 +99,29 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
   const seen = useActiveSection(chapterIds, '', `${id} ${chapters.map((chapter) => chapter.id).join(' ')}`)
   const active = chapters.some((chapter) => chapterId(chapter.id) === seen) ? seen : chapters[0] && chapterId(chapters[0].id)
 
-  const jump = (target: string) => document.getElementById(target)?.scrollIntoView()
+  // The current chapter's tab stays in view as the list is read.
+  useEffect(() => {
+    const strip = tabs.current
+    const tab = strip?.querySelector<HTMLElement>('[aria-current]')
+    if (!strip || !tab) return
+    strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: reducedMotion() ? 'instant' : 'smooth' })
+  }, [active])
+
+  const chapterLinks = (className: string, activeClass: string) =>
+    chapters.map((chapter) => {
+      const current = chapterId(chapter.id) === active
+      return (
+        <a
+          key={chapter.id}
+          href={`#${chapterId(chapter.id)}`}
+          aria-current={current ? 'true' : undefined}
+          className={cx('type-label-md', className, current && activeClass)}
+          onClick={() => setFiltering(false)}
+        >
+          {chapter.label}
+        </a>
+      )
+    })
 
   return (
     <Section id={id} tone="lowest" aria-label={content.title} className={styles.section}>
@@ -102,39 +133,12 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
 
         <div className={styles.layout}>
           <nav aria-label={content.indexLabel} className={styles.side} data-print="hide">
-            <div className={styles.chips}>
-              {chapters.map((chapter) => {
-                const current = chapterId(chapter.id) === active
-                return (
-                  <a
-                    key={chapter.id}
-                    href={`#${chapterId(chapter.id)}`}
-                    aria-current={current ? 'true' : undefined}
-                    className={cx('type-label-md', styles.chip, current && styles.chipActive)}
-                  >
-                    {chapter.label}
-                  </a>
-                )
-              })}
-            </div>
+            <div className={styles.chips}>{chapterLinks(styles.chip, styles.chipActive)}</div>
           </nav>
 
           <div ref={flip} className={styles.content}>
             <div className={styles.tools} data-print="hide">
               <p className={cx('type-body-sm', styles.note)}>{content.priceNote}</p>
-              <div role="group" aria-label={picker.label} className={styles.picker}>
-                {picker.options.map((entry) => (
-                  <button
-                    key={entry.id}
-                    type="button"
-                    aria-pressed={picked === entry.id}
-                    className={cx('type-label-md', styles.pick, picked === entry.id && styles.pickOn)}
-                    onClick={() => setPicked(entry.id)}
-                  >
-                    {entry.label}
-                  </button>
-                ))}
-              </div>
               {change && <p className={cx('type-label-md', styles.change)}>{change}</p>}
               {shut && (
                 <p className={cx('type-body-md', styles.shut)}>
@@ -145,13 +149,18 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
                   </Button>
                 </p>
               )}
-              {at !== undefined && !shut && <p className={cx('type-label-sm', styles.hint)}>{picker.hint}</p>}
             </div>
 
             {/* Where a search scrolls back to. */}
             <div ref={results} className={styles.anchor} />
 
-            <div className={styles.finder} data-print="hide">
+            <div
+              className={styles.finder}
+              data-print="hide"
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') setFiltering(false)
+              }}
+            >
               <div className={styles.searchRow}>
                 <input
                   type="search"
@@ -163,36 +172,72 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
                   className={cx('type-body-md', styles.search)}
                   onChange={(event) => setQuery(event.target.value)}
                 />
-                <select
-                  aria-label={finder.chapterLabel}
-                  className={cx('type-label-md', styles.jump)}
-                  value={chapters.find((chapter) => chapterId(chapter.id) === active)?.id ?? ''}
-                  onChange={(event) => jump(chapterId(event.target.value))}
+                <button
+                  type="button"
+                  aria-expanded={filtering}
+                  aria-controls={`${id}-filters`}
+                  className={cx('type-label-md', styles.toggle, (filtering || chosen) && styles.chipActive)}
+                  onClick={() => setFiltering(!filtering)}
                 >
-                  {chapters.map((chapter) => (
-                    <option key={chapter.id} value={chapter.id}>
-                      {chapter.label}
-                    </option>
+                  {finder.toggleLabel}
+                  {chosen && <span>: {chosen}</span>}
+                </button>
+              </div>
+
+              <div id={`${id}-filters`} className={styles.panel} hidden={!filtering}>
+                <div role="group" aria-label={picker.label} className={styles.picker}>
+                  {picker.options.map((entry) => (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      aria-pressed={picked === entry.id}
+                      className={cx('type-label-md', styles.chip, styles.filter, picked === entry.id && styles.chipActive)}
+                      onClick={() => {
+                        setPicked(entry.id)
+                        setFiltering(false)
+                      }}
+                    >
+                      {entry.label}
+                    </button>
                   ))}
-                </select>
+                </div>
+                <div role="group" aria-label={finder.filterLabel} className={styles.picker}>
+                  {finder.filters.map((entry) => (
+                    <button
+                      key={entry.id}
+                      type="button"
+                      aria-pressed={filterId === entry.id}
+                      className={cx('type-label-md', styles.chip, styles.filter, filterId === entry.id && styles.chipActive)}
+                      onClick={() => {
+                        setFilterId(filterId === entry.id ? '' : entry.id)
+                        setFiltering(false)
+                      }}
+                    >
+                      {entry.label}
+                    </button>
+                  ))}
+                </div>
+                {at !== undefined && !shut && <p className={cx('type-label-sm', styles.hint)}>{picker.hint}</p>}
               </div>
-              <div role="group" aria-label={finder.filterLabel} className={styles.chips}>
-                {finder.filters.map((entry) => (
-                  <button
-                    key={entry.id}
-                    type="button"
-                    aria-pressed={filterId === entry.id}
-                    className={cx('type-label-md', styles.chip, styles.filter, filterId === entry.id && styles.chipActive)}
-                    onClick={() => setFilterId(filterId === entry.id ? '' : entry.id)}
-                  >
-                    {entry.label}
-                  </button>
-                ))}
-              </div>
+
+              <nav ref={tabs} aria-label={content.indexLabel} className={cx(styles.chips, styles.tabs)}>
+                {chapterLinks(styles.tab, styles.tabActive)}
+              </nav>
             </div>
 
+            {diet && (
+              <div className={styles.ask}>
+                <p className="type-headline-sm">{finder.ask.title}</p>
+                <p className={cx('type-body-md', styles.note)}>{finder.ask.text}</p>
+                <Button variant="whatsapp" size="sm" onClick={() => whatsapp.send(finder.ask.message.replace('{query}', query.trim()))}>
+                  <Icon name={finder.ask.action.icon} size="sm" />
+                  <span>{finder.ask.action.label}</span>
+                </Button>
+              </div>
+            )}
+
             <p className={cx('type-label-md', styles.count)} role="status">
-              {searching && (found.length === 0 ? finder.none : found.length === 1 ? finder.countOne : finder.count.replace('{count}', String(found.length)))}
+              {searching && !(diet && found.length === 0) && (found.length === 0 ? finder.none : found.length === 1 ? finder.countOne : finder.count.replace('{count}', String(found.length)))}
             </p>
             {searching && (
               <Button
