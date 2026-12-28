@@ -18,4 +18,6 @@ export const ui = {
   buildEstimate: 'Build an estimate',
   askWhatsApp: 'Ask on WhatsApp',
   whatsapp: 'WhatsApp',
+  // After a delivery app's name when its link does not open Asian Castle's own page.
+  partnerGeneralNote: 'search for us there',
 }

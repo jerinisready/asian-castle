@@ -38,10 +38,12 @@ export const site: SiteInfo = {
   // Not confirmed by the client: hidden in the live site until this is set to true.
   privateDiningEmailVerified: false,
   deliveryPartners: [
-    { name: 'Keeta', href: 'https://www.keeta-global.com/' },
-    { name: 'Talabat', href: 'https://www.talabat.com/uae/city/sharjah' },
+    // Keeta, Talabat and Smiles open a general page, not Asian Castle's own listing, so their buttons say so
+    // (partnerGeneralNote). Set `general` to false once the owner sends the direct store links.
+    { name: 'Keeta', general: true, href: 'https://www.keeta-global.com/' },
+    { name: 'Talabat', general: true, href: 'https://www.talabat.com/uae/city/sharjah' },
     { name: 'Noon Minutes', href: 'https://minutes.noon.com/uae-en/search/?q=ASIAN%20CASTLE' },
-    { name: 'Smiles', href: 'https://smiles.ae/en/food/delivery-pickup.html' },
+    { name: 'Smiles', general: true, href: 'https://smiles.ae/en/food/delivery-pickup.html' },
     { name: 'Whatsapp Us', whatsapp: true },
     // Website links are enough for now. Optional later: app: { ios, android } on a partner adds "Get the app" buttons.
   ],

@@ -1,5 +1,6 @@
 import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import type { DeliveryPartner } from '../../../data/types'
+import { ui } from '../../../data/ui'
 import { Chip } from '../Chip/Chip'
 
 interface PartnerChipProps {
@@ -17,6 +18,7 @@ export function PartnerChip({ partner, tone }: PartnerChipProps) {
   ) : (
     <Chip tone={tone} href={partner.href}>
       {partner.name}
+      {partner.general && `: ${ui.partnerGeneralNote}`}
     </Chip>
   )
 }
