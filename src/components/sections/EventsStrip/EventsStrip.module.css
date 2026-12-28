@@ -35,10 +35,16 @@
   color: var(--color-on-surface-variant);
 }
 
-.photo {
+.frame {
   order: -1;
-  width: 100%;
   aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -52,10 +58,16 @@
     padding: var(--space-xl);
   }
 
-  .photo {
+  /* The photo fills the column the words set the height of. */
+  .frame {
+    position: relative;
     order: 0;
-    height: 100%;
     aspect-ratio: auto;
     min-height: 26rem;
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
   }
 }

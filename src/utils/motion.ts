@@ -51,25 +51,15 @@ export function flyToBag(from: HTMLElement): void {
   animation.oncancel = () => light.remove()
 }
 
-/** Where the mouse is, for the lantern light in the ambient layer. `on` is false until it moves, and when it leaves. */
-export const lantern = { x: 0, y: 0, on: false }
-
 /**
  * Warm light and a small lean that follow the cursor, on fine pointers only (never touch).
- * Elements opt in with `data-glow` (light) and `data-lean` (lean, a few pixels). The ambient layer's lantern follows
- * the same pointer. Returns a cleanup function.
+ * Elements opt in with `data-glow` (light) and `data-lean` (lean, a few pixels). Returns a cleanup function.
  */
 export function startPointerEffects(): () => void {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {}
   const LEAN = 6
   const mark = (event: Event) => (event.target as Element | null)?.closest<HTMLElement>('[data-glow],[data-lean]') ?? null
-  const gone = () => {
-    lantern.on = false
-  }
   const move = (event: PointerEvent) => {
-    lantern.x = event.clientX
-    lantern.y = event.clientY
-    lantern.on = true
     const el = mark(event)
     if (!el) return
     const rect = el.getBoundingClientRect()
@@ -92,11 +82,27 @@ export function startPointerEffects(): () => void {
   }
   document.addEventListener('pointermove', move, { passive: true })
   document.addEventListener('pointerout', leave, { passive: true })
-  document.documentElement.addEventListener('pointerleave', gone)
   return () => {
-    gone()
-    document.documentElement.removeEventListener('pointerleave', gone)
     document.removeEventListener('pointermove', move)
     document.removeEventListener('pointerout', leave)
+  }
+}
+
+/**
+ * Holds the idle motion of anything offscreen: photographs that push in (`.slow-drift`) and marked effects
+ * (`data-idle`) get `data-away`, which global.css turns into a paused animation. Returns a cleanup function.
+ */
+export function pauseOffscreenMotion(): () => void {
+  const view = new IntersectionObserver((entries) => {
+    for (const entry of entries) entry.target.toggleAttribute('data-away', !entry.isIntersecting)
+  })
+  // Watching an element twice does nothing, so a simple rescan covers pages that arrive later.
+  const scan = () => document.querySelectorAll('.slow-drift, [data-idle]').forEach((el) => view.observe(el))
+  const added = new MutationObserver(scan)
+  added.observe(document.body, { childList: true, subtree: true })
+  scan()
+  return () => {
+    added.disconnect()
+    view.disconnect()
   }
 }

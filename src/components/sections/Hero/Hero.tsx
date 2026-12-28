@@ -97,6 +97,8 @@ export function Hero({ id, content, hours, minute, moment, onAddDish }: HeroProp
             <div className={cx('gold-rule', styles.rule)} aria-hidden="true" />
           </div>
 
+          <p className={cx('type-label-md', styles.cuisines)}>{content.cuisineLine}</p>
+
           <p className={cx('type-body-lg', styles.description)}>{content.description}</p>
 
           <div className={styles.moment}>

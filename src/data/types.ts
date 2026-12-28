@@ -192,6 +192,8 @@ export interface HeroContent {
   pill: IconLabel
   /** The pill on phones, short enough to stay on one line. */
   pillShort: string
+  /** The kitchens in a few words, under the headline on phones where the longer sentence is hidden. */
+  cuisineLine: string
   headline: { lead: string; accent: string }
   /** One quiet line under the headline. */
   description: string

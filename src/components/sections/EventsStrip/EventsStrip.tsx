@@ -35,7 +35,9 @@ export function EventsStrip({ id, content }: EventsStripProps) {
             <span>{content.action.label}</span>
           </ButtonLink>
         </div>
-        <img src={content.image.src} alt={content.image.alt} loading="lazy" decoding="async" className={styles.photo} />
+        <div className={cx(styles.frame, 'slow-drift')}>
+          <img src={content.image.src} alt={content.image.alt} loading="lazy" decoding="async" className={styles.photo} />
+        </div>
       </Container>
     </Section>
   )

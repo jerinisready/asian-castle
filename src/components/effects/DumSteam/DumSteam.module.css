@@ -1,47 +1,53 @@
 .steam {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
-  opacity: 0.6;
 }
 
-.plumeBrass {
-  stroke: color-mix(in srgb, var(--color-secondary) 50%, transparent);
-  filter: blur(6px);
-  transform-origin: center;
-  animation: rise-brass var(--duration-ambient-steam) ease-out infinite;
+/* Always over a photograph, so ivory in both themes. */
+.steam > span {
+  position: absolute;
+  bottom: 15%;
+  left: 22%;
+  width: 34%;
+  height: 55%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ac-ivory) 75%, transparent), transparent);
+  opacity: 0;
 }
 
-.plumeWhite {
-  stroke: color-mix(in srgb, var(--color-on-surface) 40%, transparent);
-  filter: blur(8px);
-  transform-origin: center;
-  animation: rise-white var(--duration-ambient-steam-alt) ease-out var(--duration-ambient-pulse) infinite;
+.steam > span:nth-child(2) {
+  left: 40%;
 }
 
-@keyframes rise-brass {
+.steam > span:nth-child(3) {
+  left: 52%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .steam > span {
+    animation: puff var(--duration-ambient-steam-alt) linear infinite;
+  }
+
+  .steam > span:nth-child(2) {
+    animation-delay: calc(var(--duration-ambient-steam-alt) / -3);
+  }
+
+  .steam > span:nth-child(3) {
+    animation-delay: calc(var(--duration-ambient-steam-alt) / -1.5);
+  }
+}
+
+@keyframes puff {
   0% {
-    transform: translateY(30px) scale(0.8);
+    transform: translate3d(0, 30%, 0) scale(0.55, 0.7);
     opacity: 0;
   }
-  50% {
-    opacity: 0.6;
+  30% {
+    opacity: 0.95;
   }
   100% {
-    transform: translateY(-70px) scale(1.3);
-    opacity: 0;
-  }
-}
-
-@keyframes rise-white {
-  0% {
-    transform: translateY(40px) scale(0.9);
-    opacity: 0;
-  }
-  40% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(-80px) scale(1.4);
+    transform: translate3d(12%, -75%, 0) scale(1.5);
     opacity: 0;
   }
 }

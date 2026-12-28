@@ -32,6 +32,7 @@ import type {
 export const hero: HeroContent = {
   pill: { icon: 'castle', label: 'Multi Cuisine Restaurant • Bu Shaghara' },
   pillShort: site.tagline,
+  cuisineLine: 'Kerala · Arabian mandi · Charcoal grill · Chinatown',
   headline: { lead: 'One Castle.', accent: 'Many Cuisines.' },
   description: 'Biryani, mandi, charcoal grill and Chinatown favourites in Bu Shaghara, Sharjah. From breakfast till late.',
   reserveAction: { icon: 'restaurant', label: 'Reserve a Table', href: pageHref('/reserve') },

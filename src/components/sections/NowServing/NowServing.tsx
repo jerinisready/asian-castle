@@ -48,7 +48,7 @@ export function NowServing({ id, content, dishes, closedIntro, change, note, onA
         {dishes.length > 0 ? (
           <ul ref={list} className={styles.shelf}>
             {dishes.map((dish) => (
-              <li key={dish.id} data-flip={dish.id} className={styles.plate}>
+              <li key={dish.id} data-flip={dish.id} className={cx(styles.plate, 'slow-drift')}>
                 <DishCard dish={dish} variant="feature" onAdd={onAddDish} />
               </li>
             ))}

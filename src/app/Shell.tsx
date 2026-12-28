@@ -1,5 +1,5 @@
 import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
-import { AmbientEmbers } from '../components/effects/AmbientEmbers/AmbientEmbers'
+import { AmbientLight } from '../components/effects/AmbientLight/AmbientLight'
 import { SkyScene } from '../components/effects/SkyScene/SkyScene'
 import { SiteFooter } from '../components/layout/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/layout/SiteHeader/SiteHeader'
@@ -26,7 +26,7 @@ import { pageHref } from '../utils/links'
 import styles from './Shell.module.css'
 import { BulkPage, HomePage, MenuPage, OrderPage, ReservePage, StoryPage, VisitPage, PrivacyPage, FaqPage, TermsPage, FoodSafetyPage } from './pages'
 import { preloadPages } from './pages/preloadPages'
-import { startPointerEffects } from '../utils/motion'
+import { pauseOffscreenMotion, startPointerEffects } from '../utils/motion'
 import { ConciergeContext } from '../features/concierge/ConciergeContext'
 import { ConciergeSheet } from '../features/concierge/ConciergeSheet'
 import type { ConciergeIntent } from '../data/types'
@@ -98,6 +98,7 @@ export function Shell() {
 
   /** Per page: tab title and description, scroll to top (or to the anchor), and focus the page heading. */
   useEffect(() => startPointerEffects(), [])
+  useEffect(() => pauseOffscreenMotion(), [])
   useEffect(() => preloadPages(), [])
 
   useEffect(() => {
@@ -157,7 +158,7 @@ export function Shell() {
       )}
       <span className={`${styles.thread} ${styles.threadStart}`} aria-hidden="true" data-print="hide" />
       <span className={`${styles.thread} ${styles.threadEnd}`} aria-hidden="true" data-print="hide" />
-      <AmbientEmbers />
+      <AmbientLight />
       <SkipLink href={header.skipLink.href} label={header.skipLink.label} />
       <SiteHeader
         site={site}

@@ -27,12 +27,16 @@
   background: var(--color-surface-container);
 }
 
-/* The photograph runs to the card's edges. */
-.photo {
+/* The photograph runs to the card's edges, in a frame that clips its slow push-in. */
+.frame {
   align-self: stretch;
-  width: calc(100% + 2 * var(--space-lg));
-  max-width: none;
   margin-inline: calc(-1 * var(--space-lg));
+  overflow: hidden;
+}
+
+.photo {
+  display: block;
+  width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
