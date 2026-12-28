@@ -31,11 +31,7 @@ export const concierge: ConciergeContent = {
     phone: 'Enter a phone number we can reach you on.',
   },
   order: {
-    fulfilment: { label: 'How will you get it?', pickup: 'I will pick it up', delivery: 'Deliver to me' },
-    area: { label: 'Delivery area (Bu Shaghara only)', placeholder: 'Area or building' },
     wish: { label: 'What would you like?', placeholder: 'Dishes and how many' },
-    // Shown instead when the table order already has dishes.
-    notes: { label: 'Notes (optional)', placeholder: 'Allergies, spice level, timing, anything else' },
     summaryLabel: 'From your table order',
     emptyNote: 'Your table order is empty. Add dishes from the menu, or write what you would like.',
     changeLabel: 'Change items',

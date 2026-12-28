@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import type { ConciergeContent, ReservationContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
@@ -22,8 +23,6 @@ interface ReservationProps {
   concierge: ConciergeContent
   /** False outside opening hours: "We reply from 7 AM." appears beside the send button. */
   open?: boolean
-  /** Rendered inside the panel, below the form (e.g. the community block). */
-  children?: ReactNode
 }
 
 /**
@@ -31,7 +30,7 @@ interface ReservationProps {
  * request prefilled, and the guest sends it. Nothing is stored or sent by the site.
  * The confirmation says so honestly; the table is confirmed by the restaurant's reply.
  */
-export function Reservation({ id, formId, content, concierge, open = true, children }: ReservationProps) {
+export function Reservation({ id, formId, content, concierge, open = true }: ReservationProps) {
   const fieldId = useId()
   const whatsapp = useWhatsApp()
   const { fields } = content
@@ -58,12 +57,16 @@ export function Reservation({ id, formId, content, concierge, open = true, child
   }
   const [party, setParty] = useState(fields.partySize.options[0])
   const [seating, setSeating] = useState(fields.preference.options[0])
+  const [highChair, setHighChair] = useState(false)
+  const [otherOpen, setOtherOpen] = useState(false)
+  const seatingText = highChair ? `${seating}, ${fields.highChair.message}` : seating
   const groups = bookingTimes(slots.periods, when.date, slots.afterMidnight)
   const period = groups.find((group) => group.times.includes(when.time)) ?? groups[0]
   // The next week, leaving out today once no table time is left.
   const days = Array.from({ length: 7 }, (_, i) => addDays(today, i)).filter((date) => timesOn(date).length > 0)
   const dayLabel = (date: string) =>
     date === today ? slots.today : date === addDays(today, 1) ? slots.tomorrow : formatReservationDate(date).replace(/ \d{4}$/, '')
+  const otherShown = otherOpen || Boolean(errors.date)
   const setTime = (time: string) => {
     setWhen((previous) => ({ ...previous, time }))
     setErrors((previous) => ({ ...previous, time: undefined }))
@@ -75,7 +78,7 @@ export function Reservation({ id, formId, content, concierge, open = true, child
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const request = readReservationForm(event.currentTarget)
+    const request = { ...readReservationForm(event.currentTarget), preference: seatingText }
     // Date and time are checked now, in Sharjah time, so a time that has since passed is caught.
     const found: typeof errors = {}
     if (!request.name) found.name = concierge.errors.required
@@ -184,19 +187,33 @@ export function Reservation({ id, formId, content, concierge, open = true, child
                   type="button"
                   className={cx('type-label-md', styles.day)}
                   aria-pressed={when.date === date}
-                  onClick={() => pick(date)}
+                  onClick={() => {
+                    setOtherOpen(false)
+                    pick(date)
+                  }}
                 >
                   {dayLabel(date)}
                 </button>
               ))}
+              <button
+                type="button"
+                className={cx('type-label-md', styles.day)}
+                aria-pressed={!days.includes(when.date)}
+                aria-expanded={otherShown}
+                onClick={() => {
+                  flushSync(() => setOtherOpen(true))
+                  document.getElementById(`${fieldId}-date`)?.focus()
+                }}
+              >
+                {when.date && !days.includes(when.date) ? dayLabel(when.date) : slots.otherDate}
+              </button>
             </div>
-            <label htmlFor={`${fieldId}-date`} className={cx('type-label-sm', styles.label, styles.later)}>
-              {slots.otherDate}
-            </label>
             <input
               id={`${fieldId}-date`}
               name="date"
               type="date"
+              aria-label={slots.otherDate}
+              hidden={!otherShown}
               {...invalid('date')}
               min={today}
               value={when.date}
@@ -255,6 +272,10 @@ export function Reservation({ id, formId, content, concierge, open = true, child
               value={seating}
               onChange={setSeating}
             />
+            <label className={cx('type-body-sm', styles.tick)}>
+              <input type="checkbox" checked={highChair} onChange={(event) => setHighChair(event.target.checked)} />
+              <span>{fields.highChair.label}</span>
+            </label>
           </div>
 
           <p className={cx(styles.wide, styles.ticket)} aria-live="polite">
@@ -263,7 +284,7 @@ export function Reservation({ id, formId, content, concierge, open = true, child
               {party} · {when.date ? dayLabel(when.date) : ''} · {when.time}
             </span>
             <span className={cx('type-body-sm', styles.label)}>
-              {when.date ? formatReservationDate(when.date) : ''} · {seating}
+              {when.date ? formatReservationDate(when.date) : ''} · {seatingText}
             </span>
           </p>
 
@@ -301,7 +322,6 @@ export function Reservation({ id, formId, content, concierge, open = true, child
           </div>
         )}
 
-        {children}
       </Container>
     </Section>
   )

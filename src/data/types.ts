@@ -328,8 +328,6 @@ export interface MenuRegistryContent {
   /** The chapters, in menu order. Dishes are grouped under them by `category`. */
   chapters: MenuChapter[]
   dishes: Dish[]
-  /** Menu ids shown large at the head of each chapter. Only clean photographs. */
-  leads: Partial<Record<MenuCategoryId, string[]>>
   finder: {
     searchLabel: string
     placeholder: string
@@ -456,13 +454,15 @@ export interface ReservationContent {
       periods: BookingPeriod[]
       afterMidnight: string
       today: string
-      /** Above the date field, for days further off than the chips show. */
+      /** The chip that opens the calendar, for days further off. */
       otherDate: string
       tomorrow: string
       /** Shown when the chosen date has no time left. */
       none: string
     }
     preference: { label: string; options: string[] }
+    /** A tick of its own; `message` is added to the preference line when ticked. */
+    highChair: { label: string; message: string }
   }
   /** Heading of the live summary of the request. */
   summaryLabel: string
@@ -489,16 +489,6 @@ export interface ReservationMessageTemplate {
     preference: string
   }
   closing: string
-}
-
-export interface CommunityContent {
-  eyebrow: IconLabel
-  title: string
-  description: string
-  proofs: Array<IconLabel & Claim & { emphasis: boolean }>
-  action: IconLabel
-  /** Hidden until the QR is confirmed to point at the real Instagram page. */
-  qr: Claim & { image: ImageAsset; caption: string }
 }
 
 /* ── Footer ───────────────────────────────────────── */
@@ -616,10 +606,7 @@ export interface ConciergeContent {
   sent: { title: string; message: string }
   errors: { required: string; pastDate: string; pastTime: string; guests: string; phone: string }
   order: {
-    fulfilment: { label: string; pickup: string; delivery: string }
-    area: { label: string; placeholder: string }
     wish: { label: string; placeholder: string }
-    notes: { label: string; placeholder: string }
     summaryLabel: string
     emptyNote: string
     changeLabel: string

@@ -108,7 +108,7 @@ export const faqActions: Record<Exclude<FaqAction, 'ask'>, LinkAction & { extern
 export const orderRoutes: { legend: string; options: Array<{ id: 'whatsapp' | 'apps'; icon: IconName; title: string; text: string }> } = {
   legend: 'How would you like to order?',
   options: [
-    { id: 'whatsapp', icon: 'chat', title: 'Message us on WhatsApp', text: 'Delivery inside Bu Shaghara, or pick up from 38th Street.' },
-    { id: 'apps', icon: 'takeout_dining', title: 'Use a delivery app', text: 'Anywhere else: Keeta, Talabat, Noon Minutes or Smiles.' },
+    { id: 'whatsapp', icon: 'chat', title: 'WhatsApp', text: 'Delivery inside Bu Shaghara, or pick up from 38th Street.' },
+    { id: 'apps', icon: 'takeout_dining', title: 'Delivery app', text: 'Anywhere else: Keeta, Talabat, Noon Minutes or Smiles.' },
   ],
 }

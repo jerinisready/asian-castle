@@ -1,8 +1,10 @@
 import { ArchPhoto } from '../../components/sections/PhotoStrip/ArchPhoto'
+import { Icon } from '../../components/ui/Icon/Icon'
+import { cx } from '../../utils/cx'
+import styles from './ReservePage.module.css'
 import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
-import { CommunityConnect } from '../../components/sections/CommunityConnect/CommunityConnect'
 import { Reservation } from '../../components/sections/Reservation/Reservation'
-import { community, reservation } from '../../data/home'
+import { reservation } from '../../data/home'
 import type { PageContext } from './types'
 import { pageHeads } from '../../data/pageContent'
 import { concierge } from '../../data/concierge'
@@ -21,9 +23,13 @@ export function ReservePage({ hours }: PageContext) {
         content={reservation}
         concierge={concierge}
         open={hours.open}
-      >
-        <CommunityConnect content={community} instagram={site.instagram} />
-      </Reservation>
+      />
+      <p className={cx('type-body-sm', styles.follow)}>
+        <a href={site.instagram.url} target="_blank" rel="noopener noreferrer">
+          <Icon name="photo_camera" size="md" />
+          <span>Follow {site.instagram.handle} on Instagram</span>
+        </a>
+      </p>
     </>
   )
 }

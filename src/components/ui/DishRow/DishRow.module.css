@@ -113,38 +113,6 @@
   filter: grayscale(1);
 }
 
-/* A mini time bar, 7 AM to midnight (kept left to right in every language): gold where the dish is served, a tick for now. */
-.bar {
-  direction: ltr;
-  position: relative;
-  display: block;
-  width: min(100%, 9rem);
-  height: 0.25rem;
-  margin-block-start: var(--space-xs);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-container-high);
-}
-
-.barSpan {
-  position: absolute;
-  inset-block: 0;
-  left: var(--bar-start);
-  right: calc(100% - var(--bar-end));
-  border-radius: var(--radius-pill);
-  background: var(--color-accent);
-}
-
-.barNow {
-  position: absolute;
-  top: -0.125rem;
-  bottom: -0.125rem;
-  left: var(--bar-now);
-  width: 2px;
-  margin-left: -1px;
-  border-radius: var(--radius-pill);
-  background: var(--color-primary);
-}
-
 /* A slightly translucent wash under the row the pointer is on, so a long list is easy to follow. */
 .row {
   position: relative;
@@ -175,4 +143,39 @@
     opacity: 1;
     filter: none;
   }
+}
+
+/* Two sizes on one line: each is a price you tap. */
+.sizes {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-xs);
+}
+
+.size {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--size-touch);
+  padding-inline: var(--space-md) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  white-space: nowrap;
+}
+
+.size[data-added] {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.span {
+  grid-column: 2 / -1;
+}
+
+.span.wide {
+  grid-column: 1 / -1;
 }

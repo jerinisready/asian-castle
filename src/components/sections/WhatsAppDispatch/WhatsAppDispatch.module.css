@@ -96,15 +96,18 @@
 
 .offerActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
   padding-top: var(--space-xs);
 }
 
 .offerActions .offerCta {
-  flex: 1;
+  flex: 1 0 auto;
+  min-height: var(--size-touch);
+  padding-inline: var(--space-md);
+  white-space: nowrap;
   justify-content: center;
-  padding-inline: 0;
   box-shadow: var(--shadow-md);
 }
 

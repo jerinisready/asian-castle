@@ -1,12 +1,10 @@
 import { pageHref } from '../utils/links'
 import { menuItems } from './menu'
 import { dish } from './dishes'
-import { images } from './images'
 import { sectionIds } from './sectionIds'
 import { servedLabel } from '../utils/menu'
 import { site } from './site'
 import type {
-  CommunityContent,
   CuisinesContent,
   DispatchContent,
   DoorsContent,
@@ -253,13 +251,17 @@ export const reservation: ReservationContent = {
       ],
       afterMidnight: '(after midnight)',
       today: 'Today',
-      otherDate: 'Or pick another date',
+      otherDate: 'Other date',
       tomorrow: 'Tomorrow',
       none: 'No times are left on this date. Please choose another.',
     },
     preference: {
       label: 'Seating Preference',
-      options: ['Main dining area', 'Private family area', 'High chair for a toddler', 'Quiet corner table'],
+      options: ['Main dining area', 'Private family area', 'Quiet corner table'],
+    },
+    highChair: {
+      label: 'We need a high chair for a toddler',
+      message: 'high chair needed',
     },
   },
   summaryLabel: 'Your request',
@@ -342,19 +344,6 @@ export const tableOrderCopy: TableOrderContent = {
   },
 }
 
-export const community: CommunityContent = {
-  eyebrow: { icon: 'photo_camera', label: 'Follow Us' },
-  title: 'Follow us on Instagram:',
-  description: 'See new dishes, kitchen moments and diner stories from Bu Shaghara.',
-  proofs: [
-    // Not confirmed by the client.
-    { icon: 'verified', label: 'Official Verified Channel', emphasis: true, verified: false },
-    { icon: 'grade', label: '4.7 on Google Reviews', emphasis: false },
-  ],
-  action: { icon: 'open_in_new', label: `Visit ${site.instagram.handle}` },
-  // The QR image is a placeholder: hidden until it is replaced with a real code for the Instagram page.
-  qr: { image: images.instagramQr, caption: 'Scan to Follow on Instagram', verified: false },
-}
 
 /*
  * The homepage is seven calm moments; each hands the guest to the page that does the job.

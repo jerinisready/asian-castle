@@ -12,11 +12,10 @@ import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import type { PageContext } from '../../../app/pages/types'
 import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
-import { DishRow } from '../../ui/DishRow/DishRow'
+import { DishRow, SIZE } from '../../ui/DishRow/DishRow'
 import { Icon } from '../../ui/Icon/Icon'
 import { Container } from '../../ui/Section/Container'
 import { Section } from '../../ui/Section/Section'
-import { LeadDishes } from './LeadDishes'
 import styles from './MenuRegistry.module.css'
 
 interface MenuRegistryProps {
@@ -80,7 +79,7 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
   const untilText = (dish: Dish): string | undefined => {
     if (at === undefined || !isReady(dish) || !dish.window) return undefined
     if (shut) return timeText(picker.from, dish.window.from)
-    return dish.window.to > 1440 ? picker.untilClose : timeText(picker.until, dish.window.to)
+    return dish.window.to > 1440 ? undefined : timeText(picker.until, dish.window.to)
   }
 
   /** Served dishes first, and chapters that have any before those that have none; the rest keep their order. */
@@ -94,7 +93,15 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
       .sort((a, b) => rank(a.id) - rank(b.id)),
     (chapter) => content.dishes.some((dish) => dish.category === chapter.id && isReady(dish)),
   )
-  const canAdd = (dish: Dish) => !shut && isReady(dish)
+  /** Half and Full of one dish share a row; the price list keeps them as two, so an order still names the size. */
+  const rows = (dishes: Dish[]) => {
+    const bySize = new Map<string, Dish[]>()
+    for (const dish of dishes) {
+      const key = dish.name.replace(SIZE, '')
+      bySize.set(key, [...(bySize.get(key) ?? []), dish])
+    }
+    return [...bySize.values()].map((sizes) => [...sizes].sort((a, b) => Number(a.price) - Number(b.price)))
+  }
   // A search removes chapters and brings them back as new elements, so they are watched afresh when the set changes.
   const seen = useActiveSection(chapterIds, '', `${id} ${chapters.map((chapter) => chapter.id).join(' ')}`)
   const active = chapters.some((chapter) => chapterId(chapter.id) === seen) ? seen : chapters[0] && chapterId(chapters[0].id)
@@ -256,7 +263,6 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
 
             {chapters.map((chapter) => {
               const dishes = found.filter((dish) => dish.category === chapter.id)
-              const leads = searching ? [] : (content.leads[chapter.id] ?? []).flatMap((leadId) => dishes.filter((dish) => dish.id === leadId))
               // The price list's own categories, kept in order, as small headings inside the chapter.
               const groups = dishes.reduce<Array<{ label: string; dishes: Dish[] }>>((all, dish) => {
                 const label = dish.tag?.label ?? ''
@@ -270,14 +276,24 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
                   <h2 id={`${chapterId(chapter.id)}-title`} className={cx('type-headline-lg', styles.chapterTitle)}>
                     {chapter.label}
                   </h2>
-                  <LeadDishes dishes={leads} canAdd={canAdd} onAdd={onAddDish} />
                   {groups.map((group) => (
                     <div key={group.label} className={styles.group}>
                       {groups.length > 1 && <h3 className={cx('type-label-eyebrow', styles.groupTitle)}>{group.label}</h3>}
                       <ul className={styles.list}>
-                        {readyFirst(group.dishes, isReady).map((dish) => (
-                          <DishRow key={dish.id} dish={dish} later={laterText(dish)} until={untilText(dish)} nowMinute={at} closed={shut} onAdd={onAddDish} />
-                        ))}
+                        {rows(readyFirst(group.dishes, isReady)).map((sizes) => {
+                          const dish = sizes[sizes.length - 1]
+                          return (
+                            <DishRow
+                              key={dish.id}
+                              dish={dish}
+                              sizes={sizes.length > 1 ? sizes : undefined}
+                              later={laterText(dish)}
+                              until={untilText(dish)}
+                              closed={shut}
+                              onAdd={onAddDish}
+                            />
+                          )
+                        })}
                       </ul>
                     </div>
                   ))}

@@ -10,24 +10,22 @@ export function OrderRoutes({ value, onChange }: { value: OrderRoute; onChange: 
   return (
     <fieldset className={styles.routes}>
       <legend className="sr-only">{orderRoutes.legend}</legend>
-      {orderRoutes.options.map((option) => (
-        <label key={option.id} className={styles.route}>
-          <input
-            type="radio"
-            name="order-route"
-            className={styles.input}
-            checked={value === option.id}
-            onChange={() => onChange(option.id)}
-          />
-          <span className={styles.icon}>
-            <Icon name={option.icon} size="2xl" tone="accent" />
-          </span>
-          <span className={styles.text}>
-            <span className={cx('type-headline-sm', styles.title)}>{option.title}</span>
-            <span className={cx('type-body-sm', styles.line)}>{option.text}</span>
-          </span>
-        </label>
-      ))}
+      <div className={styles.switch}>
+        {orderRoutes.options.map((option) => (
+          <label key={option.id} className={cx('type-label-md', styles.route)}>
+            <input
+              type="radio"
+              name="order-route"
+              className={styles.input}
+              checked={value === option.id}
+              onChange={() => onChange(option.id)}
+            />
+            <Icon name={option.icon} size="md" />
+            <span>{option.title}</span>
+          </label>
+        ))}
+      </div>
+      <p className={cx('type-body-sm', styles.line)}>{orderRoutes.options.find((option) => option.id === value)?.text}</p>
     </fieldset>
   )
 }
