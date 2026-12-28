@@ -1,0 +1,6 @@
+/* Each section of the home page is one screen under the header; a taller one simply runs on. */
+.screens > section {
+  min-height: calc(100svh - var(--header-height));
+  align-content: center;
+  scroll-margin-top: var(--header-height);
+}

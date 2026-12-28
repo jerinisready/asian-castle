@@ -1,4 +1,5 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+import { useEffect, useRef, type HTMLAttributes, type ReactNode } from 'react'
+import { watchAtTop } from '../../../utils/scroll'
 import { cx } from '../../../utils/cx'
 import styles from './Section.module.css'
 
@@ -15,8 +16,11 @@ interface SectionProps extends HTMLAttributes<HTMLElement> {
 
 /** Full-bleed page band: background tone, vertical rhythm and side gutters. */
 export function Section({ tone = 'surface', spacing = '2xl', borders, className, children, ...rest }: SectionProps) {
+  const section = useRef<HTMLElement>(null)
+  useEffect(() => (section.current ? watchAtTop(section.current) : undefined), [])
   return (
     <section
+      ref={section}
       className={cx(
         styles.section,
         styles[tone],

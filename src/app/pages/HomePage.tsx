@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { startSectionSnap } from '../../utils/scroll'
+import styles from './HomePage.module.css'
 import { Cuisines } from '../../components/sections/Cuisines/Cuisines'
 import { SectionRail } from '../../components/ui/SectionRail/SectionRail'
 import { Doors } from '../../components/sections/Doors/Doors'
@@ -87,8 +89,11 @@ export function HomePage({ hours, minute, weather, onAddItem, onAddDish }: PageC
     const sunset = sunTimes(today.year, today.month, today.day, skyScene.latitude, skyScene.longitude).set
     moment.season = { moment: season, iftar: season.iftar ? iftarLine(seasons.iftarLine, sunset) : undefined }
   }
+  // Each section fills the screen, and a scroll that rests more than a third into the next one finishes the move.
+  const page = useRef<HTMLDivElement>(null)
+  useEffect(() => startSectionSnap(() => [...(page.current?.querySelectorAll<HTMLElement>(':scope > section') ?? [])]), [])
   return (
-    <>
+    <div ref={page} className={styles.screens}>
       <Hero id={sectionIds.arrival} content={hero} hours={hours} minute={minute} moment={moment} onAddDish={onAddDish} />
       <NowServing
         id={sectionIds.nowServing}
@@ -106,6 +111,6 @@ export function HomePage({ hours, minute, weather, onAddItem, onAddDish }: PageC
       <EventsStrip id={sectionIds.eventsStrip} content={eventsStrip} />
       <FindUs id={sectionIds.findUs} content={findUs} visit={visit} site={site} hours={hours} />
       <SectionRail ids={railIds} />
-    </>
+    </div>
   )
 }

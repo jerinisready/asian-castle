@@ -38,12 +38,37 @@
   z-index: calc(var(--z-content) + 1);
 }
 
-/* A soft burgundy glow where a section begins, so sections blend instead of meeting at a hard edge. */
+/*
+ * The opening of a section: a fine gold thread, bright at the centre, over a low champagne dawn. It fades in only once
+ * the section has reached the top of the screen (watchAtTop), and dissolves in halving steps, so it has no edge.
+ */
 .section::before {
+  --thread: color-mix(in oklab, var(--color-accent) 70%, transparent);
+  --dawn: var(--ac-champagne);
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: var(--space-2xl);
+  height: calc(var(--space-2xl) * 2);
   pointer-events: none;
-  background: linear-gradient(to bottom, color-mix(in oklab, var(--ac-burgundy) 18%, transparent), transparent);
+  opacity: 0;
+  background:
+    linear-gradient(to right, transparent 12%, var(--thread) 50%, transparent 88%) top / 100% 1px no-repeat,
+    radial-gradient(
+      60% 100% at 50% 0,
+      color-mix(in oklab, var(--dawn) 14%, transparent),
+      color-mix(in oklab, var(--dawn) 8%, transparent) 20%,
+      color-mix(in oklab, var(--dawn) 4%, transparent) 42%,
+      color-mix(in oklab, var(--dawn) 1.5%, transparent) 68%,
+      transparent
+    );
+  transition: opacity calc(var(--duration-slow) * 2) var(--ease-out);
+}
+
+/* On ivory, champagne disappears: a breath of antique gold instead. */
+:global(html[data-theme='day']) .section::before {
+  --dawn: var(--ac-gold);
+}
+
+.section[data-at-top]::before {
+  opacity: 1;
 }
