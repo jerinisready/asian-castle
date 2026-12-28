@@ -248,36 +248,17 @@ html.theme-fade *::after {
 }
 
 /*
- * Section snapping (home page only, class set by HomePage). Each section fills the screen below the header and
- * scrolling steps to the next one. It is strict where a section fits the screen; on smaller screens, where a
- * section can be taller than the screen, it is gentle so no content is ever hard to reach.
- */
-html.snap-sections {
-  scroll-snap-type: y proximity;
-}
-
-html.snap-sections footer {
-  scroll-snap-align: end;
-}
-
-@media (min-width: 1024px) and (min-height: 700px) {
-  html.snap-sections {
-    scroll-snap-type: y mandatory;
-  }
-}
-
-/*
  * One arrival moment per home section: as it scrolls into view its content rises and fades in, tied to the scroll
  * itself (so it never replays). Only where scroll-driven animation is supported and motion is not reduced; elsewhere
  * everything is simply there. Each effect starts from a state that ends exactly at the resting style.
  */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    html.snap-sections :is(
+    html.arrivals :is(
         #now-serving li,
-        #chef-selections article,
+        #cuisines li,
         #dine-or-take-home [data-glow],
-        #events-strip > div,
+        #events-strip > div > div,
         #find-us [class*='_row_']
       ) {
       animation: arrive linear backwards;
@@ -285,17 +266,13 @@ html.snap-sections footer {
       animation-range: entry 10% cover 30%;
     }
 
-    html.snap-sections #chef-selections article:nth-of-type(2) {
-      animation-range: entry 20% cover 40%;
-    }
-
-    html.snap-sections #signature-pot figure img {
+    html.arrivals #signature-pot figure img {
       animation: settle linear backwards;
       animation-timeline: view();
       animation-range: entry 0% cover 40%;
     }
 
-    html.snap-sections #home-story figure {
+    html.arrivals #home-story figure {
       animation: arch-reveal linear backwards;
       animation-timeline: view();
       animation-range: entry 5% cover 35%;

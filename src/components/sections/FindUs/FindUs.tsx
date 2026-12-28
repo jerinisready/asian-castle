@@ -1,5 +1,9 @@
 import type { FindUsContent, SiteInfo, VisitContent } from '../../../data/types'
+import { ui } from '../../../data/ui'
+import { useConcierge } from '../../../features/concierge/ConciergeContext'
 import { cx } from '../../../utils/cx'
+import { Button } from '../../ui/Button/Button'
+import { PhoneReveal } from '../../ui/PhoneReveal/PhoneReveal'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
 import { Icon } from '../../ui/Icon/Icon'
@@ -18,8 +22,9 @@ interface FindUsProps {
 
 /** Hours with the live status, parking and a click-to-load map, with one link to the Visit page. */
 export function FindUs({ id, content, visit, site, hours }: FindUsProps) {
+  const concierge = useConcierge()
   return (
-    <Section id={id} tone="low" borders="top" aria-labelledby={`${id}-title`}>
+    <Section id={id} tone="low" borders="top" spacing="xl" aria-labelledby={`${id}-title`}>
       <Container className={styles.grid}>
         <div className={styles.details}>
           <div>
@@ -47,10 +52,22 @@ export function FindUs({ id, content, visit, site, hours }: FindUsProps) {
             <Icon name={visit.parking.icon} size="md" tone="accent" />
             <span>{visit.parking.text}</span>
           </p>
-          <ButtonLink href={content.action.href}>
-            <Icon name={content.action.icon} size="md" tone="accent" />
+          {/* The three things a guest on the way needs: the route, a message, the number. */}
+          <div className={styles.quick}>
+            <ButtonLink href={site.parkingMapUrl} external>
+              <Icon name={visit.directions.icon} size="md" tone="accent" />
+              <span>{visit.directions.label}</span>
+            </ButtonLink>
+            <Button variant="whatsapp" onClick={() => concierge?.open('ask')}>
+              <Icon name="chat" size="md" />
+              <span>{ui.whatsapp}</span>
+            </Button>
+            <PhoneReveal label={visit.contact.call} variant="secondary" />
+          </div>
+          <a href={content.action.href} className={cx('type-label-md', styles.more)}>
             <span>{content.action.label}</span>
-          </ButtonLink>
+            <Icon name="arrow_forward" size="sm" />
+          </a>
         </div>
         <ClickMap content={visit.map} addressLines={site.addressLines} />
       </Container>

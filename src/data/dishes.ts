@@ -3,7 +3,7 @@ import { pageHref } from '../utils/links'
 import { site } from './site'
 import { dishNotes } from './dishNotes'
 import { menuChapters, menuItems } from './menu'
-import type { ChefSelectionsContent, Dish, MenuItem, MenuRegistryContent } from './types'
+import type { Dish, MenuItem, MenuRegistryContent } from './types'
 
 /*
  * Dish cards, built from the price list in menu.ts (public/NEW MENU.xlsx).
@@ -30,22 +30,6 @@ export function dish(id: string): Dish {
   const found = dishById.get(id)
   if (!found) throw new Error(`Unknown menu item: ${id}`)
   return found
-}
-
-export const chefSelections: ChefSelectionsContent = {
-  eyebrow: { icon: 'skillet', label: "Chef's Specials" },
-  title: "Chef's Specials",
-  description: 'Dishes picked by our chef, from across the menu.',
-  // Not confirmed by the client.
-  badge: { icon: 'verified', label: 'Hand-crafted Daily in Limited Batches', verified: false },
-  // PLACEHOLDER PICKS: stand-ins for the five dishes the old design featured. The client chooses the real ones.
-  dishes: [
-    dish('mandi-rice-with-charcoal-chicken-full'),
-    dish('beef-coconut-fry'),
-    dish('fish-pollichath'),
-    dish('mandi-rice-with-beef-rib'),
-    dish('chicken-paal-kaanthari'),
-  ].map((d) => ({ ...d, highlight: undefined })),
 }
 
 export const menuRegistry: MenuRegistryContent = {

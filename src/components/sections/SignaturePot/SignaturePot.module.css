@@ -84,6 +84,13 @@
   color: var(--color-on-surface-variant);
 }
 
+/* On a narrow photograph the panel keeps to one line, so the food stays in view. */
+@media (max-width: 639px) {
+  .panelSubtitle {
+    display: none;
+  }
+}
+
 .price {
   flex-shrink: 0;
   padding: var(--space-xs) var(--space-sm);
@@ -207,4 +214,11 @@
   .story {
     grid-column: span 6 / span 6;
   }
+}
+
+.served {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-secondary);
 }

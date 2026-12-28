@@ -3,7 +3,7 @@ export const sectionIds = {
   arrival: 'arrival',
   integrity: 'integrity',
   signature: 'signature-pot',
-  chefSelections: 'chef-selections',
+  cuisines: 'cuisines',
   menu: 'heirloom-menu',
   directRing: 'direct-ring',
   dispatchHub: 'dispatch-hub',

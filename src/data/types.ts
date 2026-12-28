@@ -181,31 +181,34 @@ export interface HeroContent {
   headline: { lead: string; accent: string }
   /** One quiet line under the headline. */
   description: string
-  metrics: Metric[]
-  parking: Claim & { icon: IconName; title: string; subtitle: string; action: IconLabel; href: string }
   reserveAction: LinkAction
   menuAction: LinkAction
-  whatsappAction: WhatsAppAction
-  /** Delivery platforms. Each chip links to Asian Castle's listing once its URL is confirmed. */
-  partners: { label: string; items: DeliveryPartner[] }
-  showcase: {
-    image: ImageAsset
-    crestIcon: IconName
-    status: {
-      title: string
-      /** Shown instead of `title` while the restaurant is closed. */
-      closedTitle: string
-      subtitle: string
-      /** Shown instead of `subtitle` while open late (after the last full-menu hour). */
-      lateSubtitle: string
-      icon: IconName
-      /** Words before the time: "Till 2:00 AM" / "Opens 7:00 AM". */
-      closesPrefix: string
-      opensPrefix: string
-    }
+  /** The dishes shown large, by time of day. `from` is the minute a group starts; before the first, the last one runs on. */
+  plates: {
+    label: string
+    /** Heading over the plate while the door is shut. */
+    closedLabel: string
+    /** Heading when the plate is not served quite yet. */
+    soonLabel: string
+    pickLabel: string
+    until: string
+    untilClose: string
+    from: string
+    groups: Array<{ from: number; ids: string[] }>
   }
-  /** `source` is a short line under the label, e.g. where the rating comes from. */
-  rating: Claim & { icon: IconName; value: string; valueIcon: IconName; label: string; source?: string }
+  /** Words for the live state: "Open now · Till 2:00 AM" / "Closed now · Opens 7:00 AM". */
+  status: { open: string; closed: string; closesPrefix: string; opensPrefix: string }
+  rating: Claim & { icon: IconName; value: string; label: string; guests: string }
+}
+
+/* ── Cuisines ─────────────────────────────────────── */
+
+export interface CuisinesContent {
+  eyebrow: IconLabel
+  title: string
+  /** {count} and {price} are filled in from the price list. */
+  countLabel: string
+  tiles: Array<{ chapter: MenuCategoryId; title: string; image: ImageAsset; href: string }>
 }
 
 /* ── Integrity ────────────────────────────────────── */
@@ -234,6 +237,8 @@ export interface SignatureSpec extends Claim {
 
 export interface SignatureContent {
   image: ImageAsset
+  /** When the pot is served, from the price list. */
+  served: string
   panel: { icon: IconName; title: string; subtitle: string; price: string }
   eyebrow: IconLabel
   title: { lead: string; accent: string }
@@ -288,14 +293,6 @@ export interface Dish {
   window?: { from: number; to: number }
 }
 
-export interface ChefSelectionsContent {
-  eyebrow: IconLabel
-  title: string
-  description: string
-  badge: IconLabel & Claim
-  dishes: Dish[]
-}
-
 export interface MenuRegistryContent {
   eyebrow: IconLabel
   title: string
@@ -327,7 +324,7 @@ export interface MenuRegistryContent {
 
 /* ── Direct dispatch ──────────────────────────────── */
 
-export interface DispatchOffer {
+export interface DispatchOffer extends Claim {
   id: string
   tag: { label: string; tone: 'secondary' | 'primary' | 'neutral' }
   price: string
@@ -609,7 +606,8 @@ export interface NowServingContent {
   title: string
   /** Most dishes shown. */
   limit: number
-  askLabel: string
+  /** Menu ids shown first when served now. */
+  favourites: string[]
   /** Shown instead of dishes when nothing on the list is served at this hour. */
   none: { open: string; closed: string }
   /** Shown while the door is shut: when it opens, what is served first, and a pre-order. */
@@ -669,7 +667,7 @@ export interface SeasonsContent {
 export interface DoorsContent {
   eyebrow: IconLabel
   title: string
-  doors: Array<{ icon: IconName; title: string; text: string; action: LinkAction }>
+  doors: Array<{ icon: IconName; title: string; text: string; action: LinkAction; image: ImageAsset }>
   partnersLabel: string
 }
 
@@ -678,6 +676,10 @@ export interface EventsStripContent {
   title: string
   text: string
   action: LinkAction
+  /** The number that makes the case, and what it counts. */
+  figure: string
+  figureLabel: string
+  image: ImageAsset
 }
 
 export interface FindUsContent {

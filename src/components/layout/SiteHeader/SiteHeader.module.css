@@ -51,6 +51,12 @@
   text-overflow: ellipsis;
 }
 
+@media (max-width: 479px) {
+  .brandArea {
+    display: none;
+  }
+}
+
 .brandTagline {
   margin-top: var(--space-xs);
   color: var(--color-secondary-muted);

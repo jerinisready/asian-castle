@@ -34,7 +34,7 @@ export const pages: PageDef[] = [
       sectionIds.arrival,
       sectionIds.nowServing,
       sectionIds.signature,
-      sectionIds.chefSelections,
+      sectionIds.cuisines,
       sectionIds.homeStory,
       sectionIds.doors,
       sectionIds.eventsStrip,

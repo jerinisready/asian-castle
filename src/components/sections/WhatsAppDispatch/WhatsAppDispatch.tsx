@@ -1,3 +1,4 @@
+import { shown } from '../../../utils/claims'
 import type { DispatchContent, TableItem } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { concierge } from '../../../data/concierge'
@@ -47,7 +48,7 @@ export function WhatsAppDispatch({ id, content, onAddItem }: WhatsAppDispatchPro
         </SectionHeader>
 
         <div className={styles.grid}>
-          {content.offers.map((offer) => (
+          {shown(content.offers).map((offer) => (
             <article key={offer.id} className={styles.offer}>
               <div className={styles.offerBody}>
                 <div className={styles.offerHead}>

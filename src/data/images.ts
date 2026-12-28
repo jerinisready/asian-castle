@@ -13,20 +13,6 @@ export const images = {
     src: logo,
     alt: 'Asian Castle Restaurant',
   },
-  diningSanctuary: {
-    src: stitch(
-      'AB6AXuCD9sR-9DKcPPpO7dGTmc0h0Sb5XAjWAsS-RUSyIlluk_YrPzAc8dTTeyeAbMJXd36DOqjAg7YzWQFszoW_tcWH96f_ffVQLtvZei1qZyPfxCrheu4Y9l31QhUwerAdz5vnLVdO0suqS1boqbCtO3-vypJ4cqlO57Y_3hjzOnGNYcahRioyiPjUpSY1bDBUy2w63TTdLjfLlVmn53hlDMu0RrJviRE2a1nLx9ZSHGKt',
-    ),
-    alt: 'Dimly lit dining room with carved wooden archways, hanging brass lanterns and warm amber light',
-    placeholder: true,
-  },
-  dumBiryani: {
-    src: stitch(
-      'AB6AXuBj5sv_b9Bg35vsRh8geSUemaS2s1sjT-fjLGOPUOxp6s8pCl5sPQPzXe1IsQy3e6iHw-91fb2DhKTEeoMpBbQ1byOR4EsOEX4cu0cH1sTvg8BoHucUag4LXb9DJcPAJwfK9PMZ6QzOY2ad9JJ5IYBNBA3TMTd1tF0Dn9Z5CUxh5I-_Mfr2yCCKGBcPRuh7sxd8mRdDkfhkHnil6CdLEg-KEb-SbA-dTkexWvGwqgGK',
-    ),
-    alt: 'Copper uruli of steaming Malabar dum biryani with fried onions, mint and cashews on a banana leaf',
-    placeholder: true,
-  },
   beefDryFry: {
     src: stitch(
       'AB6AXuD_iNBzTWaZscA5iUd0QD9Y0_AjgAomA3T8sp7Fq_j7o5LtnQzHEWPsm9rah69l80EyPmykHRRWZwuGOtx_4b5wD8-HTHaT-jBxsPak4OyhYd6sFz4WF4bUo3INBdQ1a5X3ExhA9sxfnMc533XLF5BSggwOjhyNhpjBUt8DHQZeDaAqso_4wlwVwx64tHp_pSPcAunOeH2-pLwJ0wz3RxaX3rKBZw5DF9fIS5tlVU-c',

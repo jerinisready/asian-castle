@@ -17,7 +17,7 @@ interface DoorsProps {
 /** Two equal doors, dine in and take home, with the delivery apps in small type below. */
 export function Doors({ id, content, partners }: DoorsProps) {
   return (
-    <Section id={id} tone="low" borders="both" aria-labelledby={`${id}-title`}>
+    <Section id={id} tone="low" borders="both" spacing="xl" aria-labelledby={`${id}-title`}>
       <Container className={styles.inner}>
         <div>
           <Eyebrow icon={content.eyebrow.icon} iconSize="md">
@@ -31,7 +31,7 @@ export function Doors({ id, content, partners }: DoorsProps) {
         <div className={styles.doors}>
           {content.doors.map((door) => (
             <div key={door.title} className={styles.door} data-glow>
-              <Icon name={door.icon} size="xl" tone="gold" />
+              <img src={door.image.src} alt={door.image.alt} loading="lazy" decoding="async" className={styles.photo} />
               <h3 className={cx('type-headline-md', styles.doorTitle)}>{door.title}</h3>
               <p className={cx('type-body-md', styles.text)}>{door.text}</p>
               <ButtonLink href={door.action.href} className={styles.doorAction}>

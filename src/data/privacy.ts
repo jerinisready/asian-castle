@@ -47,8 +47,6 @@ export const privacy: PrivacyContent = {
         'GitHub Pages: hosts this site.',
         'Google Fonts: loads our fonts and icons when a page opens.',
         'Open-Meteo: gives the weather for Sharjah, so the sky can match it. We send Sharjah’s position, not yours.',
-        // Remove when the stand-in pictures are replaced with real photography (see data/images.ts).
-        'Google image servers: a few pictures are loaded from there until our own photos are added.',
         'Google Maps: only if you press “Load the map”.',
         'WhatsApp: only when you choose to send us a message.',
         'Delivery apps and Instagram: only when you open their links.',
