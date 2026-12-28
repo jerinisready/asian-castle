@@ -19,7 +19,7 @@
 :root {
   /* ══ 1. Brand primitives ══════════════════════════════════════════════ */
   --ac-obsidian: #141110;
-  --ac-charcoal: #211c19; /* Warm Charcoal */
+  --ac-charcoal: #2f231c; /* Warm Charcoal, a modern brown */
   --ac-gold: #c6a265; /* Antique Gold */
   --ac-champagne: #e8cca0;
   --ac-burgundy: #641d2a;
@@ -28,7 +28,7 @@
   /* New in the day/night palette (approved 12 Dec 2026): two extra brand-derived shades. */
   --ac-majlis: #4a1520; /* deep burgundy for night cards */
   --ac-ink: #2b1e1a; /* dark ink for text on ivory */
-  --ac-card: #2a231f; /* night card fill: lifts cards off the page (was 1.11:1) */
+  --ac-card: #3b2c22; /* night card fill: lifts cards off the page (was 1.11:1) */
   --ac-button: #7a2435; /* night primary button fill (was 1.57:1 against the page) */
   --ac-gold-deep: #9a7638; /* gold for lines and large icons on ivory only (3.45:1) */
 }
@@ -58,7 +58,7 @@
   /* Text & lines on dark surfaces */
   --color-on-surface: var(--ac-ivory);
   --color-on-surface-variant: color-mix(in oklab, var(--ac-ivory) 74%, var(--ac-obsidian));
-  --color-on-surface-muted: color-mix(in oklab, var(--ac-ivory) 56%, var(--ac-obsidian));
+  --color-on-surface-muted: color-mix(in oklab, var(--ac-ivory) 64%, var(--ac-obsidian));
   --color-outline: color-mix(in oklab, var(--ac-ivory) 45%, var(--ac-obsidian));
   --color-outline-variant: color-mix(in oklab, var(--ac-ivory) 18%, var(--ac-obsidian));
 
