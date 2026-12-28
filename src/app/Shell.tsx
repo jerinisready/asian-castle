@@ -31,11 +31,10 @@ import { ConciergeContext } from '../features/concierge/ConciergeContext'
 import { ConciergeSheet } from '../features/concierge/ConciergeSheet'
 import type { ConciergeIntent } from '../data/types'
 import { useRoute } from './router'
-import { publicHolidays } from '../data/holidays'
 import { formatMinute, parseHourOverride, zonedNow } from '../utils/sky'
+import { hoursRules } from '../utils/booking'
 import { isLateHour, openStatus } from '../utils/hours'
 
-const HOURS_RULES = { schedule: site.openingSchedule, holidayWindow: site.publicHolidayWindow, holidays: publicHolidays }
 
 /** Sections the nav tracks while scrolling (stable, so the observer is created once). */
 const TRACKED_SECTIONS = navSectionIds(header.nav)
@@ -84,9 +83,9 @@ export function Shell() {
   )
   const [debug] = useState(isDebugMode)
   const weather = useWeather(skyScene.latitude, skyScene.longitude)
-  const openNow = useOpenStatus(HOURS_RULES, site.timeZone)
+  const openNow = useOpenStatus(hoursRules, site.timeZone)
   // With the dev hour override, open or closed follows the pretended hour too (so every hour can be tried).
-  const status = debugMinute === null ? openNow : { ...openStatus(HOURS_RULES, zonedNow(site.timeZone), debugMinute), minute: debugMinute }
+  const status = debugMinute === null ? openNow : { ...openStatus(hoursRules, zonedNow(site.timeZone), debugMinute), minute: debugMinute }
   const hours = {
     open: status.open,
     late: isLateHour(status, status.minute),

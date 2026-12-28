@@ -29,7 +29,7 @@ export interface OpenStatus {
 const isoDate = (utcMs: number) => new Date(utcMs).toISOString().slice(0, 10)
 
 /** The trading window that starts on a calendar day (offset in days from the given date). */
-function windowFor(rules: HoursRules, base: number, offset: number) {
+export function windowFor(rules: HoursRules, base: number, offset: number) {
   const day = base + offset * 864e5
   const weekday = new Date(day).getUTCDay()
   if (rules.holidays.includes(isoDate(day))) return rules.holidayWindow

@@ -8,6 +8,8 @@ export interface ImageAsset {
   alt: string
   /** True while the image is a stand-in that must be replaced with real photography. */
   placeholder?: boolean
+  /** Carries someone's watermark or caption: shown small only, until the owner sends their own photo. */
+  captioned?: boolean
 }
 
 export interface IconLabel {
@@ -257,6 +259,15 @@ export interface MenuChapter {
   label: string
 }
 
+/** One quick filter over dish names and price-list categories. A dish matches any of the three. */
+export interface MenuFilter {
+  id: string
+  label: string
+  words?: string[]
+  categories?: string[]
+  chapters?: MenuCategoryId[]
+}
+
 /** One row of the price list (public/NEW MENU.xlsx). See data/menu.ts. */
 export interface MenuItem {
   id: string
@@ -299,6 +310,22 @@ export interface MenuRegistryContent {
   /** The chapters, in menu order. Dishes are grouped under them by `category`. */
   chapters: MenuChapter[]
   dishes: Dish[]
+  /** Menu ids shown large at the head of each chapter. Only clean photographs. */
+  leads: Partial<Record<MenuCategoryId, string[]>>
+  finder: {
+    searchLabel: string
+    placeholder: string
+    chapterLabel: string
+    filterLabel: string
+    filters: MenuFilter[]
+    /** Other spellings a guest may type, mapped to the price list's spelling. */
+    spellings: Record<string, string>
+    /** {count} is filled in. */
+    count: string
+    countOne: string
+    none: string
+    clear: string
+  }
   /** Said once, so rows can show bare numbers. */
   priceNote: string
   indexLabel: string
@@ -315,6 +342,10 @@ export interface MenuRegistryContent {
     /** Shown on "Now" while closed; {opens} is the opening time. */
     closed: string
     preorder: IconLabel
+    /** The hour shown first while closed: what comes out of the kitchen in the morning. */
+    openingMinute: number
+    /** The chapters that lead at each time of day. `from` is the minute it starts. */
+    leading: Array<{ from: number; chapters: MenuCategoryId[] }>
   }
   /** The calm line at the end of the page. */
   closing: { text: string; bulk: LinkAction; order: LinkAction }
@@ -381,6 +412,13 @@ export interface ProximityContent {
 
 /* ── Reservation ──────────────────────────────────── */
 
+export interface BookingPeriod {
+  label: string
+  /** Minutes after midnight. */
+  from: number
+  to?: number
+}
+
 export interface ReservationContent {
   eyebrow: IconLabel
   title: string
@@ -390,7 +428,16 @@ export interface ReservationContent {
     contact: { label: string; placeholder: string }
     partySize: { label: string; options: string[] }
     date: { label: string }
-    timeSlot: { label: string; options: string[] }
+    timeSlot: {
+      label: string
+      /** Meal times a table can be asked for. Without `to`, it runs to half an hour before closing. */
+      periods: BookingPeriod[]
+      afterMidnight: string
+      today: string
+      tomorrow: string
+      /** Shown when the chosen date has no time left. */
+      none: string
+    }
     preference: { label: string; options: string[] }
   }
   note: IconLabel
@@ -536,7 +583,7 @@ export interface ConciergeContent {
   /** Shown beside the send button when the restaurant is closed. Never promises an instant reply. */
   closedNote: string
   sent: { title: string; message: string }
-  errors: { required: string; pastDate: string; guests: string }
+  errors: { required: string; pastDate: string; pastTime: string; guests: string }
   order: {
     fulfilment: { label: string; pickup: string; delivery: string }
     area: { label: string; placeholder: string }

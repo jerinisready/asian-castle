@@ -66,7 +66,7 @@ export const cuisines: CuisinesContent = {
     { chapter: 'grill', title: 'Charcoal Grill & Mandi', photo: 'mandi-rice-with-charcoal-chicken-full' },
     { chapter: 'chinatown', title: 'Chinatown', photo: 'noodles-chicken' },
     { chapter: 'morning', title: 'Breakfast', photo: 'idli-set' },
-    { chapter: 'sweet', title: 'Juices, Falooda & Sweets', photo: 'then-muttai-falooda' },
+    { chapter: 'sweet', title: 'Juices, Falooda & Sweets', photo: 'castle-mini-falooda' },
   ] satisfies Array<{ chapter: MenuCategoryId; title: string; photo: string }>).map(({ chapter, title, photo }) => ({ chapter, title, image: dish(photo).image!, href: `${pageHref('/menu')}#${sectionIds.menu}-${chapter}` })),
 }
 
@@ -247,13 +247,17 @@ export const reservation: ReservationContent = {
     },
     date: { label: 'Dining Date' },
     timeSlot: {
-      label: 'Dining Time Slot',
-      options: [
-        'Breakfast (7:30 AM - 11:00 AM)',
-        'Lunch (12:30 PM - 3:30 PM)',
-        'Evening (6:00 PM - 8:30 PM)',
-        'Late night (9:00 PM - 11:30 PM)',
+      label: 'Arrival Time',
+      periods: [
+        { label: 'Breakfast', from: 7 * 60 + 30, to: 11 * 60 },
+        { label: 'Lunch', from: 12 * 60 + 30, to: 15 * 60 + 30 },
+        { label: 'Evening', from: 18 * 60, to: 20 * 60 + 30 },
+        { label: 'Late night', from: 21 * 60 },
       ],
+      afterMidnight: '(after midnight)',
+      today: 'Tonight',
+      tomorrow: 'Tomorrow',
+      none: 'No times are left on this date. Please choose another.',
     },
     preference: {
       label: 'Seating Preference',
@@ -345,7 +349,7 @@ export const nowServing: NowServingContent = {
   title: 'From the Kitchen at This Hour',
   limit: 4,
   // Picked first when they are being served, so the four large photographs are ones worth stopping for.
-  favourites: ['kizhi-biriyani-chicken', 'butter-chicken', 'chilli-chicken', 'thenga-pori-chicken', 'noodles-chicken', 'dum-biriyani-beef', 'mandi-rice-with-charcoal-chicken-half', 'idiyappam', 'dosa-set', 'fresh-chai'],
+  favourites: ['kizhi-biriyani-chicken', 'shappu-meen-curry', 'chilli-chicken', 'thenga-pori-chicken', 'noodles-chicken', 'dum-biriyani-beef', 'mandi-rice-with-charcoal-chicken-half', 'idiyappam', 'dosa-set', 'booster-chai'],
   none: {
     open: "The list changes through the day. Ask us what is ready tonight.",
     closed: 'The kitchen is closed.',
@@ -402,7 +406,7 @@ export const eventsStrip: EventsStripContent = {
   figure: '500 – 2,000',
   figureLabel: 'plates, the size of events we have catered',
   text: 'Weddings, nikah, birthdays, company lunches and Ramadan iftar.',
-  image: { src: dish('dum-biriyani-beef').image!.src, alt: 'Beef dum biriyani topped with fried onions' },
+  image: { src: dish('paal-kappa-beef-roast').image!.src, alt: 'Paal kappa with beef roast on a banana leaf' },
   action: { icon: 'villa', label: 'Build an Estimate', href: pageHref('/events') },
 }
 

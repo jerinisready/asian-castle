@@ -2,7 +2,9 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import type { ConciergeContent, ReservationContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
-import { buildReservationMessage, isPastDate, readReservationForm, todayInTimeZone } from '../../../utils/reservation'
+import { addDays, allTimes, bookingTimes, nextBooking, tradingNow } from '../../../utils/booking'
+import { buildReservationMessage, readReservationForm } from '../../../utils/reservation'
+import { TimeOptions } from '../../ui/TimeOptions/TimeOptions'
 import { Button } from '../../ui/Button/Button'
 import { MessagePreview } from '../../ui/MessagePreview/MessagePreview'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
@@ -16,9 +18,6 @@ interface ReservationProps {
   id: string
   formId: string
   content: ReservationContent
-  /** Digits only, with country code. The request is sent to this WhatsApp number. */
-  /** Restaurant time zone; dates before today there cannot be chosen. */
-  timeZone: string
   /** Shared concierge copy: preview label, send label, error text and the reference code. */
   concierge: ConciergeContent
   /** False outside opening hours: "We reply from 7 AM." appears beside the send button. */
@@ -32,15 +31,33 @@ interface ReservationProps {
  * request prefilled, and the guest sends it. Nothing is stored or sent by the site.
  * The confirmation says so honestly; the table is confirmed by the restaurant's reply.
  */
-export function Reservation({ id, formId, content, timeZone, concierge, open = true, children }: ReservationProps) {
+export function Reservation({ id, formId, content, concierge, open = true, children }: ReservationProps) {
   const fieldId = useId()
   const whatsapp = useWhatsApp()
   const { fields } = content
   /** The written request waiting for the guest to open WhatsApp. Cleared when any field changes. */
   const [draft, setDraft] = useState<string | null>(null)
   const [sent, setSent] = useState(false)
-  const [errors, setErrors] = useState<Partial<Record<'name' | 'contact' | 'date', string>>>({})
+  const [errors, setErrors] = useState<Partial<Record<'name' | 'contact' | 'date' | 'time', string>>>({})
   const previewRef = useRef<HTMLDivElement>(null)
+  const slots = fields.timeSlot
+  // Starts on the next time a table can actually be had.
+  const [when, setWhen] = useState(() => nextBooking(slots.periods, slots.afterMidnight))
+  const today = tradingNow().date
+  const timesOn = (date: string) => allTimes(bookingTimes(slots.periods, date, slots.afterMidnight))
+  /** A new date keeps the time if it is still on offer, and otherwise takes the first one. */
+  const setDate = (date: string, prefer = when.time) => {
+    const open = timesOn(date)
+    setWhen({ date, time: open.includes(prefer) ? prefer : (open[0] ?? '') })
+    setErrors((previous) => ({ ...previous, date: undefined, time: undefined }))
+  }
+  const pick = (date: string, time: string) => {
+    setDraft(null)
+    setSent(false)
+    setDate(date, time)
+  }
+  // "Tonight" is offered while an evening time is left.
+  const tonight = bookingTimes(slots.periods.filter((period) => period.from >= 18 * 60), today, slots.afterMidnight)[0]?.times[0]
 
   useEffect(() => {
     if (draft) previewRef.current?.focus()
@@ -49,14 +66,15 @@ export function Reservation({ id, formId, content, timeZone, concierge, open = t
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const request = readReservationForm(event.currentTarget)
-    // The date is checked now, in Dubai time, so a day that ended at midnight is caught.
+    // Date and time are checked now, in Sharjah time, so a time that has since passed is caught.
     const found: typeof errors = {}
     if (!request.name) found.name = concierge.errors.required
     if (!request.contact) found.contact = concierge.errors.required
     if (!request.date) found.date = concierge.errors.required
-    else if (isPastDate(request.date, timeZone)) found.date = concierge.errors.pastDate
+    else if (request.date < tradingNow().date) found.date = concierge.errors.pastDate
+    else if (!timesOn(request.date).includes(request.timeSlot)) found.time = concierge.errors.pastTime
     setErrors(found)
-    const first = (['name', 'contact', 'date'] as const).find((key) => found[key])
+    const first = (['name', 'contact', 'date', 'time'] as const).find((key) => found[key])
     if (first) {
       setDraft(null)
       document.getElementById(`${fieldId}-${first}`)?.focus()
@@ -77,9 +95,9 @@ export function Reservation({ id, formId, content, timeZone, concierge, open = t
     whatsapp.send(draft, () => setSent(true))
   }
 
-  const invalid = (key: 'name' | 'contact' | 'date') =>
+  const invalid = (key: 'name' | 'contact' | 'date' | 'time') =>
     errors[key] ? { 'aria-invalid': true as const, 'aria-describedby': `${fieldId}-${key}-error` } : {}
-  const errorText = (key: 'name' | 'contact' | 'date') =>
+  const errorText = (key: 'name' | 'contact' | 'date' | 'time') =>
     errors[key] && (
       <p id={`${fieldId}-${key}-error`} role="alert" className={cx('type-label-sm', styles.error)}>
         {errors[key]}
@@ -146,6 +164,16 @@ export function Reservation({ id, formId, content, timeZone, concierge, open = t
               ))}
             </select>
           </div>
+          <div className={styles.shortcuts}>
+            {tonight && (
+              <Button type="button" variant="secondary" size="sm" aria-pressed={when.date === today} onClick={() => pick(today, tonight)}>
+                <span>{slots.today}</span>
+              </Button>
+            )}
+            <Button type="button" variant="secondary" size="sm" aria-pressed={when.date === addDays(today, 1)} onClick={() => pick(addDays(today, 1), when.time)}>
+              <span>{slots.tomorrow}</span>
+            </Button>
+          </div>
           <div className={styles.field}>
             <label htmlFor={`${fieldId}-date`} className={cx('type-label-sm', styles.label)}>
               {fields.date.label}
@@ -155,20 +183,28 @@ export function Reservation({ id, formId, content, timeZone, concierge, open = t
               name="date"
               type="date"
               {...invalid('date')}
-              min={todayInTimeZone(timeZone)}
+              min={today}
+              value={when.date}
+              onChange={(event) => setDate(event.target.value)}
               className={cx('type-body-sm', styles.control)}
             />
             {errorText('date')}
           </div>
           <div className={styles.field}>
-            <label htmlFor={`${fieldId}-slot`} className={cx('type-label-sm', styles.label)}>
-              {fields.timeSlot.label}
+            <label htmlFor={`${fieldId}-time`} className={cx('type-label-sm', styles.label)}>
+              {slots.label}
             </label>
-            <select id={`${fieldId}-slot`} name="timeSlot" className={cx('type-body-sm', styles.control)}>
-              {fields.timeSlot.options.map((option) => (
-                <option key={option}>{option}</option>
-              ))}
+            <select
+              id={`${fieldId}-time`}
+              name="timeSlot"
+              {...invalid('time')}
+              value={when.time}
+              onChange={(event) => setWhen({ ...when, time: event.target.value })}
+              className={cx('type-body-sm', styles.control)}
+            >
+              <TimeOptions groups={bookingTimes(slots.periods, when.date, slots.afterMidnight)} none={slots.none} />
             </select>
+            {errorText('time')}
           </div>
           <div className={styles.field}>
             <label htmlFor={`${fieldId}-preference`} className={cx('type-label-sm', styles.label)}>

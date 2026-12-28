@@ -25,6 +25,26 @@
   color: var(--color-secondary);
 }
 
+/* One tap for tonight or tomorrow. */
+.shortcuts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.shortcuts [aria-pressed='false'] {
+  border: var(--border-divider);
+  background: transparent;
+  color: var(--color-on-surface-variant);
+  box-shadow: none;
+}
+
+.shortcuts [aria-pressed='true'] {
+  background: var(--color-secondary-container);
+  color: var(--color-secondary);
+}
+
 /* Form */
 .form {
   display: grid;

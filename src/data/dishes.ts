@@ -12,13 +12,41 @@ import type { Dish, MenuItem, MenuRegistryContent } from './types'
 
 const MENU_PHOTOS = `${BASE}menu/`
 
+/*
+ * Photos that carry another site's watermark or a printed caption. They stay as small thumbnails only, and should be
+ * replaced with the restaurant's own.
+ */
+export const captionedPhotos = new Set([
+  'beef biriyani.jpeg',
+  'butter chicken.jpeg',
+  'dal fry.jpeg',
+  'egg noodles.jpeg',
+  'fresh chai.jpeg',
+  'friedrice chicken.jpeg',
+  'garden salad.jpeg',
+  'green mango mojito.jpeg',
+  'green peas curry.jpeg',
+  'honey singh.jpeg',
+  'kallappam.jpeg',
+  'mango shake.jpeg',
+  'meen mulakittath.jpeg',
+  'mohabath.jpeg',
+  'mushroom pepper fry.jpeg',
+  'pothi choru.jpeg',
+  'theen muttai falooda.jpeg',
+  'veg friedrice.jpeg',
+  'veg noodles.jpeg',
+])
+
 export const toDish = (item: MenuItem): Dish => ({
   id: item.id,
   name: item.name,
   price: item.price,
   description: dishNotes[item.id],
   category: item.chapter,
-  image: item.image ? { src: MENU_PHOTOS + encodeURIComponent(item.image), alt: item.name } : undefined,
+  image: item.image
+    ? { src: MENU_PHOTOS + encodeURIComponent(item.image), alt: item.name, captioned: captionedPhotos.has(item.image) }
+    : undefined,
   tag: { label: item.category },
   window: { from: item.from, to: item.to },
 })
@@ -37,13 +65,42 @@ export const menuRegistry: MenuRegistryContent = {
   title: 'Choose a Course',
   chapters: menuChapters,
   dishes: menuItems.map(toDish),
+  leads: {
+    morning: ['idiyappam', 'dosa-set', 'chicken-stew'],
+    begin: ['honey-glazed-chicken', 'raw-mango-salad', 'thenga-pori-chicken'],
+    kerala: ['dum-biriyani-chicken', 'shappu-meen-curry', 'chemeen-manga-curry'],
+    grill: ['mandi-rice-with-charcoal-chicken-full', 'pepper-charcoal-grill-full', 'honey-chilli-charcoal-grill-full'],
+    chinatown: ['noodles-chicken', 'chilli-chicken', 'chilli-beef'],
+    sweet: ['castle-mini-falooda', 'tender-coconut-pudding', 'kerala-to-sharjah'],
+    hot: ['sulaimani', 'booster-chai', 'ginger-tea'],
+  },
+  finder: {
+    searchLabel: 'Search the menu',
+    placeholder: 'Search dishes',
+    chapterLabel: 'Go to chapter',
+    filterLabel: 'Quick filters',
+    filters: [
+      { id: 'chicken', label: 'Chicken', words: ['chicken', 'kozhi'] },
+      { id: 'beef', label: 'Beef', words: ['beef', 'pothu'] },
+      { id: 'mutton', label: 'Mutton', words: ['mutton'] },
+      { id: 'seafood', label: 'Seafood', words: ['fish', 'meen', 'kalamari', 'prawn', 'squid'] },
+      { id: 'rice', label: 'Rice', words: ['rice', 'biriyani', 'choru'] },
+      { id: 'breads', label: 'Breads', words: ['porotta', 'chapathi', 'kallappam', 'poori'], categories: ['Breads'] },
+      { id: 'drinks', label: 'Drinks', chapters: ['hot'], categories: ['Shake', 'Juices & Mojito', 'Lassi'] },
+    ],
+    spellings: { biryani: 'biriyani', briyani: 'biriyani', paratha: 'porotta', parotta: 'porotta', chapati: 'chapathi', prawns: 'chemeen', prawn: 'chemeen' },
+    count: '{count} dishes',
+    countOne: '1 dish',
+    none: 'No dish matches that.',
+    clear: 'Clear search',
+  },
   priceNote: 'All prices are in AED.',
   indexLabel: 'Menu chapters',
   picker: {
     label: 'Show the menu for',
     options: [
-      { id: 'all', label: 'All day' },
       { id: 'now', label: 'Now' },
+      { id: 'all', label: 'All day' },
       { id: 'breakfast', label: 'Breakfast', minute: 8 * 60 },
       { id: 'lunch', label: 'Lunch', minute: 13 * 60 },
       { id: 'evening', label: 'Evening', minute: 19 * 60 },
@@ -56,6 +113,12 @@ export const menuRegistry: MenuRegistryContent = {
     tomorrow: 'tomorrow from {time}',
     closed: 'We are closed now and open at {opens}.',
     preorder: { icon: 'chat', label: 'Pre-order on WhatsApp' },
+    openingMinute: 8 * 60,
+    leading: [
+      { from: 7 * 60, chapters: ['morning', 'hot'] },
+      { from: 12 * 60, chapters: ['kerala'] },
+      { from: 18 * 60, chapters: ['grill', 'chinatown'] },
+    ],
   },
   closing: {
     text: 'Ordering for an event?',

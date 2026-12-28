@@ -1,4 +1,5 @@
 import type { ConciergeContent, ConciergeIntent, ReservationContent, TableOrderContent } from '../data/types'
+import { allTimes, bookingTimes, nextBooking, tradingNow } from './booking'
 import { buildOrderMessage, type OrderLine } from './order'
 import { buildReservationMessage, formatReservationDate, isPastDate } from './reservation'
 
@@ -16,10 +17,12 @@ export interface ConciergeValues {
   question: string
 }
 
-export const emptyValues = (reservation: ReservationContent): ConciergeValues => ({
+export const emptyValues = (reservation: ReservationContent): ConciergeValues => {
+  const next = nextBooking(reservation.fields.timeSlot.periods, reservation.fields.timeSlot.afterMidnight)
+  return {
   partySize: reservation.fields.partySize.options[0],
-  date: '',
-  timeSlot: reservation.fields.timeSlot.options[0],
+  date: next.date,
+  timeSlot: next.time,
   fulfilment: 'pickup',
   area: '',
   wish: '',
@@ -27,7 +30,8 @@ export const emptyValues = (reservation: ReservationContent): ConciergeValues =>
   guests: '',
   eventDate: '',
   question: '',
-})
+  }
+}
 
 interface Context {
   content: ConciergeContent
@@ -59,7 +63,12 @@ export function conciergeErrors(
   const found: Partial<Record<keyof ConciergeValues, string>> = {}
   if (intent === 'reserve') {
     if (!values.date) found.date = errors.required
-    else if (isPastDate(values.date, context.timeZone, now)) found.date = errors.pastDate
+    else {
+      // By trading day, so "tonight" still stands after midnight while the doors are open.
+      const { periods, afterMidnight } = context.reservation.fields.timeSlot
+      if (values.date < tradingNow(now).date) found.date = errors.pastDate
+      else if (!allTimes(bookingTimes(periods, values.date, afterMidnight, now)).includes(values.timeSlot)) found.timeSlot = errors.pastTime
+    }
   }
   if (intent === 'order') {
     if (values.fulfilment === 'delivery' && !values.area.trim()) found.area = errors.required

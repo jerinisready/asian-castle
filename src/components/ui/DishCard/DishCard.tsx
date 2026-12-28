@@ -4,6 +4,7 @@ import { cx } from '../../../utils/cx'
 import { formatPrice } from '../../../utils/links'
 import { servedLabel } from '../../../utils/menu'
 import { AddButton } from '../AddButton/AddButton'
+import { AskPrice } from '../AskPrice/AskPrice'
 import { CoverImage } from '../CoverImage/CoverImage'
 import { DishDetail } from '../DishDetail/DishDetail'
 import { FoodPlaceholder } from '../FoodPlaceholder/FoodPlaceholder'
@@ -26,11 +27,8 @@ export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
   const opener = useRef<HTMLButtonElement>(null)
   /** Where the card was when it was opened; the detail grows out of it. Null while closed. */
   const [origin, setOrigin] = useState<DOMRect | null>(null)
-  const price = (
-    <span className={cx('type-headline-sm', styles.price)}>
-      {dish.price === 'ask' ? "Ask for today's price" : formatPrice(dish.price)}
-    </span>
-  )
+  const price =
+    dish.price === 'ask' ? <AskPrice name={dish.name} /> : <span className={cx('type-headline-sm', styles.price)}>{formatPrice(dish.price)}</span>
 
   return (
     <article ref={card} className={cx(styles.card, styles[variant])} data-glow data-chapter={dish.category}>

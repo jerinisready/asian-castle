@@ -1,0 +1,59 @@
+/* Phones: a short shelf to swipe. From 640px: side by side. */
+.leads {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 46%;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.cell {
+  display: grid;
+  scroll-snap-align: start;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: 0;
+  text-align: center;
+}
+
+.arch {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-arch-top) var(--radius-arch-top) var(--radius-card) var(--radius-card);
+  background: var(--color-surface-container);
+}
+
+.arch img {
+  transition: transform var(--duration-slower) var(--ease-out);
+}
+
+.tile:hover .arch img {
+  transform: scale(var(--hover-zoom));
+}
+
+.name {
+  color: var(--color-on-surface);
+}
+
+.price {
+  color: var(--color-secondary);
+}
+
+@media (min-width: 640px) {
+  .leads {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 14rem));
+    grid-auto-columns: auto;
+    gap: var(--space-md);
+    overflow: visible;
+  }
+}

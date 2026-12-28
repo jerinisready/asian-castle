@@ -8,7 +8,7 @@ import { Hero, type HeroMoment } from '../../components/sections/Hero/Hero'
 import { NowServing } from '../../components/sections/NowServing/NowServing'
 import { SignaturePot } from '../../components/sections/SignaturePot/SignaturePot'
 import { Story } from '../../components/sections/Story/Story'
-import { dish } from '../../data/dishes'
+import { captionedPhotos, dish } from '../../data/dishes'
 import { dayBoundaries, dayparts, seasons } from '../../data/moments'
 import { skyScene } from '../../data/sky'
 import { cuisines, doors, eventsStrip, findUs, hero, homeStory, nowServing, signature, signatureDishId } from '../../data/home'
@@ -60,7 +60,7 @@ export function HomePage({ hours, minute, weather, onAddItem, onAddDish }: PageC
   // Shown large, so only dishes with a photo, the favourites first, and none the hero or the signature already shows.
   const shownAbove = new Set([...hero.plates.groups.flatMap((group) => group.ids), signatureDishId])
   const rank = (id: string) => (nowServing.favourites.includes(id) ? nowServing.favourites.indexOf(id) : nowServing.favourites.length)
-  const pictured = menuItems.filter((item) => item.image && !shownAbove.has(item.id)).sort((a, b) => rank(a.id) - rank(b.id))
+  const pictured = menuItems.filter((item) => item.image && !captionedPhotos.has(item.image) && !shownAbove.has(item.id)).sort((a, b) => rank(a.id) - rank(b.id))
   const dishes = (
     hours.open
       ? servingNow(pictured, order, minute, nowServing.limit)
