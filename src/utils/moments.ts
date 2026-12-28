@@ -1,4 +1,4 @@
-import { dayBoundaries } from '../data/moments'
+import { changeovers, dayBoundaries } from '../data/moments'
 import type { DaypartContent, SeasonalMoment } from '../data/types'
 import type { Weather } from './weather'
 import { moodOf } from './weather'
@@ -45,6 +45,17 @@ export function daypartLine(copy: DaypartContent, now: DaypartInput): string {
   if (m < b.grillFrom) return fill(copy.chai, values)
   if (m < b.grillTo) return fill(copy.grill, values)
   return fill(copy.late, values)
+}
+
+/** "Breakfast ends and lunch starts in 25 min", in the last half hour before the menu or the door changes. */
+export function changeoverLine(now: Pick<DaypartInput, 'minute' | 'open' | 'changeAt' | 'changeInDays'>): string | undefined {
+  // Minutes until the door opens (closed) or shuts (open); closing may be after midnight.
+  const door = (now.changeAt - now.minute + 1440) % 1440
+  const soon = (left: number) => left > 0 && left <= changeovers.withinMinutes
+  if (!now.open) return now.changeInDays === 0 && soon(door) ? fill(changeovers.opening, { min: String(door) }) : undefined
+  if (soon(door)) return fill(changeovers.closing, { min: String(door) })
+  const next = changeovers.menu.find((change) => soon(change.at - now.minute))
+  return next && fill(next.text, { min: String(next.at - now.minute) })
 }
 
 /** The visitor's clock is in another zone than the restaurant's right now. */

@@ -21,8 +21,15 @@
   color: var(--color-on-surface-variant);
 }
 
-.action {
-  align-self: flex-start;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.change {
+  margin-top: var(--space-xs);
+  color: var(--color-secondary);
 }
 
 /* Says why cool drinks or hot cups come first. */

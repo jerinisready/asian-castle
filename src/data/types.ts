@@ -305,7 +305,20 @@ export interface MenuRegistryContent {
   /** Said once, so rows can show bare numbers. */
   priceNote: string
   indexLabel: string
-  servingNow: { label: string; hint: string; unavailable: { from: string; tomorrow: string } }
+  /** "Show: All day, Now, Breakfast ...". An option with a `minute` shows the menu as it is at that time. */
+  picker: {
+    label: string
+    options: Array<{ id: string; label: string; minute?: number }>
+    hint: string
+    /** {time} is filled in. */
+    until: string
+    untilClose: string
+    from: string
+    tomorrow: string
+    /** Shown on "Now" while closed; {opens} is the opening time. */
+    closed: string
+    preorder: IconLabel
+  }
   /** The calm line at the end of the page. */
   closing: { text: string; bulk: LinkAction; order: LinkAction }
   /** Shown only when the page is printed. */
@@ -585,6 +598,8 @@ export interface NowServingContent {
   askLabel: string
   /** Shown instead of dishes when nothing on the list is served at this hour. */
   none: { open: string; closed: string }
+  /** Shown while the door is shut: when it opens, what is served first, and a pre-order. */
+  closed: { eyebrow: IconLabel; title: string; intro: string; introTomorrow: string; preorder: IconLabel }
   action: LinkAction
 }
 
