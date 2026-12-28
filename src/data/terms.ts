@@ -6,6 +6,16 @@ import type { PrivacyContent } from './types'
  * are left out until the owner confirms them.
  */
 export const terms: PrivacyContent = {
+  layout: 'clauses',
+  summary: ['What you send from this site is a request.', 'It is confirmed only when we reply.', 'This site takes no payment.'],
+  art: {
+    kind: 'path',
+    steps: [
+      { icon: 'send', title: 'You send', text: 'A WhatsApp message you have checked.' },
+      { icon: 'call', title: 'We reply', text: 'A call or a message back.' },
+      { icon: 'check_circle', title: 'Confirmed', text: 'Only once we say so.' },
+    ],
+  },
   sections: [
     {
       icon: 'chat',

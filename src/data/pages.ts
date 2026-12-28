@@ -79,7 +79,7 @@ export const pages: PageDef[] = [
     label: 'Our Story',
     title: 'Our Story · Restaurant in Bu Shaghara · Asian Castle',
     description: 'How three friends started a multi cuisine restaurant in Bu Shaghara, Sharjah, and what they promise from the kitchen.',
-    sections: ['story', 'story-promise'],
+    sections: ['story', 'story-day', 'story-promise'],
   },
   {
     id: 'visit',
@@ -103,7 +103,7 @@ export const pages: PageDef[] = [
     label: 'Privacy & Allergens',
     title: 'Privacy & Allergens · Asian Castle',
     description: 'What this site keeps in your browser, how your WhatsApp messages are handled, and how to ask about allergens.',
-    sections: ['privacy'],
+    sections: ['privacy', 'privacy-1', 'privacy-2', 'privacy-3', 'privacy-4'],
   },
   {
     id: 'terms',
@@ -111,7 +111,7 @@ export const pages: PageDef[] = [
     label: 'Terms',
     title: 'Terms for Orders & Bookings · Asian Castle',
     description: 'How orders, table bookings, delivery, cancellations and complaints work at Asian Castle, Sharjah.',
-    sections: ['terms'],
+    sections: ['terms', 'terms-1', 'terms-2', 'terms-3', 'terms-4', 'terms-5', 'terms-6'],
   },
   {
     id: 'foodSafety',
@@ -119,6 +119,6 @@ export const pages: PageDef[] = [
     label: 'Food Safety',
     title: 'Food Safety & Packed Food · Asian Castle',
     description: 'How to keep takeaway food safe, reheating, collection, allergens and cross-contact.',
-    sections: ['food-safety'],
+    sections: ['food-safety', 'food-safety-1', 'food-safety-2'],
   },
 ]

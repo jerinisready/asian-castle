@@ -1,3 +1,4 @@
+import { PolicyArt } from '../../components/sections/PolicyArt/PolicyArt'
 import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
 import { Privacy } from '../../components/sections/Privacy/Privacy'
 import { foodSafety } from '../../data/foodSafety'
@@ -9,7 +10,7 @@ export function FoodSafetyPage() {
   const concierge = useConcierge()
   return (
     <>
-      <PageHeader content={pageHeads.foodSafety} />
+      <PageHeader content={pageHeads.foodSafety} aside={<PolicyArt art={foodSafety.art!} />} />
       <Privacy id="food-safety" content={foodSafety} onAsk={() => concierge?.open('ask')} />
     </>
   )

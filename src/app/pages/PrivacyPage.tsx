@@ -1,3 +1,4 @@
+import { PolicyArt } from '../../components/sections/PolicyArt/PolicyArt'
 import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
 import { Privacy } from '../../components/sections/Privacy/Privacy'
 import { pageHeads } from '../../data/pageContent'
@@ -9,7 +10,7 @@ export function PrivacyPage() {
   const concierge = useConcierge()
   return (
     <>
-      <PageHeader content={pageHeads.privacy} />
+      <PageHeader content={pageHeads.privacy} aside={<PolicyArt art={privacy.art!} />} />
       <Privacy id="privacy" content={privacy} onAsk={() => concierge?.open('ask')} />
     </>
   )

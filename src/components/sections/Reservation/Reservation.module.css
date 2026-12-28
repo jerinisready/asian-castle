@@ -25,26 +25,6 @@
   color: var(--color-secondary);
 }
 
-/* One tap for tonight or tomorrow. */
-.shortcuts {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-}
-
-.shortcuts [aria-pressed='false'] {
-  border: var(--border-divider);
-  background: transparent;
-  color: var(--color-on-surface-variant);
-  box-shadow: none;
-}
-
-.shortcuts [aria-pressed='true'] {
-  background: var(--color-secondary-container);
-  color: var(--color-secondary);
-}
-
 /* Form */
 .form {
   display: grid;
@@ -192,4 +172,76 @@
 
 .closedNote {
   color: var(--color-on-surface-variant);
+}
+
+.wide {
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.legend {
+  margin: 0;
+}
+
+.days,
+.periods {
+  display: flex;
+  gap: var(--space-xs);
+  overflow-x: auto;
+  padding: var(--space-2xs);
+}
+
+/* Days read as little calendar leaves; periods as quiet tabs. */
+.day {
+  flex-shrink: 0;
+  min-width: 6rem;
+  min-height: var(--size-touch);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-divider-strong);
+  border-radius: var(--radius-card) var(--radius-card) var(--radius-pill) var(--radius-pill);
+  color: var(--color-on-surface);
+}
+
+.period {
+  flex-shrink: 0;
+  min-height: var(--size-touch);
+  padding-inline: var(--space-md);
+  border-bottom: 2px solid transparent;
+  color: var(--color-on-surface-variant);
+}
+
+.day[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-secondary-container);
+  color: var(--color-secondary);
+}
+
+.period[aria-pressed='true'] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-on-surface);
+}
+
+.later {
+  padding-top: var(--space-xs);
+}
+
+.dateInput {
+  max-width: 14rem;
+}
+
+/* The request as a table card, with a notched gold edge. */
+.ticket {
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-accent);
+  border-inline-start: var(--space-xs) solid var(--color-accent);
+  border-radius: var(--radius-card);
+  background: var(--surface-accent-tint);
+  color: var(--color-on-surface);
+}
+
+.ticketLabel {
+  color: var(--color-secondary);
 }

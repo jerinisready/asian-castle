@@ -1,3 +1,6 @@
+import { DayTimeline } from '../../components/sections/DayTimeline/DayTimeline'
+import { Founders } from '../../components/sections/PolicyArt/Founders'
+import type { PageContext } from './types'
 import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
 import { IntegrityCode } from '../../components/sections/IntegrityCode/IntegrityCode'
 import { Story } from '../../components/sections/Story/Story'
@@ -6,11 +9,12 @@ import { pageHeads } from '../../data/pageContent'
 import { story } from '../../data/story'
 
 /** Our story: a few true paragraphs and a picture, then the standards the kitchen keeps. */
-export function StoryPage() {
+export function StoryPage({ minute }: PageContext) {
   return (
     <>
-      <PageHeader content={pageHeads.story} />
+      <PageHeader content={pageHeads.story} aside={<Founders />} />
       <Story id="story" content={story} />
+      <DayTimeline minute={minute} />
       <IntegrityCode id="story-promise" content={integrity} />
     </>
   )

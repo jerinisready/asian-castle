@@ -22,4 +22,6 @@ export const ui = {
   whatsapp: 'WhatsApp',
   // After a delivery app's name when its link does not open Asian Castle's own page.
   partnerGeneralNote: 'search for us there',
+  onThisPage: 'On this page',
+  inShort: 'In short',
 }

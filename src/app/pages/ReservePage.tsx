@@ -1,3 +1,4 @@
+import { ArchPhoto } from '../../components/sections/PhotoStrip/ArchPhoto'
 import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
 import { CommunityConnect } from '../../components/sections/CommunityConnect/CommunityConnect'
 import { Reservation } from '../../components/sections/Reservation/Reservation'
@@ -10,7 +11,10 @@ import { sectionIds, site } from '../../data/site'
 export function ReservePage({ hours }: PageContext) {
   return (
     <>
-      <PageHeader content={pageHeads.reserve} />
+      <PageHeader
+        content={pageHeads.reserve}
+        aside={<ArchPhoto dishId="chicken-paal-kaanthari" caption={`${hours.open ? 'Open now' : 'Closed now'} · ${hours.timeLabel}`} />}
+      />
       <Reservation
         id={sectionIds.reservations}
         formId={sectionIds.reservationForm}

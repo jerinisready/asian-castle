@@ -1,6 +1,7 @@
 import type { FindUsContent, SiteInfo, VisitContent } from '../../../data/types'
 import { ui } from '../../../data/ui'
 import { useConcierge } from '../../../features/concierge/ConciergeContext'
+import { tradingNow } from '../../../utils/booking'
 import { cx } from '../../../utils/cx'
 import { Button } from '../../ui/Button/Button'
 import { PhoneReveal } from '../../ui/PhoneReveal/PhoneReveal'
@@ -23,6 +24,8 @@ interface FindUsProps {
 /** Hours with the live status, parking and a click-to-load map, with one link to the Visit page. */
 export function FindUs({ id, content, visit, site, hours }: FindUsProps) {
   const concierge = useConcierge()
+  // The trading day: after midnight it is still the evening before.
+  const weekday = new Date(`${tradingNow().date}T12:00:00Z`).getUTCDay()
   return (
     <Section id={id} tone="low" borders="top" spacing="xl" aria-labelledby={`${id}-title`}>
       <Container className={styles.grid}>
@@ -42,7 +45,7 @@ export function FindUs({ id, content, visit, site, hours }: FindUsProps) {
           </p>
           <dl className={styles.hours}>
             {site.hoursTable.map((row) => (
-              <div key={row.label} className={styles.row}>
+              <div key={row.label} className={styles.row} aria-current={row.days?.includes(weekday) ? 'date' : undefined}>
                 <dt className="type-body-md">{row.label}</dt>
                 <dd className={cx('type-body-md', 'type-numeric')}>{row.hours}</dd>
               </div>

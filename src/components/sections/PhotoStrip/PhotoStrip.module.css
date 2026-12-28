@@ -1,0 +1,75 @@
+.strip {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-xs);
+}
+
+.tile,
+.arch {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-surface-container);
+}
+
+.tile {
+  flex: 0 0 62%;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px var(--radius-card) var(--radius-card);
+  scroll-snap-align: start;
+}
+
+.arch {
+  width: 100%;
+  max-width: 16rem;
+  margin-inline: auto;
+  /* Short on phones, so the form is not pushed off the first screen. */
+  aspect-ratio: 8 / 5;
+  border: var(--border-accent);
+  border-radius: 999px 999px var(--radius-card) var(--radius-card);
+}
+
+.tile img,
+.arch img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name,
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--space-xl) var(--space-md) var(--space-sm);
+  background: linear-gradient(to top, rgb(0 0 0 / 80%), transparent);
+  color: var(--ac-ivory);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drift img {
+    animation: photo-drift 14s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes photo-drift {
+  to {
+    transform: scale(1.08) translateY(-2%);
+  }
+}
+
+@media (min-width: 768px) {
+  .arch {
+    aspect-ratio: 5 / 6;
+  }
+}
+
+@media (min-width: 640px) {
+  .tile {
+    flex-basis: calc((100% - 3 * var(--space-sm)) / 4);
+  }
+}

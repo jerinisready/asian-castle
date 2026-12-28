@@ -1,0 +1,63 @@
+.group {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding-bottom: var(--space-xs);
+  color: var(--color-on-surface-variant);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: var(--space-2xs);
+  scroll-snap-type: x proximity;
+}
+
+.chip {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  padding-inline: var(--space-md);
+  border: var(--border-divider-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-surface);
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.chip:active {
+  transform: scale(var(--press-scale));
+}
+
+/* The radio covers its chip, so it stays clickable and focusable without being seen. */
+.input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip:has(.input:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-secondary-container);
+  color: var(--color-secondary);
+}
+
+.chip:has(.input:focus-visible) {
+  box-shadow: var(--focus-ring-inset);
+}

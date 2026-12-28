@@ -1,5 +1,7 @@
 import { site } from './site'
-import type { PageHead, PageId, PageLinksContent } from './types'
+import { pageHref } from '../utils/links'
+import type { IconName } from '../design-system/iconNames'
+import type { LinkAction, PageHead, PageId, PageLinksContent } from './types'
 
 /** Heading block for every page except Home. */
 export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
@@ -11,12 +13,12 @@ export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
   order: {
     eyebrow: { icon: 'takeout_dining', label: 'Order' },
     title: 'Order Your Food',
-    intro: 'Order on WhatsApp, or take it home through a delivery app.',
+    intro: 'Choose one way. We show only what that way needs.',
   },
   reserve: {
     eyebrow: { icon: 'event_seat', label: 'Reserve' },
     title: 'Book a Table',
-    intro: 'Send your request on WhatsApp. Your table is confirmed when we reply.',
+    intro: 'Tap the table, day and time you want. Your table is confirmed when we reply.',
   },
   bulk: {
     eyebrow: { icon: 'villa', label: 'Weddings & Events' },
@@ -68,3 +70,35 @@ export const pageLinks: PageLinksContent = {
   ],
 }
 
+
+const to = {
+  menu: { icon: 'menu_book', label: 'See the menu', href: pageHref('/menu') },
+  order: { icon: 'takeout_dining', label: 'Order food', href: pageHref('/order') },
+  reserve: { icon: 'event_seat', label: 'Book a table', href: pageHref('/reserve') },
+  events: { icon: 'villa', label: 'Plan an event', href: pageHref('/events') },
+  visit: { icon: 'near_me', label: 'Visit us', href: pageHref('/visit') },
+  faq: { icon: 'forum', label: 'Questions', href: pageHref('/faq') },
+} satisfies Record<string, LinkAction>
+
+/** The way on from the end of each page. The first link is the main one. */
+export const nextSteps: Record<Exclude<PageId, 'home'>, { line: string; links: LinkAction[] }> = {
+  menu: { line: 'Found what you like?', links: [to.order, to.reserve] },
+  order: { line: 'Rather eat with us?', links: [to.reserve, to.visit] },
+  reserve: { line: 'Choose your dishes before you come.', links: [to.menu, to.visit] },
+  bulk: { line: 'See what our kitchen cooks every day.', links: [to.menu, to.faq] },
+  story: { line: 'Come and taste it.', links: [to.reserve, to.menu] },
+  visit: { line: 'Your table is one message away.', links: [to.reserve, to.order, to.faq] },
+  faq: { line: 'Ready when you are.', links: [to.reserve, to.menu] },
+  terms: { line: 'That is the small print. Now the food.', links: [to.menu, to.order] },
+  foodSafety: { line: 'Ordering food to take home?', links: [to.order, to.menu] },
+  privacy: { line: 'Back to the good part.', links: [to.menu, to.reserve] },
+}
+
+/** The first choice on the Order page: which way the food reaches the guest. */
+export const orderRoutes: { legend: string; options: Array<{ id: 'whatsapp' | 'apps'; icon: IconName; title: string; text: string }> } = {
+  legend: 'How would you like to order?',
+  options: [
+    { id: 'whatsapp', icon: 'chat', title: 'Message us on WhatsApp', text: 'Delivery inside Bu Shaghara, or pick up from 38th Street.' },
+    { id: 'apps', icon: 'takeout_dining', title: 'Use a delivery app', text: 'Anywhere else: Keeta, Talabat, Noon Minutes or Smiles.' },
+  ],
+}

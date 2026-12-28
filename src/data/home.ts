@@ -131,15 +131,9 @@ export const signature: SignatureContent = {
 }
 
 export const dispatch: DispatchContent = {
-  eyebrow: { icon: 'chat', label: 'Order on WhatsApp' },
-  title: 'Order Directly on WhatsApp',
-  description:
-    'Message us to order for delivery in Bu Shaghara. We reply to confirm your order and the time.',
-  cta: {
-    icon: 'forum',
-    label: 'Chat on WhatsApp',
-    message: 'Hello Asian Castle, I would like to order directly',
-  },
+  eyebrow: { icon: 'restaurant_menu', label: 'Quick Picks' },
+  title: 'Or Start With One of These',
+  description: 'Put one on your order and finish the message above. We reply to confirm it and the time.',
   offers: [
     {
       id: 'dum-biryani-pot',
@@ -258,7 +252,8 @@ export const reservation: ReservationContent = {
         { label: 'Late night', from: 21 * 60 },
       ],
       afterMidnight: '(after midnight)',
-      today: 'Tonight',
+      today: 'Today',
+      otherDate: 'Or pick another date',
       tomorrow: 'Tomorrow',
       none: 'No times are left on this date. Please choose another.',
     },
@@ -267,6 +262,7 @@ export const reservation: ReservationContent = {
       options: ['Main dining area', 'Private family area', 'High chair for a toddler', 'Quiet corner table'],
     },
   },
+  summaryLabel: 'Your request',
   note: { icon: 'lock', label: 'We confirm your table by replying on WhatsApp.' },
   submit: { icon: 'send', label: 'Request Table on WhatsApp' },
   confirmation: {

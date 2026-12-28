@@ -21,8 +21,8 @@ export const site: SiteInfo = {
   addressLines: ['38th Street, Bu Shaghara', 'Sharjah, United Arab Emirates'],
   geo: { latitude: 25.3371528, longitude: 55.3987737 },
   hoursTable: [
-    { label: 'Mon – Thu', hours: '7:00 AM – 12:00 AM' },
-    { label: 'Fri – Sun', hours: '7:00 AM – 2:00 AM' },
+    { label: 'Mon – Thu', hours: '7:00 AM – 12:00 AM', days: [1, 2, 3, 4] },
+    { label: 'Fri – Sun', hours: '7:00 AM – 2:00 AM', days: [5, 6, 0] },
     { label: 'Public holidays', hours: '7:00 AM – 2:00 AM' },
   ],
   // Owner, 13 Dec 2026: whatever is served at 11 PM carries on until closing (midnight or 2 AM, by day).

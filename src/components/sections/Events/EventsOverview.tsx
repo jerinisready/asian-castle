@@ -8,10 +8,12 @@ import styles from './Events.module.css'
 
 interface EventsOverviewProps {
   content: EventsContent
+  occasion: string
+  onChoose: (kind: string) => void
 }
 
 /** The owner's proof line, the kinds of occasion, and how it works. Calm, one idea per block. */
-export function EventsOverview({ content }: EventsOverviewProps) {
+export function EventsOverview({ content, occasion, onChoose }: EventsOverviewProps) {
   const { proof, kinds, steps } = content
   return (
     <Section tone="lowest" aria-label={kinds.title} data-print="hide">
@@ -29,9 +31,15 @@ export function EventsOverview({ content }: EventsOverviewProps) {
             <h2 className={cx('type-headline-lg', styles.title)}>{kinds.title}</h2>
           </div>
           <ul className={styles.kinds}>
-            {kinds.items.map((item) => (
-              <li key={item} className={cx('type-body-lg', styles.kind)}>
-                {item}
+            {kinds.items.map((item, index) => (
+              <li key={item}>
+                <button type="button" className={styles.kind} aria-pressed={occasion === item} onClick={() => onChoose(item)}>
+                  <span className={cx('type-label-eyebrow', styles.kindNumber)} aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="type-headline-sm">{item}</span>
+                  <Icon name="arrow_forward" size="md" tone="accent" />
+                </button>
               </li>
             ))}
           </ul>

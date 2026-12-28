@@ -7,6 +7,16 @@ import type { PrivacyContent } from './types'
  * review it against the UAE personal data protection law (Federal Decree-Law 45 of 2021).
  */
 export const privacy: PrivacyContent = {
+  layout: 'ledger',
+  summary: ['No accounts, no analytics, no cookies of our own.', 'Forms are not saved or sent by this site.', 'We do not sell your details.'],
+  art: {
+    kind: 'places',
+    steps: [
+      { icon: 'lock', title: 'Stays on your device', text: 'Your order, music and colour choices.' },
+      { icon: 'chat', title: 'Reaches us', text: 'Only the WhatsApp message you send.' },
+      { icon: 'open_in_new', title: 'Outside services', text: 'Hosting, fonts, weather; maps and apps when you open them.' },
+    ],
+  },
   sections: [
     {
       icon: 'lock',

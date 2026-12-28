@@ -1,13 +1,71 @@
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
 .stack {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xl);
+  min-width: 0;
+}
+
+.index {
+  min-width: 0;
+}
+
+.indexTitle {
+  color: var(--color-secondary);
+  padding-bottom: var(--space-sm);
+}
+
+.indexList {
+  display: flex;
+  gap: var(--space-xs);
+  overflow-x: auto;
+  padding: var(--space-2xs);
+}
+
+.jump {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  padding-inline: var(--space-md);
+  border: var(--border-divider-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-on-surface);
+  white-space: nowrap;
+}
+
+.jump:hover {
+  border-color: var(--color-accent);
+}
+
+.summaryList {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--border-accent);
+}
+
+.summaryLine {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+  border-bottom: var(--border-accent);
+  color: var(--color-on-surface);
 }
 
 .block {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+}
+
+.section {
+  scroll-margin-top: calc(var(--header-height) + var(--space-md));
 }
 
 .heading {
@@ -17,6 +75,10 @@
   color: var(--color-on-surface);
 }
 
+.mark {
+  color: var(--color-secondary);
+}
+
 .muted {
   color: var(--color-on-surface-variant);
 }
@@ -24,10 +86,47 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
-  padding-inline-start: var(--space-lg);
-  list-style: disc;
   color: var(--color-on-surface);
+}
+
+/* Terms: numbered clauses, ruled like a contract. */
+.clauses .item {
+  padding-block: var(--space-sm);
+  border-top: var(--border-divider);
+}
+
+/* Food safety: a checklist of cards along a gold edge. */
+.steps .list {
+  gap: var(--space-sm);
+  counter-reset: step;
+}
+
+.steps .item {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+  border-inline-start: 3px solid var(--color-accent);
+  background: var(--color-surface-container);
+  counter-increment: step;
+}
+
+.steps .item::before {
+  content: counter(step);
+  color: var(--color-secondary);
+  font-weight: var(--weight-bold);
+}
+
+/* Privacy: a ledger, each entry on its own ruled line inside one frame. */
+.ledger {
+  padding: var(--space-lg);
+  border: var(--border-divider-strong);
+  border-radius: var(--radius-panel);
+}
+
+.ledger .item {
+  padding-block: var(--space-sm);
+  border-bottom: 1px dashed var(--color-divider-strong);
 }
 
 .allergen {
@@ -41,4 +140,29 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
+}
+
+@media (min-width: 768px) {
+  .page {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .index {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-md));
+  }
+
+  .indexList {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .jump {
+    border: 0;
+    border-inline-start: 2px solid var(--color-divider-strong);
+    border-radius: 0;
+    white-space: normal;
+  }
 }
