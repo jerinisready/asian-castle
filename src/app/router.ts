@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom'
 import { reducedMotion } from '../utils/motion'
 import { pages } from '../data/pages'
 import type { PageDef } from '../data/types'
-import { LOCALE, localeOf, withoutLocale } from '../utils/locale'
+import { BASE } from '../utils/base'
 import { pageHref } from '../utils/links'
 
 export interface Route {
@@ -16,9 +16,10 @@ const home = pages[0]
 
 const pageAt = (path: string): PageDef | undefined => pages.find((page) => page.path === path)
 
-/** '/asian-castle/menu/' → '/menu'; '/ar/menu/' → '/menu' too (the language is not part of the page). */
+/** '/asian-castle/menu/' → '/menu'. */
 function pathOf(pathname: string): string {
-  const trimmed = withoutLocale(pathname).replace(/\/+$/, '').replace(/\/index\.html$/, '')
+  const rest = pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname.replace(/^\//, '')
+  const trimmed = rest.replace(/\/+$/, '').replace(/\/index\.html$/, '')
   return trimmed === '' ? '/' : `/${trimmed}`
 }
 
@@ -54,8 +55,7 @@ function isPageLink(event: MouseEvent): URL | null {
   const anchor = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
   if (!anchor || (anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return null
   const url = new URL(anchor.href, window.location.href)
-  // A link into the other language (the language switch) is a full page load, never a swap.
-  if (url.origin !== window.location.origin || localeOf(url.pathname) !== LOCALE || !pageAt(pathOf(url.pathname))) return null
+  if (url.origin !== window.location.origin || !pageAt(pathOf(url.pathname))) return null
   // Same page with only a #fragment: the browser scrolls and fires hashchange by itself.
   if (url.pathname === window.location.pathname && url.hash) return null
   return url

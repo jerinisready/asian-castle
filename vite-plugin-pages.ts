@@ -4,8 +4,6 @@ import type { Plugin } from 'vite'
 import { pages } from './src/data/pages.ts'
 import { eventsFaq } from './src/data/bulkFaq.ts'
 import { restaurantSchema, siteUrl } from './src/data/seo.ts'
-import arabic from './src/i18n/ar.json' with { type: 'json' }
-import { ARABIC_REVIEWED } from './src/i18n/status.ts'
 
 /** schema.org FAQPage from the questions shown on the events page. */
 const faqSchema = {
@@ -36,41 +34,29 @@ export function pageFiles(): Plugin {
     closeBundle() {
       const template = readFileSync(join(outDir, 'index.html'), 'utf8')
 
-      const addressOf = (path: string, locale: 'en' | 'ar') =>
-        `${siteUrl}${locale === 'ar' ? '/ar' : ''}${path === '/' ? '/' : `${path}/`}`
+      const addressOf = (path: string) => `${siteUrl}${path === '/' ? '/' : `${path}/`}`
 
-      // English at the root, Arabic (right to left) under /ar/. Same app; the language is read from the address.
-      for (const locale of ['en', 'ar'] as const) for (const page of pages) {
-        const url = addressOf(page.path, locale)
-        const words = arabic as Record<string, string>
-        const meta = locale === 'ar' ? { title: words[page.title] ?? page.title, description: words[page.description] ?? page.description } : page
-        // Files live in folders (menu/, ar/menu/), so relative asset links gain a '../' for each level.
-        const depth = (page.path === '/' ? 0 : 1) + (locale === 'ar' ? 1 : 0)
-        let html = depth === 0 ? template : template.replace(/(href|src)="\.\//g, `$1="${'../'.repeat(depth)}`)
-        if (locale === 'ar') html = html.replace('<html lang="en">', '<html lang="ar" dir="rtl">')
-        // Until a native speaker has reviewed the Arabic, search engines are told to leave it alone.
-        const alternates =
-          ARABIC_REVIEWED
-            ? `    <link rel="alternate" hreflang="en" href="${addressOf(page.path, 'en')}" />\n    <link rel="alternate" hreflang="ar" href="${addressOf(page.path, 'ar')}" />\n    <link rel="alternate" hreflang="x-default" href="${addressOf(page.path, 'en')}" />\n`
-            : ''
-        const robots = locale === 'ar' && !ARABIC_REVIEWED ? '    <meta name="robots" content="noindex" />\n' : ''
+      for (const page of pages) {
+        const url = addressOf(page.path)
+        // Files live in folders (menu/index.html), so relative asset links gain a '../'.
+        let html = page.path === '/' ? template : template.replace(/(href|src)="\.\//g, '$1="../')
         html = html
-          .replace(/<title>.*?<\/title>/, `<title>${escape(meta.title)}</title>`)
-          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${escape(meta.description)}$2`)
-          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${escape(meta.title)}$2`)
-          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escape(meta.description)}$2`)
+          .replace(/<title>.*?<\/title>/, `<title>${escape(page.title)}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${escape(page.description)}$2`)
+          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${escape(page.title)}$2`)
+          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escape(page.description)}$2`)
           .replace(
             '</head>',
-            `    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    <meta property="og:image" content="${siteUrl}/og-image.png" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta property="og:locale" content="${locale === 'ar' ? 'ar_AE' : 'en_AE'}" />\n    <meta name="twitter:card" content="summary_large_image" />\n${alternates}${robots}` +
-              (locale === 'en' && page.id === 'home'
+            `    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    <meta property="og:image" content="${siteUrl}/og-image.png" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta property="og:locale" content="en_AE" />\n    <meta name="twitter:card" content="summary_large_image" />\n` +
+              (page.id === 'home'
                 ? `    <script type="application/ld+json">${JSON.stringify(restaurantSchema)}</script>\n`
                 : '') +
-              (locale === 'en' && page.id === 'bulk'
+              (page.id === 'bulk'
                 ? `    <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>\n`
                 : '') +
               '  </head>',
           )
-        if (locale === 'en' && page.id === 'bulk') {
+        if (page.id === 'bulk') {
           // Without JavaScript the estimate cannot be built; offer a plain WhatsApp message instead.
           const wa = `https://wa.me/${restaurantSchema.telephone.replace(/\D/g, '')}`
           html = html.replace(
@@ -78,12 +64,21 @@ export function pageFiles(): Plugin {
             `<div id="root"></div>\n    <noscript><p>The estimate builder needs JavaScript. To ask about catering for your event, <a href="${wa}">message us on WhatsApp</a>.</p></noscript>`,
           )
         }
-        const base = locale === 'ar' ? join(outDir, 'ar') : outDir
-        const dir = page.path === '/' ? base : join(base, page.path)
+        const dir = page.path === '/' ? outDir : join(outDir, page.path)
         mkdirSync(dir, { recursive: true })
         writeFileSync(join(dir, 'index.html'), html)
-      }
 
+        // The Arabic copy was removed: its old addresses lead to the English page, so saved links still work.
+        const arabicDir = join(outDir, 'ar', page.path)
+        const target = `${page.path === '/' ? '../' : `../..${page.path}/`}`
+        mkdirSync(arabicDir, { recursive: true })
+        writeFileSync(
+          join(arabicDir, 'index.html'),
+          `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="robots" content="noindex" /><title>${escape(page.title)}</title>` +
+            `<link rel="canonical" href="${url}" /><script>location.replace('${target}'+location.search+location.hash)</script>` +
+            `<meta http-equiv="refresh" content="0; url=${target}" /></head><body><p><a href="${target}">This page has moved</a></p></body></html>\n`,
+        )
+      }
       writeFileSync(
         join(outDir, '404.html'),
         `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />` +
@@ -93,11 +88,7 @@ export function pageFiles(): Plugin {
           `<script>if(location.pathname.indexOf('/asian-castle/')===0)document.getElementById('home').href='/asian-castle/'</script></body></html>\n`,
       )
 
-      // The Arabic pages join the sitemap only after review (see src/i18n/status.ts).
-      const entries = pages
-        .flatMap((page) => (ARABIC_REVIEWED ? [addressOf(page.path, 'en'), addressOf(page.path, 'ar')] : [addressOf(page.path, 'en')]))
-        .map((loc) => `  <url><loc>${loc}</loc></url>`)
-        .join('\n')
+      const entries = pages.map((page) => `  <url><loc>${addressOf(page.path)}</loc></url>`).join('\n')
       writeFileSync(
         join(outDir, 'sitemap.xml'),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`,

@@ -1,5 +1,3 @@
-import { meridiem } from './locale'
-
 /** Sun and sky maths for the living background. All clock values are minutes since midnight in Sharjah (Asia/Dubai). */
 
 const DEG = Math.PI / 180
@@ -126,5 +124,5 @@ export function todaySunTimes(timeZone: string, lat: number, lon: number): SunTi
 export function formatMinute(m: number): string {
   const total = ((Math.round(m) % 1440) + 1440) % 1440
   const h = Math.floor(total / 60)
-  return `${h % 12 || 12}:${String(total % 60).padStart(2, '0')} ${meridiem(h)}`
+  return `${h % 12 || 12}:${String(total % 60).padStart(2, '0')} ${h % 24 < 12 ? 'AM' : 'PM'}`
 }

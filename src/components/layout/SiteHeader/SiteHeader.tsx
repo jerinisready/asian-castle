@@ -4,7 +4,6 @@ import { cx } from '../../../utils/cx'
 import { isNavItemActive } from '../../../utils/nav'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
 import { Icon } from '../../ui/Icon/Icon'
-import { LanguageLink, type LanguageLinkProps } from '../../ui/LanguageLink/LanguageLink'
 import { useConcierge } from '../../../features/concierge/ConciergeContext'
 import { MobileNav } from '../MobileNav/MobileNav'
 import styles from './SiteHeader.module.css'
@@ -26,8 +25,6 @@ interface SiteHeaderProps {
   sound?: { playing: boolean; onToggle: () => void }
   /** Colour theme toggle; renders only when provided. Below 640px it lives in the navigation sheet. */
   theme?: { mode: 'auto' | 'day' | 'dark'; onCycle: () => void }
-  /** The same page in the other language. Below 640px it lives in the navigation sheet. */
-  language?: LanguageLinkProps
 }
 
 /**
@@ -45,7 +42,6 @@ export function SiteHeader({
   cartSheetId,
   sound,
   theme,
-  language,
 }: SiteHeaderProps) {
   const [navOpen, setNavOpen] = useState(false)
   const navSheetId = useId()
@@ -88,7 +84,6 @@ export function SiteHeader({
             <span>{content.reserve.label}</span>
             <Icon name={content.reserve.icon} size="sm" tone="accent" />
           </ButtonLink>
-          {language && <LanguageLink {...language} className={styles.languageLink} />}
           {theme && (
             <button
               type="button"
@@ -155,7 +150,6 @@ export function SiteHeader({
         content={content.mobileNav}
         reserve={content.reserve}
         theme={theme && { ...content.theme, mode: theme.mode, onCycle: theme.onCycle }}
-        language={language}
         onWhatsApp={() => {
           closeNav()
           concierge?.open('ask')

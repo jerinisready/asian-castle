@@ -6,7 +6,6 @@ import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import { telLink } from '../../../utils/links'
 import { Chip } from '../../ui/Chip/Chip'
 import { Icon } from '../../ui/Icon/Icon'
-import type { LanguageLinkProps } from '../../ui/LanguageLink/LanguageLink'
 import { MiniModal } from '../../ui/MiniModal/MiniModal'
 import styles from './SiteFooter.module.css'
 import { ui } from '../../../data/ui'
@@ -14,10 +13,9 @@ import { ui } from '../../../data/ui'
 interface SiteFooterProps {
   site: SiteInfo
   content: FooterContent
-  language?: LanguageLinkProps
 }
 
-export function SiteFooter({ site, content, language }: SiteFooterProps) {
+export function SiteFooter({ site, content }: SiteFooterProps) {
   const whatsapp = useWhatsApp()
   const [creditsOpen, setCreditsOpen] = useState(false)
   const emailClaim = { verified: site.privateDiningEmailVerified }
@@ -104,11 +102,6 @@ export function SiteFooter({ site, content, language }: SiteFooterProps) {
                 </a>
               ))}
             </nav>
-          )}
-          {language && (
-            <a href={language.href} hrefLang={language.lang} lang={language.lang} className={cx('type-label-sm', styles.legalLink)}>
-              {language.label}
-            </a>
           )}
           <button type="button" className={cx('type-label-sm', styles.legalLink)} onClick={() => setCreditsOpen(true)}>
             {content.credits.label}
