@@ -110,12 +110,21 @@ export function Shell() {
   useEffect(() => {
     const switched = lastPage.current !== page.id
     lastPage.current = page.id
-    const anchorEl = route.anchor ? document.getElementById(route.anchor) : null
-    if (anchorEl) {
-      anchorEl.scrollIntoView({ behavior: switched ? 'instant' : 'auto' })
-      return
+    const toAnchor = () => {
+      const target = route.anchor ? document.getElementById(route.anchor) : null
+      target?.scrollIntoView({ behavior: switched ? 'instant' : 'auto' })
+      return Boolean(target)
     }
+    if (toAnchor()) return
     window.scrollTo({ top: 0, behavior: 'instant' })
+    // A page that is still loading has no target yet: go there as soon as it appears.
+    let waiting: MutationObserver | undefined
+    if (route.anchor) {
+      waiting = new MutationObserver(() => {
+        if (toAnchor()) waiting?.disconnect()
+      })
+      waiting.observe(document.body, { childList: true, subtree: true })
+    }
     // Not on the first load: the heading is only focused when the visitor moved to another page.
     if (pageChanged.current) {
       const heading = document.querySelector<HTMLElement>('main h1')
@@ -123,6 +132,7 @@ export function Shell() {
       heading?.focus({ preventScroll: true })
     }
     pageChanged.current = true
+    return () => waiting?.disconnect()
   }, [route, page.id])
 
   const addDish = (dish: Dish) => dish.price !== 'ask' && addItem({ id: dish.id, name: dish.name, price: dish.price })

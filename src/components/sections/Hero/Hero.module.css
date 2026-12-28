@@ -310,7 +310,7 @@
   color: var(--color-secondary);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 64rem) {
   .pillLong {
     display: inline;
   }
@@ -318,13 +318,15 @@
   .pillShort {
     display: none;
   }
+}
 
+@media (min-width: 640px) {
   .description {
     display: block;
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 48rem) {
   .hero {
     min-height: min(100svh, 56rem);
     display: flex;
