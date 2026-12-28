@@ -55,6 +55,8 @@ export function Hero({ id, content, hours, minute, moment, onAddDish }: HeroProp
   })
   const [step, setStep] = useState(0)
   const [held, setHeld] = useState(false)
+  // Once the guest picks a plate it stays.
+  const [chosen, setChosen] = useState(false)
   const { pill, headline, plates, status, rating } = content
   const dishes = platesFor(content, minute, hours.open)
   const current = dishes[step % dishes.length]
@@ -62,12 +64,12 @@ export function Hero({ id, content, hours, minute, moment, onAddDish }: HeroProp
 
   // The plates turn over by themselves, unless the guest is on them or has asked for stillness.
   useEffect(() => {
-    if (held || reducedMotion()) return
+    if (held || chosen || reducedMotion()) return
     const timer = window.setInterval(() => {
       if (!document.hidden) setStep((n) => n + 1)
     }, PLATE_MS)
     return () => window.clearInterval(timer)
-  }, [held])
+  }, [held, chosen])
 
   return (
     <section id={id} className={cx(styles.hero, intro && styles.intro)} aria-labelledby={`${id}-title`}>
@@ -172,7 +174,10 @@ export function Hero({ id, content, hours, minute, moment, onAddDish }: HeroProp
                 className={cx(styles.pick, plate.id === current.id && styles.pickOn)}
                 aria-pressed={plate.id === current.id}
                 aria-label={plate.name}
-                onClick={() => setStep(index)}
+                onClick={() => {
+                  setStep(index)
+                  setChosen(true)
+                }}
               >
                 <img src={plate.image?.src} alt="" loading="lazy" decoding="async" />
               </button>

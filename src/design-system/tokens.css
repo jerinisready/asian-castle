@@ -77,7 +77,7 @@
   --color-on-secondary: color-mix(in oklab, var(--ac-gold) 30%, var(--ac-obsidian));
   --color-secondary-container: color-mix(in oklab, var(--ac-gold) 30%, var(--ac-charcoal));
   --color-on-secondary-container: var(--ac-champagne);
-  --color-secondary-muted: color-mix(in oklab, var(--ac-champagne) 70%, var(--ac-obsidian));
+  --color-secondary-muted: color-mix(in oklab, var(--ac-champagne) 74%, var(--ac-obsidian));
 
   /* Accent — Antique Gold: used sparingly (see header note) */
   --color-accent: var(--ac-gold);
