@@ -35,8 +35,6 @@ const EMPTY: Omit<QuoteRequest, 'dishes'> = { name: '', contact: '', eventType: 
  * Proforma estimate for an event. Nothing is stored or sent by this website: the guest sends the
  * written estimate on WhatsApp, prints it, or copies it. It always says it is an estimate.
  */
-const STEPS = ['Occasion', 'Dishes', 'Your details']
-const GUEST_PICKS = ['100', '500', '1000', '2000']
 /** Which step holds each field that can be wrong. */
 const STEP_OF: Record<string, number> = { eventType: 0, date: 0, guests: 0, name: 2, contact: 2, location: 2 }
 
@@ -52,7 +50,7 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
   // A field's error shows once the guest has left it, or has tried to send.
   const [touched, setTouched] = useState<Partial<Record<QuoteField, boolean>>>({})
   const [attempted, setAttempted] = useState(false)
-  const { fields: labels, proforma, actions } = content
+  const { fields: labels, proforma, actions, builder } = content
 
   const names = useMemo(() => {
     const byId = new Map(dishGroups.flatMap((group) => group.dishes.map((dish) => [dish.id, dish.name] as const)))
@@ -106,7 +104,7 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
   const summary = [
     fields.eventType || labels.eventTypePlaceholder,
     rows.find((row) => row.label === labels.date)?.value,
-    fields.guests && `${fields.guests} guests`,
+    fields.guests && `${fields.guests} ${builder.guests}`,
     picked.size > 0 && `${picked.size} ${picked.size === 1 ? 'dish' : 'dishes'}`,
   ].filter((part) => part && part !== proforma.empty)
 
@@ -149,7 +147,7 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
         <div className={styles.builder}>
           <form className={styles.form} onSubmit={(event) => event.preventDefault()} data-print="hide">
             <ol id={`${fieldId}-steps`} className={styles.stepper}>
-              {STEPS.map((label, index) => (
+              {builder.steps.map((label, index) => (
                 <li key={label}>
                   <button
                     type="button"
@@ -184,7 +182,7 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
                 {input('guests', labels.guests, { type: 'number', min: 1, inputMode: 'numeric', required: true })}
               </div>
               <div className={styles.picks}>
-                {GUEST_PICKS.map((count) => (
+                {builder.guestPicks.map((count) => (
                   <button
                     key={count}
                     type="button"
@@ -192,7 +190,7 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
                     aria-pressed={fields.guests === count}
                     onClick={() => set('guests')({ target: { value: count } })}
                   >
-                    {count} guests
+                    {count} {builder.guests}
                   </button>
                 ))}
               </div>
@@ -250,12 +248,14 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
             <div className={styles.stepNav}>
               {step > 0 && (
                 <Button type="button" variant="secondary" onClick={() => goTo(step - 1)}>
-                  <span>Back</span>
+                  <span>{builder.back}</span>
                 </Button>
               )}
-              {step < STEPS.length - 1 && (
+              {step < builder.steps.length - 1 && (
                 <Button type="button" onClick={() => goTo(step + 1)}>
-                  <span>Next: {STEPS[step + 1].toLowerCase()}</span>
+                  <span>
+                    {builder.next}: {builder.steps[step + 1].toLowerCase()}
+                  </span>
                   <Icon name="arrow_forward" size="md" tone="accent" />
                 </Button>
               )}

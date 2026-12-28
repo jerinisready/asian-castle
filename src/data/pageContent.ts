@@ -1,7 +1,7 @@
 import { site } from './site'
 import { pageHref } from '../utils/links'
 import type { IconName } from '../design-system/iconNames'
-import type { LinkAction, PageHead, PageId, PageLinksContent } from './types'
+import type { FaqAction, LinkAction, PageHead, PageId, PageLinksContent } from './types'
 
 /** Heading block for every page except Home. */
 export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
@@ -92,6 +92,16 @@ export const nextSteps: Record<Exclude<PageId, 'home'>, { line: string; links: L
   terms: { line: 'That is the small print. Now the food.', links: [to.menu, to.order] },
   foodSafety: { line: 'Ordering food to take home?', links: [to.order, to.menu] },
   privacy: { line: 'Back to the good part.', links: [to.menu, to.reserve] },
+}
+
+/** Where an answer on the FAQ page leads. */
+export const faqActions: Record<Exclude<FaqAction, 'ask'>, LinkAction & { external?: boolean }> = {
+  menu: to.menu,
+  order: to.order,
+  reserve: to.reserve,
+  events: { ...to.events, label: 'Build an estimate' },
+  visit: { icon: 'schedule', label: 'Today’s hours', href: pageHref('/visit') },
+  directions: { icon: 'near_me', label: 'Get directions', href: site.parkingMapUrl, external: true },
 }
 
 /** The first choice on the Order page: which way the food reaches the guest. */

@@ -1,5 +1,4 @@
-import { pageHref } from '../../../utils/links'
-import { site } from '../../../data/site'
+import { faqActions } from '../../../data/pageContent'
 import type { FaqAction, FaqPageContent } from '../../../data/types'
 import { claimMark, shown } from '../../../utils/claims'
 import { cx } from '../../../utils/cx'
@@ -10,22 +9,12 @@ import { Container } from '../../ui/Section/Container'
 import { Section } from '../../ui/Section/Section'
 import events from '../Events/Events.module.css'
 import styles from './Faq.module.css'
-import type { IconName } from '../../../design-system/iconNames'
 
 interface FaqProps {
   id: string
   content: FaqPageContent
   query: string
   onAsk: () => void
-}
-
-const ACTIONS: Record<Exclude<FaqAction, 'ask'>, { icon: IconName; label: string; href: string; external?: boolean }> = {
-  menu: { icon: 'menu_book', label: 'See the menu', href: pageHref('/menu') },
-  order: { icon: 'takeout_dining', label: 'Order food', href: pageHref('/order') },
-  reserve: { icon: 'event_seat', label: 'Book a table', href: pageHref('/reserve') },
-  events: { icon: 'villa', label: 'Build an estimate', href: pageHref('/events') },
-  visit: { icon: 'schedule', label: 'Today’s hours', href: pageHref('/visit') },
-  directions: { icon: 'near_me', label: 'Get directions', href: site.parkingMapUrl, external: true },
 }
 
 /** Grouped questions. Matching answers open by themselves while searching, and each ends in the next action. */
@@ -49,7 +38,7 @@ export function Faq({ id, content, query, onAsk }: FaqProps) {
           <span>{content.ask}</span>
         </Button>
       )
-    const { icon, label, href, external } = ACTIONS[action]
+    const { icon, label, href, external } = faqActions[action]
     return (
       <ButtonLink href={href} variant="secondary" size="sm" external={external}>
         <Icon name={icon} size="md" tone="accent" />

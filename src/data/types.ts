@@ -560,6 +560,8 @@ export interface EventsContent {
     eyebrow: IconLabel
     title: string
     intro: string
+    /** The estimate's three short steps and the one-tap guest counts. */
+    builder: { steps: [string, string, string]; guestPicks: string[]; guests: string; back: string; next: string }
     fields: {
       name: string
       contact: string

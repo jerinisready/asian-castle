@@ -36,6 +36,7 @@ export const events: EventsContent = {
     eyebrow: { icon: 'send', label: 'Estimate' },
     title: 'Build Your Estimate',
     intro: 'A proforma estimate to start the conversation. Nothing is stored or sent by this website.',
+    builder: { steps: ['Occasion', 'Dishes', 'Your details'], guestPicks: ['100', '500', '1000', '2000'], guests: 'guests', back: 'Back', next: 'Next' },
     fields: {
       name: 'Your name',
       contact: 'Phone or WhatsApp',
