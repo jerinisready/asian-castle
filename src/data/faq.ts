@@ -35,7 +35,7 @@ export const faq: FaqPageContent = {
       items: [
         {
           question: 'When is breakfast served?',
-          answer: 'From 7:30 AM until 12 PM, with items such as idiyappam, porotta, dosa and idli sets, and curries.',
+          answer: 'From 7:30 AM until 11 AM, with items such as idiyappam, porotta, dosa and idli sets, and curries.',
         },
         { question: 'When can I get tea or coffee?', answer: 'Hot drinks are served from opening at 7 AM until closing.' },
       ],
@@ -48,7 +48,7 @@ export const faq: FaqPageContent = {
         { question: 'Is the meat halal?', answer: 'Yes. We use chilled halal meat.' },
         {
           question: 'Do you have vegetarian dishes?',
-          answer: 'Yes, we have vegetarian dishes. The menu does not mark them yet, so please ask our team before you order.',
+          answer: 'Yes. Dishes marked Veg on the menu are vegetarian dishes, and the Veg filter lists them. If you have an allergy or strict dietary need, ask our team before you order.',
         },
         {
           question: 'I have an allergy. What should I do?',

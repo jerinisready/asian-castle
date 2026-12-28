@@ -66,7 +66,7 @@ export const privacy: PrivacyContent = {
   allergen: {
     icon: 'health_and_safety',
     title: 'Allergens',
-    text: 'Please tell us about any allergy or dietary need before you order. This site does not list the ingredients of each dish, so it cannot tell you that a dish is free of an allergen. Ask our team on WhatsApp or by phone, or tell the staff when you sit down.',
+    text: 'Please tell us about any allergy or dietary need before you order. The marks on the menu (veg, egg, milk, chicken, meat, fish, mushroom) show what a dish is mainly made of. They are not a list of ingredients or allergens, so this site cannot tell you that a dish is free of an allergen. Ask our team on WhatsApp or by phone, or tell the staff when you sit down.',
     ask: 'Ask on WhatsApp',
     call: 'Call us',
   },

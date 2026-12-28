@@ -1,0 +1,50 @@
+/* Above the row's tap-to-open area. */
+.marks {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-self: flex-start;
+  gap: var(--space-xs);
+}
+
+.mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: var(--border-divider);
+  border-radius: var(--radius-pill);
+  color: var(--color-secondary);
+}
+
+.veg {
+  color: var(--color-success, var(--color-secondary));
+}
+
+.tip {
+  position: absolute;
+  bottom: calc(100% + var(--space-xs) / 2);
+  left: 0;
+  padding: calc(var(--space-xs) / 2) var(--space-xs);
+  border: var(--border-divider);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.mark:focus-visible .tip,
+.mark[data-open] .tip {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .mark:hover .tip {
+    visibility: visible;
+  }
+}

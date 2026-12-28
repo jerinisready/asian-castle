@@ -11,6 +11,16 @@ export const ui = {
     today: 'From {time} today',
     tomorrow: 'From {time} tomorrow',
   },
+  /** The marks on a dish, from the sheet's CONTENT column. */
+  content: {
+    veg: { icon: 'eco', label: 'Veg' },
+    egg: { icon: 'egg', label: 'Egg' },
+    milk: { icon: 'water_drop', label: 'Milk' },
+    chicken: { icon: 'kebab_dining', label: 'Chicken' },
+    meat: { icon: 'lunch_dining', label: 'Meat' },
+    fish: { icon: 'set_meal', label: 'Fish' },
+    mushroom: { icon: 'forest', label: 'Mushroom' },
+  } as const,
   askPrice: "Ask for today's price",
   /** What the button above writes. {name} is the dish. */
   askPriceMessage: "Hello Asian Castle, what is today's price for {name}?\n\nRef: WEB-ASK",

@@ -281,10 +281,14 @@ export interface MenuFilter {
   label: string
   words?: string[]
   categories?: string[]
+  content?: DishContent[]
   chapters?: MenuCategoryId[]
 }
 
-/** One row of the price list (public/NEW MENU.xlsx). See data/menu.ts. */
+/** What a dish is mainly made of, from the sheet's CONTENT column. Not an allergen list. */
+export type DishContent = 'veg' | 'egg' | 'milk' | 'chicken' | 'meat' | 'fish' | 'mushroom'
+
+/** One row of the price list (public/new-data.csv). See data/menu.ts. */
 export interface MenuItem {
   id: string
   name: string
@@ -296,6 +300,8 @@ export interface MenuItem {
   /** Serving window, minutes after midnight. */
   from: number
   to: number
+  content?: DishContent[]
+  description?: string
   /** File name in public/menu/. */
   image?: string
 }
@@ -305,8 +311,9 @@ export interface Dish {
   name: string
   /** AED, or 'ask' for items priced on the day. */
   price: number | 'ask'
-  /** A plain-words explanation of an unfamiliar name (data/dishNotes.ts). */
+  /** From the sheet's DESCRIPTION column. */
   description?: string
+  content?: DishContent[]
   /** Items without a photo show a quiet no-photo state. */
   image?: ImageAsset
   category: MenuCategoryId

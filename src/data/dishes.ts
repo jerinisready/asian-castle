@@ -1,14 +1,10 @@
 import { BASE } from '../utils/base'
 import { pageHref } from '../utils/links'
 import { site } from './site'
-import { dishNotes } from './dishNotes'
 import { menuChapters, menuItems } from './menu'
 import type { Dish, MenuItem, MenuRegistryContent } from './types'
 
-/*
- * Dish cards, built from the price list in menu.ts (public/NEW MENU.xlsx).
- * Descriptions, veg flags and signature picks are not in the price list: the client still has to supply them.
- */
+/* Dish cards, built from the price list in menu.ts, which is written from public/new-data.csv. */
 
 const MENU_PHOTOS = `${BASE}menu/`
 
@@ -42,7 +38,8 @@ export const toDish = (item: MenuItem): Dish => ({
   id: item.id,
   name: item.name,
   price: item.price,
-  description: dishNotes[item.id],
+  description: item.description,
+  content: item.content,
   category: item.chapter,
   image: item.image
     ? { src: MENU_PHOTOS + encodeURIComponent(item.image), alt: item.name, captioned: captionedPhotos.has(item.image) }
@@ -72,24 +69,25 @@ export const menuRegistry: MenuRegistryContent = {
     filterLabel: 'Quick filters',
     toggleLabel: 'Filter',
     filters: [
+      { id: 'veg', label: 'Veg', content: ['veg'] },
       { id: 'chicken', label: 'Chicken', words: ['chicken', 'kozhi'] },
       { id: 'beef', label: 'Beef', words: ['beef', 'pothu'] },
       { id: 'mutton', label: 'Mutton', words: ['mutton'] },
-      { id: 'seafood', label: 'Seafood', words: ['fish', 'meen', 'kalamari', 'prawn', 'squid'] },
-      { id: 'rice', label: 'Rice', words: ['rice', 'biriyani', 'choru'] },
-      { id: 'breads', label: 'Breads', words: ['porotta', 'chapathi', 'kallappam', 'poori'], categories: ['Breads'] },
-      { id: 'drinks', label: 'Drinks', chapters: ['hot'], categories: ['Shake', 'Juices & Mojito', 'Lassi'] },
+      { id: 'seafood', label: 'Seafood', words: ['fish', 'meen', 'calamari', 'prawn', 'squid', 'chemmeen', 'konch'] },
+      { id: 'rice', label: 'Rice', words: ['rice', 'biriyani', 'choru', 'mandi'] },
+      { id: 'breads', label: 'Breads', words: ['porotta', 'chapathi', 'kallappam', 'poori', 'bhatura'], categories: ['Breads'] },
+      { id: 'drinks', label: 'Drinks', chapters: ['hot'], categories: ['Ice Cream & Shakes', 'Juices & Mojito', 'Lassi'] },
     ],
-    spellings: { biryani: 'biriyani', briyani: 'biriyani', paratha: 'porotta', parotta: 'porotta', chapati: 'chapathi', prawns: 'chemeen', prawn: 'chemeen' },
+    spellings: { biryani: 'biriyani', briyani: 'biriyani', paratha: 'porotta', parotta: 'porotta', chapati: 'chapathi', prawns: 'prawn', chemeen: 'chemmeen', vegetarian: 'veg' },
     count: '{count} dishes',
     countOne: '1 dish',
     none: 'No dish matches that.',
     clear: 'Clear search',
-    // The price list marks nothing for diet, heat or allergens, so these searches go to a person.
+    // The price list marks nothing for heat or allergens, so these searches go to a person.
     ask: {
-      words: ['veg', 'vegetarian', 'vegan', 'spicy', 'spice', 'mild', 'allergy', 'allergies', 'allergic', 'allergen', 'allergens', 'nut', 'nuts', 'gluten', 'dairy'],
+      words: ['vegan', 'spicy', 'spice', 'mild', 'allergy', 'allergies', 'allergic', 'allergen', 'allergens', 'nut', 'nuts', 'gluten', 'dairy'],
       title: 'Ask us before you choose',
-      text: 'Our menu does not mark vegetarian dishes, spice levels or allergens. Tell us what you need and we will answer on WhatsApp.',
+      text: 'The marks show what a dish is mainly made of, not spice levels or allergens. Tell us what you need and we will answer on WhatsApp.',
       action: { icon: 'chat', label: 'Ask on WhatsApp' },
       message: 'Hello Asian Castle, I have a question about the menu: {query}\n\nRef: WEB-ASK',
     },

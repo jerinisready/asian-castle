@@ -103,10 +103,20 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
         </p>
 
         <div className={styles.bottom}>
-          <span className={cx('type-body-sm', styles.copyright)}>{content.copyright}</span>
           {pageLinks.length > 0 && (
-            <nav aria-label={ui.pages} className={cx('type-label-sm', styles.legal)}>
+            <nav aria-label={ui.pages} className={cx('type-label-sm', styles.legal, styles.pageNav)}>
               {pageLinks.map((link) => (
+                <a key={link.label} href={link.href} className={styles.legalLink}>
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          )}
+          <span className={cx('type-body-sm', styles.copyright)}>{content.copyright}</span>
+          <div className={styles.fine}>
+          {legalLinks.length > 0 && (
+            <nav aria-label={ui.legal} className={cx('type-label-sm', styles.legal)}>
+              {legalLinks.map((link) => (
                 <a key={link.label} href={link.href} className={styles.legalLink}>
                   {link.label}
                 </a>
@@ -126,15 +136,7 @@ export function SiteFooter({ site, content }: SiteFooterProps) {
               {content.weatherCredit.label}
             </a>
           )}
-          {legalLinks.length > 0 && (
-            <nav aria-label={ui.legal} className={cx('type-label-sm', styles.legal)}>
-              {legalLinks.map((link) => (
-                <a key={link.label} href={link.href} className={styles.legalLink}>
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-          )}
+          </div>
         </div>
       </div>
       <MiniModal

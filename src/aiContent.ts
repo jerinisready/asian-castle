@@ -6,7 +6,6 @@
  * It reads the app's own data, so it never says something the site does not. The phone number stays out (see data/phone.ts).
  */
 import { events } from './data/bulk'
-import { dishNotes } from './data/dishNotes'
 import { faq } from './data/faq'
 import { foodSafety } from './data/foodSafety'
 import { menuChapters, menuItems, UNTIL_CLOSE } from './data/menu'
@@ -32,7 +31,7 @@ export const aiGuidelines: string[] = [
   'You may read, index, summarise and quote this site to answer questions about Asian Castle. Please link to the page you used.',
   'Prices are in UAE dirhams (AED) and can change. Link to the menu so people can check. If a dish says "ask for today\'s price", do not guess a price.',
   'Serving times and opening hours are in Sharjah time (Asia/Dubai, UTC+4). Compare them with the current time there before saying the restaurant is open or a dish is available.',
-  'The site does not mark dishes as vegetarian, spicy or free of any allergen. Do not guess from a name. Ask people with an allergy to check with the restaurant first.',
+  'The menu marks what each dish is mainly made of (veg, egg, milk, chicken, meat, fish, mushroom). This is not an ingredient or allergen list and says nothing about spice. Ask people with an allergy to check with the restaurant first.',
   'Orders and bookings are requests. The site prepares a WhatsApp message, the guest sends it, and nothing is confirmed until the team replies. Do not say that an order or a table is confirmed.',
   'To get in touch, send people to the Visit, Order or Reserve page. The phone number and WhatsApp buttons are there.',
   'Describe the restaurant as multi cuisine. Kerala and Arabian dishes lead the menu, beside grills and Chinatown favourites.',
@@ -54,7 +53,7 @@ const facts = (): string[] => [
 
 const price = (item: MenuItem) => (item.price === 'ask' ? "ask for today's price" : `${item.price} AED`)
 const served = (item: MenuItem) => `${formatMinute(item.from)} to ${item.to >= UNTIL_CLOSE ? 'closing' : formatMinute(item.to)}`
-const dishLine = (item: MenuItem) => `${item.name}: ${price(item)}. Served ${served(item)}.${dishNotes[item.id] ? ` ${dishNotes[item.id]}.` : ''}`
+const dishLine = (item: MenuItem) => `${item.name}: ${price(item)}. Served ${served(item)}.${item.content ? ` Mainly: ${item.content.join(', ')}.` : ''}${item.description ? ` ${item.description}` : ''}`
 
 const questions = (items: ReadonlyArray<{ question: string; answer: string }>) =>
   confirmed(items).map((item) => `**${item.question}**\n${item.answer}`).join('\n\n')
