@@ -2,7 +2,7 @@ import { useId, useMemo, useState } from 'react'
 import type { EventsContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
-import { proformaRows, proformaText, type QuoteRequest } from '../../../utils/quote'
+import { proformaRows, proformaText, quoteErrors, type QuoteField, type QuoteRequest } from '../../../utils/quote'
 import { todayInTimeZone } from '../../../utils/reservation'
 import { Button } from '../../ui/Button/Button'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
@@ -36,7 +36,10 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone }: 
   const [fields, setFields] = useState(EMPTY)
   const [picked, setPicked] = useState<Set<string>>(new Set())
   const [copied, setCopied] = useState(false)
-  const [today] = useState(() => todayInTimeZone(timeZone))
+  const today = todayInTimeZone(timeZone)
+  // A field's error shows once the guest has left it, or has tried to send.
+  const [touched, setTouched] = useState<Partial<Record<QuoteField, boolean>>>({})
+  const [attempted, setAttempted] = useState(false)
   const { fields: labels, proforma, actions } = content
 
   const names = useMemo(() => {
@@ -47,7 +50,18 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone }: 
   const request: QuoteRequest = { ...fields, dishes: names }
   const rows = proformaRows(request, proforma, today, labels)
   const text = proformaText(rows, proforma)
-  const ready = Number(fields.guests) > 0 && fields.date !== ''
+  const errors = quoteErrors(request, today, content.errors)
+  const ready = Object.keys(errors).length === 0
+  const errorFor = (key: keyof typeof EMPTY) =>
+    key in errors && (attempted || touched[key as QuoteField]) ? errors[key as QuoteField] : undefined
+  /** Runs `action` if the estimate is complete; otherwise shows what is missing and goes to the first of it. */
+  const when = (action: () => void) => () => {
+    // Read again now, so a date that became "yesterday" at midnight is caught.
+    const found = Object.keys(quoteErrors(request, todayInTimeZone(timeZone), content.errors))
+    if (found.length === 0) return action()
+    setAttempted(true)
+    document.getElementById(`${fieldId}-${found[0]}`)?.focus()
+  }
 
   const set = (key: keyof typeof EMPTY) => (event: { target: { value: string } }) => {
     setCopied(false)
@@ -79,9 +93,17 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone }: 
         id={`${fieldId}-${key}`}
         value={fields[key]}
         onChange={set(key)}
-        className={cx('type-body-sm', styles.control)}
+        onBlur={() => fields[key] && setTouched((before) => ({ ...before, [key]: true }))}
+        aria-invalid={errorFor(key) ? true : undefined}
+        aria-describedby={errorFor(key) ? `${fieldId}-${key}-error` : undefined}
+        className={cx('type-body-sm', styles.control, errorFor(key) && styles.invalid)}
         {...props}
       />
+      {errorFor(key) && (
+        <p id={`${fieldId}-${key}-error`} role="alert" className={cx('type-label-sm', styles.error)}>
+          {errorFor(key)}
+        </p>
+      )}
     </div>
   )
 
@@ -101,8 +123,8 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone }: 
         <div className={styles.builder}>
           <form className={styles.form} onSubmit={(event) => event.preventDefault()} data-print="hide">
             <div className={styles.fieldGrid}>
-              {input('name', labels.name, { autoComplete: 'name' })}
-              {input('contact', labels.contact, { type: 'tel', autoComplete: 'tel' })}
+              {input('name', labels.name, { autoComplete: 'name', required: true })}
+              {input('contact', labels.contact, { type: 'tel', autoComplete: 'tel', required: true })}
               <div className={styles.field}>
                 <label htmlFor={`${fieldId}-eventType`} className={cx('type-label-sm', styles.label)}>
                   {labels.eventType}
@@ -193,21 +215,14 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone }: 
             <p className={cx('type-body-sm', styles.disclaimer)}>{proforma.disclaimer}</p>
 
             <div className={styles.actions} data-print="hide">
-              {ready ? (
-                <Button type="button" variant="whatsapp" size="lg" onClick={() => whatsapp.send(text)}>
-                  <Icon name="chat" size="md" />
-                  <span>{actions.whatsapp}</span>
-                </Button>
-              ) : (
-                <Button type="button" variant="whatsapp" size="lg" disabled>
-                  <Icon name="chat" size="md" />
-                  <span>{actions.whatsapp}</span>
-                </Button>
-              )}
-              <Button type="button" variant="secondary" size="lg" onClick={() => window.print()} disabled={!ready}>
+              <Button type="button" variant="whatsapp" size="lg" onClick={when(() => whatsapp.send(text))}>
+                <Icon name="chat" size="md" />
+                <span>{actions.whatsapp}</span>
+              </Button>
+              <Button type="button" variant="secondary" size="lg" onClick={when(() => window.print())}>
                 <span>{actions.print}</span>
               </Button>
-              <Button type="button" variant="secondary" size="lg" onClick={copy} disabled={!ready}>
+              <Button type="button" variant="secondary" size="lg" onClick={when(copy)}>
                 <span>{copied ? actions.copied : actions.copy}</span>
               </Button>
             </div>

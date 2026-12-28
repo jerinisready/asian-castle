@@ -50,7 +50,13 @@ export const events: EventsContent = {
       notes: 'Anything else?',
       notesPlaceholder: 'Timing, diet needs, how you plan to serve',
     },
-    missingHint: 'Add the event date and number of guests to send your estimate.',
+    missingHint: 'Name, phone, event date and number of guests are needed to send your estimate.',
+    errors: {
+      required: 'Please fill this in.',
+      phone: 'Enter a phone number we can reach you on.',
+      pastDate: 'Choose today or a later date.',
+      guests: 'Enter the number of guests: 1 or more.',
+    },
     proforma: {
       heading: 'Proforma Estimate',
       badge: 'Estimate only',

@@ -28,6 +28,7 @@ export const concierge: ConciergeContent = {
     pastDate: 'Choose today or a later date.',
     pastTime: 'That time has passed. Please choose another.',
     guests: 'Enter the number of guests.',
+    phone: 'Enter a phone number we can reach you on.',
   },
   order: {
     fulfilment: { label: 'How will you get it?', pickup: 'I will pick it up', delivery: 'Deliver to me' },

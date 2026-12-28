@@ -250,8 +250,10 @@ export const reservation: ReservationContent = {
     timeSlot: {
       label: 'Arrival Time',
       periods: [
-        { label: 'Breakfast', from: 7 * 60 + 30, to: 11 * 60 },
-        { label: 'Lunch', from: 12 * 60 + 30, to: 15 * 60 + 30 },
+        // No gaps: a table can be asked for every half hour the doors are open.
+        { label: 'Breakfast', from: 7 * 60, to: 11 * 60 + 30 },
+        { label: 'Lunch', from: 12 * 60, to: 15 * 60 + 30 },
+        { label: 'Afternoon', from: 16 * 60, to: 17 * 60 + 30 },
         { label: 'Evening', from: 18 * 60, to: 20 * 60 + 30 },
         { label: 'Late night', from: 21 * 60 },
       ],

@@ -3,7 +3,7 @@ import type { ConciergeContent, ReservationContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import { addDays, allTimes, bookingTimes, nextBooking, tradingNow } from '../../../utils/booking'
-import { buildReservationMessage, readReservationForm } from '../../../utils/reservation'
+import { buildReservationMessage, isPhone, readReservationForm } from '../../../utils/reservation'
 import { TimeOptions } from '../../ui/TimeOptions/TimeOptions'
 import { Button } from '../../ui/Button/Button'
 import { MessagePreview } from '../../ui/MessagePreview/MessagePreview'
@@ -70,6 +70,7 @@ export function Reservation({ id, formId, content, concierge, open = true, child
     const found: typeof errors = {}
     if (!request.name) found.name = concierge.errors.required
     if (!request.contact) found.contact = concierge.errors.required
+    else if (!isPhone(request.contact)) found.contact = concierge.errors.phone
     if (!request.date) found.date = concierge.errors.required
     else if (request.date < tradingNow().date) found.date = concierge.errors.pastDate
     else if (!timesOn(request.date).includes(request.timeSlot)) found.time = concierge.errors.pastTime
