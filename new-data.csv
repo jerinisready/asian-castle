@@ -1,205 +1,205 @@
-ASIAN CASTLE RESTAURANT,,,,,,,,
-NO,CATEGORY,ITEM NAME,PRICE,CONTENT,TIMEING - FROM,TIMEING - TO,DESCRIPTION,SLUG
-1,BREAKFAST,IDIYAPPAM,1.5,VEG,07:30 AM,11:00 AM,"Delicate, steamed rice flour strands crafted into tender, aromatic nests.",idiyappam
-2,BREAKFAST,KERALA POROTTA,1.5,EGG,07:30 AM,11:00 AM,"Flaky, layered flatbread handcrafted and cooked to golden perfection.",kerala-porotta
-3,BREAKFAST,CHAPATHI,1.5,VEG,07:30 AM,11:00 AM,"Wholesome whole wheat unleavened flatbread, hand-rolled and toasted to perfection.",chapathi
-4,BREAKFAST,BHATURA,4,VEG,07:30 AM,11:00 AM,"Golden, deep-fried leavened bread puffed to airy perfection.",bhatura
-5,BREAKFAST,MASALA DOSA,6,VEG,07:30 AM,11:00 AM,"Golden, crispy crepe filled with aromatic spiced potato masala.",masala-dosa
-6,BREAKFAST,GHEE ROAST,6,MILK,07:30 AM,11:00 AM,Crispy fermented rice crepe roasted to golden perfection with aromatic clarified butter.,ghee-roast
-7,BREAKFAST,EGG MASALA DOSA,13,EGG,07:30 AM,11:00 AM,Crispy golden crepe layered with spiced egg and aromatic potato masala.,egg-masala-dosa
-8,BREAKFAST,CHICKEN MASALA DOSA,18,CHICKEN,07:30 AM,11:00 AM,Crispy golden crepe filled with spiced chicken and aromatic masala.,chicken-masala-dosa
-9,BREAKFAST,BEEF MASALA DOSA,20,MEAT,07:30 AM,11:00 AM,"Crispy golden crepe filled with richly spiced, tender beef masala.",beef-masala-dosa
-10,BREAKFAST,IDLI SET,6,VEG,07:30 AM,11:00 AM,Steamed rice and lentil cakes served in a traditional ensemble.,idli-set
-11,BREAKFAST,DOSA SET,6,VEG,07:30 AM,11:00 AM,"Golden, fermented rice crêpes served as a classic, delicate ensemble.",dosa-set
-12,BREAKFAST,POORI BHAJI SET,6,VEG,07:30 AM,11:00 AM,"Golden fried puffed bread served alongside a rich, spiced potato bhaji.",poori-bhaji-set
-13,BREAKFAST,IDIYAPPAM WITH EGG ROAST,10,EGG,07:30 AM,11:00 AM,Steamed rice noodles served alongside delicately roasted eggs in rich spices.,idiyappam-with-egg-roast
-14,BREAKFAST,IDIYAPPAM WITH CHICKEN,15,CHICKEN,07:30 AM,11:00 AM,"Steamed rice flour strands served alongside tender, slow-cooked chicken.",idiyappam-with-chicken
-15,BREAKFAST,IDIYAPPAM WITH BEEF,15,MEAT,07:30 AM,11:00 AM,Steamed rice noodles served alongside slow-cooked tender beef.,idiyappam-with-beef
-16,BREAKFAST,BHATURA COMBO WITH CHANA,13,VEG,07:30 AM,11:00 AM,"Fluffy fried bhatura paired with delicately spiced, simmered chana chickpeas.",bhatura-combo-with-chana
-17,BREAKFAST CURRY,FISH CURRY,7,FISH,07:30 AM,11:00 AM,"Tender fish poached in a rich, slow-simmered spiced aromatic curry.",fish-curry
-18,BREAKFAST CURRY,VEG KURUMA,5,VEG,07:30 AM,11:00 AM,"Garden vegetables gently simmered in an aromatic, delicately spiced gravy.",veg-kuruma
-19,BREAKFAST CURRY,EGG ROAST,5,EGG,07:30 AM,11:00 AM,"Tender boiled eggs slow-roasted in a rich, aromatic spiced onion-tomato masala.",egg-roast
-20,BREAKFAST CURRY,GREEN PEAS CURRY,5,VEG,07:30 AM,11:00 AM,"Tender green peas simmered in a fragrant, aromatic spice curry.",green-peas-curry
-21,BREAKFAST CURRY,BEEF CURRY,9,MEAT,07:30 AM,11:00 AM,"Tender beef slow-simmered in a rich, aromatic spiced curry gravy.",beef-curry
-22,BREAKFAST CURRY,CHICKEN CURRY,8,CHICKEN,07:30 AM,11:00 AM,"Tender chicken pieces slowly simmered in a fragrant, spiced curry sauce.",chicken-curry
-23,STARTERS,THENGA PORI CHICKEN,15,CHICKEN,12:00 PM,11:00 PM,Crispy fried chicken tossed with toasted coconut and aromatic spices.,thenga-pori-chicken
-24,STARTERS,HONEY GLAZED DRAGON CHICKEN,18,CHICKEN,12:00 PM,11:00 PM,"Crispy chicken tossed in a rich, glistening honey glaze.",honey-glazed-chicken
-25,STARTERS,INJI PULI CHICKEN WINGS,18,CHICKEN,12:00 PM,11:00 PM,Tender chicken wings tossed in a tangy ginger and tamarind glaze.,inji-puli-chicken
-26,STARTERS,DYNAMITE CHICKEN FRY,22,CHICKEN,12:00 PM,11:00 PM,"Crispy fried chicken tossed in a fiery, spiced signature sauce.",dynamite-chicken-fry
-27,STARTERS,CHICKEN LOLLIPOP,20,CHICKEN,12:00 PM,11:00 PM,"Succulent frenched chicken winglets, delicately seasoned and fried until golden.",chicken-lollipop
-28,STARTERS,GOLDEN FRIED PRAWNS,18,MEAT,12:00 PM,11:00 PM,"Tender prawns fried to a crisp, golden finish.",golden-fried-prawns
-29,STARTERS,CRISPY CALAMARI,16,MEAT,12:00 PM,11:00 PM,Tender squid lightly battered and fried to a crisp golden perfection.,crispy-calamari
-30,STARTERS,LEMON CHILLI PANEER,16,MILK,12:00 PM,11:00 PM,Tender paneer tossed with fresh lemon and spicy chilli.,lemon-chilli-paneer
-31,STARTERS,MUSHROOM PEPPER FRY,15,VEG,12:00 PM,11:00 PM,Tender mushrooms pan-fried and tossed with freshly crushed black pepper.,mushroom-pepper-fry
-32,STARTERS,CRISPY FRIED VEGETABLES,12,VEG,12:00 PM,11:00 PM,Crispy fried garden vegetables cooked to delicate golden perfection.,crispy-fried-vegetables
-33,SALAD PONT,GARDEN SALAD,8,VEG,12:00 PM,11:00 PM,"Crisp, vibrant garden greens delicately tossed and fresh from the harvest.",garden-salad
-34,SALAD PONT,CUCUMBER YOGURT SALAD,8,MILK,12:00 PM,11:00 PM,"Crisp, chilled cucumbers tossed in silky, velvety strained yogurt.",cucumber-yogurt-salad
-35,SALAD PONT,RAW MANGO SALAD,10,VEG,12:00 PM,11:00 PM,"Crisp, thinly sliced raw mango delicately tossed into a refreshing salad.",raw-mango-salad
-36,SOUPS,MURINGA SOUP VEG,8,VEG,12:00 PM,11:00 PM,Nourishing drumstick leaves simmered gently in a delicate vegetable broth.,muringa-soup-veg
-37,SOUPS,MURINGA SOUP CHICKEN,19,CHICKEN,12:00 PM,11:00 PM,Nourishing broth infused with fresh muringa leaves and tender chicken.,muringa-soup-chicken
-38,SOUPS,CHEF SPECIAL SOUP CHICKEN,9,CHICKEN,12:00 PM,11:00 PM,"House-crafted broth infused with tender chicken, specially prepared by the chef.",chef-special-soup-chicken
-39,SOUPS,SWEET CORN VEG,8,VEG,12:00 PM,11:00 PM,A velvety soup of delicate sweet corn kernels simmered with fresh garden vegetables.,sweet-corn-veg
-40,SOUPS,SWEET CORN CHICKEN,10,CHICKEN,12:00 PM,11:00 PM,Tender chicken simmered in a velvet broth with sweet corn kernels.,sweet-corn-chicken
-41,SOUPS,VEG CLEAR SOUP,8,VEG,12:00 PM,11:00 PM,"Lightly simmered, aromatic vegetable broth infused with fresh garden vegetables.",veg-clear-soup
-42,SOUPS,CHICKEN CLEAR SOUP,10,CHICKEN,12:00 PM,11:00 PM,"Delicately simmered, clear broth infused with tender chicken infusion.",chicken-clear-soup
-43,SOUPS,HOT & SOUR VEG,8,VEG,12:00 PM,11:00 PM,"A spicy, tangy broth infused with fresh vegetables and aromatic seasonings.",hot-sour-veg
-44,SOUPS,HOT & SOUR CHICKEN,10,CHICKEN,12:00 PM,11:00 PM,"Tender chicken simmered in a rich, spicy, and tangy broth.",hot-sour-chicken
-45,SOUPS,MANCHOW SOUP VEG,8,VEG,12:00 PM,11:00 PM,"A savory, spiced vegetable broth topped with crispy fried noodles.",manchow-soup-veg
-46,SOUPS,MANCHOW SOUP CHICKEN,10,CHICKEN,12:00 PM,11:00 PM,"Tender chicken simmered in a savory, spiced Manchow broth.",manchow-soup-chicken
-47,LUNCH,FISH CURRY MEALS,12,FISH,12:00 PM,03:00 PM,"Tender fish simmered in aromatic spiced curry, served with traditional accompaniments.",fish-curry-meals
-48,LUNCH,VEG MEALS,11,VEG,12:00 PM,03:00 PM,"A curated selection of fresh garden vegetables, thoughtfully prepared and served.",veg-meals
-49,LUNCH,KIZHI BIRIYANI CHICKEN,17,CHICKEN,12:00 PM,06:00 PM,Aromatic spiced chicken biryani gently steamed in banana leaf wrapping.,kizhi-biriyani-chicken
-50,LUNCH,KIZHI BIRIYANI BEEF,20,MEAT,12:00 PM,06:00 PM,Spiced beef and fragrant rice slowly steamed in a banana leaf packet.,kizhi-biriyani-beef
-51,LUNCH,KIZHI BIRIYANI FISH,APS,FISH,12:00 PM,06:00 PM,"Aromatic spiced rice and tender fish, gently steamed in banana leaves.",kizhi-biriyani-fish
-52,LUNCH,KUTTAN BIRIYANI,18,MEAT,12:00 PM,06:00 PM,Fragrant rice layered with tender spiced beef and gently slow-steamed.,kuttan-biriyani
-53,LUNCH,GHEE RICE,8,VEG,12:00 PM,11:00 PM,Fragrant rice gently simmered and finished with clarified butter.,ghee-rice
-54,LUNCH,CHATTI CHORU - CHICKEN,18,CHICKEN,12:00 PM,03:00 PM,Traditional rice layered with succulent spiced chicken in an authentic earthen pot.,chatti-choru-chicken
-55,LUNCH,CHATTI CHORU - BEEF,18,MEAT,12:00 PM,03:00 PM,Tender beef and seasoned rice served in an authentic earthen pot.,chatti-choru-beef
-56,LUNCH,CHATTI CHORU - FISH,18,FISH,12:00 PM,03:00 PM,Traditional rice meal served in an earthen pot with tender fish.,chatti-choru-fish
-57,LUNCH,POTHI CHORU - CHICKEN,16,CHICKEN,12:00 PM,03:00 PM,"Traditional banana-leaf wrapped rice served with tender, spiced chicken.",pothi-choru-chicken
-58,LUNCH,POTHI CHORU - FISH,16,MEAT,12:00 PM,03:00 PM,Seasoned fish and rice wrapped and steamed in banana leaf.,pothi-choru-fish
-59,LUNCH,POTHI CHORU - OMLETTE,16,EGG,12:00 PM,03:00 PM,Traditional banana-leaf-wrapped rice served with a classic pan-seared omelette.,pothi-choru-omlette
-60,LUNCH,CHICKEN DUM BIRIYANI,15,CHICKEN,12:00 PM,06:00 PM,Tender chicken slow-cooked with fragrant rice using traditional dum preparation.,dum-biriyani-chicken
-61,LUNCH,BEEF DUM BIRIYANI,18,MEAT,12:00 PM,06:00 PM,Tender beef dum-cooked with fragrant rice and aromatic spices.,dum-biriyani-beef
-62,LUNCH,MUTTON DUM BIRIYANI,22,MEAT,12:00 PM,06:00 PM,Tender mutton and fragrant rice slow-cooked in traditional dum style.,mutton-dum-biriyani
-63,LUNCH,FISH DUM BIRIYANI,APS,FISH,12:00 PM,06:00 PM,"Aromatic rice layered with succulent fish, slow-cooked to perfection.",dum-biriyani-fish
-64,PUTTU SPECIAL,VARNA PUTTU (MAZHAVIL PUTTU),8,VEG,06:00 PM,11:00 PM,"Vibrant, multi-layered steamed rice flour cylinder layered with freshly grated coconut.",varna-puttu-mazhavil-puttu
-65,PUTTU SPECIAL,KALAPURA PUTTU (MASALA PUTTU),6,VEG,06:00 PM,11:00 PM,"Steamed rice cylinder layered with aromatic, delicately spiced vegetable masala.",kalapura-puttu-masala-puttu
-66,PUTTU SPECIAL,MAMPAZHA PUTTU,10,VEG,06:00 PM,11:00 PM,Steamed rice flour layers delicately infused with sweet ripe mango.,mampazha-puttu
-67,PUTTU SPECIAL,CHICKEN CHIRATTA PUTTU,10,CHICKEN,06:00 PM,11:00 PM,"Steamed coconut-shell rice cake layered with tender, spiced chicken.",chicken-chiratta-puttu
-68,PUTTU SPECIAL,BEEF CHIRATTA PUTTU,12,MEAT,06:00 PM,11:00 PM,Steamed rice flour layered with tender spiced beef in coconut shell.,beef-chiratta-puttu
-69,PUTTU SPECIAL,PUTTU,5,VEG,06:00 PM,11:00 PM,"Steamed rice flour and coconut cylinders, delicately layered to perfection.",puttu
-70,CASTLE SPECIAL,CHEMMEEN MANGA CURRY,22,MEAT,12:30 PM,11:00 PM,Succulent prawns simmered in a tangy green mango spiced curry.,chemeen-manga-curry
-71,CASTLE SPECIAL,MEEN MANGA CURRY,APS,FISH,12:30 PM,11:00 PM,Fresh fish simmered with tangy raw mango in a spiced curry.,meen-manga-curry
-72,CASTLE SPECIAL,SHAPPU MEEN CURRY,19,FISH,12:00 PM,11:00 PM,"Fresh fish simmered in a traditional, fiery Toddy Shop-style spiced curry.",shappu-meen-curry
-73,CASTLE SPECIAL,PAAL KONCH,22,MEAT,12:00 PM,11:00 PM,"Succulent prawns simmered in a velvety, coconut milk-infused gravy.",paal-konch
-74,CASTLE SPECIAL,FISH KALAKACHI,APS,FISH,12:00 PM,11:00 PM,Fresh fish cooked in traditional spiced Kalakachi preparation.,fish-kalakachi
-75,CASTLE SPECIAL,KOLLIYUM MEENUM POLLICHATHU,APS,FISH,12:00 PM,11:00 PM,"Tapioca and fish marinated with spices, wrapped and seared in banana leaves.",kolliyum-meenum-pollichathu
-76,CASTLE SPECIAL,CHICKEN PAAL KAANTHARI,18,CHICKEN,12:00 PM,11:00 PM,Tender chicken gently simmered in creamy milk infused with kanthari chillies.,chicken-paal-kaanthari
-77,CASTLE SPECIAL,ELANEER CHICKEN CURRY,22,CHICKEN,12:00 PM,11:00 PM,"Tender chicken simmered in a delicate, aromatic tender coconut curry.",elaneer-chicken-curry
-78,CASTLE SPECIAL,CHICKEN NIRVANA,21,CHICKEN,12:00 PM,11:00 PM,"Tender chicken delicately pan-seared and simmered in a rich, aromatic sauce.",chicken-nirvana
-79,CASTLE SPECIAL,KOONUM KOZHIYUM POLLICHATHU,24,CHICKEN/MUSHROOM,12:00 PM,11:00 PM,"Succulent chicken and mushrooms, wrapped in banana leaves and roasted.",koonum-kozhiyum-pollichathu
-80,CASTLE SPECIAL,CHICKEN PEPPER ROAST,28,CHICKEN,12:00 PM,11:00 PM,Succulent chicken pan-roasted with freshly crushed black pepper and aromatic spices.,chicken-pepper-roast
-81,CASTLE SPECIAL,MUTTON PALKAANTHARI,22,MEAT,12:00 PM,11:00 PM,"Tender mutton simmered in a creamy, bird's eye chili coconut sauce.",mutton-paal-kaanthari
-82,CASTLE SPECIAL,MUTTON PEPPER FRY,21,MEAT,12:00 PM,11:00 PM,Tender mutton pan-fried to perfection with crushed black pepper.,mutton-pepper-fry
-83,CASTLE SPECIAL,MUTTON PAAL POLLICHATHU,28,MEAT,12:00 PM,11:00 PM,"Tender mutton simmered in spiced milk, wrapped and roasted to perfection.",mutton-paal-pollichathu
-84,CASTLE SPECIAL,MUTTON PACHAKAANTHARI ROAST,30,MEAT,12:00 PM,11:00 PM,Tender mutton slow-roasted with aromatic green bird’s eye chillies.,mutton-pachakaanthari-roast
-85,CASTLE SPECIAL,POTHU VARIYELLU (BEEF RIB),24,MEAT,12:00 PM,11:00 PM,"Succulent, slow-cooked beef ribs prepared to tender perfection.",pothu-vaariyellu-beef-rib
-86,CASTLE SPECIAL,BEEF COCONUT FRY,17,MEAT,12:00 PM,11:00 PM,Tender beef pan-fried and tossed with aromatic roasted coconut.,beef-coconut-fry
-87,CASTLE SPECIAL,BEEF KOCHULLI ROAST,18,MEAT,12:00 PM,11:00 PM,Tender beef slow-roasted to perfection with aromatic small onions and spices.,beef-kochulli-roast
-88,CASTLE SPECIAL,KAANTHARI TAWA BEEF,20,MEAT,12:00 PM,11:00 PM,Tender beef seared on a tawa with fiery Kanthari chilli peppers.,kaanthari-tawa-beef
-89,CASTLE SPECIAL,BEEF DRY FRY (BDF),18,MEAT,12:00 PM,11:00 PM,"Tender beef strips dry-fried to aromatic, golden perfection.",beef-dry-fry-bdf
-90,CASTLE SPECIAL,PAALKARAN SIZZLER,20,CHICKEN ***,12:00 PM,11:00 PM,"Sizzling tender chicken served piping hot with rich, creamy aromatic sauce.",paalkaran-sizzler
-91,CASTLE SPECIAL,BEEF IDIMULAK,18,MEAT,12:00 PM,11:00 PM,Tender beef tossed with crushed red chillies and aromatic spices.,beef-idimulak
-92,CASTLE SPECIAL,BEEF CHEESE TAWA,25,MEAT,12:00 PM,11:00 PM,"Tender beef seared on a tawa, layered with molten cheese.",beef-cheese-tawa
-93,CASTLE SPECIAL,PAAL KAPPA BEEF RIB,32,MEAT,12:00 PM,11:00 PM,"Tender beef rib paired with creamy, milk-infused tapioca.",paal-kappa-beef-rib
-94,BREADS,KERALA POROTTA,1.5,EGG,04:00 PM,11:00 PM,"Flaky, layered traditional Kerala flatbread handcrafted and cooked to golden perfection.",breads-kerala-porotta
-95,BREADS,NOOL POROTTA,2,EGG,04:00 PM,11:00 PM,"Handcrafted, fine-thread layered flatbread, cooked to delicate, golden perfection.",nool-porotta
-96,BREADS,CHAPATHI,1.5,VEG,04:00 PM,11:00 PM,"Wholesome whole wheat flatbread, hand-rolled and toasted to delicate perfection.",breads-chapathi
-97,BREADS,KALLAPPAM,1.5,VEG,04:00 PM,11:00 PM,"Soft, fermented rice griddle cakes crafted to golden, tender perfection.",kallappam
-98,BREADS,IDIYAPPAM,1.5,VEG,04:00 PM,11:00 PM,"Delicate, steamed rice flour strands crafted into tender, aromatic nests.",breads-idiyappam
-99,FISH,GREEN MANGO TAWA,APS,FISH,12:00 PM,11:00 PM,Fresh fish seared on a traditional tawa with tangy green mango.,green-mango-tawa
-100,FISH,IDUKKI GOLD,APS,FISH,12:00 PM,11:00 PM,Fresh fish delicately seared with aromatic Idukki spices.,idukki-gold
-101,FISH,KING FISH TAWA FRY,APS,FISH,12:00 PM,11:00 PM,Fresh king fish pan-seared to perfection on a traditional tawa griddle.,king-fish-tawa-fry
-102,FISH,SQUID TAWA FRY,20,FISH,12:00 PM,11:00 PM,Tender squid pan-seared to perfection on a traditional tawa grill.,squid-tawa-fry
-103,FISH,PRAWNS TAWA FRY,20,MEAT,12:00 PM,11:00 PM,Succulent prawns pan-seared on a traditional iron tawa.,prawns-tawa-fry
-104,FISH,FISH PACHAMANGA TAWA,APS,FISH,12:00 PM,11:00 PM,Fresh fish seared on a tawa with tangy raw mango.,fish-pachamanga-tawa
-105,FISH,MEEN MULAKITTATHU,15,FISH,12:00 PM,11:00 PM,Tender fish simmered in a fiery red chili spice infusion.,meen-mulakittath
-106,FISH,FISH POLLICHATHU,APS,FISH,12:00 PM,11:00 PM,Fresh fish marinated in delicate spices and traditional banana leaf roasted.,fish-pollichath
-107,MANDI,ALFAHM CHICKEN MANDI - HALF,30,CHICKEN,06:00 PM,11:00 PM,"Charcoal-grilled Alfahm chicken paired with fragrant, spiced Mandi rice.",mandi-rice-with-charcoal-chicken-half
-108,MANDI,ALFAHM CHICKEN MANDI - FULL,48,CHICKEN,06:00 PM,11:00 PM,"Tender Alfahm chicken grilled over charcoal, served with mandi rice.",mandi-rice-with-charcoal-chicken-full
-109,MANDI,PEPPER CHICKEN MANDI - HALF,32,CHICKEN,06:00 PM,11:00 PM,"Slow-cooked pepper chicken served over fragrant, spiced Mandi rice.",pepper-chicken-mandi-half
-110,MANDI,PEPPER CHICKEN MANDI - FULL,50,CHICKEN,06:00 PM,11:00 PM,"Whole chicken seasoned with crushed black pepper, slow-cooked over fragrant Mandi rice.",pepper-chicken-mandi-full
-111,MANDI,HONEY CHILLI - HALF,32,CHICKEN,06:00 PM,11:00 PM,Tender chicken glazed with sweet honey and vibrant chilli spices.,honey-chilli-half
-112,MANDI,HONEY CHILLI - FULL,50,CHICKEN,06:00 PM,11:00 PM,Succulent chicken coated in a sweet honey and fiery chilli glaze.,honey-chilli-full
-113,MANDI,ERIPORI MANDI - HALF,34,CHICKEN,06:00 PM,11:00 PM,"Spiced roasted chicken served over fragrant, traditional mandi rice.",eripori-mandi-half
-114,MANDI,ERIPORI MANDI - FULL,55,CHICKEN,06:00 PM,11:00 PM,"Spiced grilled chicken served over aromatic, slow-cooked basmati rice.",eripori-mandi-full
-115,MANDI,PERI PERI MANDI - HALF,34,CHICKEN,06:00 PM,11:00 PM,"Tender chicken infused with fiery peri peri spices, served over aromatic mandi rice.",peri-peri-mandi-half
-116,MANDI,PERI PERI MANDI - FULL,55,CHICKEN,06:00 PM,11:00 PM,A full portion of aromatic rice topped with spicy peri peri chicken.,peri-peri-mandi-full
-117,MANDI,MANDI RICE WITH BEEF RIB - HALF,30,MEAT,06:00 PM,11:00 PM,"Fragrant mandi rice served with tender, succulent slow-cooked beef rib.",mandi-rice-with-beef-rib
-118,CHINATOWN,FRIED RICE VEG,12,VEG,12:30 PM,11:00 PM,"Wok-tossed rice with fresh, finely diced garden vegetables.",fried-rice-veg
-119,CHINATOWN,FRIED RICE EGG,13,EGG,12:30 PM,11:00 PM,Fragrant rice wok-tossed with delicate scrambled eggs and aromatic seasonings.,fried-rice-egg
-120,CHINATOWN,FRIED RICE CHICKEN,15,CHICKEN,12:30 PM,11:00 PM,"Wok-fried aromatic rice tossed with tender, succulent chicken pieces.",fried-rice-chicken
-121,CHINATOWN,MIXED FRIED RICE,18,CHICKEN,12:30 PM,11:00 PM,Fragrant rice wok-tossed with a harmonious medley of select ingredients.,mixed-fried-rice
-122,CHINATOWN,PRAWNS FRIED RICE,17,MEAT,12:30 PM,11:00 PM,"Fragrant rice wok-tossed to perfection with succulent, tender prawns.",prawns-fried-rice
-123,CHINATOWN,NOODLES VEG,12,VEG,12:30 PM,11:00 PM,"Tender noodles wok-tossed with fresh, crisp garden vegetables.",noodles-veg
-124,CHINATOWN,NOODLES CHICKEN,15,CHICKEN,12:30 PM,11:00 PM,Tender wok-tossed noodles paired with succulent pieces of seasoned chicken.,noodles-chicken
-125,CHINATOWN,NOODLES EGG,13,EGG,12:30 PM,11:00 PM,Savory wok-tossed noodles delicately finished with scrambled egg.,noodles-egg
-126,CHINATOWN,NOODLES MIXED,20,CHICKEN,12:30 PM,11:00 PM,Tender wok-tossed noodles combined with a savory mixture of ingredients.,noodles-mixed
-127,CHINATOWN,NOODLES PRAWNS,17,MEAT,12:30 PM,11:00 PM,Tender noodles wok-tossed with succulent prawns.,noodles-prawns
-128,CHINATOWN,BUTTER CHICKEN,16,CHICKEN,12:30 PM,11:00 PM,"Tender chicken pieces simmered gently in a rich, buttery sauce.",butter-chicken
-129,CHINATOWN,PANEER BUTTER MASALA,15,MILK,12:30 PM,11:00 PM,"Tender paneer cubes simmered in a rich, buttery spiced masala gravy.",paneer-butter-masala
-130,CHINATOWN,CHILLI CHICKEN,15,CHICKEN,12:30 PM,11:00 PM,"Tender chicken morsels sautéed with fiery, aromatic chillies.",chilli-chicken
-131,CHINATOWN,GARLIC CHICKEN,16,CHICKEN,12:30 PM,11:00 PM,Tender chicken morsels sauteed with aromatic garlic in a savory sauce.,garlic-chicken
-132,CHINATOWN,CHICKEN MANCHURIAN,18,CHICKEN,12:30 PM,11:00 PM,"Succulent chicken morsels tossed in a savory, classic Manchurian sauce.",chicken-manchurian
-133,CHINATOWN,CHILLI BEEF,18,MEAT,12:30 PM,11:00 PM,Tender beef tossed with vibrant chillies and aromatic spices.,chilli-beef
-134,CHINATOWN,CHILLI PRAWNS,22,MEAT,12:30 PM,11:00 PM,"Succulent prawns tossed in a fiery, aromatic chilli reduction.",chilli-prawns
-135,CHINATOWN,GOBI MANCHURIAN,14,VEG,12:30 PM,11:00 PM,"Crispy cauliflower florets tossed in a savory, aromatic Manchurian glaze.",gobi-manchurian
-136,CHINATOWN,CHILLI PANEER,18,MILK,12:30 PM,11:00 PM,Tender paneer cubes stir-fried with vibrant chillies and savory spices.,chilli-paneer
-137,CHARGOAL GRILL,NORMAL CHARCOAL GRILL - HALF,25,CHICKEN,06:00 PM,11:00 PM,Tender half chicken slowly grilled over open charcoal flames.,charcoal-grill-half
-138,CHARGOAL GRILL,PEPPER CHARCOAL GRILLED - HALF,25,CHICKEN,06:00 PM,11:00 PM,"Tender half chicken seasoned with cracked black pepper, flame-grilled over charcoal.",pepper-charcoal-grill-half
-139,CHARGOAL GRILL,HONEY CHILLI GRILLED CHICKEN - HALF,27,CHICKEN,06:00 PM,11:00 PM,Flame-grilled chicken glazed in sweet honey and fiery chilli.,honey-chilli-charcoal-grill-half
-140,CHARGOAL GRILL,CHARCOAL GRILLED FISH - HALF,APS,FISH,06:00 PM,11:00 PM,"Fresh fish delicate charred over open charcoal flame, half portion.",charcoal-grilled-fish-half
-141,CHARGOAL GRILL,ERIPORI GRILLED CHICKEN - HALF,28,CHICKEN,06:00 PM,11:00 PM,"Half portion of succulent chicken, marinated in fiery Eripori spices and flame-grilled.",eripori-grilled-chicken-half
-142,CHARGOAL GRILL,PERI PERI GRILLED CHICKEN - HALF,28,CHICKEN,06:00 PM,11:00 PM,"Succulent half chicken, marinated in fiery peri-peri spices and flame-grilled.",peri-peri-grilled-chicken-half
-143,CHARGOAL GRILL,NORMAL CHARCOAL GRILL - FULL,40,CHICKEN,06:00 PM,11:00 PM,Whole chicken marinated and slowly grilled over glowing charcoal embers.,charcoal-grill-full
-144,CHARGOAL GRILL,PEPPER CHARCOAL GRILLED - FULL,40,CHICKEN,06:00 PM,11:00 PM,Tender chicken grilled over glowing charcoal and seasoned with cracked black pepper.,pepper-charcoal-grill-full
-145,CHARGOAL GRILL,HONEY CHILLI GRILLED CHICKEN - FULL,44,CHICKEN,06:00 PM,11:00 PM,Tender grilled chicken glazed with sweet honey and vibrant chilli.,honey-chilli-charcoal-grill-full
-146,CHARGOAL GRILL,ERIPORI GRILLED CHICKEN - FULL,46,CHICKEN,06:00 PM,11:00 PM,Whole chicken marinated in fiery Eripori spices and grilled over charcoal.,eripori-grilled-chicken-full
-147,CHARGOAL GRILL,PERI PERI GRILLED CHICKEN - FULL,46,CHICKEN,06:00 PM,11:00 PM,Whole tender chicken marinated in vibrant peri peri spices and flame-grilled.,peri-peri-grilled-chicken-full
-148,VEG SPECIAL,VEG KURUMA,9,VEG,12:00 PM,11:00 PM,"Fresh garden vegetables gently simmered in an aromatic, delicately spiced gravy.",veg-special-veg-kuruma
-149,VEG SPECIAL,DAL FRY,8,VEG,12:00 PM,11:00 PM,Tender lentils delicately pan-fried to savory perfection.,dal-fry
-150,VEG SPECIAL,DAL TADKA,9,VEG,12:00 PM,11:00 PM,Yellow lentils slow-cooked and finished with an aromatic tempered spice oil.,dal-tadka
-151,VEG SPECIAL,MUSHROOM MASALA,18,VEG,12:00 PM,11:00 PM,"Tender mushrooms simmered in a rich, aromatic spiced masala gravy.",mushroom-masala
-152,VEG SPECIAL,PANEER BUTTER MASALA,15,MILK,12:00 PM,11:00 PM,"Tender cottage cheese simmered in a rich, spiced butter gravy.",veg-special-paneer-butter-masala
-153,VEG SPECIAL,PANEER POLLICHATHU,18,MILK,12:00 PM,11:00 PM,Fresh paneer marinated in aromatic spices and slow-roasted in banana leaves.,paneer-pollichathu
-154,VEG SPECIAL,MUSHROOM POLLICHATHU,18,MUSHROOM,12:00 PM,11:00 PM,Fresh mushrooms marinated in aromatic spices and slow-cooked wrapped in banana leaves.,mushroom-pollichathu
-155,VEG SPECIAL,MIX VEG CURRY,8,VEG,12:00 PM,11:00 PM,"Assorted garden vegetables simmered in a richly spiced, aromatic curry.",mix-veg-curry
-156,VEG SPECIAL,GOBI 65,16,VEG,12:00 PM,11:00 PM,"Crispy, spiced cauliflower florets fried to golden perfection.",gobi-65
-157,VEG SPECIAL,GOBI MANCHURIAN,14,VEG,12:30 PM,11:00 PM,"Crispy cauliflower florets tossed in a savory, aromatic Manchurian sauce.",veg-special-gobi-manchurian
-158,VEG SPECIAL,CHILLI GOBI,15,VEG,12:00 PM,11:00 PM,"Crispy cauliflower florets tossed in a fiery, aromatic chilli sauce.",chilli-gobi
-159,CASTLE SIGNATURE COMBO,PUTTU POTHI - BEEF,13,MEAT,06:00 PM,11:00 PM,Tender beef and steamed rice flour wrapped in banana leaves.,puttu-pothi-beef
-160,CASTLE SIGNATURE COMBO,PUTTU POTHI - CHICKEN CURRY,13,CHICKEN,06:00 PM,11:00 PM,"Steamed rice puttu layered with tender chicken curry, banana leaf wrapped.",puttu-pothi-chicken-curry
-161,CASTLE SIGNATURE COMBO,PUTTU POTHI - OMELETTE,13,EGG,06:00 PM,11:00 PM,"Steamed rice cake parcel served with a delicate, savory omelette.",puttu-pothi-omelette
-162,CASTLE SIGNATURE COMBO,PIDIYUM KOZHIYUM,16,CHICKEN,12:00 PM,11:00 PM,"Steamed rice dumplings paired with spiced, slow-simmered chicken curry.",pidiyum-kozhiyum
-163,CASTLE SIGNATURE COMBO,PIDIYUM BEEFUM,18,MEAT,12:00 PM,11:00 PM,"Steamed rice dumplings paired with rich, slow-cooked tender beef curry.",pidiyum-beefum
-164,CASTLE SIGNATURE COMBO,PAAL KAPPA & MEEN MULAKITATHU,15,FISH,12:00 PM,11:00 PM,"Creamy coconut tapioca paired with fiery, slow-simmered spicy fish curry.",paal-kappa-meen-mulakittath
-165,CASTLE SIGNATURE COMBO,PAAL KAPPA & BEEF ROAST,18,MEAT,12:00 PM,11:00 PM,"Creamy coconut tapioca paired with slow-roasted, tender spiced beef.",paal-kappa-beef-roast
-166,DESSERT,TENDER COCONUT PUDDING,8,MILK,12:30 PM,11:00 PM,"Silky, delicate pudding infused with sweet, fresh tender coconut.",tender-coconut-pudding
-167,DESSERT,COFFEE PUDDING,8,MILK,12:30 PM,11:00 PM,Silky milk pudding delicately infused with freshly brewed coffee.,coffee-pudding
-168,DESSERT,CASTLE MINI FALOODA,8,MILK,12:30 PM,11:00 PM,"Chilled layered falooda dessert, thoughtfully prepared in a mini portion.",castle-mini-falooda
-169,DESSERT,THEAN MUTTAI FALOODA,15,MILK,12:30 PM,11:00 PM,Sweet honey candy layered with chilled milk and falooda delicacies.,then-muttai-falooda
-170,ICE CREAM & SHAKES,MANGO SHAKE,12,MILK,12:30 PM,11:00 PM,"Velvety blended ripe mangoes finished with a rich, silky texture.",mango-shake
-171,ICE CREAM & SHAKES,AVOCADO MILKSHAKE,13,MILK,12:30 PM,11:00 PM,"Creamy avocado blended with chilled milk into a smooth, velvety shake.",avocado-milkshake
-172,ICE CREAM & SHAKES,CHIKKU SHAKE,12,MILK,12:30 PM,11:00 PM,"Velvety sapodilla blended with chilled milk into a smooth, refreshing shake.",chikku-shake
-173,ICE CREAM & SHAKES,TENDER COCONUT SHAKE,12,MILK,12:30 PM,11:00 PM,"Creamy tender coconut blended to smooth, refreshing perfection.",tender-coconut-shake
-174,ICE CREAM & SHAKES,CHOCOLATE MILK SHAKE,12,MILK,12:30 PM,11:00 PM,Rich chocolate blended with chilled milk into a velvety smooth shake.,chocolate-milk-shake
-175,ICE CREAM & SHAKES,KANNUR COCKTAIL,15,MILK,12:30 PM,11:00 PM,"A chilled, handcrafted blend of rich milk and traditional Kannur flavors.",kannur-cocktail
-176,ICE CREAM & SHAKES,KERALA TO SHARJAH,13,MILK,12:30 PM,11:00 PM,"Rich, blended banana and milk shake infused with regional flavors.",kerala-to-sharjah
-177,ICE CREAM & SHAKES,ABOOD,15,MILK,12:30 PM,11:00 PM,"Chilled milk blended into a rich, decadent handcrafted specialty shake.",abood
-178,ICE CREAM & SHAKES,MIX ICE CREAM SCOOP,10,MILK,12:30 PM,11:00 PM,"An assortment of chilled ice cream scoops, elegantly combined.",mix-ice-cream-scoop
-179,ICE CREAM & SHAKES,VANILLA,7,MILK,12:30 PM,11:00 PM,"Smooth, churned milk infused with classic, fragrant vanilla bean essence.",vanilla
-180,ICE CREAM & SHAKES,STRAWBERRY,7,MILK,12:30 PM,11:00 PM,"Chilled blend of sweet, ripe strawberries and rich, creamy milk.",strawberry
-181,LASSI,BUTTERMILK,6,MILK,12:00 PM,11:00 PM,"Chilled, churned cultured milk lightly seasoned for a refreshing classic finish.",buttermilk
-182,LASSI,HONEY SINGH,7,MILK,12:00 PM,11:00 PM,Chilled yogurt delicately blended with pure golden honey.,honey-singh
-183,LASSI,MOHABATH,7,MILK,12:00 PM,11:00 PM,"Chilled, velvety milk lassi infused with delicate, sweet rose essence.",mohabath
-184,LASSI,MAZZEE,7,MILK,12:00 PM,11:00 PM,"Smooth, chilled yogurt blended to creamy perfection for a refreshing delicacy.",mazzee
-185,JUICES & MOJITO,FRESH LIME,5,VEG,12:00 PM,11:00 PM,"Zesty, freshly squeezed lime juice served chilled for crisp refinement.",fresh-lime
-186,JUICES & MOJITO,MINT LIME,6,VEG,12:00 PM,11:00 PM,Refreshing zesty lime juice infused with muddled fresh mint leaves.,mint-lime
-187,JUICES & MOJITO,ORANGE JUICE,10,VEG,12:00 PM,11:00 PM,"Freshly pressed sunshine citrus, cold-extracted into vibrant, aromatic nectar.",orange-juice
-188,JUICES & MOJITO,WATERMELON JUICE,8,VEG,12:00 PM,11:00 PM,"Freshly pressed ripe watermelon, chilled into a crisp, refreshing elixir.",watermelon-juice
-189,JUICES & MOJITO,MANGO JUICE,10,VEG,12:00 PM,11:00 PM,"Freshly pressed sun-ripened mangoes, delicately chilled to velvety perfection.",mango-juice
-190,JUICES & MOJITO,AVOCADO JUICE,12,VEG,12:00 PM,11:00 PM,"Creamy, freshly pressed ripe avocados blended into a smooth, refreshing nectar.",avocado-juice
-191,JUICES & MOJITO,BLUE CURACAO MOJITO,12,VEG,12:00 PM,11:00 PM,Vibrant Blue Curaçao muddled with fresh mint leaves and citrus.,blue-curacao-mojito
-192,JUICES & MOJITO,PINEAPPLE MINT MOJITO,12,VEG,12:00 PM,11:00 PM,Fresh pineapple and crushed mint leaves muddled to crisp perfection.,pineapple-mint-mojito
-193,JUICES & MOJITO,PASSION FRUIT MOJITO,12,VEG,12:00 PM,11:00 PM,"Tangy passion fruit infused into a refreshing, muddled mint mojito.",passion-fruit-mojito
-194,JUICES & MOJITO,GREEN MANGO MOJITO,12,VEG,12:00 PM,11:00 PM,"Tangy green mango muddled with fresh mint for a crisp, refreshing mojito.",green-mango-mojito
-195,JUICES & MOJITO,AVIL MILK,8,MILK,12:00 PM,11:00 PM,,avil-milk
-196,HOT BEVERAGES,SULAIMANI,1,MILK,07:00 AM,12:00 AM,Aromatic black tea infused with spices and a touch of citrus.,sulaimani
-197,HOT BEVERAGES,GINGER TEA,1.5,MILK,07:00 AM,12:00 AM,Fragrant black tea gently infused with freshly crushed zesty ginger.,ginger-tea
-198,HOT BEVERAGES,FRESH CHAI,1.5,MILK,07:00 AM,12:00 AM,"Freshly brewed aromatic tea leaves infused with rich, warm milk.",fresh-chai
-199,HOT BEVERAGES,BOOSTER CHAI,3.5,MILK,07:00 AM,12:00 AM,"Richly brewed spiced tea infused with warm, creamy milk.",booster-chai
-200,HOT BEVERAGES,BRU COFFEE,3,MILK,07:00 AM,12:00 AM,Richly brewed coffee infused with warm milk for a comforting classic.,bru-coffee
-201,HOT BEVERAGES,GREEN TEA,2,VEG,07:00 AM,12:00 AM,Steamed green tea leaves gently infused to create a delicate brew.,green-tea
-202,HOT BEVERAGES,CHUKKU KAPPI,3,MILK,07:00 AM,12:00 AM,Traditional dry ginger infused coffee brewed with aromatic spices and herbs.,chukku-kappi
-203,HOT BEVERAGES,LEMON TEA,1.5,VEG,07:00 AM,12:00 AM,Fine black tea gently steeped and infused with fresh lemon.,lemon-tea
+ASIAN CASTLE RESTAURANT,,,,,,,,,,
+NO,CATEGORY,ITEM NAME,PRICE,CONTENT,TIMEING - FROM,TIMEING - TO,DESCRIPTION,SLUG,SECTION,TAGS
+1,Breakfast,IDIYAPPAM,1.5,VEG,07:30 AM,11:00 AM,"Delicate, steamed rice flour strands crafted into tender, aromatic nests.",idiyappam,Morning,
+2,Breakfast,KERALA POROTTA,1.5,EGG,07:30 AM,11:00 AM,"Flaky, layered flatbread handcrafted and cooked to golden perfection.",kerala-porotta,Morning,
+3,Breakfast,CHAPATHI,1.5,VEG,07:30 AM,11:00 AM,"Wholesome whole wheat unleavened flatbread, hand-rolled and toasted to perfection.",chapathi,Morning,
+4,Breakfast,BHATURA,4,VEG,07:30 AM,11:00 AM,"Golden, deep-fried leavened bread puffed to airy perfection.",bhatura,Morning,
+5,Breakfast,MASALA DOSA,6,VEG,07:30 AM,11:00 AM,"Golden, crispy crepe filled with aromatic spiced potato masala.",masala-dosa,Morning,
+6,Breakfast,GHEE ROAST,6,MILK,07:30 AM,11:00 AM,Crispy fermented rice crepe roasted to golden perfection with aromatic clarified butter.,ghee-roast,Morning,
+7,Breakfast,EGG MASALA DOSA,13,EGG,07:30 AM,11:00 AM,Crispy golden crepe layered with spiced egg and aromatic potato masala.,egg-masala-dosa,Morning,
+8,Breakfast,CHICKEN MASALA DOSA,18,CHICKEN,07:30 AM,11:00 AM,Crispy golden crepe filled with spiced chicken and aromatic masala.,chicken-masala-dosa,Morning,
+9,Breakfast,BEEF MASALA DOSA,20,MEAT,07:30 AM,11:00 AM,"Crispy golden crepe filled with richly spiced, tender beef masala.",beef-masala-dosa,Morning,
+10,Breakfast,IDLI SET,6,VEG,07:30 AM,11:00 AM,Steamed rice and lentil cakes served in a traditional ensemble.,idli-set,Morning,
+11,Breakfast,DOSA SET,6,VEG,07:30 AM,11:00 AM,"Golden, fermented rice crêpes served as a classic, delicate ensemble.",dosa-set,Morning,
+12,Breakfast,POORI BHAJI SET,6,VEG,07:30 AM,11:00 AM,"Golden fried puffed bread served alongside a rich, spiced potato bhaji.",poori-bhaji-set,Morning,
+13,Breakfast,IDIYAPPAM WITH EGG ROAST,10,EGG,07:30 AM,11:00 AM,Steamed rice noodles served alongside delicately roasted eggs in rich spices.,idiyappam-with-egg-roast,Morning,
+14,Breakfast,IDIYAPPAM WITH CHICKEN,15,CHICKEN,07:30 AM,11:00 AM,"Steamed rice flour strands served alongside tender, slow-cooked chicken.",idiyappam-with-chicken,Morning,
+15,Breakfast,IDIYAPPAM WITH BEEF,15,MEAT,07:30 AM,11:00 AM,Steamed rice noodles served alongside slow-cooked tender beef.,idiyappam-with-beef,Morning,
+16,Breakfast,BHATURA COMBO WITH CHANA,13,VEG,07:30 AM,11:00 AM,"Fluffy fried bhatura paired with delicately spiced, simmered chana chickpeas.",bhatura-combo-with-chana,Morning,
+17,Breakfast Curry,FISH CURRY,7,FISH,07:30 AM,11:00 AM,"Tender fish poached in a rich, slow-simmered spiced aromatic curry.",fish-curry,Morning,
+18,Breakfast Curry,VEG KURUMA,5,VEG,07:30 AM,11:00 AM,"Garden vegetables gently simmered in an aromatic, delicately spiced gravy.",veg-kuruma,Morning,
+19,Breakfast Curry,EGG ROAST,5,EGG,07:30 AM,11:00 AM,"Tender boiled eggs slow-roasted in a rich, aromatic spiced onion-tomato masala.",egg-roast,Morning,
+20,Breakfast Curry,GREEN PEAS CURRY,5,VEG,07:30 AM,11:00 AM,"Tender green peas simmered in a fragrant, aromatic spice curry.",green-peas-curry,Morning,
+21,Breakfast Curry,BEEF CURRY,9,MEAT,07:30 AM,11:00 AM,"Tender beef slow-simmered in a rich, aromatic spiced curry gravy.",beef-curry,Morning,
+22,Breakfast Curry,CHICKEN CURRY,8,CHICKEN,07:30 AM,11:00 AM,"Tender chicken pieces slowly simmered in a fragrant, spiced curry sauce.",chicken-curry,Morning,
+23,Starters,THENGA PORI CHICKEN,15,CHICKEN,12:00 PM,11:00 PM,Crispy fried chicken tossed with toasted coconut and aromatic spices.,thenga-pori-chicken,To Begin,
+24,Starters,HONEY GLAZED DRAGON CHICKEN,18,CHICKEN,12:00 PM,11:00 PM,"Crispy chicken tossed in a rich, glistening honey glaze.",honey-glazed-chicken,To Begin,
+25,Starters,INJI PULI CHICKEN WINGS,18,CHICKEN,12:00 PM,11:00 PM,Tender chicken wings tossed in a tangy ginger and tamarind glaze.,inji-puli-chicken,To Begin,
+26,Starters,DYNAMITE CHICKEN FRY,22,CHICKEN,12:00 PM,11:00 PM,"Crispy fried chicken tossed in a fiery, spiced signature sauce.",dynamite-chicken-fry,To Begin,
+27,Starters,CHICKEN LOLLIPOP,20,CHICKEN,12:00 PM,11:00 PM,"Succulent frenched chicken winglets, delicately seasoned and fried until golden.",chicken-lollipop,To Begin,
+28,Starters,GOLDEN FRIED PRAWNS,18,MEAT,12:00 PM,11:00 PM,"Tender prawns fried to a crisp, golden finish.",golden-fried-prawns,To Begin,
+29,Starters,CRISPY CALAMARI,16,MEAT,12:00 PM,11:00 PM,Tender squid lightly battered and fried to a crisp golden perfection.,crispy-calamari,To Begin,
+30,Starters,LEMON CHILLI PANEER,16,MILK,12:00 PM,11:00 PM,Tender paneer tossed with fresh lemon and spicy chilli.,lemon-chilli-paneer,To Begin,
+31,Starters,MUSHROOM PEPPER FRY,15,VEG,12:00 PM,11:00 PM,Tender mushrooms pan-fried and tossed with freshly crushed black pepper.,mushroom-pepper-fry,To Begin,
+32,Starters,CRISPY FRIED VEGETABLES,12,VEG,12:00 PM,11:00 PM,Crispy fried garden vegetables cooked to delicate golden perfection.,crispy-fried-vegetables,To Begin,
+33,Salads,GARDEN SALAD,8,VEG,12:00 PM,11:00 PM,"Crisp, vibrant garden greens delicately tossed and fresh from the harvest.",garden-salad,To Begin,
+34,Salads,CUCUMBER YOGURT SALAD,8,MILK,12:00 PM,11:00 PM,"Crisp, chilled cucumbers tossed in silky, velvety strained yogurt.",cucumber-yogurt-salad,To Begin,
+35,Salads,RAW MANGO SALAD,10,VEG,12:00 PM,11:00 PM,"Crisp, thinly sliced raw mango delicately tossed into a refreshing salad.",raw-mango-salad,To Begin,
+36,Soups,MURINGA SOUP VEG,8,VEG,12:00 PM,11:00 PM,Nourishing drumstick leaves simmered gently in a delicate vegetable broth.,muringa-soup-veg,To Begin,
+37,Soups,MURINGA SOUP CHICKEN,19,CHICKEN,12:00 PM,11:00 PM,Nourishing broth infused with fresh muringa leaves and tender chicken.,muringa-soup-chicken,To Begin,
+38,Soups,CHEF SPECIAL SOUP CHICKEN,9,CHICKEN,12:00 PM,11:00 PM,"House-crafted broth infused with tender chicken, specially prepared by the chef.",chef-special-soup-chicken,To Begin,
+39,Soups,SWEET CORN VEG,8,VEG,12:00 PM,11:00 PM,A velvety soup of delicate sweet corn kernels simmered with fresh garden vegetables.,sweet-corn-veg,To Begin,
+40,Soups,SWEET CORN CHICKEN,10,CHICKEN,12:00 PM,11:00 PM,Tender chicken simmered in a velvet broth with sweet corn kernels.,sweet-corn-chicken,To Begin,
+41,Soups,VEG CLEAR SOUP,8,VEG,12:00 PM,11:00 PM,"Lightly simmered, aromatic vegetable broth infused with fresh garden vegetables.",veg-clear-soup,To Begin,
+42,Soups,CHICKEN CLEAR SOUP,10,CHICKEN,12:00 PM,11:00 PM,"Delicately simmered, clear broth infused with tender chicken infusion.",chicken-clear-soup,To Begin,
+43,Soups,HOT & SOUR VEG,8,VEG,12:00 PM,11:00 PM,"A spicy, tangy broth infused with fresh vegetables and aromatic seasonings.",hot-sour-veg,To Begin,
+44,Soups,HOT & SOUR CHICKEN,10,CHICKEN,12:00 PM,11:00 PM,"Tender chicken simmered in a rich, spicy, and tangy broth.",hot-sour-chicken,To Begin,
+45,Soups,MANCHOW SOUP VEG,8,VEG,12:00 PM,11:00 PM,"A savory, spiced vegetable broth topped with crispy fried noodles.",manchow-soup-veg,To Begin,
+46,Soups,MANCHOW SOUP CHICKEN,10,CHICKEN,12:00 PM,11:00 PM,"Tender chicken simmered in a savory, spiced Manchow broth.",manchow-soup-chicken,To Begin,
+47,Lunch,FISH CURRY MEALS,12,FISH,12:00 PM,03:00 PM,"Tender fish simmered in aromatic spiced curry, served with traditional accompaniments.",fish-curry-meals,The Kerala Table,
+48,Lunch,VEG MEALS,11,VEG,12:00 PM,03:00 PM,"A curated selection of fresh garden vegetables, thoughtfully prepared and served.",veg-meals,The Kerala Table,
+49,Lunch,KIZHI BIRIYANI CHICKEN,17,CHICKEN,12:00 PM,06:00 PM,Aromatic spiced chicken biryani gently steamed in banana leaf wrapping.,kizhi-biriyani-chicken,The Kerala Table,
+50,Lunch,KIZHI BIRIYANI BEEF,20,MEAT,12:00 PM,06:00 PM,Spiced beef and fragrant rice slowly steamed in a banana leaf packet.,kizhi-biriyani-beef,The Kerala Table,
+51,Lunch,KIZHI BIRIYANI FISH,APS,FISH,12:00 PM,06:00 PM,"Aromatic spiced rice and tender fish, gently steamed in banana leaves.",kizhi-biriyani-fish,The Kerala Table,
+52,Lunch,KUTTAN BIRIYANI,18,MEAT,12:00 PM,06:00 PM,Fragrant rice layered with tender spiced beef and gently slow-steamed.,kuttan-biriyani,The Kerala Table,
+53,Lunch,GHEE RICE,8,VEG,12:00 PM,11:00 PM,Fragrant rice gently simmered and finished with clarified butter.,ghee-rice,The Kerala Table,
+54,Lunch,CHATTI CHORU - CHICKEN,18,CHICKEN,12:00 PM,03:00 PM,Traditional rice layered with succulent spiced chicken in an authentic earthen pot.,chatti-choru-chicken,The Kerala Table,
+55,Lunch,CHATTI CHORU - BEEF,18,MEAT,12:00 PM,03:00 PM,Tender beef and seasoned rice served in an authentic earthen pot.,chatti-choru-beef,The Kerala Table,
+56,Lunch,CHATTI CHORU - FISH,18,FISH,12:00 PM,03:00 PM,Traditional rice meal served in an earthen pot with tender fish.,chatti-choru-fish,The Kerala Table,
+57,Lunch,POTHI CHORU - CHICKEN,16,CHICKEN,12:00 PM,03:00 PM,"Traditional banana-leaf wrapped rice served with tender, spiced chicken.",pothi-choru-chicken,The Kerala Table,
+58,Lunch,POTHI CHORU - FISH,16,MEAT,12:00 PM,03:00 PM,Seasoned fish and rice wrapped and steamed in banana leaf.,pothi-choru-fish,The Kerala Table,
+59,Lunch,POTHI CHORU - OMLETTE,16,EGG,12:00 PM,03:00 PM,Traditional banana-leaf-wrapped rice served with a classic pan-seared omelette.,pothi-choru-omlette,The Kerala Table,
+60,Lunch,CHICKEN DUM BIRIYANI,15,CHICKEN,12:00 PM,06:00 PM,Tender chicken slow-cooked with fragrant rice using traditional dum preparation.,dum-biriyani-chicken,The Kerala Table,
+61,Lunch,BEEF DUM BIRIYANI,18,MEAT,12:00 PM,06:00 PM,Tender beef dum-cooked with fragrant rice and aromatic spices.,dum-biriyani-beef,The Kerala Table,
+62,Lunch,MUTTON DUM BIRIYANI,22,MEAT,12:00 PM,06:00 PM,Tender mutton and fragrant rice slow-cooked in traditional dum style.,mutton-dum-biriyani,The Kerala Table,
+63,Lunch,FISH DUM BIRIYANI,APS,FISH,12:00 PM,06:00 PM,"Aromatic rice layered with succulent fish, slow-cooked to perfection.",dum-biriyani-fish,The Kerala Table,
+64,Puttu Special,VARNA PUTTU (MAZHAVIL PUTTU),8,VEG,06:00 PM,11:00 PM,"Vibrant, multi-layered steamed rice flour cylinder layered with freshly grated coconut.",varna-puttu-mazhavil-puttu,The Kerala Table,
+65,Puttu Special,KALAPURA PUTTU (MASALA PUTTU),6,VEG,06:00 PM,11:00 PM,"Steamed rice cylinder layered with aromatic, delicately spiced vegetable masala.",kalapura-puttu-masala-puttu,The Kerala Table,
+66,Puttu Special,MAMPAZHA PUTTU,10,VEG,06:00 PM,11:00 PM,Steamed rice flour layers delicately infused with sweet ripe mango.,mampazha-puttu,The Kerala Table,
+67,Puttu Special,CHICKEN CHIRATTA PUTTU,10,CHICKEN,06:00 PM,11:00 PM,"Steamed coconut-shell rice cake layered with tender, spiced chicken.",chicken-chiratta-puttu,The Kerala Table,
+68,Puttu Special,BEEF CHIRATTA PUTTU,12,MEAT,06:00 PM,11:00 PM,Steamed rice flour layered with tender spiced beef in coconut shell.,beef-chiratta-puttu,The Kerala Table,
+69,Puttu Special,PUTTU,5,VEG,06:00 PM,11:00 PM,"Steamed rice flour and coconut cylinders, delicately layered to perfection.",puttu,The Kerala Table,
+70,Castle Specials,CHEMMEEN MANGA CURRY,22,MEAT,12:30 PM,11:00 PM,Succulent prawns simmered in a tangy green mango spiced curry.,chemeen-manga-curry,The Kerala Table,
+71,Castle Specials,MEEN MANGA CURRY,APS,FISH,12:30 PM,11:00 PM,Fresh fish simmered with tangy raw mango in a spiced curry.,meen-manga-curry,The Kerala Table,
+72,Castle Specials,SHAPPU MEEN CURRY,19,FISH,12:00 PM,11:00 PM,"Fresh fish simmered in a traditional, fiery Toddy Shop-style spiced curry.",shappu-meen-curry,The Kerala Table,
+73,Castle Specials,PAAL KONCH,22,MEAT,12:00 PM,11:00 PM,"Succulent prawns simmered in a velvety, coconut milk-infused gravy.",paal-konch,The Kerala Table,
+74,Castle Specials,FISH KALAKACHI,APS,FISH,12:00 PM,11:00 PM,Fresh fish cooked in traditional spiced Kalakachi preparation.,fish-kalakachi,The Kerala Table,
+75,Castle Specials,KOLLIYUM MEENUM POLLICHATHU,APS,FISH,12:00 PM,11:00 PM,"Tapioca and fish marinated with spices, wrapped and seared in banana leaves.",kolliyum-meenum-pollichathu,The Kerala Table,
+76,Castle Specials,CHICKEN PAAL KAANTHARI,18,CHICKEN,12:00 PM,11:00 PM,Tender chicken gently simmered in creamy milk infused with kanthari chillies.,chicken-paal-kaanthari,The Kerala Table,
+77,Castle Specials,ELANEER CHICKEN CURRY,22,CHICKEN,12:00 PM,11:00 PM,"Tender chicken simmered in a delicate, aromatic tender coconut curry.",elaneer-chicken-curry,The Kerala Table,
+78,Castle Specials,CHICKEN NIRVANA,21,CHICKEN,12:00 PM,11:00 PM,"Tender chicken delicately pan-seared and simmered in a rich, aromatic sauce.",chicken-nirvana,The Kerala Table,
+79,Castle Specials,KOONUM KOZHIYUM POLLICHATHU,24,CHICKEN/MUSHROOM,12:00 PM,11:00 PM,"Succulent chicken and mushrooms, wrapped in banana leaves and roasted.",koonum-kozhiyum-pollichathu,The Kerala Table,
+80,Castle Specials,CHICKEN PEPPER ROAST,28,CHICKEN,12:00 PM,11:00 PM,Succulent chicken pan-roasted with freshly crushed black pepper and aromatic spices.,chicken-pepper-roast,The Kerala Table,
+81,Castle Specials,MUTTON PALKAANTHARI,22,MEAT,12:00 PM,11:00 PM,"Tender mutton simmered in a creamy, bird's eye chili coconut sauce.",mutton-paal-kaanthari,The Kerala Table,
+82,Castle Specials,MUTTON PEPPER FRY,21,MEAT,12:00 PM,11:00 PM,Tender mutton pan-fried to perfection with crushed black pepper.,mutton-pepper-fry,The Kerala Table,
+83,Castle Specials,MUTTON PAAL POLLICHATHU,28,MEAT,12:00 PM,11:00 PM,"Tender mutton simmered in spiced milk, wrapped and roasted to perfection.",mutton-paal-pollichathu,The Kerala Table,
+84,Castle Specials,MUTTON PACHAKAANTHARI ROAST,30,MEAT,12:00 PM,11:00 PM,Tender mutton slow-roasted with aromatic green bird’s eye chillies.,mutton-pachakaanthari-roast,The Kerala Table,
+85,Castle Specials,POTHU VARIYELLU (BEEF RIB),24,MEAT,12:00 PM,11:00 PM,"Succulent, slow-cooked beef ribs prepared to tender perfection.",pothu-vaariyellu-beef-rib,The Kerala Table,
+86,Castle Specials,BEEF COCONUT FRY,17,MEAT,12:00 PM,11:00 PM,Tender beef pan-fried and tossed with aromatic roasted coconut.,beef-coconut-fry,The Kerala Table,
+87,Castle Specials,BEEF KOCHULLI ROAST,18,MEAT,12:00 PM,11:00 PM,Tender beef slow-roasted to perfection with aromatic small onions and spices.,beef-kochulli-roast,The Kerala Table,
+88,Castle Specials,KAANTHARI TAWA BEEF,20,MEAT,12:00 PM,11:00 PM,Tender beef seared on a tawa with fiery Kanthari chilli peppers.,kaanthari-tawa-beef,The Kerala Table,
+89,Castle Specials,BEEF DRY FRY (BDF),18,MEAT,12:00 PM,11:00 PM,"Tender beef strips dry-fried to aromatic, golden perfection.",beef-dry-fry-bdf,The Kerala Table,
+90,Castle Specials,PAALKARAN SIZZLER,20,CHICKEN ***,12:00 PM,11:00 PM,"Sizzling tender chicken served piping hot with rich, creamy aromatic sauce.",paalkaran-sizzler,The Kerala Table,
+91,Castle Specials,BEEF IDIMULAK,18,MEAT,12:00 PM,11:00 PM,Tender beef tossed with crushed red chillies and aromatic spices.,beef-idimulak,The Kerala Table,
+92,Castle Specials,BEEF CHEESE TAWA,25,MEAT,12:00 PM,11:00 PM,"Tender beef seared on a tawa, layered with molten cheese.",beef-cheese-tawa,The Kerala Table,
+93,Castle Specials,PAAL KAPPA BEEF RIB,32,MEAT,12:00 PM,11:00 PM,"Tender beef rib paired with creamy, milk-infused tapioca.",paal-kappa-beef-rib,The Kerala Table,
+94,Breads,KERALA POROTTA,1.5,EGG,04:00 PM,11:00 PM,"Flaky, layered traditional Kerala flatbread handcrafted and cooked to golden perfection.",breads-kerala-porotta,The Kerala Table,
+95,Breads,NOOL POROTTA,2,EGG,04:00 PM,11:00 PM,"Handcrafted, fine-thread layered flatbread, cooked to delicate, golden perfection.",nool-porotta,The Kerala Table,
+96,Breads,CHAPATHI,1.5,VEG,04:00 PM,11:00 PM,"Wholesome whole wheat flatbread, hand-rolled and toasted to delicate perfection.",breads-chapathi,The Kerala Table,
+97,Breads,KALLAPPAM,1.5,VEG,04:00 PM,11:00 PM,"Soft, fermented rice griddle cakes crafted to golden, tender perfection.",kallappam,The Kerala Table,
+98,Breads,IDIYAPPAM,1.5,VEG,04:00 PM,11:00 PM,"Delicate, steamed rice flour strands crafted into tender, aromatic nests.",breads-idiyappam,The Kerala Table,
+99,Fish,GREEN MANGO TAWA,APS,FISH,12:00 PM,11:00 PM,Fresh fish seared on a traditional tawa with tangy green mango.,green-mango-tawa,The Kerala Table,
+100,Fish,IDUKKI GOLD,APS,FISH,12:00 PM,11:00 PM,Fresh fish delicately seared with aromatic Idukki spices.,idukki-gold,The Kerala Table,
+101,Fish,KING FISH TAWA FRY,APS,FISH,12:00 PM,11:00 PM,Fresh king fish pan-seared to perfection on a traditional tawa griddle.,king-fish-tawa-fry,The Kerala Table,
+102,Fish,SQUID TAWA FRY,20,FISH,12:00 PM,11:00 PM,Tender squid pan-seared to perfection on a traditional tawa grill.,squid-tawa-fry,The Kerala Table,
+103,Fish,PRAWNS TAWA FRY,20,MEAT,12:00 PM,11:00 PM,Succulent prawns pan-seared on a traditional iron tawa.,prawns-tawa-fry,The Kerala Table,
+104,Fish,FISH PACHAMANGA TAWA,APS,FISH,12:00 PM,11:00 PM,Fresh fish seared on a tawa with tangy raw mango.,fish-pachamanga-tawa,The Kerala Table,
+105,Fish,MEEN MULAKITTATHU,15,FISH,12:00 PM,11:00 PM,Tender fish simmered in a fiery red chili spice infusion.,meen-mulakittath,The Kerala Table,
+106,Fish,FISH POLLICHATHU,APS,FISH,12:00 PM,11:00 PM,Fresh fish marinated in delicate spices and traditional banana leaf roasted.,fish-pollichath,The Kerala Table,
+107,Mandi,ALFAHM CHICKEN MANDI - HALF,30,CHICKEN,06:00 PM,11:00 PM,"Charcoal-grilled Alfahm chicken paired with fragrant, spiced Mandi rice.",mandi-rice-with-charcoal-chicken-half,Charcoal Grill,
+108,Mandi,ALFAHM CHICKEN MANDI - FULL,48,CHICKEN,06:00 PM,11:00 PM,"Tender Alfahm chicken grilled over charcoal, served with mandi rice.",mandi-rice-with-charcoal-chicken-full,Charcoal Grill,
+109,Mandi,PEPPER CHICKEN MANDI - HALF,32,CHICKEN,06:00 PM,11:00 PM,"Slow-cooked pepper chicken served over fragrant, spiced Mandi rice.",pepper-chicken-mandi-half,Charcoal Grill,
+110,Mandi,PEPPER CHICKEN MANDI - FULL,50,CHICKEN,06:00 PM,11:00 PM,"Whole chicken seasoned with crushed black pepper, slow-cooked over fragrant Mandi rice.",pepper-chicken-mandi-full,Charcoal Grill,
+111,Mandi,HONEY CHILLI - HALF,32,CHICKEN,06:00 PM,11:00 PM,Tender chicken glazed with sweet honey and vibrant chilli spices.,honey-chilli-half,Charcoal Grill,
+112,Mandi,HONEY CHILLI - FULL,50,CHICKEN,06:00 PM,11:00 PM,Succulent chicken coated in a sweet honey and fiery chilli glaze.,honey-chilli-full,Charcoal Grill,
+113,Mandi,ERIPORI MANDI - HALF,34,CHICKEN,06:00 PM,11:00 PM,"Spiced roasted chicken served over fragrant, traditional mandi rice.",eripori-mandi-half,Charcoal Grill,
+114,Mandi,ERIPORI MANDI - FULL,55,CHICKEN,06:00 PM,11:00 PM,"Spiced grilled chicken served over aromatic, slow-cooked basmati rice.",eripori-mandi-full,Charcoal Grill,
+115,Mandi,PERI PERI MANDI - HALF,34,CHICKEN,06:00 PM,11:00 PM,"Tender chicken infused with fiery peri peri spices, served over aromatic mandi rice.",peri-peri-mandi-half,Charcoal Grill,
+116,Mandi,PERI PERI MANDI - FULL,55,CHICKEN,06:00 PM,11:00 PM,A full portion of aromatic rice topped with spicy peri peri chicken.,peri-peri-mandi-full,Charcoal Grill,
+117,Mandi,MANDI RICE WITH BEEF RIB - HALF,30,MEAT,06:00 PM,11:00 PM,"Fragrant mandi rice served with tender, succulent slow-cooked beef rib.",mandi-rice-with-beef-rib,Charcoal Grill,
+118,Chinatown,FRIED RICE VEG,12,VEG,12:30 PM,11:00 PM,"Wok-tossed rice with fresh, finely diced garden vegetables.",fried-rice-veg,Chinatown,
+119,Chinatown,FRIED RICE EGG,13,EGG,12:30 PM,11:00 PM,Fragrant rice wok-tossed with delicate scrambled eggs and aromatic seasonings.,fried-rice-egg,Chinatown,
+120,Chinatown,FRIED RICE CHICKEN,15,CHICKEN,12:30 PM,11:00 PM,"Wok-fried aromatic rice tossed with tender, succulent chicken pieces.",fried-rice-chicken,Chinatown,
+121,Chinatown,MIXED FRIED RICE,18,CHICKEN,12:30 PM,11:00 PM,Fragrant rice wok-tossed with a harmonious medley of select ingredients.,mixed-fried-rice,Chinatown,
+122,Chinatown,PRAWNS FRIED RICE,17,MEAT,12:30 PM,11:00 PM,"Fragrant rice wok-tossed to perfection with succulent, tender prawns.",prawns-fried-rice,Chinatown,
+123,Chinatown,NOODLES VEG,12,VEG,12:30 PM,11:00 PM,"Tender noodles wok-tossed with fresh, crisp garden vegetables.",noodles-veg,Chinatown,
+124,Chinatown,NOODLES CHICKEN,15,CHICKEN,12:30 PM,11:00 PM,Tender wok-tossed noodles paired with succulent pieces of seasoned chicken.,noodles-chicken,Chinatown,
+125,Chinatown,NOODLES EGG,13,EGG,12:30 PM,11:00 PM,Savory wok-tossed noodles delicately finished with scrambled egg.,noodles-egg,Chinatown,
+126,Chinatown,NOODLES MIXED,20,CHICKEN,12:30 PM,11:00 PM,Tender wok-tossed noodles combined with a savory mixture of ingredients.,noodles-mixed,Chinatown,
+127,Chinatown,NOODLES PRAWNS,17,MEAT,12:30 PM,11:00 PM,Tender noodles wok-tossed with succulent prawns.,noodles-prawns,Chinatown,
+128,Chinatown,BUTTER CHICKEN,16,CHICKEN,12:30 PM,11:00 PM,"Tender chicken pieces simmered gently in a rich, buttery sauce.",butter-chicken,Chinatown,
+129,Chinatown,PANEER BUTTER MASALA,15,MILK,12:30 PM,11:00 PM,"Tender paneer cubes simmered in a rich, buttery spiced masala gravy.",paneer-butter-masala,Chinatown,
+130,Chinatown,CHILLI CHICKEN,15,CHICKEN,12:30 PM,11:00 PM,"Tender chicken morsels sautéed with fiery, aromatic chillies.",chilli-chicken,Chinatown,
+131,Chinatown,GARLIC CHICKEN,16,CHICKEN,12:30 PM,11:00 PM,Tender chicken morsels sauteed with aromatic garlic in a savory sauce.,garlic-chicken,Chinatown,
+132,Chinatown,CHICKEN MANCHURIAN,18,CHICKEN,12:30 PM,11:00 PM,"Succulent chicken morsels tossed in a savory, classic Manchurian sauce.",chicken-manchurian,Chinatown,
+133,Chinatown,CHILLI BEEF,18,MEAT,12:30 PM,11:00 PM,Tender beef tossed with vibrant chillies and aromatic spices.,chilli-beef,Chinatown,
+134,Chinatown,CHILLI PRAWNS,22,MEAT,12:30 PM,11:00 PM,"Succulent prawns tossed in a fiery, aromatic chilli reduction.",chilli-prawns,Chinatown,
+135,Chinatown,GOBI MANCHURIAN,14,VEG,12:30 PM,11:00 PM,"Crispy cauliflower florets tossed in a savory, aromatic Manchurian glaze.",gobi-manchurian,Chinatown,
+136,Chinatown,CHILLI PANEER,18,MILK,12:30 PM,11:00 PM,Tender paneer cubes stir-fried with vibrant chillies and savory spices.,chilli-paneer,Chinatown,
+137,Charcoal Grill,NORMAL CHARCOAL GRILL - HALF,25,CHICKEN,06:00 PM,11:00 PM,Tender half chicken slowly grilled over open charcoal flames.,charcoal-grill-half,Charcoal Grill,
+138,Charcoal Grill,PEPPER CHARCOAL GRILLED - HALF,25,CHICKEN,06:00 PM,11:00 PM,"Tender half chicken seasoned with cracked black pepper, flame-grilled over charcoal.",pepper-charcoal-grill-half,Charcoal Grill,
+139,Charcoal Grill,HONEY CHILLI GRILLED CHICKEN - HALF,27,CHICKEN,06:00 PM,11:00 PM,Flame-grilled chicken glazed in sweet honey and fiery chilli.,honey-chilli-charcoal-grill-half,Charcoal Grill,
+140,Charcoal Grill,CHARCOAL GRILLED FISH - HALF,APS,FISH,06:00 PM,11:00 PM,"Fresh fish delicate charred over open charcoal flame, half portion.",charcoal-grilled-fish-half,Charcoal Grill,
+141,Charcoal Grill,ERIPORI GRILLED CHICKEN - HALF,28,CHICKEN,06:00 PM,11:00 PM,"Half portion of succulent chicken, marinated in fiery Eripori spices and flame-grilled.",eripori-grilled-chicken-half,Charcoal Grill,
+142,Charcoal Grill,PERI PERI GRILLED CHICKEN - HALF,28,CHICKEN,06:00 PM,11:00 PM,"Succulent half chicken, marinated in fiery peri-peri spices and flame-grilled.",peri-peri-grilled-chicken-half,Charcoal Grill,
+143,Charcoal Grill,NORMAL CHARCOAL GRILL - FULL,40,CHICKEN,06:00 PM,11:00 PM,Whole chicken marinated and slowly grilled over glowing charcoal embers.,charcoal-grill-full,Charcoal Grill,
+144,Charcoal Grill,PEPPER CHARCOAL GRILLED - FULL,40,CHICKEN,06:00 PM,11:00 PM,Tender chicken grilled over glowing charcoal and seasoned with cracked black pepper.,pepper-charcoal-grill-full,Charcoal Grill,
+145,Charcoal Grill,HONEY CHILLI GRILLED CHICKEN - FULL,44,CHICKEN,06:00 PM,11:00 PM,Tender grilled chicken glazed with sweet honey and vibrant chilli.,honey-chilli-charcoal-grill-full,Charcoal Grill,
+146,Charcoal Grill,ERIPORI GRILLED CHICKEN - FULL,46,CHICKEN,06:00 PM,11:00 PM,Whole chicken marinated in fiery Eripori spices and grilled over charcoal.,eripori-grilled-chicken-full,Charcoal Grill,
+147,Charcoal Grill,PERI PERI GRILLED CHICKEN - FULL,46,CHICKEN,06:00 PM,11:00 PM,Whole tender chicken marinated in vibrant peri peri spices and flame-grilled.,peri-peri-grilled-chicken-full,Charcoal Grill,
+148,Veg Specials,VEG KURUMA,9,VEG,12:00 PM,11:00 PM,"Fresh garden vegetables gently simmered in an aromatic, delicately spiced gravy.",veg-special-veg-kuruma,The Kerala Table,
+149,Veg Specials,DAL FRY,8,VEG,12:00 PM,11:00 PM,Tender lentils delicately pan-fried to savory perfection.,dal-fry,The Kerala Table,
+150,Veg Specials,DAL TADKA,9,VEG,12:00 PM,11:00 PM,Yellow lentils slow-cooked and finished with an aromatic tempered spice oil.,dal-tadka,The Kerala Table,
+151,Veg Specials,MUSHROOM MASALA,18,VEG,12:00 PM,11:00 PM,"Tender mushrooms simmered in a rich, aromatic spiced masala gravy.",mushroom-masala,The Kerala Table,
+152,Veg Specials,PANEER BUTTER MASALA,15,MILK,12:00 PM,11:00 PM,"Tender cottage cheese simmered in a rich, spiced butter gravy.",veg-special-paneer-butter-masala,The Kerala Table,
+153,Veg Specials,PANEER POLLICHATHU,18,MILK,12:00 PM,11:00 PM,Fresh paneer marinated in aromatic spices and slow-roasted in banana leaves.,paneer-pollichathu,The Kerala Table,
+154,Veg Specials,MUSHROOM POLLICHATHU,18,MUSHROOM,12:00 PM,11:00 PM,Fresh mushrooms marinated in aromatic spices and slow-cooked wrapped in banana leaves.,mushroom-pollichathu,The Kerala Table,
+155,Veg Specials,MIX VEG CURRY,8,VEG,12:00 PM,11:00 PM,"Assorted garden vegetables simmered in a richly spiced, aromatic curry.",mix-veg-curry,The Kerala Table,
+156,Veg Specials,GOBI 65,16,VEG,12:00 PM,11:00 PM,"Crispy, spiced cauliflower florets fried to golden perfection.",gobi-65,The Kerala Table,
+157,Veg Specials,GOBI MANCHURIAN,14,VEG,12:30 PM,11:00 PM,"Crispy cauliflower florets tossed in a savory, aromatic Manchurian sauce.",veg-special-gobi-manchurian,The Kerala Table,
+158,Veg Specials,CHILLI GOBI,15,VEG,12:00 PM,11:00 PM,"Crispy cauliflower florets tossed in a fiery, aromatic chilli sauce.",chilli-gobi,The Kerala Table,
+159,Castle Signature Combos,PUTTU POTHI - BEEF,13,MEAT,06:00 PM,11:00 PM,Tender beef and steamed rice flour wrapped in banana leaves.,puttu-pothi-beef,The Kerala Table,
+160,Castle Signature Combos,PUTTU POTHI - CHICKEN CURRY,13,CHICKEN,06:00 PM,11:00 PM,"Steamed rice puttu layered with tender chicken curry, banana leaf wrapped.",puttu-pothi-chicken-curry,The Kerala Table,
+161,Castle Signature Combos,PUTTU POTHI - OMELETTE,13,EGG,06:00 PM,11:00 PM,"Steamed rice cake parcel served with a delicate, savory omelette.",puttu-pothi-omelette,The Kerala Table,
+162,Castle Signature Combos,PIDIYUM KOZHIYUM,16,CHICKEN,12:00 PM,11:00 PM,"Steamed rice dumplings paired with spiced, slow-simmered chicken curry.",pidiyum-kozhiyum,The Kerala Table,
+163,Castle Signature Combos,PIDIYUM BEEFUM,18,MEAT,12:00 PM,11:00 PM,"Steamed rice dumplings paired with rich, slow-cooked tender beef curry.",pidiyum-beefum,The Kerala Table,
+164,Castle Signature Combos,PAAL KAPPA & MEEN MULAKITATHU,15,FISH,12:00 PM,11:00 PM,"Creamy coconut tapioca paired with fiery, slow-simmered spicy fish curry.",paal-kappa-meen-mulakittath,The Kerala Table,
+165,Castle Signature Combos,PAAL KAPPA & BEEF ROAST,18,MEAT,12:00 PM,11:00 PM,"Creamy coconut tapioca paired with slow-roasted, tender spiced beef.",paal-kappa-beef-roast,The Kerala Table,
+166,Dessert,TENDER COCONUT PUDDING,8,MILK,12:30 PM,11:00 PM,"Silky, delicate pudding infused with sweet, fresh tender coconut.",tender-coconut-pudding,Sweet & Cool,
+167,Dessert,COFFEE PUDDING,8,MILK,12:30 PM,11:00 PM,Silky milk pudding delicately infused with freshly brewed coffee.,coffee-pudding,Sweet & Cool,
+168,Dessert,CASTLE MINI FALOODA,8,MILK,12:30 PM,11:00 PM,"Chilled layered falooda dessert, thoughtfully prepared in a mini portion.",castle-mini-falooda,Sweet & Cool,
+169,Dessert,THEAN MUTTAI FALOODA,15,MILK,12:30 PM,11:00 PM,Sweet honey candy layered with chilled milk and falooda delicacies.,then-muttai-falooda,Sweet & Cool,
+170,Ice Cream & Shakes,MANGO SHAKE,12,MILK,12:30 PM,11:00 PM,"Velvety blended ripe mangoes finished with a rich, silky texture.",mango-shake,Sweet & Cool,
+171,Ice Cream & Shakes,AVOCADO MILKSHAKE,13,MILK,12:30 PM,11:00 PM,"Creamy avocado blended with chilled milk into a smooth, velvety shake.",avocado-milkshake,Sweet & Cool,
+172,Ice Cream & Shakes,CHIKKU SHAKE,12,MILK,12:30 PM,11:00 PM,"Velvety sapodilla blended with chilled milk into a smooth, refreshing shake.",chikku-shake,Sweet & Cool,
+173,Ice Cream & Shakes,TENDER COCONUT SHAKE,12,MILK,12:30 PM,11:00 PM,"Creamy tender coconut blended to smooth, refreshing perfection.",tender-coconut-shake,Sweet & Cool,
+174,Ice Cream & Shakes,CHOCOLATE MILK SHAKE,12,MILK,12:30 PM,11:00 PM,Rich chocolate blended with chilled milk into a velvety smooth shake.,chocolate-milk-shake,Sweet & Cool,
+175,Ice Cream & Shakes,KANNUR COCKTAIL,15,MILK,12:30 PM,11:00 PM,"A chilled, handcrafted blend of rich milk and traditional Kannur flavors.",kannur-cocktail,Sweet & Cool,
+176,Ice Cream & Shakes,KERALA TO SHARJAH,13,MILK,12:30 PM,11:00 PM,"Rich, blended banana and milk shake infused with regional flavors.",kerala-to-sharjah,Sweet & Cool,
+177,Ice Cream & Shakes,ABOOD,15,MILK,12:30 PM,11:00 PM,"Chilled milk blended into a rich, decadent handcrafted specialty shake.",abood,Sweet & Cool,
+178,Ice Cream & Shakes,MIX ICE CREAM SCOOP,10,MILK,12:30 PM,11:00 PM,"An assortment of chilled ice cream scoops, elegantly combined.",mix-ice-cream-scoop,Sweet & Cool,
+179,Ice Cream & Shakes,VANILLA,7,MILK,12:30 PM,11:00 PM,"Smooth, churned milk infused with classic, fragrant vanilla bean essence.",vanilla,Sweet & Cool,
+180,Ice Cream & Shakes,STRAWBERRY,7,MILK,12:30 PM,11:00 PM,"Chilled blend of sweet, ripe strawberries and rich, creamy milk.",strawberry,Sweet & Cool,
+181,Lassi,BUTTERMILK,6,MILK,12:00 PM,11:00 PM,"Chilled, churned cultured milk lightly seasoned for a refreshing classic finish.",buttermilk,Sweet & Cool,
+182,Lassi,HONEY SINGH,7,MILK,12:00 PM,11:00 PM,Chilled yogurt delicately blended with pure golden honey.,honey-singh,Sweet & Cool,
+183,Lassi,MOHABATH,7,MILK,12:00 PM,11:00 PM,"Chilled, velvety milk lassi infused with delicate, sweet rose essence.",mohabath,Sweet & Cool,
+184,Lassi,MAZZEE,7,MILK,12:00 PM,11:00 PM,"Smooth, chilled yogurt blended to creamy perfection for a refreshing delicacy.",mazzee,Sweet & Cool,
+185,Juices & Mojito,FRESH LIME,5,VEG,12:00 PM,11:00 PM,"Zesty, freshly squeezed lime juice served chilled for crisp refinement.",fresh-lime,Sweet & Cool,
+186,Juices & Mojito,MINT LIME,6,VEG,12:00 PM,11:00 PM,Refreshing zesty lime juice infused with muddled fresh mint leaves.,mint-lime,Sweet & Cool,
+187,Juices & Mojito,ORANGE JUICE,10,VEG,12:00 PM,11:00 PM,"Freshly pressed sunshine citrus, cold-extracted into vibrant, aromatic nectar.",orange-juice,Sweet & Cool,
+188,Juices & Mojito,WATERMELON JUICE,8,VEG,12:00 PM,11:00 PM,"Freshly pressed ripe watermelon, chilled into a crisp, refreshing elixir.",watermelon-juice,Sweet & Cool,
+189,Juices & Mojito,MANGO JUICE,10,VEG,12:00 PM,11:00 PM,"Freshly pressed sun-ripened mangoes, delicately chilled to velvety perfection.",mango-juice,Sweet & Cool,
+190,Juices & Mojito,AVOCADO JUICE,12,VEG,12:00 PM,11:00 PM,"Creamy, freshly pressed ripe avocados blended into a smooth, refreshing nectar.",avocado-juice,Sweet & Cool,
+191,Juices & Mojito,BLUE CURACAO MOJITO,12,VEG,12:00 PM,11:00 PM,Vibrant Blue Curaçao muddled with fresh mint leaves and citrus.,blue-curacao-mojito,Sweet & Cool,
+192,Juices & Mojito,PINEAPPLE MINT MOJITO,12,VEG,12:00 PM,11:00 PM,Fresh pineapple and crushed mint leaves muddled to crisp perfection.,pineapple-mint-mojito,Sweet & Cool,
+193,Juices & Mojito,PASSION FRUIT MOJITO,12,VEG,12:00 PM,11:00 PM,"Tangy passion fruit infused into a refreshing, muddled mint mojito.",passion-fruit-mojito,Sweet & Cool,
+194,Juices & Mojito,GREEN MANGO MOJITO,12,VEG,12:00 PM,11:00 PM,"Tangy green mango muddled with fresh mint for a crisp, refreshing mojito.",green-mango-mojito,Sweet & Cool,
+195,Juices & Mojito,AVIL MILK,8,MILK,12:00 PM,11:00 PM,,avil-milk,Sweet & Cool,
+196,Hot Beverages,SULAIMANI,1,MILK,07:00 AM,12:00 AM,Aromatic black tea infused with spices and a touch of citrus.,sulaimani,Hot Cups,
+197,Hot Beverages,GINGER TEA,1.5,MILK,07:00 AM,12:00 AM,Fragrant black tea gently infused with freshly crushed zesty ginger.,ginger-tea,Hot Cups,
+198,Hot Beverages,FRESH CHAI,1.5,MILK,07:00 AM,12:00 AM,"Freshly brewed aromatic tea leaves infused with rich, warm milk.",fresh-chai,Hot Cups,
+199,Hot Beverages,BOOSTER CHAI,3.5,MILK,07:00 AM,12:00 AM,"Richly brewed spiced tea infused with warm, creamy milk.",booster-chai,Hot Cups,
+200,Hot Beverages,BRU COFFEE,3,MILK,07:00 AM,12:00 AM,Richly brewed coffee infused with warm milk for a comforting classic.,bru-coffee,Hot Cups,
+201,Hot Beverages,GREEN TEA,2,VEG,07:00 AM,12:00 AM,Steamed green tea leaves gently infused to create a delicate brew.,green-tea,Hot Cups,
+202,Hot Beverages,CHUKKU KAPPI,3,MILK,07:00 AM,12:00 AM,Traditional dry ginger infused coffee brewed with aromatic spices and herbs.,chukku-kappi,Hot Cups,
+203,Hot Beverages,LEMON TEA,1.5,VEG,07:00 AM,12:00 AM,Fine black tea gently steeped and infused with fresh lemon.,lemon-tea,Hot Cups,
