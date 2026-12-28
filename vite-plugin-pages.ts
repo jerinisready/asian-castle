@@ -1,22 +1,16 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Plugin } from 'vite'
-import { pages } from './src/data/pages.ts'
-import { eventsFaq } from './src/data/bulkFaq.ts'
-import { restaurantSchema, siteUrl } from './src/data/seo.ts'
+import { runnerImport, type Plugin } from 'vite'
 
-/** schema.org FAQPage from the questions shown on the events page. */
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: eventsFaq.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: { '@type': 'Answer', text: item.answer },
-  })),
+/** What src/prerender.ts hands over. It is loaded through Vite, so it can read the app's own data. */
+interface Prerender {
+  pages: Array<{ id: string; path: string; title: string; description: string }>
+  siteUrl: string
+  escape: (value: string) => string
+  pageBody: (id: string, root: string) => string
+  pageSchemas: (id: string) => object[]
+  noScriptNote: (id: string) => string
 }
-
-const escape = (value: string): string => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 /**
  * After the build, writes one HTML file per page (dist/menu/index.html, ...) so every address
@@ -25,13 +19,17 @@ const escape = (value: string): string => value.replace(/&/g, '&amp;').replace(/
  */
 export function pageFiles(): Plugin {
   let outDir = 'dist'
+  let root = '.'
   return {
     name: 'asian-castle-page-files',
     apply: 'build',
     configResolved(config) {
-      outDir = join(config.root, config.build.outDir)
+      root = config.root
+      outDir = join(root, config.build.outDir)
     },
-    closeBundle() {
+    async closeBundle() {
+      const { module } = await runnerImport<Prerender>('/src/prerender.ts', { root, configFile: false, logLevel: 'error' })
+      const { pages, siteUrl, escape, pageBody, pageSchemas, noScriptNote } = module
       const template = readFileSync(join(outDir, 'index.html'), 'utf8')
 
       const addressOf = (path: string) => `${siteUrl}${path === '/' ? '/' : `${path}/`}`
@@ -40,6 +38,9 @@ export function pageFiles(): Plugin {
         const url = addressOf(page.path)
         // Files live in folders (menu/index.html), so relative asset links gain a '../'.
         let html = page.path === '/' ? template : template.replace(/(href|src)="\.\//g, '$1="../')
+        const schemas = pageSchemas(page.id)
+          .map((schema) => `    <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>\n`)
+          .join('')
         html = html
           .replace(/<title>.*?<\/title>/, `<title>${escape(page.title)}</title>`)
           .replace(/(<meta name="description" content=")[^"]*(")/, `$1${escape(page.description)}$2`)
@@ -48,21 +49,11 @@ export function pageFiles(): Plugin {
           .replace(
             '</head>',
             `    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    <meta property="og:image" content="${siteUrl}/og-image.png" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta property="og:locale" content="en_AE" />\n    <meta name="twitter:card" content="summary_large_image" />\n` +
-              (page.id === 'home'
-                ? `    <script type="application/ld+json">${JSON.stringify(restaurantSchema)}</script>\n`
-                : '') +
-              (page.id === 'bulk'
-                ? `    <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>\n`
-                : '') +
+              `    <style>.pre{max-width:40rem;margin:0 auto;padding:2rem 1.25rem;font-family:var(--font-sans,system-ui);color:var(--color-on-surface,#f1e8df);background:var(--color-surface,#141110)}.pre a{color:var(--color-secondary,#e8cca0)}</style>\n` +
+              schemas +
               '  </head>',
           )
-        if (page.id === 'bulk') {
-          // Without JavaScript the estimate cannot be built. No phone number in the page, so point at Instagram.
-          html = html.replace(
-            '<div id="root"></div>',
-            `<div id="root"></div>\n    <noscript><p>The estimate builder needs JavaScript. To ask about catering for your event, <a href="${restaurantSchema.sameAs[0]}">message us on Instagram</a> or visit us on ${restaurantSchema.address.streetAddress}, ${restaurantSchema.address.addressLocality}.</p></noscript>`,
-          )
-        }
+          .replace('<div id="root"></div>', () => `<div id="root">${pageBody(page.id, page.path === '/' ? './' : '../')}</div>${noScriptNote(page.id)}`)
         const dir = page.path === '/' ? outDir : join(outDir, page.path)
         mkdirSync(dir, { recursive: true })
         writeFileSync(join(dir, 'index.html'), html)
