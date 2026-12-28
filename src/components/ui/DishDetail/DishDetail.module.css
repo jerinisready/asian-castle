@@ -92,3 +92,16 @@
 .ask {
   margin-top: var(--space-sm);
 }
+
+.later {
+  color: var(--color-warning);
+}
+
+.size {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  align-self: stretch;
+  min-height: calc(var(--size-touch) + var(--space-sm));
+}

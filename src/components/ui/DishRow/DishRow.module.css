@@ -104,15 +104,6 @@
   color: var(--color-on-secondary);
 }
 
-/* Not served right now: black and white and quieter, with its start time shown in place of the window. */
-.later .photo,
-.later .name,
-.later .price,
-.later .when {
-  opacity: 0.55;
-  filter: grayscale(1);
-}
-
 /* A slightly translucent wash under the row the pointer is on, so a long list is easy to follow. */
 .row {
   position: relative;
@@ -135,16 +126,6 @@
 }
 
 /* A printed list shows every dish plainly. */
-@media print {
-  .later .photo,
-  .later .name,
-  .later .price,
-  .later .when {
-    opacity: 1;
-    filter: none;
-  }
-}
-
 /* Two sizes on one line: each is a price you tap. */
 .sizes {
   position: relative;

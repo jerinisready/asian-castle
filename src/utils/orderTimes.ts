@@ -1,8 +1,9 @@
-import { dispatch, tableOrderCopy } from '../data/home'
+import { dispatch, signature, signatureDishId, tableOrderCopy } from '../data/home'
 import { UNTIL_CLOSE, menuItems } from '../data/menu'
 import { site } from '../data/site'
 import { addDays, allTimes, bookingTimes, hoursRules, tradingNow } from './booking'
 import { openStatusNow } from './hours'
+import { laterLabel } from './menu'
 import { formatReservationDate } from './reservation'
 
 /*
@@ -24,13 +25,23 @@ export interface OrderTimes {
 /** When an order line is served; undefined for things with no set hours. */
 export function servingWindow(key: string): { from: number; to: number } | undefined {
   const offer = dispatch.offers.find((entry) => entry.id === key)?.addItem
-  const id = offer?.servedAs ?? key
+  // The signature pot goes on the order under its own name.
+  const id = offer?.servedAs ?? (key === signature.addAction.item.name ? signatureDishId : key)
   return menuItems.find((item) => item.id === id)
 }
 
 /** `minute` counts from the start of the trading day, so 1:00 AM of the night before is 1500. */
 export const servedAt = (window: { from: number; to: number }, minute: number) =>
   minute >= window.from && (window.to >= UNTIL_CLOSE || minute < window.to)
+
+/** What to say beside an item that cannot be had right now; undefined while it can. */
+export function notServedNow(key: string, now: Date = new Date()): string | undefined {
+  const window = servingWindow(key)
+  if (!window) return undefined
+  const { minute } = tradingNow(now)
+  if (openStatusNow(hoursRules, site.timeZone, now).open && servedAt(window, minute)) return undefined
+  return laterLabel(window, minute >= window.from)
+}
 
 /** The times an order can be asked for: the rest of today, or the next day that has any. */
 export function orderTimes(keys: string[], now: Date = new Date()): OrderTimes {

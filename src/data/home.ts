@@ -324,7 +324,6 @@ export const tableOrderCopy: TableOrderContent = {
       comment: { label: 'Note (optional)', placeholder: 'Allergies, spice level, anything else' },
       required: 'Please fill this in.',
       pastTime: 'That time has passed. Please choose another.',
-      served: 'Served {window}',
       clash: 'These dishes are not served at the same time. Remove one to send your order.',
       message: { type: 'Order type', name: 'Name', time: 'Time', area: 'Delivery area (Bu Shaghara)', comment: 'Note' },
     },

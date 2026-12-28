@@ -4,6 +4,7 @@ import { cx } from '../../../utils/cx'
 import { concierge } from '../../../data/concierge'
 import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import { withRef } from '../../../utils/links'
+import { notServedNow } from '../../../utils/orderTimes'
 import { AddButton } from '../../ui/AddButton/AddButton'
 import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
@@ -53,6 +54,9 @@ export function WhatsAppDispatch({ id, content, onAddItem, onOrderItem }: WhatsA
                     <li key={perk}>• {perk}</li>
                   ))}
                 </ul>
+                {offer.addItem && notServedNow(offer.id) && (
+                  <p className={cx('type-label-md', styles.later)}>{notServedNow(offer.id)}</p>
+                )}
               </div>
 
               <div className={styles.offerActions}>

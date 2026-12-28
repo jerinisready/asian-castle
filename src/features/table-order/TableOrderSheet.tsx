@@ -10,9 +10,7 @@ import { cx } from '../../utils/cx'
 import { useWhatsApp } from '../whatsapp/WhatsAppContext'
 import { formatPrice } from '../../utils/links'
 import { MAX_LINE_QUANTITY, buildOrderMessage } from '../../utils/order'
-import { windowLabel } from '../../utils/menu'
-import { ASAP, chosenTime, orderTimes, servedAt, servingWindow } from '../../utils/orderTimes'
-import { tradingNow } from '../../utils/booking'
+import { ASAP, chosenTime, notServedNow, orderTimes } from '../../utils/orderTimes'
 import { OrderFields, type OrderErrors } from './OrderFields'
 import { EMPTY_DETAILS, detailLines, type OrderDetails } from './orderDetails'
 import styles from './TableOrderSheet.module.css'
@@ -109,11 +107,11 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
     requestAnimationFrame(() => bodyRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
   }
 
-  /** A dish that is not being served now says when it is. */
+  /** A dish that cannot be had now says when it can; the time field then offers only those times. */
   const servedNote = (key: string) => {
-    const window = current && servingWindow(key)
-    if (!window || servedAt(window, tradingNow().minute)) return null
-    return <span className={cx('type-body-sm', styles.served)}>{copy.details.served.replace('{window}', windowLabel(window))}</span>
+    const later = current && notServedNow(key)
+    if (!later) return null
+    return <span className={cx('type-label-md', styles.served)}>{later}</span>
   }
 
   const footer = isEmpty ? undefined : (

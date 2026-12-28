@@ -4,6 +4,7 @@ import { useTableOrder } from '../../../features/table-order/useTableOrder'
 import { tableOrderCopy } from '../../../data/home'
 import { cx } from '../../../utils/cx'
 import { MAX_LINE_QUANTITY } from '../../../utils/order'
+import { notServedNow } from '../../../utils/orderTimes'
 import { flyToBag } from '../../../utils/motion'
 import { Icon } from '../Icon/Icon'
 import { QuantityStepper } from '../QuantityStepper/QuantityStepper'
@@ -32,6 +33,9 @@ export function AddButton({ label, onAdd, itemKey, className, iconSize = 'lg', c
   const button = useRef<HTMLButtonElement>(null)
 
   const atMax = quantity >= MAX_LINE_QUANTITY
+  // Still addable for later; the order asks for a time when it can be had.
+  const later = notServedNow(itemKey)
+  const name = later ? `${label}. ${later}` : label
 
   const handleClick = () => {
     onAdd()
@@ -44,7 +48,8 @@ export function AddButton({ label, onAdd, itemKey, className, iconSize = 'lg', c
       ref={button}
       type="button"
       className={cx(className, styles.button)}
-      aria-label={quantity > 0 ? `${label}. ${tableOrderCopy.selectedLabel}: ${quantity}` : label}
+      aria-label={quantity > 0 ? `${name}. ${tableOrderCopy.selectedLabel}: ${quantity}` : name}
+      title={later}
       aria-disabled={atMax || undefined}
       data-added={quantity > 0 || undefined}
       onClick={handleClick}

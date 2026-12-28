@@ -3,7 +3,7 @@ import type { Dish, MenuCategoryId, MenuRegistryContent } from '../../../data/ty
 import { useFlip } from '../../../hooks/useFlip'
 import { useActiveSection } from '../../../hooks/useActiveSection'
 import { cx } from '../../../utils/cx'
-import { availability } from '../../../utils/menu'
+import { availability, SIZE, laterLabel } from '../../../utils/menu'
 import { matchesDish, searchTerms } from '../../../utils/menuSearch'
 import { reducedMotion } from '../../../utils/motion'
 import { changeoverLine, shortTime } from '../../../utils/moments'
@@ -12,7 +12,7 @@ import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import type { PageContext } from '../../../app/pages/types'
 import { Button } from '../../ui/Button/Button'
 import { ButtonLink } from '../../ui/Button/ButtonLink'
-import { DishRow, SIZE } from '../../ui/DishRow/DishRow'
+import { DishRow } from '../../ui/DishRow/DishRow'
 import { Icon } from '../../ui/Icon/Icon'
 import { Container } from '../../ui/Section/Container'
 import { Section } from '../../ui/Section/Section'
@@ -72,8 +72,7 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
 
   const laterText = (dish: Dish): string | undefined => {
     if (at === undefined || isReady(dish) || !dish.window) return undefined
-    const status = availability(dish.window, at)
-    return timeText(picked === 'now' && !shut && status.tomorrow ? picker.tomorrow : picker.from, status.startsAt)
+    return laterLabel(dish.window, picked === 'now' && !shut && availability(dish.window, at).tomorrow)
   }
 
   const untilText = (dish: Dish): string | undefined => {

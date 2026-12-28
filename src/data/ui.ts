@@ -6,6 +6,14 @@ export const ui = {
   closing: 'Closing',
   served: 'Served {from} – {to}',
   servedToClose: 'Served from {from} until closing',
+  /** Under a dish that cannot be had right now: what kind of dish, and the next time it can. */
+  later: {
+    breakfast: 'Breakfast dish',
+    lunch: 'Lunch dish',
+    evening: 'Evening dish',
+    from: 'from {time}',
+    tomorrow: 'from {time} tomorrow',
+  },
   askPrice: "Ask for today's price",
   /** What the button above writes. {name} is the dish. */
   askPriceMessage: "Hello Asian Castle, what is today's price for {name}?\n\nRef: WEB-ASK",

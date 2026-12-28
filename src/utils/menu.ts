@@ -64,3 +64,14 @@ export function servedLabel(window: { from: number; to: number }): string {
   const fill = (text: string) => text.replace('{from}', clockLabel(window.from)).replace('{to}', clockLabel(window.to))
   return fill(window.to > 1440 ? ui.servedToClose : ui.served)
 }
+
+/** "Charcoal Grill Half" → "Charcoal Grill" and "Half". */
+export const SIZE = / (Half|Full)$/
+
+/** The one label of a dish that cannot be had now: "Lunch dish · from 12 PM tomorrow". */
+export function laterLabel(window: { from: number; to: number }, tomorrow: boolean): string {
+  const { later } = ui
+  const meal = window.to <= 12 * 60 ? later.breakfast : window.to <= 18 * 60 ? later.lunch : window.from >= 16 * 60 ? later.evening : null
+  const when = (tomorrow ? later.tomorrow : later.from).replace('{time}', shortLabel(window.from))
+  return meal ? `${meal} · ${when}` : when.charAt(0).toUpperCase() + when.slice(1)
+}
