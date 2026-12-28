@@ -351,6 +351,8 @@ export interface DispatchContent {
 /** One delivery app. `app` store links render as "Get the app" buttons only when provided. */
 export interface DeliveryPartner {
   name: string
+  /** The link is the app's own site, not the restaurant's listing: the button says so. */
+  general?: boolean
   /** Opens the restaurant's own WhatsApp catalogue (the number is not written into a link). */
   whatsapp?: boolean
   /** Without a confirmed link the partner shows as a plain label, never a dead button. */

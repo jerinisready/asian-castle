@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import type { DeliveryPartner, ProximityContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { concierge } from '../../../data/concierge'
+import { ui } from '../../../data/ui'
 import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import { withRef } from '../../../utils/links'
 import { Button } from '../../ui/Button/Button'
@@ -119,8 +120,19 @@ export function ProximityHub({ id, content, parkingMapUrl, partners }: Proximity
             <ul className={styles.partnerGrid}>
               {partners.map((partner) => (
                 <li key={partner.name} className={styles.partnerCard}>
-                  <span className={cx('type-label-md', styles.partnerName)}>{partner.name}</span>
+                  <span className={cx('type-label-md', styles.partnerName)}>
+                    {partner.name}
+                    {partner.general && `: ${ui.partnerGeneralNote}`}
+                  </span>
                   <span className={styles.partnerActions}>
+                    {partner.whatsapp && (
+                      <Button variant="secondary" size="sm" onClick={whatsapp.catalogue}>
+                        <span>
+                          {content.partners.openLabel} {partner.name}
+                        </span>
+                        <Icon name="chat" size="sm" />
+                      </Button>
+                    )}
                     {partner.href && (
                       <ButtonLink href={partner.href} variant="secondary" size="sm" external>
                         <span>
