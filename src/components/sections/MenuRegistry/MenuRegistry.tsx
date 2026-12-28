@@ -77,7 +77,7 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
   }
 
   // Always in the menu's own order, morning first: the hour changes what each row says, never where it sits.
-  const chapters = content.chapters.filter((chapter) => found.some((dish) => dish.category === chapter.id))
+  const chapters = content.chapters.filter((chapter) => found.some((dish) => dish.course === chapter.id))
   /** "Served …" when every one of these dishes keeps the same hours; nothing where they differ. */
   const servedHours = (dishes: Dish[]) => {
     const [first] = dishes
@@ -86,7 +86,7 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
     return same ? servedLabel(window) : null
   }
   const groupHours = (chapter: string, label: string) =>
-    servedHours(content.dishes.filter((dish) => dish.category === chapter && (dish.tag?.label ?? '') === label))
+    servedHours(content.dishes.filter((dish) => dish.course === chapter && (dish.tag?.label ?? '') === label))
   /** Half and Full of one dish share a row; the price list keeps them as two, so an order still names the size. */
   const rows = (dishes: Dish[]) => {
     const bySize = new Map<string, Dish[]>()
@@ -257,7 +257,7 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
             )}
 
             {chapters.map((chapter) => {
-              const dishes = found.filter((dish) => dish.category === chapter.id)
+              const dishes = found.filter((dish) => dish.course === chapter.id)
               // The price list's own categories, kept in order, as small headings inside the chapter.
               const groups = dishes.reduce<Array<{ label: string; dishes: Dish[] }>>((all, dish) => {
                 const label = dish.tag?.label ?? ''
@@ -267,9 +267,13 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
                 return all
               }, [])
               // From the chapter's whole list, so a search never changes what a heading says.
-              const hoursLine = servedHours(content.dishes.filter((dish) => dish.category === chapter.id))
+              const hoursLine = servedHours(content.dishes.filter((dish) => dish.course === chapter.id))
               return (
                 <section key={chapter.id} id={chapterId(chapter.id)} className={styles.chapter} aria-labelledby={`${chapterId(chapter.id)}-title`}>
+                  {/* Links from other pages name a section; they land on its first chapter. */}
+                  {chapter.id !== chapter.section && chapters.find((other) => other.section === chapter.section) === chapter && (
+                    <span id={chapterId(chapter.section)} className={styles.sectionAnchor} />
+                  )}
                   <h2 id={`${chapterId(chapter.id)}-title`} className={cx('type-headline-lg', styles.chapterTitle)}>
                     {chapter.label}
                   </h2>

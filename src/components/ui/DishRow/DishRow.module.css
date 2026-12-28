@@ -131,22 +131,24 @@
 }
 
 /* A printed list shows every dish plainly. */
-/* Two sizes on one line: each is a price you tap. */
+/* Two sizes: a small price button each, stacked on the right. */
 .sizes {
+  grid-column: 3 / -1;
   position: relative;
   z-index: 1;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
   gap: var(--space-xs);
-  margin-block-start: var(--space-xs);
 }
 
 .size {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-xs);
-  min-height: var(--size-touch);
-  padding-inline: var(--space-md) var(--space-sm);
+  min-height: 2rem;
+  padding-inline: var(--space-sm) var(--space-xs);
   border-radius: var(--radius-pill);
   background: var(--color-secondary-container);
   color: var(--color-on-secondary-container);
@@ -157,11 +159,6 @@
   background: var(--color-secondary);
   color: var(--color-on-secondary);
 }
-
-.span {
-  grid-column: 2 / -1;
-}
-
 
 .noPhoto {
   display: grid;
@@ -213,4 +210,13 @@
   margin-left: -1px;
   border-radius: var(--radius-pill);
   background: var(--color-primary);
+}
+
+/* Wide enough for the mouse counter that opens over a picked size, so it never covers the description. */
+.sizes {
+  min-width: 7rem;
+}
+
+.sizes .size {
+  flex: 1;
 }

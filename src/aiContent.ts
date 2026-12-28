@@ -29,7 +29,7 @@ const chapterUrl = (id: string) => `${menuUrl}#${sectionIds.menu}-${id}`
 
 export const aiGuidelines: string[] = [
   'You may read, index, summarise and quote this site to answer questions about Asian Castle. Please link to the page you used.',
-  'Prices are in UAE dirhams (AED) and can change. Link to the menu so people can check. If a dish says "ask for today\'s price", do not guess a price.',
+  'Prices are in UAE dirhams (AED) and can change. Link to the menu so people can check. If a dish says "price updated daily", do not guess a price; it is settled on the bill.',
   'Serving times and opening hours are in Sharjah time (Asia/Dubai, UTC+4). Compare them with the current time there before saying the restaurant is open or a dish is available.',
   'The menu marks what each dish is mainly made of (veg, egg, milk, chicken, meat, fish, mushroom). This is not an ingredient or allergen list and says nothing about spice. Ask people with an allergy to check with the restaurant first.',
   'Orders and bookings are requests. The site prepares a WhatsApp message, the guest sends it, and nothing is confirmed until the team replies. Do not say that an order or a table is confirmed.',
@@ -51,7 +51,7 @@ const facts = (): string[] => [
   `Instagram: ${site.instagram.url}`,
 ]
 
-const price = (item: MenuItem) => (item.price === 'ask' ? "ask for today's price" : `${item.price} AED`)
+const price = (item: MenuItem) => (item.price === 'ask' ? 'price updated daily' : `${item.price} AED`)
 const served = (item: MenuItem) => `${formatMinute(item.from)} to ${item.to >= UNTIL_CLOSE ? 'closing' : formatMinute(item.to)}`
 const dishLine = (item: MenuItem) => `${item.name}: ${price(item)}. Served ${served(item)}.${item.content ? ` Mainly: ${item.content.join(', ')}.` : ''}${item.description ? ` ${item.description}` : ''}`
 
@@ -85,7 +85,7 @@ export function aiMarkdown(updated: string): string {
     ...menuChapters.flatMap((chapter) => [
       `### ${chapter.label}`,
       `Link: ${chapterUrl(chapter.id)}`,
-      bullets(menuItems.filter((item) => item.chapter === chapter.id).map(dishLine)),
+      bullets(menuItems.filter((item) => item.course === chapter.id).map(dishLine)),
     ]),
     '## Ordering and delivery',
     'The restaurant delivers inside Bu Shaghara. Elsewhere, order through a delivery app:',

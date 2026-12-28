@@ -21,6 +21,33 @@ const DATA = root('public/new-data.csv')
  * The Home page and the clock refer to the sections below by these names, so each must keep at least one dish.
  */
 const FIXED = { 'Morning': 'morning', 'To Begin': 'begin', 'The Kerala Table': 'kerala', 'Charcoal Grill': 'grill', 'Chinatown': 'chinatown', 'Sweet & Cool': 'sweet', 'Hot Cups': 'hot' }
+/*
+ * The menu's chapters are the sheet's categories, in this order, under these names. A category not listed here keeps
+ * its own name and goes to the bottom, in the order the sheet uses it.
+ */
+const MENU_ORDER = [
+  ['Breakfast', 'The Morning Table'],
+  ['Breakfast Curry', 'Sunrise Curries'],
+  ['Starters', 'To Begin'],
+  ['Soups', 'The Soup Pot'],
+  ['Salads', 'Garden Fresh'],
+  ['Lunch', 'The Lunch Court'],
+  ['Castle Specials', 'Castle Signatures'],
+  ['Castle Signature Combos', 'Royal Pairings'],
+  ['Fish', 'From the Coast'],
+  ['Veg Specials', 'The Green Court'],
+  ['Puttu Special', 'The Puttu House'],
+  ['Breads', 'From the Griddle'],
+  ['Mandi', 'The Mandi Majlis'],
+  ['Charcoal Grill', 'Over Charcoal'],
+  ['Chinatown', 'Chinatown'],
+  ['Dessert', 'Sweet Endings'],
+  ['Ice Cream & Shakes', 'Creamery & Shakes'],
+  ['Lassi', 'The Lassi Bar'],
+  ['Juices & Mojito', 'Juice & Mojito Bar'],
+  ['Hot Beverages', 'Hot Cups'],
+]
+const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const CONTENT = ['veg', 'egg', 'milk', 'chicken', 'meat', 'fish', 'mushroom']
 
 function parseCsv(text) {
@@ -82,6 +109,8 @@ const slugs = new Set()
 const items = []
 /** Section id -> name, in the order the sheet first uses them. */
 const sections = new Map()
+/** Category -> section, in the order the sheet first uses them. */
+const courses = new Map()
 
 rows.slice(head + 1).forEach((row, index) => {
   const value = (key) => row[at[key]] ?? ''
@@ -96,9 +125,10 @@ rows.slice(head + 1).forEach((row, index) => {
   const category = tidy(value('category'))
   if (!category) fail('CATEGORY is empty.')
   const section = tidy(value('section'))
-  const chapter = FIXED[section] ?? section.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  const chapter = FIXED[section] ?? slugify(section)
   if (!chapter) fail('SECTION is empty.')
   else if (!sections.has(chapter)) sections.set(chapter, section)
+  if (category && !courses.has(category)) courses.set(category, chapter)
   const tags = [...new Set(value('tags').split(/[,;]/).map((tag) => tag.trim().toLowerCase()).filter(Boolean))].map((tag) => tag[0].toUpperCase() + tag.slice(1))
   const price = value('price').toUpperCase() === 'APS' ? "'ask'" : Number(value('price'))
   if (price !== "'ask'" && !(price > 0)) fail(`PRICE "${value('price')}" must be a number or APS.`)
@@ -112,7 +142,7 @@ rows.slice(head + 1).forEach((row, index) => {
   const image = images.get(slug)
   if (image && !existsSync(root(`public/menu/${image}`))) fail(`Photo "${image}" is not in public/menu/.`)
   items.push(
-      `  { id: ${quote(slug)}, name: ${quote(title(value('name')))}, category: ${quote(category)}, chapter: ${quote(chapter)}, price: ${price}, from: ${from}, to: ${to}` +
+      `  { id: ${quote(slug)}, name: ${quote(title(value('name')))}, category: ${quote(category)}, chapter: ${quote(chapter)}, course: ${quote(slugify(category))}, price: ${price}, from: ${from}, to: ${to}` +
         (content.length ? `, content: [${content.map(quote).join(', ')}]` : '') +
         (value('description') ? `, description: ${quote(value('description'))}` : '') +
         (image ? `, image: ${quote(image)}` : '') +
@@ -128,6 +158,12 @@ if (errors.length) {
   process.exit(1)
 }
 
+const rank = (category) => {
+  const at = MENU_ORDER.findIndex(([name]) => name === category)
+  return at < 0 ? MENU_ORDER.length : at
+}
+const chapters = [...courses].sort(([a], [b]) => rank(a) - rank(b))
+
 writeFileSync(
   root('src/data/menu.ts'),
   `// Written by scripts/menu-from-csv.mjs from public/new-data.csv. Do not edit by hand: change the sheet and run "npm run menu".
@@ -137,7 +173,7 @@ import type { MenuChapter, MenuItem } from './types'
 export const UNTIL_CLOSE = 26 * 60
 
 export const menuChapters: MenuChapter[] = [
-${[...sections].map(([id, label]) => `  { id: ${quote(id)}, label: ${quote(label)} },`).join('\n')}
+${chapters.map(([category, section]) => `  { id: ${quote(slugify(category))}, label: ${quote(MENU_ORDER[rank(category)]?.[1] ?? category)}, section: ${quote(section)} },`).join('\n')}
 ]
 
 /* price: AED, or 'ask' (APS). from/to: minutes after midnight. */

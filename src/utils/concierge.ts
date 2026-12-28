@@ -121,7 +121,7 @@ export function conciergeMessage(intent: ConciergeIntent, values: ConciergeValue
     const slots = orderTimes(context.lines.map((line) => line.key))
     const details = { type: values.orderType, name: values.name, time: values.orderTime, area: values.area, comment: values.wish }
     if (context.lines.length) {
-      return buildOrderMessage(context.lines, context.orderTemplate, { lines: detailLines(details, slots, copy), code })
+      return buildOrderMessage(context.lines, { ...context.orderTemplate, dailyLabel: tableOrderCopy.daily.label, dailyNote: tableOrderCopy.daily.note }, { lines: detailLines(details, slots, copy), code })
     }
     const extra = detailLines({ ...details, comment: '' }, slots, copy)
     return [content.order.greetingAdd, '', values.wish.trim() || '…', ...extra, context.orderTemplate.closing, `Ref: ${code}`].join('\n')

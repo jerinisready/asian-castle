@@ -43,6 +43,7 @@ export const toDish = (item: MenuItem): Dish => ({
   content: item.content,
   tags: item.tags,
   category: item.chapter,
+  course: item.course,
   image: item.image
     ? { src: MENU_PHOTOS + encodeURIComponent(item.image), alt: item.name, captioned: captionedPhotos.has(item.image) }
     : undefined,

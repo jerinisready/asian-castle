@@ -37,6 +37,8 @@ export interface TableItem {
   id?: string
   name: string
   price: number
+  /** Priced on the day: counts as 0 and is settled on the bill. */
+  daily?: boolean
 }
 
 /** Copy for the table order: toast, sheet and WhatsApp message. */
@@ -80,6 +82,8 @@ export interface TableOrderContent {
     clearLabel: string
     sentNotice: { icon: IconName; title: string; message: string }
   }
+  /** A dish with no fixed price, and the note shown when the order holds one. */
+  daily: { label: string; note: string }
   whatsappMessage: { greeting: string; totalLabel: string; closing: string }
 }
 
@@ -271,8 +275,10 @@ export interface SignatureContent {
 export type MenuCategoryId = 'morning' | 'begin' | 'kerala' | 'grill' | 'chinatown' | 'sweet' | 'hot' | (string & {}) // any SECTION in the sheet
 
 export interface MenuChapter {
-  id: MenuCategoryId
+  id: string
   label: string
+  /** The section it belongs to (the sheet's SECTION). */
+  section: MenuCategoryId
 }
 
 /** One quick filter over dish names and price-list categories. A dish matches any of the three. */
@@ -292,6 +298,8 @@ export type DishContent = 'veg' | 'egg' | 'milk' | 'chicken' | 'meat' | 'fish' |
 /** One row of the price list (public/new-data.csv). See data/menu.ts. */
 export interface MenuItem {
   id: string
+  /** The menu chapter it is listed under: the category, as an id. */
+  course: string
   name: string
   /** The sheet's own category, tidied. */
   category: string
@@ -310,6 +318,8 @@ export interface MenuItem {
 
 export interface Dish {
   id: string
+  /** The menu chapter it is listed under. */
+  course: string
   name: string
   /** AED, or 'ask' for items priced on the day. */
   price: number | 'ask'

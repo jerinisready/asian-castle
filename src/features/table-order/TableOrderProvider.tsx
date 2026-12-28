@@ -63,7 +63,7 @@ export function TableOrderProvider({ children }: { children: ReactNode }) {
       show(
         {
           kind: 'added',
-          title: `${item.name} (${formatPrice(item.price)})`,
+          title: `${item.name} (${item.daily ? tableOrderCopy.daily.label : formatPrice(item.price)})`,
           message: `${quantity + 1} ${tableOrderCopy.onTable}`,
           item,
         },

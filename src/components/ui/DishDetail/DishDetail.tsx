@@ -9,7 +9,6 @@ import { useBackClose } from '../../../hooks/useBackClose'
 import { duration, easing, reducedMotion } from '../../../utils/motion'
 import { useTableOrder } from '../../../features/table-order/useTableOrder'
 import { AddButton } from '../AddButton/AddButton'
-import { AskPrice } from '../AskPrice/AskPrice'
 import { QuantityStepper } from '../QuantityStepper/QuantityStepper'
 import { ContentMarks } from '../ContentMark/ContentMark'
 import { CoverImage } from '../CoverImage/CoverImage'
@@ -87,7 +86,7 @@ export function DishDetail({ dish, sizes, origin, onAdd, onClose }: DishDetailPr
         </div>
         <div className={styles.body}>
           <h3 className={cx('type-headline-md', styles.name)}>{name}</h3>
-          {!sizes && dish.price !== 'ask' && <p className={cx('type-headline-sm', styles.price)}>{formatPrice(dish.price)}</p>}
+          {!sizes && <p className={cx('type-headline-sm', styles.price)}>{dish.price === 'ask' ? ui.dailyPrice : formatPrice(dish.price)}</p>}
           {later ? (
             <p className={cx('type-label-md', styles.later)}>{later}</p>
           ) : (
@@ -96,9 +95,7 @@ export function DishDetail({ dish, sizes, origin, onAdd, onClose }: DishDetailPr
           {dish.content && <ContentMarks content={dish.content} />}
           {dish.tags && <p className={cx('type-label-sm', styles.muted)}>{dish.tags.join(' · ')}</p>}
           {dish.description && <p className="type-body-md">{dish.description}</p>}
-          {dish.price === 'ask' && <AskPrice name={dish.name} className={styles.ask} />}
           {choices.map((choice) => {
-            if (choice.price === 'ask') return null
             const quantity = lines.find((line) => line.key === choice.id)?.quantity ?? 0
             const control = quantity > 0 ? (
               <QuantityStepper
@@ -120,7 +117,7 @@ export function DishDetail({ dish, sizes, origin, onAdd, onClose }: DishDetailPr
             return (
               <div key={choice.id} className={styles.size}>
                 <span className={cx('type-headline-sm', styles.price)}>
-                  {choice.name.match(SIZE)?.[1]} · {formatPrice(choice.price)}
+                  {choice.name.match(SIZE)?.[1]} · {choice.price === 'ask' ? ui.dailyPrice : formatPrice(choice.price)}
                 </span>
                 {control}
               </div>

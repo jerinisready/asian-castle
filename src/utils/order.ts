@@ -8,6 +8,8 @@ export interface OrderLine {
   name: string
   /** Unit price in AED. */
   price: number
+  /** Priced on the day; `price` is 0. */
+  daily?: boolean
   quantity: number
 }
 
@@ -30,7 +32,7 @@ export function orderTotal(lines: OrderLine[]): number {
 export function addToOrder(lines: OrderLine[], item: TableItem): OrderLine[] {
   const key = orderLineKey(item)
   const existing = lines.find((line) => line.key === key)
-  if (!existing) return [...lines, { key, name: item.name, price: item.price, quantity: 1 }]
+  if (!existing) return [...lines, { key, name: item.name, price: item.price, daily: item.daily, quantity: 1 }]
   return lines.map((line) =>
     line.key === key ? { ...line, quantity: Math.min(line.quantity + 1, MAX_LINE_QUANTITY) } : line,
   )
@@ -46,16 +48,17 @@ export function setOrderQuantity(lines: OrderLine[], key: string, quantity: numb
 /** Plain-text WhatsApp order: greeting, "2 × Dish — 52 AED" lines, total, closing. */
 export function buildOrderMessage(
   lines: OrderLine[],
-  template: TableOrderContent['whatsappMessage'],
+  template: TableOrderContent['whatsappMessage'] & { dailyLabel: string; dailyNote: string },
   extras: { lines?: string[]; code?: string } = {},
 ): string {
-  const rows = lines.map((line) => `${line.quantity} × ${line.name} — ${formatPrice(line.price * line.quantity)}`)
+  const rows = lines.map((line) => `${line.quantity} × ${line.name} — ${line.daily ? template.dailyLabel : formatPrice(line.price * line.quantity)}`)
   return [
     template.greeting,
     '',
     ...rows,
     '',
     `${template.totalLabel}: ${formatPrice(orderTotal(lines))}`,
+    ...(lines.some((line) => line.daily) ? [template.dailyNote] : []),
     ...(extras.lines ?? []),
     template.closing,
     ...(extras.code ? [`Ref: ${extras.code}`] : []),

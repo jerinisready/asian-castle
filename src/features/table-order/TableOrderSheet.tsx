@@ -39,7 +39,7 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
   const isEmpty = lines.length === 0
   const compose = () => {
     const slots = orderTimes(lines.map((line) => line.key))
-    const message = buildOrderMessage(lines, content.whatsappMessage, {
+    const message = buildOrderMessage(lines, { ...content.whatsappMessage, dailyLabel: content.daily.label, dailyNote: content.daily.note }, {
       lines: detailLines(details, slots, copy.details),
       code: concierge.intents.order.code,
     })
@@ -122,6 +122,7 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
           {formatPrice(total)}
         </span>
       </p>
+      {lines.some((line) => line.daily) && <p className={cx('type-label-md', styles.served)}>{content.daily.note}</p>}
       <p className={cx('type-body-sm', styles.note)}>{copy.note}</p>
 
       {current && sentMessage === current.message && (
@@ -178,12 +179,12 @@ export function TableOrderSheet({ id, open, onClose, content }: TableOrderSheetP
                   <span className={styles.lineText}>
                     <span className={cx('type-headline-sm', styles.lineName)}>{line.name}</span>
                     <span className={cx('type-body-sm', 'type-numeric', styles.unitPrice)}>
-                      {formatPrice(line.price)}
+                      {line.daily ? content.daily.label : formatPrice(line.price)}
                     </span>
                     {servedNote(line.key)}
                   </span>
                   <span className={cx('type-label-md', 'type-numeric', styles.lineTotal)}>
-                    {formatPrice(line.price * line.quantity)}
+                    {line.daily ? '—' : formatPrice(line.price * line.quantity)}
                   </span>
                 </div>
 

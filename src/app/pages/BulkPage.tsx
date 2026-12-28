@@ -27,7 +27,7 @@ const dishGroups: DishGroup[] = [
   ...menuChapters
     .map((chapter) => ({
       label: chapter.label,
-      dishes: menuItems.filter((item) => item.chapter === chapter.id && !led.has(item.id)).map(toChoice),
+      dishes: menuItems.filter((item) => item.course === chapter.id && !led.has(item.id)).map(toChoice),
     }))
     .filter((group) => group.dishes.length),
 ]

@@ -21,9 +21,8 @@ export const ui = {
     fish: 'Fish',
     mushroom: 'Mushroom',
   },
-  askPrice: "Ask for today's price",
-  /** What the button above writes. {name} is the dish. */
-  askPriceMessage: "Hello Asian Castle, what is today's price for {name}?\n\nRef: WEB-ASK",
+  /** A dish with no fixed price. */
+  dailyPrice: 'Daily price',
   item: 'item',
   items: 'items',
   sections: 'Sections',
