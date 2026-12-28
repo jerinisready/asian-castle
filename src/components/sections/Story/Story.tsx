@@ -19,7 +19,7 @@ export function Story({ id, content }: StoryProps) {
   return (
     <Section id={id} tone="surface" aria-labelledby={`${id}-title`}>
       <Container className={styles.grid}>
-        <figure className={styles.picture}>
+        <figure className={cx(styles.picture, 'slow-drift')}>
           <CoverImage image={content.image} />
         </figure>
         <div className={styles.copy}>

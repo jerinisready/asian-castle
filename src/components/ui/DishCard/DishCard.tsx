@@ -33,7 +33,7 @@ export function DishCard({ dish, variant = 'registry', onAdd }: DishCardProps) {
   )
 
   return (
-    <article ref={card} className={cx(styles.card, styles[variant])} data-glow>
+    <article ref={card} className={cx(styles.card, styles[variant])} data-glow data-chapter={dish.category}>
       <div className={styles.media}>
         {dish.image ? (
           <CoverImage image={dish.image} className={styles.image} />

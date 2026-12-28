@@ -29,8 +29,10 @@ export function FindUs({ id, content, visit, site, hours }: FindUsProps) {
             <h2 id={`${id}-title`} className={cx('type-headline-lg', styles.title)}>
               {content.title}
             </h2>
+            <span className="gold-rule" aria-hidden="true" />
           </div>
           <p className={cx('type-label-md', styles.status, hours.open && styles.statusOpen)} role="status">
+            {hours.open && <span className="live-pulse" aria-hidden="true" />}
             {hours.open ? visit.status.open : visit.status.closed} · {hours.timeLabel}
           </p>
           <dl className={styles.hours}>

@@ -164,7 +164,7 @@ export function Hero({ id, content, hours, compact = false, moment }: HeroProps)
         </div>
 
         <div className={styles.showcase}>
-          <figure className={styles.arch}>
+          <figure className={cx(styles.arch, 'slow-drift')}>
             <CoverImage image={showcase.image} priority className={styles.archImage} />
             <div className={styles.archShade} aria-hidden="true" />
             <LanternGlints />

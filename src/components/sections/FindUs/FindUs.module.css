@@ -22,6 +22,9 @@
   border-radius: var(--radius-pill);
   background: var(--color-surface-container);
   color: var(--color-on-surface-variant);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
 }
 
 .statusOpen {

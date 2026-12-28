@@ -51,15 +51,25 @@ export function flyToBag(from: HTMLElement): void {
   animation.oncancel = () => light.remove()
 }
 
+/** Where the mouse is, for the lantern light in the ambient layer. `on` is false until it moves, and when it leaves. */
+export const lantern = { x: 0, y: 0, on: false }
+
 /**
  * Warm light and a small lean that follow the cursor, on fine pointers only (never touch).
- * Elements opt in with `data-glow` (light) and `data-lean` (lean, a few pixels). Returns a cleanup function.
+ * Elements opt in with `data-glow` (light) and `data-lean` (lean, a few pixels). The ambient layer's lantern follows
+ * the same pointer. Returns a cleanup function.
  */
 export function startPointerEffects(): () => void {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {}
   const LEAN = 6
   const mark = (event: Event) => (event.target as Element | null)?.closest<HTMLElement>('[data-glow],[data-lean]') ?? null
+  const gone = () => {
+    lantern.on = false
+  }
   const move = (event: PointerEvent) => {
+    lantern.x = event.clientX
+    lantern.y = event.clientY
+    lantern.on = true
     const el = mark(event)
     if (!el) return
     const rect = el.getBoundingClientRect()
@@ -82,7 +92,10 @@ export function startPointerEffects(): () => void {
   }
   document.addEventListener('pointermove', move, { passive: true })
   document.addEventListener('pointerout', leave, { passive: true })
+  document.documentElement.addEventListener('pointerleave', gone)
   return () => {
+    gone()
+    document.documentElement.removeEventListener('pointerleave', gone)
     document.removeEventListener('pointermove', move)
     document.removeEventListener('pointerout', leave)
   }

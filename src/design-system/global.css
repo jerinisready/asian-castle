@@ -325,3 +325,99 @@ html.snap-sections footer {
     clip-path: ellipse(150% 150% at 50% 100%);
   }
 }
+
+/*
+ * Idle life: one slow loop per home section, so the page is never quite still. Transform and opacity only;
+ * with reduced motion none of them run.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* A light that crosses a gold rule, then waits. */
+  .gold-rule::after {
+    animation: rule-sweep calc(var(--duration-ambient-float) * 2) var(--ease-in-out) infinite;
+  }
+
+  /* A photograph that breathes in and out, inside a frame that clips it. */
+  .slow-drift img {
+    animation: drift calc(var(--duration-ambient-float) * 5) var(--ease-in-out) infinite alternate;
+  }
+
+  /* Something live: the list for this hour, the open door. */
+  .live-pulse {
+    animation: live-pulse var(--duration-ambient-pulse) var(--ease-in-out) infinite;
+  }
+
+  /* The warmth of the charcoal under a grilled dish. */
+  [data-chapter='grill'] > :first-child::after {
+    animation: ember-breathe var(--duration-ambient-float) var(--ease-in-out) infinite alternate;
+  }
+}
+
+.gold-rule {
+  position: relative;
+  display: block;
+  width: var(--space-xl);
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+.gold-rule::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent, var(--color-secondary), transparent);
+  transform: translateX(-100%);
+}
+
+.live-pulse {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+[data-chapter='grill'] > :first-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--color-accent) 55%, transparent), transparent 65%);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+@keyframes rule-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08) translate(-1%, -1%);
+  }
+}
+
+@keyframes live-pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes ember-breathe {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.85;
+  }
+}

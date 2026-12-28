@@ -1,4 +1,5 @@
 import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { AmbientEmbers } from '../components/effects/AmbientEmbers/AmbientEmbers'
 import { SkyScene } from '../components/effects/SkyScene/SkyScene'
 import { SiteFooter } from '../components/layout/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/layout/SiteHeader/SiteHeader'
@@ -144,6 +145,7 @@ export function Shell() {
       )}
       <span className={`${styles.thread} ${styles.threadStart}`} aria-hidden="true" data-print="hide" />
       <span className={`${styles.thread} ${styles.threadEnd}`} aria-hidden="true" data-print="hide" />
+      <AmbientEmbers />
       <SkipLink href={header.skipLink.href} label={header.skipLink.label} />
       <SiteHeader
         site={site}
