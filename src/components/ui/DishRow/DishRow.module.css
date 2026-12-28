@@ -58,7 +58,15 @@
 }
 
 .when {
-  color: var(--color-on-surface-variant);
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+  padding: calc(var(--space-xs) / 2) var(--space-xs);
+  border: var(--border-divider);
+  border-radius: var(--radius-card);
+  color: var(--color-secondary);
 }
 
 .price {

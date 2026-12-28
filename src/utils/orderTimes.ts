@@ -50,7 +50,7 @@ export function notServedNow(key: string, now: Date = new Date()): string | unde
   const id = `${window.from}-${window.to}`
   if (!notes.has(id)) {
     const { asap, times, date } = orderTimes([key], now)
-    notes.set(id, asap || !times.length ? undefined : laterLabel(window, times[0], date !== tradingNow(now).date))
+    notes.set(id, asap || !times.length ? undefined : laterLabel(times[0], date !== tradingNow(now).date))
   }
   return notes.get(id)
 }

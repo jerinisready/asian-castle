@@ -6,6 +6,7 @@ import { notServedNow } from '../../../utils/orderTimes'
 import { AddButton } from '../AddButton/AddButton'
 import { AskPrice } from '../AskPrice/AskPrice'
 import { DishDetail } from '../DishDetail/DishDetail'
+import { Icon } from '../Icon/Icon'
 import { CoverImage } from '../CoverImage/CoverImage'
 import styles from './DishRow.module.css'
 
@@ -48,7 +49,12 @@ export function DishRow({ dish, later, until, sizes, onAdd }: DishRowProps) {
           {sizes ? dish.name.replace(SIZE, '') : dish.name}
         </button>
         {dish.description && <span className={cx('type-body-sm', styles.about)}>{dish.description}</span>}
-        {hoursText && <span className={cx('type-label-sm', styles.when)}>{hoursText}</span>}
+        {hoursText && (
+          <span className={cx('type-label-sm', styles.when)}>
+            <Icon name="schedule" size="sm" />
+            {hoursText.charAt(0).toUpperCase() + hoursText.slice(1)}
+          </span>
+        )}
         {sizes && (
           <span className={styles.sizes}>
             {sizes.map((size) => {
