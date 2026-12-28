@@ -1,0 +1,42 @@
+# Asian Castle
+
+> Multi cuisine restaurant in Bu Shaghara (Abu Shagara), Sharjah: Kerala biryani, mandi, grills and breakfast, open from 7 AM until late.
+
+- You may read, index, summarise and quote this site to answer questions about Asian Castle. Please link to the page you used.
+- Prices are in UAE dirhams (AED) and can change. Link to the menu so people can check. If a dish says "ask for today's price", do not guess a price.
+- Serving times and opening hours are in Sharjah time (Asia/Dubai, UTC+4). Compare them with the current time there before saying the restaurant is open or a dish is available.
+- The site does not mark dishes as vegetarian, spicy or free of any allergen. Do not guess from a name. Ask people with an allergy to check with the restaurant first.
+- Orders and bookings are requests. The site prepares a WhatsApp message, the guest sends it, and nothing is confirmed until the team replies. Do not say that an order or a table is confirmed.
+- To get in touch, send people to the Visit, Order or Reserve page. The phone number and WhatsApp buttons are there.
+- Describe the restaurant as multi cuisine. Kerala and Arabian dishes lead the menu, beside grills and Chinatown favourites.
+
+## Start here
+
+- [Everything in one file](https://asiancastlerestaurant.com/ai.md): all pages, the full menu with prices and serving times, and answers, in plain Markdown
+
+## Menu
+
+- [Full menu](https://asiancastlerestaurant.com/menu/): every dish with price and photo
+- [Morning](https://asiancastlerestaurant.com/menu/#heirloom-menu-morning)
+- [To Begin](https://asiancastlerestaurant.com/menu/#heirloom-menu-begin)
+- [The Kerala Table](https://asiancastlerestaurant.com/menu/#heirloom-menu-kerala)
+- [Charcoal Grill](https://asiancastlerestaurant.com/menu/#heirloom-menu-grill)
+- [Chinatown](https://asiancastlerestaurant.com/menu/#heirloom-menu-chinatown)
+- [Sweet & Cool](https://asiancastlerestaurant.com/menu/#heirloom-menu-sweet)
+- [Hot Cups](https://asiancastlerestaurant.com/menu/#heirloom-menu-hot)
+
+## Pages
+
+- [Home](https://asiancastlerestaurant.com/): Multi cuisine restaurant in Bu Shaghara (Abu Shagara), Sharjah: Kerala biryani, mandi, grills and breakfast, open from 7 AM until late.
+- [Order](https://asiancastlerestaurant.com/order/): Order biryani, mandi and more on WhatsApp for delivery in Bu Shaghara, Sharjah, or find Asian Castle on delivery apps.
+- [Reserve](https://asiancastlerestaurant.com/reserve/): Send a table request for family dinners, breakfast or late nights at Asian Castle, Bu Shaghara. We confirm on WhatsApp.
+- [Events](https://asiancastlerestaurant.com/events/): Catering in Sharjah for weddings, nikah, birthdays, corporate events and iftar, about 500 to 2,000 plates. Build an estimate online.
+- [Our Story](https://asiancastlerestaurant.com/story/): How three friends started a multi cuisine restaurant in Bu Shaghara, Sharjah, and what they promise from the kitchen.
+- [Visit](https://asiancastlerestaurant.com/visit/): Asian Castle, 38th Street, Bu Shaghara (Abu Shagara), Sharjah. Open late: until midnight Monday to Thursday, 2 AM Friday to Sunday.
+- [FAQ](https://asiancastlerestaurant.com/faq/): Opening hours, breakfast, halal, vegetarian food, allergies, parking, delivery in Bu Shaghara, booking and catering, answered.
+
+## Optional
+
+- [Privacy & Allergens](https://asiancastlerestaurant.com/privacy/): What this site keeps in your browser, how your WhatsApp messages are handled, and how to ask about allergens.
+- [Terms](https://asiancastlerestaurant.com/terms/): How orders, table bookings, delivery, cancellations and complaints work at Asian Castle, Sharjah.
+- [Food Safety](https://asiancastlerestaurant.com/food-safety/): How to keep takeaway food safe, reheating, collection, allergens and cross-contact.
