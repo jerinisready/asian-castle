@@ -356,6 +356,8 @@ export interface MenuRegistryContent {
   }
   /** Said once, so rows can show bare numbers. */
   priceNote: string
+  /** Explains the day bar under each dish. */
+  barKey: string
   indexLabel: string
   /** "Show: All day, Now, Breakfast ...". An option with a `minute` shows the menu as it is at that time. */
   picker: {

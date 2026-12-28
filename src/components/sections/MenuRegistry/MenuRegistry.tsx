@@ -140,6 +140,7 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
           <div ref={flip} className={styles.content}>
             <div className={styles.tools} data-print="hide">
               <p className={cx('type-body-sm', styles.note)}>{content.priceNote}</p>
+              {at !== undefined && <p className={cx('type-body-sm', styles.note)}>{content.barKey}</p>}
               {change && <p className={cx('type-label-md', styles.change)}>{change}</p>}
               {shut && (
                 <p className={cx('type-body-md', styles.shut)}>
@@ -287,6 +288,7 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
                               sizes={sizes.length > 1 ? sizes : undefined}
                               later={!isReady(dish)}
                               until={untilText(dish)}
+                              nowMinute={at}
                               onAdd={onAddDish}
                             />
                           )
