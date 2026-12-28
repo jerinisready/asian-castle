@@ -1,6 +1,6 @@
 import { sectionIds } from './sectionIds.ts'
 
-export type PageId = 'home' | 'menu' | 'order' | 'reserve' | 'bulk' | 'story' | 'visit' | 'faq' | 'privacy'
+export type PageId = 'home' | 'menu' | 'order' | 'reserve' | 'bulk' | 'story' | 'visit' | 'faq' | 'privacy' | 'terms' | 'foodSafety'
 
 export interface PageDef {
   id: PageId
@@ -104,5 +104,21 @@ export const pages: PageDef[] = [
     title: 'Privacy & Allergens · Asian Castle',
     description: 'What this site keeps in your browser, how your WhatsApp messages are handled, and how to ask about allergens.',
     sections: ['privacy'],
+  },
+  {
+    id: 'terms',
+    path: '/terms',
+    label: 'Terms',
+    title: 'Terms for Orders & Bookings · Asian Castle',
+    description: 'How orders, table bookings, delivery, cancellations and complaints work at Asian Castle, Sharjah.',
+    sections: ['terms'],
+  },
+  {
+    id: 'foodSafety',
+    path: '/food-safety',
+    label: 'Food Safety',
+    title: 'Food Safety & Packed Food · Asian Castle',
+    description: 'How to keep takeaway food safe, reheating, collection, allergens and cross-contact.',
+    sections: ['food-safety'],
   },
 ]

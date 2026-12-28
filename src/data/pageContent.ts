@@ -38,6 +38,16 @@ export const pageHeads: Record<Exclude<PageId, 'home'>, PageHead> = {
     title: 'Questions & Answers',
     intro: 'Search, or browse by topic. If yours is not here, ask us on WhatsApp.',
   },
+  terms: {
+    eyebrow: { icon: 'verified_user', label: 'Terms' },
+    title: 'Orders & Bookings',
+    intro: 'How ordering and booking with us works, in plain words.',
+  },
+  foodSafety: {
+    eyebrow: { icon: 'health_and_safety', label: 'Food Safety' },
+    title: 'Food Safety & Packed Food',
+    intro: 'General guidance for food you take home, and how to tell us about allergies.',
+  },
   privacy: {
     eyebrow: { icon: 'lock', label: 'Privacy & Allergens' },
     title: 'Privacy & Allergens',

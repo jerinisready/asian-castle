@@ -5,6 +5,8 @@
  */
 import { events } from './data/bulk'
 import { faq as faqPage } from './data/faq'
+import { foodSafety } from './data/foodSafety'
+import { terms } from './data/terms'
 import { hero, signature } from './data/home'
 import { menuChapters, menuItems, UNTIL_CLOSE } from './data/menu'
 import { pageHeads } from './data/pageContent'
@@ -14,7 +16,7 @@ import { restaurantSchema, siteUrl } from './data/seo'
 import { site } from './data/site'
 import { story } from './data/story'
 import { visit } from './data/visit'
-import type { MenuItem, StoryContent } from './data/types'
+import type { MenuItem, PrivacyContent, StoryContent } from './data/types'
 import { formatMinute } from './utils/sky'
 
 export { pages, siteUrl }
@@ -49,6 +51,10 @@ const menuList = () =>
 const paragraphs = (content: StoryContent) =>
   content.paragraphs.map((parts) => el('p', parts.map((part) => (typeof part === 'string' ? part : part.text)).join(''))).join('')
 
+const policy = (content: PrivacyContent) =>
+  (content.allergen ? el('h2', content.allergen.title) + el('p', content.allergen.text) : '') +
+  content.sections.map((section) => el('h2', section.title) + el('p', section.intro ?? '') + list(section.items) + el('p', section.outro ?? '')).join('')
+
 const BODY: Record<string, () => string> = {
   home: () =>
     el('p', hero.description) +
@@ -64,10 +70,9 @@ const BODY: Record<string, () => string> = {
   visit: () =>
     el('h2', visit.hours.title) + hours() + el('p', visit.parking.text),
   faq: () => faqPage.groups.map((group) => el('h2', group.title) + faq(group.items)).join(''),
-  privacy: () =>
-    el('h2', privacy.allergen.title) +
-    el('p', privacy.allergen.text) +
-    privacy.sections.map((section) => el('h2', section.title) + el('p', section.intro ?? '') + list(section.items) + el('p', section.outro ?? '')).join(''),
+  privacy: () => policy(privacy),
+  terms: () => policy(terms),
+  foodSafety: () => policy(foodSafety),
 }
 
 /** `root` leads back to the site's top folder from the page's own ('./' or '../'). */

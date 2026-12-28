@@ -109,6 +109,8 @@ export interface OpeningWindow {
 export interface SiteInfo {
   name: string
   legalName: string
+  /** Empty until supplied. */
+  licenceNumber: string
   tagline: string
   logo: ImageAsset
   addressLines: [string, string]
@@ -432,6 +434,7 @@ export interface CommunityContent {
 export interface FooterContent {
   about: { icon: IconName; description: string; eyebrow: string }
   hours: { heading: string; icon: IconName }
+  licenceLabel: string
   contact: { heading: string; phoneLabel: string; phoneIcon: IconName; whatsappLabel: string; whatsappIcon: IconName; emailLabel: string }
   partners: { heading: string; description: string }
   copyright: string
@@ -683,5 +686,6 @@ export interface FindUsContent {
 
 export interface PrivacyContent {
   sections: Array<{ icon: IconName; title: string; intro?: string; items: string[]; outro?: string }>
-  allergen: { icon: IconName; title: string; text: string; ask: string; call: string }
+  /** The callout on top, with WhatsApp and call buttons. */
+  allergen?: { icon: IconName; title: string; text: string; ask: string; call: string }
 }

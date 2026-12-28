@@ -14,6 +14,8 @@ const stream = `${BASE}stream/viacheslavstarostin-arabic-arabic-music-627656`
 export const site: SiteInfo = {
   name: 'Asian Castle',
   legalName: 'Asian Castle Restaurant L.L.C.',
+  // Trade licence number: shown in the footer once the owner supplies it (and the tax number, if registered).
+  licenceNumber: '',
   tagline: 'Multi Cuisine • Bu Shaghara',
   logo: images.logo,
   addressLines: ['38th Street, Bu Shaghara', 'Sharjah, United Arab Emirates'],
@@ -69,6 +71,8 @@ export const header: HeaderContent = {
     { id: 'bulk', label: 'Bulk Orders & Events', href: pageHref('/events') },
     { id: 'faq', label: 'FAQ', href: pageHref('/faq') },
     { id: 'privacy', label: 'Privacy & Allergens', href: pageHref('/privacy') },
+    { id: 'terms', label: 'Terms', href: pageHref('/terms') },
+    { id: 'foodSafety', label: 'Food Safety', href: pageHref('/food-safety') },
   ],
   reserve: { label: 'Reserve Table', icon: 'calendar_today', href: pageHref('/reserve') },
   cartLabel: 'Your Order',
@@ -103,6 +107,7 @@ export const footer: FooterContent = {
     eyebrow: 'Bu Shaghara • Sharjah • UAE',
   },
   hours: { heading: 'Opening Hours', icon: 'schedule' },
+  licenceLabel: 'Trade licence',
   contact: {
     heading: 'Contact Us',
     phoneLabel: 'Show number',
@@ -126,7 +131,11 @@ export const footer: FooterContent = {
     { label: 'Visit Us', href: pageHref('/visit') },
     { label: 'FAQ', href: pageHref('/faq') },
   ],
-  legalLinks: [{ label: 'Privacy & Allergens', href: pageHref('/privacy') }],
+  legalLinks: [
+    { label: 'Privacy & Allergens', href: pageHref('/privacy') },
+    { label: 'Terms', href: pageHref('/terms') },
+    { label: 'Food Safety', href: pageHref('/food-safety') },
+  ],
   // Required by the free Open-Meteo licence. Remove when a paid key or another source is chosen (see utils/weather.ts).
   weatherCredit: { label: 'Weather data by Open-Meteo.com', href: 'https://open-meteo.com/' },
   credits: {
