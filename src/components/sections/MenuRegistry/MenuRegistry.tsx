@@ -3,7 +3,7 @@ import type { Dish, MenuRegistryContent } from '../../../data/types'
 import { useFlip } from '../../../hooks/useFlip'
 import { useActiveSection } from '../../../hooks/useActiveSection'
 import { cx } from '../../../utils/cx'
-import { availability, SIZE } from '../../../utils/menu'
+import { availability, servedLabel, SIZE } from '../../../utils/menu'
 import { matchesDish, searchTerms } from '../../../utils/menuSearch'
 import { reducedMotion } from '../../../utils/motion'
 import { changeoverLine, shortTime } from '../../../utils/moments'
@@ -78,6 +78,15 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
 
   // Always in the menu's own order, morning first: the hour changes what each row says, never where it sits.
   const chapters = content.chapters.filter((chapter) => found.some((dish) => dish.category === chapter.id))
+  /** "Served …" when every one of these dishes keeps the same hours; nothing where they differ. */
+  const servedHours = (dishes: Dish[]) => {
+    const [first] = dishes
+    const window = first?.window
+    const same = window && dishes.every((dish) => dish.window?.from === window.from && dish.window.to === window.to)
+    return same ? servedLabel(window) : null
+  }
+  const groupHours = (chapter: string, label: string) =>
+    servedHours(content.dishes.filter((dish) => dish.category === chapter && (dish.tag?.label ?? '') === label))
   /** Half and Full of one dish share a row; the price list keeps them as two, so an order still names the size. */
   const rows = (dishes: Dish[]) => {
     const bySize = new Map<string, Dish[]>()
@@ -256,14 +265,18 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
                 else all.push({ label, dishes: [dish] })
                 return all
               }, [])
+              // From the chapter's whole list, so a search never changes what a heading says.
+              const hoursLine = servedHours(content.dishes.filter((dish) => dish.category === chapter.id))
               return (
                 <section key={chapter.id} id={chapterId(chapter.id)} className={styles.chapter} aria-labelledby={`${chapterId(chapter.id)}-title`}>
                   <h2 id={`${chapterId(chapter.id)}-title`} className={cx('type-headline-lg', styles.chapterTitle)}>
                     {chapter.label}
                   </h2>
+                  {hoursLine && <p className={cx('type-label-md', styles.hours)}>{hoursLine}</p>}
                   {groups.map((group) => (
                     <div key={group.label} className={styles.group}>
                       {groups.length > 1 && <h3 className={cx('type-label-eyebrow', styles.groupTitle)}>{group.label}</h3>}
+                      {!hoursLine && groupHours(chapter.id, group.label) && <p className={cx('type-label-md', styles.hours)}>{groupHours(chapter.id, group.label)}</p>}
                       <ul className={styles.list}>
                         {rows(group.dishes).map((sizes) => {
                           const dish = sizes[sizes.length - 1]

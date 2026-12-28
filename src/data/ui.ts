@@ -6,13 +6,10 @@ export const ui = {
   closing: 'Closing',
   served: 'Served {from} – {to}',
   servedToClose: 'Served from {from} until closing',
-  /** Under a dish that cannot be had right now: what kind of dish, and the time an order can be for. */
+  /** On a dish that cannot be had right now: the time an order can be for. */
   later: {
-    breakfast: 'Breakfast dish',
-    lunch: 'Lunch dish',
-    evening: 'Evening dish',
-    today: 'for today {time}',
-    tomorrow: 'for tomorrow {time}',
+    today: 'From {time} today',
+    tomorrow: 'From {time} tomorrow',
   },
   askPrice: "Ask for today's price",
   /** What the button above writes. {name} is the dish. */

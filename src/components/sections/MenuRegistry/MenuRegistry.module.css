@@ -237,6 +237,10 @@
   color: var(--color-on-surface);
 }
 
+.hours {
+  color: var(--color-on-surface-variant);
+}
+
 .group {
   display: flex;
   flex-direction: column;
