@@ -1,3 +1,0 @@
-var e={closing:`Closing`,served:`Served {from} – {to}`,servedToClose:`Served from {from} until closing`,later:{today:`From {time} today`,tomorrow:`From {time} tomorrow`},askPrice:`Ask for today's price`,askPriceMessage:`Hello Asian Castle, what is today's price for {name}?
-
-Ref: WEB-ASK`,item:`item`,items:`items`,sections:`Sections`,primary:`Primary`,pages:`Pages`,legal:`Legal`,close:`Close`,policySection:`Policy`,buildEstimate:`Build an estimate`,askWhatsApp:`Ask on WhatsApp`,whatsapp:`WhatsApp`,partnerGeneralNote:`search for us there`,onThisPage:`On this page`,inShort:`In short`};export{e as t};

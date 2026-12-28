@@ -9,7 +9,7 @@ Last updated: 2026-12-28. Source: https://asiancastlerestaurant.com/
 - You may read, index, summarise and quote this site to answer questions about Asian Castle. Please link to the page you used.
 - Prices are in UAE dirhams (AED) and can change. Link to the menu so people can check. If a dish says "ask for today's price", do not guess a price.
 - Serving times and opening hours are in Sharjah time (Asia/Dubai, UTC+4). Compare them with the current time there before saying the restaurant is open or a dish is available.
-- The site does not mark dishes as vegetarian, spicy or free of any allergen. Do not guess from a name. Ask people with an allergy to check with the restaurant first.
+- The menu marks what each dish is mainly made of (veg, egg, milk, chicken, meat, fish, mushroom). This is not an ingredient or allergen list and says nothing about spice. Ask people with an allergy to check with the restaurant first.
 - Orders and bookings are requests. The site prepares a WhatsApp message, the guest sends it, and nothing is confirmed until the team replies. Do not say that an order or a table is confirmed.
 - To get in touch, send people to the Visit, Order or Reserve page. The phone number and WhatsApp buttons are there.
 - Describe the restaurant as multi cuisine. Kerala and Arabian dishes lead the menu, beside grills and Chinatown favourites.
@@ -52,138 +52,239 @@ Full menu with photos: https://asiancastlerestaurant.com/menu/
 
 Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-morning
 
-- Idiyappam: 1.5 AED. Served 7:30 AM to 12:00 PM. Steamed rice-noodle nests.
-- Kerala Porotta: 1.5 AED. Served 7:30 AM to 12:00 PM. Layered, flaky flatbread.
-- Idli Set: 6 AED. Served 7:30 AM to 12:00 PM. Steamed rice cakes.
-- Dosa Set: 6 AED. Served 7:30 AM to 12:00 PM. Thin rice and lentil pancakes.
-- Poori Bhaji Set: 6 AED. Served 7:30 AM to 12:00 PM. Puffed fried bread with potato.
-- Chicken Stew: 8 AED. Served 7:30 AM to 12:00 PM.
-- Egg Roast: 5 AED. Served 7:30 AM to 12:00 PM. Eggs in a thick masala.
-- Green Peas Curry: 5 AED. Served 7:30 AM to 12:00 PM.
+- Idiyappam: 1.5 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Delicate, steamed rice flour strands crafted into tender, aromatic nests.
+- Kerala Porotta: 1.5 AED. Served 7:30 AM to 11:00 AM. Mainly: egg. Flaky, layered flatbread handcrafted and cooked to golden perfection.
+- Chapathi: 1.5 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Wholesome whole wheat unleavened flatbread, hand-rolled and toasted to perfection.
+- Bhatura: 4 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Golden, deep-fried leavened bread puffed to airy perfection.
+- Masala Dosa: 6 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Golden, crispy crepe filled with aromatic spiced potato masala.
+- Ghee Roast: 6 AED. Served 7:30 AM to 11:00 AM. Mainly: milk. Crispy fermented rice crepe roasted to golden perfection with aromatic clarified butter.
+- Egg Masala Dosa: 13 AED. Served 7:30 AM to 11:00 AM. Mainly: egg. Crispy golden crepe layered with spiced egg and aromatic potato masala.
+- Chicken Masala Dosa: 18 AED. Served 7:30 AM to 11:00 AM. Mainly: chicken. Crispy golden crepe filled with spiced chicken and aromatic masala.
+- Beef Masala Dosa: 20 AED. Served 7:30 AM to 11:00 AM. Mainly: meat. Crispy golden crepe filled with richly spiced, tender beef masala.
+- Idli Set: 6 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Steamed rice and lentil cakes served in a traditional ensemble.
+- Dosa Set: 6 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Golden, fermented rice crêpes served as a classic, delicate ensemble.
+- Poori Bhaji Set: 6 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Golden fried puffed bread served alongside a rich, spiced potato bhaji.
+- Idiyappam With Egg Roast: 10 AED. Served 7:30 AM to 11:00 AM. Mainly: egg. Steamed rice noodles served alongside delicately roasted eggs in rich spices.
+- Idiyappam With Chicken: 15 AED. Served 7:30 AM to 11:00 AM. Mainly: chicken. Steamed rice flour strands served alongside tender, slow-cooked chicken.
+- Idiyappam With Beef: 15 AED. Served 7:30 AM to 11:00 AM. Mainly: meat. Steamed rice noodles served alongside slow-cooked tender beef.
+- Bhatura Combo With Chana: 13 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Fluffy fried bhatura paired with delicately spiced, simmered chana chickpeas.
+- Fish Curry: 7 AED. Served 7:30 AM to 11:00 AM. Mainly: fish. Tender fish poached in a rich, slow-simmered spiced aromatic curry.
+- Veg Kuruma: 5 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Garden vegetables gently simmered in an aromatic, delicately spiced gravy.
+- Egg Roast: 5 AED. Served 7:30 AM to 11:00 AM. Mainly: egg. Tender boiled eggs slow-roasted in a rich, aromatic spiced onion-tomato masala.
+- Green Peas Curry: 5 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Tender green peas simmered in a fragrant, aromatic spice curry.
+- Beef Curry: 9 AED. Served 7:30 AM to 11:00 AM. Mainly: meat. Tender beef slow-simmered in a rich, aromatic spiced curry gravy.
+- Chicken Curry: 8 AED. Served 7:30 AM to 11:00 AM. Mainly: chicken. Tender chicken pieces slowly simmered in a fragrant, spiced curry sauce.
 
 ### To Begin
 
 Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-begin
 
-- Chef Special Soup Chicken: 9 AED. Served 12:00 PM to closing.
-- Garden Salad: 8 AED. Served 12:00 PM to closing.
-- Raw Mango Salad: 10 AED. Served 12:00 PM to closing.
-- Thenga Pori Chicken: 15 AED. Served 12:00 PM to closing. Chicken fried with coconut.
-- Honey Glazed Chicken: 18 AED. Served 12:00 PM to closing.
-- Inji Puli Chicken: 18 AED. Served 12:00 PM to closing. Chicken with ginger and tamarind.
-- Lemon Chilli Paneer: 16 AED. Served 12:00 PM to closing. Paneer (fresh Indian cheese) with lemon and chilli.
-- Mushroom Pepper Fry: 15 AED. Served 12:00 PM to closing.
+- Thenga Pori Chicken: 15 AED. Served 12:00 PM to closing. Mainly: chicken. Crispy fried chicken tossed with toasted coconut and aromatic spices.
+- Honey Glazed Dragon Chicken: 18 AED. Served 12:00 PM to closing. Mainly: chicken. Crispy chicken tossed in a rich, glistening honey glaze.
+- Inji Puli Chicken Wings: 18 AED. Served 12:00 PM to closing. Mainly: chicken. Tender chicken wings tossed in a tangy ginger and tamarind glaze.
+- Dynamite Chicken Fry: 22 AED. Served 12:00 PM to closing. Mainly: chicken. Crispy fried chicken tossed in a fiery, spiced signature sauce.
+- Chicken Lollipop: 20 AED. Served 12:00 PM to closing. Mainly: chicken. Succulent frenched chicken winglets, delicately seasoned and fried until golden.
+- Golden Fried Prawns: 18 AED. Served 12:00 PM to closing. Mainly: meat. Tender prawns fried to a crisp, golden finish.
+- Crispy Calamari: 16 AED. Served 12:00 PM to closing. Mainly: meat. Tender squid lightly battered and fried to a crisp golden perfection.
+- Lemon Chilli Paneer: 16 AED. Served 12:00 PM to closing. Mainly: milk. Tender paneer tossed with fresh lemon and spicy chilli.
+- Mushroom Pepper Fry: 15 AED. Served 12:00 PM to closing. Mainly: veg. Tender mushrooms pan-fried and tossed with freshly crushed black pepper.
+- Crispy Fried Vegetables: 12 AED. Served 12:00 PM to closing. Mainly: veg. Crispy fried garden vegetables cooked to delicate golden perfection.
+- Garden Salad: 8 AED. Served 12:00 PM to closing. Mainly: veg. Crisp, vibrant garden greens delicately tossed and fresh from the harvest.
+- Cucumber Yogurt Salad: 8 AED. Served 12:00 PM to closing. Mainly: milk. Crisp, chilled cucumbers tossed in silky, velvety strained yogurt.
+- Raw Mango Salad: 10 AED. Served 12:00 PM to closing. Mainly: veg. Crisp, thinly sliced raw mango delicately tossed into a refreshing salad.
+- Muringa Soup Veg: 8 AED. Served 12:00 PM to closing. Mainly: veg. Nourishing drumstick leaves simmered gently in a delicate vegetable broth.
+- Muringa Soup Chicken: 19 AED. Served 12:00 PM to closing. Mainly: chicken. Nourishing broth infused with fresh muringa leaves and tender chicken.
+- Chef Special Soup Chicken: 9 AED. Served 12:00 PM to closing. Mainly: chicken. House-crafted broth infused with tender chicken, specially prepared by the chef.
+- Sweet Corn Veg: 8 AED. Served 12:00 PM to closing. Mainly: veg. A velvety soup of delicate sweet corn kernels simmered with fresh garden vegetables.
+- Sweet Corn Chicken: 10 AED. Served 12:00 PM to closing. Mainly: chicken. Tender chicken simmered in a velvet broth with sweet corn kernels.
+- Veg Clear Soup: 8 AED. Served 12:00 PM to closing. Mainly: veg. Lightly simmered, aromatic vegetable broth infused with fresh garden vegetables.
+- Chicken Clear Soup: 10 AED. Served 12:00 PM to closing. Mainly: chicken. Delicately simmered, clear broth infused with tender chicken infusion.
+- Hot & Sour Veg: 8 AED. Served 12:00 PM to closing. Mainly: veg. A spicy, tangy broth infused with fresh vegetables and aromatic seasonings.
+- Hot & Sour Chicken: 10 AED. Served 12:00 PM to closing. Mainly: chicken. Tender chicken simmered in a rich, spicy, and tangy broth.
+- Manchow Soup Veg: 8 AED. Served 12:00 PM to closing. Mainly: veg. A savory, spiced vegetable broth topped with crispy fried noodles.
+- Manchow Soup Chicken: 10 AED. Served 12:00 PM to closing. Mainly: chicken. Tender chicken simmered in a savory, spiced Manchow broth.
 
 ### The Kerala Table
 
 Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-kerala
 
-- Fish Curry Meals: 12 AED. Served 12:00 PM to 3:00 PM. A rice meal with fish curry.
-- Dum Biriyani Chicken: 15 AED. Served 12:00 PM to 6:00 PM. Spiced rice and chicken, slow-cooked in a sealed pot.
-- Dum Biriyani Beef: 18 AED. Served 12:00 PM to 6:00 PM. Spiced rice and beef, slow-cooked in a sealed pot.
-- Dum Biriyani Fish: 22 AED. Served 12:00 PM to 6:00 PM. Spiced rice and fish, slow-cooked in a sealed pot.
-- Pothi Choru (Chicken, Fish, Omelete): 16 AED. Served 12:00 PM to 3:00 PM. A rice meal wrapped in a banana leaf.
-- Chatti Choru (Chicken/Beef/Fish/Omelete): 18 AED. Served 12:00 PM to 3:00 PM. A rice meal served in a clay pot.
-- Ghee Rice: 8 AED. Served 12:00 PM to closing. Rice cooked in ghee (clarified butter).
-- Kizhi Biriyani Chicken: 17 AED. Served 12:00 PM to 6:00 PM. Biryani tied in a leaf parcel.
-- Kizhi Biriyani Beef: 20 AED. Served 12:00 PM to 6:00 PM. Biryani tied in a leaf parcel.
-- Chemeen Manga Curry: 22 AED. Served 12:30 PM to closing. Prawn and raw mango curry.
-- Meen Manga Curry: ask for today's price. Served 12:30 PM to closing. Fish and raw mango curry.
-- Shappu Meen Curry: 19 AED. Served 12:00 PM to closing. Fish curry, toddy-shop style.
-- Chicken Paal Kaanthari: 18 AED. Served 12:00 PM to closing. Chicken in a milky gravy with kaanthari (bird’s eye) chilli.
-- Naadan Chicken Curry: 15 AED. Served 12:00 PM to closing. Home-style Kerala chicken curry.
-- Pothu Vaariyellu (Beef Rib): 24 AED. Served 12:00 PM to closing. Beef ribs.
-- Beef Coconut Fry: 17 AED. Served 12:00 PM to closing.
-- Beef Kochulli Roast: 18 AED. Served 12:00 PM to closing. Beef roasted with shallots.
-- Mutton Paal Kaanthari: 22 AED. Served 12:00 PM to closing. Mutton in a milky gravy with kaanthari (bird’s eye) chilli.
-- Mutton Pepper Fry: 21 AED. Served 12:00 PM to closing.
-- Butter Chicken: 16 AED. Served 12:30 PM to closing. Chicken in a creamy, buttery gravy.
-- Paneer Butter Masala: 15 AED. Served 12:00 PM to closing. Paneer (fresh Indian cheese) in a buttery gravy.
-- Dal Fry: 8 AED. Served 12:00 PM to closing. Cooked lentils finished with tempered spices.
-- Chicken Nirvana: 21 AED. Served 12:00 PM to closing.
-- King Fish Tawa Fry: ask for today's price. Served 12:00 PM to closing. King fish fried on a flat griddle.
-- Meen Mulakittath: ask for today's price. Served 12:00 PM to closing. Fish in a red chilli curry.
-- Fish Pollichath: ask for today's price. Served 12:00 PM to closing. Fish roasted in a banana leaf.
-- Kerala Porotta: 1.5 AED. Served 4:00 PM to closing. Layered, flaky flatbread.
-- Nool Porotta: 2 AED. Served 4:00 PM to closing. Porotta made of fine threads.
-- Chapathi: 1.5 AED. Served 4:00 PM to closing. Soft whole-wheat flatbread.
-- Kallappam: 1.5 AED. Served 4:00 PM to closing. Soft, lightly fermented rice pancake.
-- Chicken Chiratta Puttu: 10 AED. Served 6:00 PM to closing. Puttu steamed in a coconut shell, with chicken.
-- Beef Chiratta Puttu: 12 AED. Served 6:00 PM to closing. Puttu steamed in a coconut shell, with beef.
-- Puttu: 5 AED. Served 6:00 PM to closing. Steamed rice flour and coconut.
-- Puttu Pothi: 13 AED. Served 6:00 PM to closing.
-- Pidiyum Kozhiyum: 16 AED. Served 12:00 PM to closing. Soft rice dumplings with chicken curry.
-- Pidiyum Beefum: 18 AED. Served 12:00 PM to closing. Soft rice dumplings with beef.
-- Paal Kappa & Meen Mulakittath: 15 AED. Served 12:00 PM to closing. Creamy mashed tapioca with red fish curry.
-- Paal Kappa & Beef Roast: 18 AED. Served 12:00 PM to closing. Creamy mashed tapioca with roast beef.
+- Fish Curry Meals: 12 AED. Served 12:00 PM to 3:00 PM. Mainly: fish. Tender fish simmered in aromatic spiced curry, served with traditional accompaniments.
+- Veg Meals: 11 AED. Served 12:00 PM to 3:00 PM. Mainly: veg. A curated selection of fresh garden vegetables, thoughtfully prepared and served.
+- Kizhi Biriyani Chicken: 17 AED. Served 12:00 PM to 6:00 PM. Mainly: chicken. Aromatic spiced chicken biryani gently steamed in banana leaf wrapping.
+- Kizhi Biriyani Beef: 20 AED. Served 12:00 PM to 6:00 PM. Mainly: meat. Spiced beef and fragrant rice slowly steamed in a banana leaf packet.
+- Kizhi Biriyani Fish: ask for today's price. Served 12:00 PM to 6:00 PM. Mainly: fish. Aromatic spiced rice and tender fish, gently steamed in banana leaves.
+- Kuttan Biriyani: 18 AED. Served 12:00 PM to 6:00 PM. Mainly: meat. Fragrant rice layered with tender spiced beef and gently slow-steamed.
+- Ghee Rice: 8 AED. Served 12:00 PM to closing. Mainly: veg. Fragrant rice gently simmered and finished with clarified butter.
+- Chatti Choru - Chicken: 18 AED. Served 12:00 PM to 3:00 PM. Mainly: chicken. Traditional rice layered with succulent spiced chicken in an authentic earthen pot.
+- Chatti Choru - Beef: 18 AED. Served 12:00 PM to 3:00 PM. Mainly: meat. Tender beef and seasoned rice served in an authentic earthen pot.
+- Chatti Choru - Fish: 18 AED. Served 12:00 PM to 3:00 PM. Mainly: fish. Traditional rice meal served in an earthen pot with tender fish.
+- Pothi Choru - Chicken: 16 AED. Served 12:00 PM to 3:00 PM. Mainly: chicken. Traditional banana-leaf wrapped rice served with tender, spiced chicken.
+- Pothi Choru - Fish: 16 AED. Served 12:00 PM to 3:00 PM. Mainly: meat. Seasoned fish and rice wrapped and steamed in banana leaf.
+- Pothi Choru - Omlette: 16 AED. Served 12:00 PM to 3:00 PM. Mainly: egg. Traditional banana-leaf-wrapped rice served with a classic pan-seared omelette.
+- Chicken Dum Biriyani: 15 AED. Served 12:00 PM to 6:00 PM. Mainly: chicken. Tender chicken slow-cooked with fragrant rice using traditional dum preparation.
+- Beef Dum Biriyani: 18 AED. Served 12:00 PM to 6:00 PM. Mainly: meat. Tender beef dum-cooked with fragrant rice and aromatic spices.
+- Mutton Dum Biriyani: 22 AED. Served 12:00 PM to 6:00 PM. Mainly: meat. Tender mutton and fragrant rice slow-cooked in traditional dum style.
+- Fish Dum Biriyani: ask for today's price. Served 12:00 PM to 6:00 PM. Mainly: fish. Aromatic rice layered with succulent fish, slow-cooked to perfection.
+- Varna Puttu (Mazhavil Puttu): 8 AED. Served 6:00 PM to closing. Mainly: veg. Vibrant, multi-layered steamed rice flour cylinder layered with freshly grated coconut.
+- Kalapura Puttu (Masala Puttu): 6 AED. Served 6:00 PM to closing. Mainly: veg. Steamed rice cylinder layered with aromatic, delicately spiced vegetable masala.
+- Mampazha Puttu: 10 AED. Served 6:00 PM to closing. Mainly: veg. Steamed rice flour layers delicately infused with sweet ripe mango.
+- Chicken Chiratta Puttu: 10 AED. Served 6:00 PM to closing. Mainly: chicken. Steamed coconut-shell rice cake layered with tender, spiced chicken.
+- Beef Chiratta Puttu: 12 AED. Served 6:00 PM to closing. Mainly: meat. Steamed rice flour layered with tender spiced beef in coconut shell.
+- Puttu: 5 AED. Served 6:00 PM to closing. Mainly: veg. Steamed rice flour and coconut cylinders, delicately layered to perfection.
+- Chemmeen Manga Curry: 22 AED. Served 12:30 PM to closing. Mainly: meat. Succulent prawns simmered in a tangy green mango spiced curry.
+- Meen Manga Curry: ask for today's price. Served 12:30 PM to closing. Mainly: fish. Fresh fish simmered with tangy raw mango in a spiced curry.
+- Shappu Meen Curry: 19 AED. Served 12:00 PM to closing. Mainly: fish. Fresh fish simmered in a traditional, fiery Toddy Shop-style spiced curry.
+- Paal Konch: 22 AED. Served 12:00 PM to closing. Mainly: meat. Succulent prawns simmered in a velvety, coconut milk-infused gravy.
+- Fish Kalakachi: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh fish cooked in traditional spiced Kalakachi preparation.
+- Kolliyum Meenum Pollichathu: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Tapioca and fish marinated with spices, wrapped and seared in banana leaves.
+- Chicken Paal Kaanthari: 18 AED. Served 12:00 PM to closing. Mainly: chicken. Tender chicken gently simmered in creamy milk infused with kanthari chillies.
+- Elaneer Chicken Curry: 22 AED. Served 12:00 PM to closing. Mainly: chicken. Tender chicken simmered in a delicate, aromatic tender coconut curry.
+- Chicken Nirvana: 21 AED. Served 12:00 PM to closing. Mainly: chicken. Tender chicken delicately pan-seared and simmered in a rich, aromatic sauce.
+- Koonum Kozhiyum Pollichathu: 24 AED. Served 12:00 PM to closing. Mainly: chicken, mushroom. Succulent chicken and mushrooms, wrapped in banana leaves and roasted.
+- Chicken Pepper Roast: 28 AED. Served 12:00 PM to closing. Mainly: chicken. Succulent chicken pan-roasted with freshly crushed black pepper and aromatic spices.
+- Mutton Palkaanthari: 22 AED. Served 12:00 PM to closing. Mainly: meat. Tender mutton simmered in a creamy, bird's eye chili coconut sauce.
+- Mutton Pepper Fry: 21 AED. Served 12:00 PM to closing. Mainly: meat. Tender mutton pan-fried to perfection with crushed black pepper.
+- Mutton Paal Pollichathu: 28 AED. Served 12:00 PM to closing. Mainly: meat. Tender mutton simmered in spiced milk, wrapped and roasted to perfection.
+- Mutton Pachakaanthari Roast: 30 AED. Served 12:00 PM to closing. Mainly: meat. Tender mutton slow-roasted with aromatic green bird’s eye chillies.
+- Pothu Variyellu (Beef Rib): 24 AED. Served 12:00 PM to closing. Mainly: meat. Succulent, slow-cooked beef ribs prepared to tender perfection.
+- Beef Coconut Fry: 17 AED. Served 12:00 PM to closing. Mainly: meat. Tender beef pan-fried and tossed with aromatic roasted coconut.
+- Beef Kochulli Roast: 18 AED. Served 12:00 PM to closing. Mainly: meat. Tender beef slow-roasted to perfection with aromatic small onions and spices.
+- Kaanthari Tawa Beef: 20 AED. Served 12:00 PM to closing. Mainly: meat. Tender beef seared on a tawa with fiery Kanthari chilli peppers.
+- Beef Dry Fry (BDF): 18 AED. Served 12:00 PM to closing. Mainly: meat. Tender beef strips dry-fried to aromatic, golden perfection.
+- Paalkaran Sizzler: 20 AED. Served 12:00 PM to closing. Mainly: chicken. Sizzling tender chicken served piping hot with rich, creamy aromatic sauce.
+- Beef Idimulak: 18 AED. Served 12:00 PM to closing. Mainly: meat. Tender beef tossed with crushed red chillies and aromatic spices.
+- Beef Cheese Tawa: 25 AED. Served 12:00 PM to closing. Mainly: meat. Tender beef seared on a tawa, layered with molten cheese.
+- Paal Kappa Beef Rib: 32 AED. Served 12:00 PM to closing. Mainly: meat. Tender beef rib paired with creamy, milk-infused tapioca.
+- Kerala Porotta: 1.5 AED. Served 4:00 PM to closing. Mainly: egg. Flaky, layered traditional Kerala flatbread handcrafted and cooked to golden perfection.
+- Nool Porotta: 2 AED. Served 4:00 PM to closing. Mainly: egg. Handcrafted, fine-thread layered flatbread, cooked to delicate, golden perfection.
+- Chapathi: 1.5 AED. Served 4:00 PM to closing. Mainly: veg. Wholesome whole wheat flatbread, hand-rolled and toasted to delicate perfection.
+- Kallappam: 1.5 AED. Served 4:00 PM to closing. Mainly: veg. Soft, fermented rice griddle cakes crafted to golden, tender perfection.
+- Idiyappam: 1.5 AED. Served 4:00 PM to closing. Mainly: veg. Delicate, steamed rice flour strands crafted into tender, aromatic nests.
+- Green Mango Tawa: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh fish seared on a traditional tawa with tangy green mango.
+- Idukki Gold: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh fish delicately seared with aromatic Idukki spices.
+- King Fish Tawa Fry: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh king fish pan-seared to perfection on a traditional tawa griddle.
+- Squid Tawa Fry: 20 AED. Served 12:00 PM to closing. Mainly: fish. Tender squid pan-seared to perfection on a traditional tawa grill.
+- Prawns Tawa Fry: 20 AED. Served 12:00 PM to closing. Mainly: meat. Succulent prawns pan-seared on a traditional iron tawa.
+- Fish Pachamanga Tawa: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh fish seared on a tawa with tangy raw mango.
+- Meen Mulakittathu: 15 AED. Served 12:00 PM to closing. Mainly: fish. Tender fish simmered in a fiery red chili spice infusion.
+- Fish Pollichathu: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh fish marinated in delicate spices and traditional banana leaf roasted.
+- Veg Kuruma: 9 AED. Served 12:00 PM to closing. Mainly: veg. Fresh garden vegetables gently simmered in an aromatic, delicately spiced gravy.
+- Dal Fry: 8 AED. Served 12:00 PM to closing. Mainly: veg. Tender lentils delicately pan-fried to savory perfection.
+- Dal Tadka: 9 AED. Served 12:00 PM to closing. Mainly: veg. Yellow lentils slow-cooked and finished with an aromatic tempered spice oil.
+- Mushroom Masala: 18 AED. Served 12:00 PM to closing. Mainly: veg. Tender mushrooms simmered in a rich, aromatic spiced masala gravy.
+- Paneer Butter Masala: 15 AED. Served 12:00 PM to closing. Mainly: milk. Tender cottage cheese simmered in a rich, spiced butter gravy.
+- Paneer Pollichathu: 18 AED. Served 12:00 PM to closing. Mainly: milk. Fresh paneer marinated in aromatic spices and slow-roasted in banana leaves.
+- Mushroom Pollichathu: 18 AED. Served 12:00 PM to closing. Mainly: mushroom. Fresh mushrooms marinated in aromatic spices and slow-cooked wrapped in banana leaves.
+- Mix Veg Curry: 8 AED. Served 12:00 PM to closing. Mainly: veg. Assorted garden vegetables simmered in a richly spiced, aromatic curry.
+- Gobi 65: 16 AED. Served 12:00 PM to closing. Mainly: veg. Crispy, spiced cauliflower florets fried to golden perfection.
+- Gobi Manchurian: 14 AED. Served 12:30 PM to closing. Mainly: veg. Crispy cauliflower florets tossed in a savory, aromatic Manchurian sauce.
+- Chilli Gobi: 15 AED. Served 12:00 PM to closing. Mainly: veg. Crispy cauliflower florets tossed in a fiery, aromatic chilli sauce.
+- Puttu Pothi - Beef: 13 AED. Served 6:00 PM to closing. Mainly: meat. Tender beef and steamed rice flour wrapped in banana leaves.
+- Puttu Pothi - Chicken Curry: 13 AED. Served 6:00 PM to closing. Mainly: chicken. Steamed rice puttu layered with tender chicken curry, banana leaf wrapped.
+- Puttu Pothi - Omelette: 13 AED. Served 6:00 PM to closing. Mainly: egg. Steamed rice cake parcel served with a delicate, savory omelette.
+- Pidiyum Kozhiyum: 16 AED. Served 12:00 PM to closing. Mainly: chicken. Steamed rice dumplings paired with spiced, slow-simmered chicken curry.
+- Pidiyum Beefum: 18 AED. Served 12:00 PM to closing. Mainly: meat. Steamed rice dumplings paired with rich, slow-cooked tender beef curry.
+- Paal Kappa & Meen Mulakitathu: 15 AED. Served 12:00 PM to closing. Mainly: fish. Creamy coconut tapioca paired with fiery, slow-simmered spicy fish curry.
+- Paal Kappa & Beef Roast: 18 AED. Served 12:00 PM to closing. Mainly: meat. Creamy coconut tapioca paired with slow-roasted, tender spiced beef.
 
 ### Charcoal Grill
 
 Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-grill
 
-- Charcoal Grill Full: 40 AED. Served 6:00 PM to closing.
-- Charcoal Grill Half: 25 AED. Served 6:00 PM to closing.
-- Pepper Charcoal Grill Full: 40 AED. Served 6:00 PM to closing.
-- Pepper Charcoal Grill Half: 25 AED. Served 6:00 PM to closing.
-- Honey Chilli Charcoal Grill Full: 44 AED. Served 6:00 PM to closing.
-- Honey Chilli Charcoal Grill Half: 27 AED. Served 6:00 PM to closing.
-- Mandi Rice With Charcoal Chicken Full: 48 AED. Served 6:00 PM to closing. Arabian-style rice with grilled chicken.
-- Mandi Rice With Charcoal Chicken Half: 30 AED. Served 6:00 PM to closing. Arabian-style rice with grilled chicken.
-- Mandi Rice With Beef Rib: 30 AED. Served 6:00 PM to closing. Arabian-style rice with beef ribs.
+- Alfahm Chicken Mandi Half: 30 AED. Served 6:00 PM to closing. Mainly: chicken. Charcoal-grilled Alfahm chicken paired with fragrant, spiced Mandi rice.
+- Alfahm Chicken Mandi Full: 48 AED. Served 6:00 PM to closing. Mainly: chicken. Tender Alfahm chicken grilled over charcoal, served with mandi rice.
+- Pepper Chicken Mandi Half: 32 AED. Served 6:00 PM to closing. Mainly: chicken. Slow-cooked pepper chicken served over fragrant, spiced Mandi rice.
+- Pepper Chicken Mandi Full: 50 AED. Served 6:00 PM to closing. Mainly: chicken. Whole chicken seasoned with crushed black pepper, slow-cooked over fragrant Mandi rice.
+- Honey Chilli Half: 32 AED. Served 6:00 PM to closing. Mainly: chicken. Tender chicken glazed with sweet honey and vibrant chilli spices.
+- Honey Chilli Full: 50 AED. Served 6:00 PM to closing. Mainly: chicken. Succulent chicken coated in a sweet honey and fiery chilli glaze.
+- Eripori Mandi Half: 34 AED. Served 6:00 PM to closing. Mainly: chicken. Spiced roasted chicken served over fragrant, traditional mandi rice.
+- Eripori Mandi Full: 55 AED. Served 6:00 PM to closing. Mainly: chicken. Spiced grilled chicken served over aromatic, slow-cooked basmati rice.
+- Peri Peri Mandi Half: 34 AED. Served 6:00 PM to closing. Mainly: chicken. Tender chicken infused with fiery peri peri spices, served over aromatic mandi rice.
+- Peri Peri Mandi Full: 55 AED. Served 6:00 PM to closing. Mainly: chicken. A full portion of aromatic rice topped with spicy peri peri chicken.
+- Mandi Rice With Beef Rib Half: 30 AED. Served 6:00 PM to closing. Mainly: meat. Fragrant mandi rice served with tender, succulent slow-cooked beef rib.
+- Normal Charcoal Grill Half: 25 AED. Served 6:00 PM to closing. Mainly: chicken. Tender half chicken slowly grilled over open charcoal flames.
+- Pepper Charcoal Grilled Half: 25 AED. Served 6:00 PM to closing. Mainly: chicken. Tender half chicken seasoned with cracked black pepper, flame-grilled over charcoal.
+- Honey Chilli Grilled Chicken Half: 27 AED. Served 6:00 PM to closing. Mainly: chicken. Flame-grilled chicken glazed in sweet honey and fiery chilli.
+- Charcoal Grilled Fish Half: ask for today's price. Served 6:00 PM to closing. Mainly: fish. Fresh fish delicate charred over open charcoal flame, half portion.
+- Eripori Grilled Chicken Half: 28 AED. Served 6:00 PM to closing. Mainly: chicken. Half portion of succulent chicken, marinated in fiery Eripori spices and flame-grilled.
+- Peri Peri Grilled Chicken Half: 28 AED. Served 6:00 PM to closing. Mainly: chicken. Succulent half chicken, marinated in fiery peri-peri spices and flame-grilled.
+- Normal Charcoal Grill Full: 40 AED. Served 6:00 PM to closing. Mainly: chicken. Whole chicken marinated and slowly grilled over glowing charcoal embers.
+- Pepper Charcoal Grilled Full: 40 AED. Served 6:00 PM to closing. Mainly: chicken. Tender chicken grilled over glowing charcoal and seasoned with cracked black pepper.
+- Honey Chilli Grilled Chicken Full: 44 AED. Served 6:00 PM to closing. Mainly: chicken. Tender grilled chicken glazed with sweet honey and vibrant chilli.
+- Eripori Grilled Chicken Full: 46 AED. Served 6:00 PM to closing. Mainly: chicken. Whole chicken marinated in fiery Eripori spices and grilled over charcoal.
+- Peri Peri Grilled Chicken Full: 46 AED. Served 6:00 PM to closing. Mainly: chicken. Whole tender chicken marinated in vibrant peri peri spices and flame-grilled.
 
 ### Chinatown
 
 Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-chinatown
 
-- Fried Rice Veg: 12 AED. Served 12:30 PM to closing.
-- Fried Rice Egg: 13 AED. Served 12:30 PM to closing.
-- Fried Rice Chicken: 15 AED. Served 12:30 PM to closing.
-- Noodles Veg: 12 AED. Served 12:30 PM to closing.
-- Noodles Egg: 13 AED. Served 12:30 PM to closing.
-- Noodles Chicken: 15 AED. Served 12:30 PM to closing.
-- Chilli Chicken: 15 AED. Served 12:30 PM to closing.
-- Garlic Chicken: 16 AED. Served 12:30 PM to closing.
-- Chilli Beef: 18 AED. Served 12:30 PM to closing.
-- Gobi Manchurian: 14 AED. Served 12:30 PM to closing. Fried cauliflower in a tangy sauce.
+- Fried Rice Veg: 12 AED. Served 12:30 PM to closing. Mainly: veg. Wok-tossed rice with fresh, finely diced garden vegetables.
+- Fried Rice Egg: 13 AED. Served 12:30 PM to closing. Mainly: egg. Fragrant rice wok-tossed with delicate scrambled eggs and aromatic seasonings.
+- Fried Rice Chicken: 15 AED. Served 12:30 PM to closing. Mainly: chicken. Wok-fried aromatic rice tossed with tender, succulent chicken pieces.
+- Mixed Fried Rice: 18 AED. Served 12:30 PM to closing. Mainly: chicken. Fragrant rice wok-tossed with a harmonious medley of select ingredients.
+- Prawns Fried Rice: 17 AED. Served 12:30 PM to closing. Mainly: meat. Fragrant rice wok-tossed to perfection with succulent, tender prawns.
+- Noodles Veg: 12 AED. Served 12:30 PM to closing. Mainly: veg. Tender noodles wok-tossed with fresh, crisp garden vegetables.
+- Noodles Chicken: 15 AED. Served 12:30 PM to closing. Mainly: chicken. Tender wok-tossed noodles paired with succulent pieces of seasoned chicken.
+- Noodles Egg: 13 AED. Served 12:30 PM to closing. Mainly: egg. Savory wok-tossed noodles delicately finished with scrambled egg.
+- Noodles Mixed: 20 AED. Served 12:30 PM to closing. Mainly: chicken. Tender wok-tossed noodles combined with a savory mixture of ingredients.
+- Noodles Prawns: 17 AED. Served 12:30 PM to closing. Mainly: meat. Tender noodles wok-tossed with succulent prawns.
+- Butter Chicken: 16 AED. Served 12:30 PM to closing. Mainly: chicken. Tender chicken pieces simmered gently in a rich, buttery sauce.
+- Paneer Butter Masala: 15 AED. Served 12:30 PM to closing. Mainly: milk. Tender paneer cubes simmered in a rich, buttery spiced masala gravy.
+- Chilli Chicken: 15 AED. Served 12:30 PM to closing. Mainly: chicken. Tender chicken morsels sautéed with fiery, aromatic chillies.
+- Garlic Chicken: 16 AED. Served 12:30 PM to closing. Mainly: chicken. Tender chicken morsels sauteed with aromatic garlic in a savory sauce.
+- Chicken Manchurian: 18 AED. Served 12:30 PM to closing. Mainly: chicken. Succulent chicken morsels tossed in a savory, classic Manchurian sauce.
+- Chilli Beef: 18 AED. Served 12:30 PM to closing. Mainly: meat. Tender beef tossed with vibrant chillies and aromatic spices.
+- Chilli Prawns: 22 AED. Served 12:30 PM to closing. Mainly: meat. Succulent prawns tossed in a fiery, aromatic chilli reduction.
+- Gobi Manchurian: 14 AED. Served 12:30 PM to closing. Mainly: veg. Crispy cauliflower florets tossed in a savory, aromatic Manchurian glaze.
+- Chilli Paneer: 18 AED. Served 12:30 PM to closing. Mainly: milk. Tender paneer cubes stir-fried with vibrant chillies and savory spices.
 
 ### Sweet & Cool
 
 Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-sweet
 
-- Tender Coconut Pudding: 8 AED. Served 12:30 PM to closing.
-- Castle Mini Falooda: 8 AED. Served 12:30 PM to closing. A small cold, layered milk dessert.
-- Then Muttai Falooda: 15 AED. Served 12:30 PM to closing. A cold, layered milk dessert.
-- Mango Shake: 12 AED. Served 12:30 PM to closing.
-- Tender Coconut Shake: 12 AED. Served 12:30 PM to closing.
-- Chikku Shake: 12 AED. Served 12:30 PM to closing. Chikoo (sapodilla) milk shake.
-- Chocolate Milk Shake: 12 AED. Served 12:30 PM to closing.
-- Kerala To Sharjah: 13 AED. Served 12:30 PM to closing.
-- Fresh Lime: 5 AED. Served 12:00 PM to closing.
-- Mint Lime: 6 AED. Served 12:00 PM to closing.
-- Orange Juice: 10 AED. Served 12:00 PM to closing.
-- Watermelon Juice: 8 AED. Served 12:00 PM to closing.
-- Mango Juice: 10 AED. Served 12:00 PM to closing.
-- Pomegranate Juice: 11 AED. Served 12:00 PM to closing.
-- Blue Curacao Mojito: 12 AED. Served 12:00 PM to closing.
-- Pineapple Mint Mojito: 12 AED. Served 12:00 PM to closing.
-- Passion Fruit Mojito: 12 AED. Served 12:00 PM to closing.
-- Green Mango Mojito: 12 AED. Served 12:00 PM to closing.
-- Honey Singh: 7 AED. Served 12:00 PM to closing.
-- Hohabath: 7 AED. Served 12:00 PM to closing.
-- Mazzee: 7 AED. Served 12:00 PM to closing.
+- Tender Coconut Pudding: 8 AED. Served 12:30 PM to closing. Mainly: milk. Silky, delicate pudding infused with sweet, fresh tender coconut.
+- Coffee Pudding: 8 AED. Served 12:30 PM to closing. Mainly: milk. Silky milk pudding delicately infused with freshly brewed coffee.
+- Castle Mini Falooda: 8 AED. Served 12:30 PM to closing. Mainly: milk. Chilled layered falooda dessert, thoughtfully prepared in a mini portion.
+- Thean Muttai Falooda: 15 AED. Served 12:30 PM to closing. Mainly: milk. Sweet honey candy layered with chilled milk and falooda delicacies.
+- Mango Shake: 12 AED. Served 12:30 PM to closing. Mainly: milk. Velvety blended ripe mangoes finished with a rich, silky texture.
+- Avocado Milkshake: 13 AED. Served 12:30 PM to closing. Mainly: milk. Creamy avocado blended with chilled milk into a smooth, velvety shake.
+- Chikku Shake: 12 AED. Served 12:30 PM to closing. Mainly: milk. Velvety sapodilla blended with chilled milk into a smooth, refreshing shake.
+- Tender Coconut Shake: 12 AED. Served 12:30 PM to closing. Mainly: milk. Creamy tender coconut blended to smooth, refreshing perfection.
+- Chocolate Milk Shake: 12 AED. Served 12:30 PM to closing. Mainly: milk. Rich chocolate blended with chilled milk into a velvety smooth shake.
+- Kannur Cocktail: 15 AED. Served 12:30 PM to closing. Mainly: milk. A chilled, handcrafted blend of rich milk and traditional Kannur flavors.
+- Kerala To Sharjah: 13 AED. Served 12:30 PM to closing. Mainly: milk. Rich, blended banana and milk shake infused with regional flavors.
+- Abood: 15 AED. Served 12:30 PM to closing. Mainly: milk. Chilled milk blended into a rich, decadent handcrafted specialty shake.
+- Mix Ice Cream Scoop: 10 AED. Served 12:30 PM to closing. Mainly: milk. An assortment of chilled ice cream scoops, elegantly combined.
+- Vanilla: 7 AED. Served 12:30 PM to closing. Mainly: milk. Smooth, churned milk infused with classic, fragrant vanilla bean essence.
+- Strawberry: 7 AED. Served 12:30 PM to closing. Mainly: milk. Chilled blend of sweet, ripe strawberries and rich, creamy milk.
+- Buttermilk: 6 AED. Served 12:00 PM to closing. Mainly: milk. Chilled, churned cultured milk lightly seasoned for a refreshing classic finish.
+- Honey Singh: 7 AED. Served 12:00 PM to closing. Mainly: milk. Chilled yogurt delicately blended with pure golden honey.
+- Mohabath: 7 AED. Served 12:00 PM to closing. Mainly: milk. Chilled, velvety milk lassi infused with delicate, sweet rose essence.
+- Mazzee: 7 AED. Served 12:00 PM to closing. Mainly: milk. Smooth, chilled yogurt blended to creamy perfection for a refreshing delicacy.
+- Fresh Lime: 5 AED. Served 12:00 PM to closing. Mainly: veg. Zesty, freshly squeezed lime juice served chilled for crisp refinement.
+- Mint Lime: 6 AED. Served 12:00 PM to closing. Mainly: veg. Refreshing zesty lime juice infused with muddled fresh mint leaves.
+- Orange Juice: 10 AED. Served 12:00 PM to closing. Mainly: veg. Freshly pressed sunshine citrus, cold-extracted into vibrant, aromatic nectar.
+- Watermelon Juice: 8 AED. Served 12:00 PM to closing. Mainly: veg. Freshly pressed ripe watermelon, chilled into a crisp, refreshing elixir.
+- Mango Juice: 10 AED. Served 12:00 PM to closing. Mainly: veg. Freshly pressed sun-ripened mangoes, delicately chilled to velvety perfection.
+- Avocado Juice: 12 AED. Served 12:00 PM to closing. Mainly: veg. Creamy, freshly pressed ripe avocados blended into a smooth, refreshing nectar.
+- Blue Curacao Mojito: 12 AED. Served 12:00 PM to closing. Mainly: veg. Vibrant Blue Curaçao muddled with fresh mint leaves and citrus.
+- Pineapple Mint Mojito: 12 AED. Served 12:00 PM to closing. Mainly: veg. Fresh pineapple and crushed mint leaves muddled to crisp perfection.
+- Passion Fruit Mojito: 12 AED. Served 12:00 PM to closing. Mainly: veg. Tangy passion fruit infused into a refreshing, muddled mint mojito.
+- Green Mango Mojito: 12 AED. Served 12:00 PM to closing. Mainly: veg. Tangy green mango muddled with fresh mint for a crisp, refreshing mojito.
+- Avil Milk: 8 AED. Served 12:00 PM to closing. Mainly: milk.
 
 ### Hot Cups
 
 Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-hot
 
-- Sulaimani: 1 AED. Served 7:00 AM to closing. Black tea, often with lemon.
-- Ginger Tea: 1.5 AED. Served 7:00 AM to closing.
-- Fresh Chai: 1.5 AED. Served 7:00 AM to closing.
-- Booster Chai: 3.5 AED. Served 7:00 AM to closing.
-- Bru Coffee: 3 AED. Served 7:00 AM to closing. Instant coffee (Bru).
-- Green Tea: 2 AED. Served 7:00 AM to closing.
-- Chukku Kappi: 3 AED. Served 7:00 AM to closing. Dried-ginger coffee.
-- Lemon Tea: 1.5 AED. Served 7:00 AM to closing.
+- Sulaimani: 1 AED. Served 7:00 AM to closing. Mainly: milk. Aromatic black tea infused with spices and a touch of citrus.
+- Ginger Tea: 1.5 AED. Served 7:00 AM to closing. Mainly: milk. Fragrant black tea gently infused with freshly crushed zesty ginger.
+- Fresh Chai: 1.5 AED. Served 7:00 AM to closing. Mainly: milk. Freshly brewed aromatic tea leaves infused with rich, warm milk.
+- Booster Chai: 3.5 AED. Served 7:00 AM to closing. Mainly: milk. Richly brewed spiced tea infused with warm, creamy milk.
+- Bru Coffee: 3 AED. Served 7:00 AM to closing. Mainly: milk. Richly brewed coffee infused with warm milk for a comforting classic.
+- Green Tea: 2 AED. Served 7:00 AM to closing. Mainly: veg. Steamed green tea leaves gently infused to create a delicate brew.
+- Chukku Kappi: 3 AED. Served 7:00 AM to closing. Mainly: milk. Traditional dry ginger infused coffee brewed with aromatic spices and herbs.
+- Lemon Tea: 1.5 AED. Served 7:00 AM to closing. Mainly: veg. Fine black tea gently steeped and infused with fresh lemon.
 
 ## Ordering and delivery
 
@@ -251,7 +352,7 @@ The evening menu is served until closing: midnight from Monday to Thursday, 2 AM
 ### Breakfast and drinks
 
 **When is breakfast served?**
-From 7:30 AM until 12 PM, with items such as idiyappam, porotta, dosa and idli sets, and curries.
+From 7:30 AM until 11 AM, with items such as idiyappam, porotta, dosa and idli sets, and curries.
 
 **When can I get tea or coffee?**
 Hot drinks are served from opening at 7 AM until closing.
@@ -262,7 +363,7 @@ Hot drinks are served from opening at 7 AM until closing.
 Yes. We use chilled halal meat.
 
 **Do you have vegetarian dishes?**
-Yes, we have vegetarian dishes. The menu does not mark them yet, so please ask our team before you order.
+Yes. Dishes marked Veg on the menu are vegetarian dishes, and the Veg filter lists them. If you have an allergy or strict dietary need, ask our team before you order.
 
 **I have an allergy. What should I do?**
 Tell us before you order, on WhatsApp or to the staff at your table. This site does not list ingredients, so it cannot say that a dish is free of an allergen.
@@ -377,7 +478,7 @@ General guidance, for any cooked food:
 
 ### Allergens
 
-Please tell us about any allergy or dietary need before you order. This site does not list the ingredients of each dish, so it cannot tell you that a dish is free of an allergen. Ask our team on WhatsApp or by phone, or tell the staff when you sit down.
+Please tell us about any allergy or dietary need before you order. The marks on the menu (veg, egg, milk, chicken, meat, fish, mushroom) show what a dish is mainly made of. They are not a list of ingredients or allergens, so this site cannot tell you that a dish is free of an allergen. Ask our team on WhatsApp or by phone, or tell the staff when you sit down.
 
 ### What stays in your browser
 
