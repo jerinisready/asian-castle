@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { PhotoStrip } from '../../components/sections/PhotoStrip/PhotoStrip'
 import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
 import { EventsFaq } from '../../components/sections/Events/EventsFaq'
 import { EventsOverview } from '../../components/sections/Events/EventsOverview'
@@ -6,6 +8,7 @@ import { Button } from '../../components/ui/Button/Button'
 import { ButtonLink } from '../../components/ui/Button/ButtonLink'
 import { Icon } from '../../components/ui/Icon/Icon'
 import { events } from '../../data/bulk'
+import { dish } from '../../data/dishes'
 import { menuChapters, menuItems } from '../../data/menu'
 import { pageHeads } from '../../data/pageContent'
 import { sectionIds, site } from '../../data/site'
@@ -14,12 +17,20 @@ import { ui } from '../../data/ui'
 
 const dishGroups: DishGroup[] = menuChapters.map((chapter) => ({
   label: chapter.label,
-  dishes: menuItems.filter((item) => item.chapter === chapter.id).map((item) => ({ id: item.id, name: item.name })),
+  dishes: menuItems
+    .filter((item) => item.chapter === chapter.id)
+    .map((item) => ({ id: item.id, name: item.name, image: dish(item.id).image?.src })),
 }))
 
 /** Bulk orders and events: calm introduction, the proforma estimate, and questions. */
 export function BulkPage() {
   const whatsapp = useWhatsApp()
+  const [occasion, setOccasion] = useState('')
+  /** An occasion card starts the estimate with that occasion filled in. */
+  const choose = (kind: string) => {
+    setOccasion(kind)
+    document.getElementById(sectionIds.eventQuote)?.scrollIntoView()
+  }
   return (
     <>
       <PageHeader
@@ -44,12 +55,19 @@ export function BulkPage() {
             </Button>
           </>
         }
-      />
-      <EventsOverview content={events} />
+      >
+        <PhotoStrip
+          label="Dishes from our kitchen"
+          dishIds={['dum-biriyani-chicken', 'chemeen-manga-curry', 'thenga-pori-chicken', 'kizhi-biriyani-chicken']}
+        />
+      </PageHeader>
+      <EventsOverview content={events} occasion={occasion} onChoose={choose} />
       <QuoteBuilder
         id={sectionIds.eventQuote}
         content={events.quote}
         eventTypes={events.kinds.items}
+        occasion={occasion}
+        onOccasion={setOccasion}
         dishGroups={dishGroups}
         timeZone={site.timeZone}
       />

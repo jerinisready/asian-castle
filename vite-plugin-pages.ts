@@ -12,6 +12,32 @@ interface Prerender {
   noScriptNote: (id: string) => string
 }
 
+/*
+ * The page GitHub Pages shows for an unknown address. It stands alone (no app, no hashed assets) in the site's own
+ * colours and fonts, and finds the site's top folder itself, as it can be served at any depth.
+ */
+const notFoundPage = `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>Page not found · Asian Castle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" />
+<style>
+:root{--obsidian:#141110;--gold:#c6a265;--champagne:#e8cca0;--burgundy:#641d2a;--ivory:#f1e8df}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:2rem 1.25rem;background:radial-gradient(ellipse at 50% 100%,rgb(100 29 42/.55),transparent 65%),var(--obsidian);color:var(--ivory);font:1rem/1.6 Manrope,system-ui,sans-serif;text-align:center}
+main{width:100%;max-width:26rem}
+.door{position:relative;width:11rem;height:14rem;margin:0 auto 2rem;border:1px solid var(--gold);border-radius:999px 999px 8px 8px;outline:1px solid rgb(198 162 101/.35);outline-offset:8px;display:grid;place-items:center;background:linear-gradient(to top,rgb(198 162 101/.35),transparent 70%);font:600 3.5rem 'Cormorant Garamond',Georgia,serif;color:var(--champagne)}
+h1{margin:0 0 .5rem;font:600 2.25rem/1.15 'Cormorant Garamond',Georgia,serif}
+p{margin:0 0 1.5rem;color:#d3c9bf}
+nav{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+a{display:inline-flex;align-items:center;min-height:48px;padding:0 1.25rem;border:1px solid rgb(198 162 101/.5);border-radius:999px;color:var(--champagne);font-weight:600;text-decoration:none}
+a:first-child{background:var(--burgundy);border-color:var(--burgundy);color:var(--ivory)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.door{animation:light 3.5s ease-in-out infinite alternate}}
+@keyframes light{from{box-shadow:inset 0 -1rem 2rem rgb(198 162 101/.1)}to{box-shadow:inset 0 -4rem 4rem rgb(198 162 101/.4),0 0 3rem rgb(198 162 101/.2)}}
+</style></head>
+<body><main><div class="door" aria-hidden="true">404</div><h1>This door leads nowhere</h1><p>The page you asked for does not exist. The kitchen is this way.</p>
+<nav><a href="/">Home</a><a href="/menu/">Menu</a><a href="/order/">Order</a><a href="/reserve/">Book a table</a></nav></main>
+<script>if(location.pathname.indexOf('/asian-castle/')===0)for(const a of document.querySelectorAll('nav a'))a.setAttribute('href','/asian-castle'+a.getAttribute('href'))</script></body></html>
+`
+
 /**
  * After the build, writes one HTML file per page (dist/menu/index.html, ...) so every address
  * opens directly on GitHub Pages and crawlers get the right title, description and canonical link.
@@ -69,14 +95,7 @@ export function pageFiles(): Plugin {
             `<meta http-equiv="refresh" content="0; url=${target}" /></head><body><p><a href="${target}">This page has moved</a></p></body></html>\n`,
         )
       }
-      writeFileSync(
-        join(outDir, '404.html'),
-        `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />` +
-          `<meta name="robots" content="noindex" /><title>Page not found · Asian Castle</title>` +
-          `<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141110;color:#f1e8df;font-family:system-ui,sans-serif;text-align:center}a{color:#e8cca0}</style></head>` +
-          `<body><main><h1>Page not found</h1><p>This page doesn't exist.</p><p><a id="home" href="/">Go to the Asian Castle home page</a></p></main>` +
-          `<script>if(location.pathname.indexOf('/asian-castle/')===0)document.getElementById('home').href='/asian-castle/'</script></body></html>\n`,
-      )
+      writeFileSync(join(outDir, '404.html'), notFoundPage)
 
       const entries = pages.map((page) => `  <url><loc>${addressOf(page.path)}</loc></url>`).join('\n')
       writeFileSync(

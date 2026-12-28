@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { OrderRoutes, type OrderRoute } from '../../components/sections/OrderRoutes/OrderRoutes'
 import { PageHeader } from '../../components/layout/PageHeader/PageHeader'
 import { ProximityHub } from '../../components/sections/ProximityHub/ProximityHub'
 import { WhatsAppDispatch } from '../../components/sections/WhatsAppDispatch/WhatsAppDispatch'
@@ -14,12 +16,32 @@ import { useTableOrder } from '../../features/table-order/useTableOrder'
 import { cx } from '../../utils/cx'
 import type { PageContext } from './types'
 
+/** Old links to a part of this page open the route that holds it. */
+const routeFor = (hash: string): OrderRoute | null =>
+  hash === `#${sectionIds.dispatchHub}` ? 'apps' : hash === `#${sectionIds.orderDesk}` || hash === `#${sectionIds.directRing}` ? 'whatsapp' : null
+
 /** Order: the table order as a written message, delivery or pickup, the usual offers, and the delivery apps. */
 export function OrderPage({ onAddItem, onOpenOrder, hours, pageId }: PageContext) {
   const { lines } = useTableOrder()
+  const [route, setRoute] = useState<OrderRoute>(() => routeFor(window.location.hash) ?? 'whatsapp')
+  useEffect(() => {
+    const follow = () => {
+      const next = routeFor(window.location.hash)
+      if (!next) return
+      setRoute(next)
+      // The part was hidden when the browser tried to scroll to it.
+      requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView())
+    }
+    follow()
+    window.addEventListener('hashchange', follow)
+    return () => window.removeEventListener('hashchange', follow)
+  }, [])
   return (
     <>
-      <PageHeader content={pageHeads.order} />
+      <PageHeader content={pageHeads.order}>
+        <OrderRoutes value={route} onChange={setRoute} />
+      </PageHeader>
+      <div hidden={route !== 'whatsapp'}>
       <Section id={sectionIds.orderDesk} tone="surface" aria-labelledby={`${sectionIds.orderDesk}-title`}>
         <Container width="narrow" className={conciergeStyles.deskHead}>
           <div>
@@ -53,12 +75,15 @@ export function OrderPage({ onAddItem, onOpenOrder, hours, pageId }: PageContext
           onOpenOrder()
         }}
       />
+      </div>
+      <div hidden={route !== 'apps'}>
       <ProximityHub
         id={sectionIds.dispatchHub}
         content={proximity}
         parkingMapUrl={site.parkingMapUrl}
         partners={site.deliveryPartners}
       />
+      </div>
     </>
   )
 }

@@ -29,31 +29,6 @@
   color: var(--color-on-surface-variant);
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-xs) var(--space-md);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-container);
-  color: var(--color-on-surface-variant);
-}
-
-.statusOpen {
-  color: var(--color-on-surface);
-}
-
-.dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-on-surface-variant);
-}
-
-.statusOpen .dot {
-  background: var(--color-secondary);
-}
-
 .hours {
   display: flex;
   flex-direction: column;
@@ -155,4 +130,12 @@
   .hoursRow:hover {
     background: color-mix(in oklab, var(--ac-champagne) 8%, transparent);
   }
+}
+
+/* Today's line stands out in the week. */
+.hoursRow[aria-current='date'] {
+  border-bottom-color: var(--color-border-accent-strong);
+  background: var(--surface-accent-tint);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+  font-weight: var(--weight-semibold);
 }

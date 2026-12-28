@@ -15,9 +15,6 @@
   color: var(--color-on-surface-variant);
 }
 
-.cta {
-  align-self: flex-start;
-}
 
 .grid {
   display: grid;
@@ -134,10 +131,6 @@
 }
 
 @media (min-width: 768px) {
-  .cta {
-    align-self: auto;
-  }
-
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

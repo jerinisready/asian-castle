@@ -5,6 +5,9 @@ import type { PrivacyContent } from './types'
  * practice for this kitchen.
  */
 export const foodSafety: PrivacyContent = {
+  layout: 'steps',
+  summary: ['Eat hot food soon after you get it.', 'Keeping it for later? Refrigerate within two hours.', 'Tell us about any allergy before you order.'],
+  art: { kind: 'clock', steps: [{ icon: 'timer', title: 'Two hours', text: 'Into the fridge within two hours, sooner on a hot day.' }] },
   sections: [
     {
       icon: 'timer',

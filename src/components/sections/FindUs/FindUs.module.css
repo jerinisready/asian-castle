@@ -91,3 +91,8 @@
   min-height: var(--size-touch);
   color: var(--color-secondary);
 }
+
+.row[aria-current='date'] {
+  font-weight: var(--weight-bold);
+  box-shadow: inset 0 -2px 0 var(--color-accent);
+}

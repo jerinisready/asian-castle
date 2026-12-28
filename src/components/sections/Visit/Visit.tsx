@@ -1,4 +1,5 @@
 import type { SiteInfo, VisitContent } from '../../../data/types'
+import { tradingNow } from '../../../utils/booking'
 import { cx } from '../../../utils/cx'
 import { PhoneReveal } from '../../ui/PhoneReveal/PhoneReveal'
 import { Button } from '../../ui/Button/Button'
@@ -14,14 +15,14 @@ interface VisitProps {
   id: string
   content: VisitContent
   site: SiteInfo
-  /** Live status from the shell: open now, and a label such as "Till 12:00 AM". */
-  hours: { open: boolean; timeLabel: string }
   directionsUrl: string
   onAsk: () => void
 }
 
 /** Hours with the live status, address, parking, contact and a map that loads only on request. */
-export function Visit({ id, content, site, hours, directionsUrl, onAsk }: VisitProps) {
+export function Visit({ id, content, site, directionsUrl, onAsk }: VisitProps) {
+  // The trading day: after midnight it is still the evening before.
+  const weekday = new Date(`${tradingNow().date}T12:00:00Z`).getUTCDay()
   return (
     <Section id={id} tone="surface" aria-label={content.hours.title}>
       <Container className={styles.grid}>
@@ -31,15 +32,9 @@ export function Visit({ id, content, site, hours, directionsUrl, onAsk }: VisitP
               <Icon name={content.hours.icon} size="md" tone="accent" />
               <span>{content.hours.title}</span>
             </h2>
-            <p className={cx('type-label-md', styles.status, hours.open && styles.statusOpen)} role="status">
-              <span className={styles.dot} aria-hidden="true" />
-              <span>
-                {hours.open ? content.status.open : content.status.closed} · {hours.timeLabel}
-              </span>
-            </p>
             <dl className={styles.hours}>
               {site.hoursTable.map((row) => (
-                <div key={row.label} className={styles.hoursRow}>
+                <div key={row.label} className={styles.hoursRow} aria-current={row.days?.includes(weekday) ? 'date' : undefined}>
                   <dt className="type-body-md">{row.label}</dt>
                   <dd className={cx('type-body-md', 'type-numeric')}>{row.hours}</dd>
                 </div>

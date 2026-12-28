@@ -1,0 +1,173 @@
+.strong {
+  color: var(--color-on-surface);
+}
+
+.muted {
+  color: var(--color-on-surface-variant);
+}
+
+/* Founders */
+.founders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.founder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+}
+
+.door {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 6rem;
+  aspect-ratio: 3 / 4;
+  border: var(--border-accent);
+  border-radius: 999px 999px var(--radius-card) var(--radius-card);
+  background: linear-gradient(to top, color-mix(in oklab, var(--ac-gold) 34%, transparent), transparent 75%);
+  color: var(--color-secondary);
+}
+
+/* How a request travels */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.node:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 1.5rem;
+  top: 3rem;
+  height: var(--space-md);
+  width: 2px;
+  background: var(--color-accent);
+}
+
+.seal {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border: var(--border-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-container);
+}
+
+.nodeText {
+  display: flex;
+  flex-direction: column;
+}
+
+.places .node {
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-divider-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface-tint);
+}
+
+.places .node:first-child {
+  border-color: var(--color-accent);
+  border-style: dashed;
+}
+
+.places .node::after {
+  display: none;
+}
+
+/* The two-hour clock */
+.clockBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  text-align: center;
+}
+
+.clock {
+  width: min(12rem, 60%);
+  height: auto;
+  fill: none;
+}
+
+.dial {
+  stroke: var(--color-divider-strong);
+  stroke-width: 2;
+}
+
+.arc {
+  stroke: var(--color-accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.tick {
+  stroke: var(--color-outline);
+  stroke-width: 1.5;
+}
+
+.hand {
+  stroke: var(--color-secondary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-origin: 60px 60px;
+  transform: rotate(30deg);
+}
+
+.hub {
+  fill: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hand {
+    animation: sweep 6s ease-in-out infinite;
+  }
+
+  .node .seal {
+    animation: relay 4.5s ease-in-out infinite;
+  }
+
+  .node:nth-child(2) .seal {
+    animation-delay: 1.5s;
+  }
+
+  .node:nth-child(3) .seal {
+    animation-delay: 3s;
+  }
+}
+
+/* The hand runs through the two lit hours, again and again. */
+@keyframes sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  80%,
+  to {
+    transform: rotate(60deg);
+  }
+}
+
+@keyframes relay {
+  12% {
+    box-shadow: 0 0 var(--space-md) var(--space-2xs) color-mix(in oklab, var(--color-accent) 55%, transparent);
+  }
+  30%,
+  to {
+    box-shadow: none;
+  }
+}

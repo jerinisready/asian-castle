@@ -1,5 +1,5 @@
 .section {
-  padding-top: var(--space-lg);
+  padding-top: var(--space-sm);
 }
 
 .inner {

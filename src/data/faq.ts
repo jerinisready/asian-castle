@@ -14,6 +14,7 @@ export const faq: FaqPageContent = {
   groups: [
     {
       id: 'hours',
+      action: 'visit',
       title: 'Open now and late hours',
       items: [
         {
@@ -23,11 +24,13 @@ export const faq: FaqPageContent = {
         {
           question: 'What can I eat late at night?',
           answer: 'The evening menu is served until closing: midnight from Monday to Thursday, 2 AM from Friday to Sunday.',
+          action: 'menu',
         },
       ],
     },
     {
       id: 'breakfast',
+      action: 'menu',
       title: 'Breakfast and drinks',
       items: [
         {
@@ -39,6 +42,7 @@ export const faq: FaqPageContent = {
     },
     {
       id: 'food',
+      action: 'ask',
       title: 'Halal, vegetarian and allergies',
       items: [
         { question: 'Is the meat halal?', answer: 'Yes. We use chilled halal meat.' },
@@ -60,15 +64,17 @@ export const faq: FaqPageContent = {
     },
     {
       id: 'visit',
+      action: 'visit',
       title: 'Visiting us',
       items: [
-        { question: 'Where are you?', answer: '38th Street, Bu Shaghara (Abu Shagara), Sharjah. The Visit page has directions and a map.' },
-        { question: 'Is there parking?', answer: 'Yes. We have parking and valet, with reserved bays on 38th Street.' },
+        { question: 'Where are you?', answer: '38th Street, Bu Shaghara (Abu Shagara), Sharjah. The Visit page has directions and a map.', action: 'directions' },
+        { question: 'Is there parking?', answer: 'Yes. We have parking and valet, with reserved bays on 38th Street.', action: 'directions' },
         { question: 'Do you have family seating?', answer: 'Yes, family seating is available.' },
       ],
     },
     {
       id: 'delivery',
+      action: 'order',
       title: 'Delivery and paying',
       items: [
         {
@@ -85,6 +91,7 @@ export const faq: FaqPageContent = {
     },
     {
       id: 'booking',
+      action: 'reserve',
       title: 'Booking, large groups and catering',
       items: [
         {
@@ -95,7 +102,7 @@ export const faq: FaqPageContent = {
           question: 'Can I bring a large group?',
           answer: 'Yes, ask first: choose your group size on the Reserve page and we reply on WhatsApp to confirm.',
         },
-        ...eventsFaq.filter((item) => item.question !== 'Is the meat halal?'),
+        ...eventsFaq.filter((item) => item.question !== 'Is the meat halal?').map((item) => ({ ...item, action: 'events' as const })),
       ],
     },
   ],

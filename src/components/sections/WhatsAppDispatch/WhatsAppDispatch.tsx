@@ -28,20 +28,7 @@ export function WhatsAppDispatch({ id, content, onAddItem, onOrderItem }: WhatsA
   return (
     <Section id={id} tone="lowest" borders="both" aria-labelledby={`${id}-title`}>
       <Container className={styles.inner}>
-        <SectionHeader
-          gap="md"
-          aside={
-            <Button
-              variant="whatsapp"
-              size="lg"
-              className={styles.cta}
-              onClick={() => whatsapp.send(withRef(content.cta.message, concierge.intents.order.code))}
-            >
-              <Icon name={content.cta.icon} size="lg" />
-              <span>{content.cta.label}</span>
-            </Button>
-          }
-        >
+        <SectionHeader gap="md">
           <Eyebrow icon={content.eyebrow.icon}>{content.eyebrow.label}</Eyebrow>
           <h2 id={`${id}-title`} className={cx('type-headline-lg', styles.title)}>
             {content.title}

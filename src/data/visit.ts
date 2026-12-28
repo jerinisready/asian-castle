@@ -10,7 +10,7 @@ import type { VisitContent } from './types'
  *  - Whether walk-ins are welcome at peak times, and the usual wait.
  */
 export const visit: VisitContent = {
-  status: { open: 'Open now', closed: 'Closed now' },
+  status: { open: 'Open now', closed: 'Closed now', closesIn: 'Closes in', opensIn: 'Opens in', today: 'Today' },
   hours: {
     icon: 'schedule',
     title: 'Opening hours',

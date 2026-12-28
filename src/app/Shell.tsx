@@ -1,6 +1,7 @@
 import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { AmbientLight } from '../components/effects/AmbientLight/AmbientLight'
 import { SkyScene } from '../components/effects/SkyScene/SkyScene'
+import { NextStep } from '../components/layout/NextStep/NextStep'
 import { SiteFooter } from '../components/layout/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/layout/SiteHeader/SiteHeader'
 import { SkipLink } from '../components/layout/SkipLink/SkipLink'
@@ -183,6 +184,7 @@ export function Shell() {
           onAddDish={addDish}
           onOpenOrder={() => setOrderOpen(true)}
         />
+        <NextStep page={page.id} />
         </Suspense>
       </main>
 

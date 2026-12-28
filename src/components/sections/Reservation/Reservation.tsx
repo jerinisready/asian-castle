@@ -3,8 +3,8 @@ import type { ConciergeContent, ReservationContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import { addDays, allTimes, bookingTimes, nextBooking, tradingNow } from '../../../utils/booking'
-import { buildReservationMessage, isPhone, readReservationForm } from '../../../utils/reservation'
-import { TimeOptions } from '../../ui/TimeOptions/TimeOptions'
+import { buildReservationMessage, formatReservationDate, isPhone, readReservationForm } from '../../../utils/reservation'
+import { ChoiceChips } from '../../ui/ChoiceChips/ChoiceChips'
 import { Button } from '../../ui/Button/Button'
 import { MessagePreview } from '../../ui/MessagePreview/MessagePreview'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
@@ -51,13 +51,23 @@ export function Reservation({ id, formId, content, concierge, open = true, child
     setWhen({ date, time: open.includes(prefer) ? prefer : (open[0] ?? '') })
     setErrors((previous) => ({ ...previous, date: undefined, time: undefined }))
   }
-  const pick = (date: string, time: string) => {
+  const pick = (date: string) => {
     setDraft(null)
     setSent(false)
-    setDate(date, time)
+    setDate(date)
   }
-  // "Tonight" is offered while an evening time is left.
-  const tonight = bookingTimes(slots.periods.filter((period) => period.from >= 18 * 60), today, slots.afterMidnight)[0]?.times[0]
+  const [party, setParty] = useState(fields.partySize.options[0])
+  const [seating, setSeating] = useState(fields.preference.options[0])
+  const groups = bookingTimes(slots.periods, when.date, slots.afterMidnight)
+  const period = groups.find((group) => group.times.includes(when.time)) ?? groups[0]
+  // The next week, leaving out today once no table time is left.
+  const days = Array.from({ length: 7 }, (_, i) => addDays(today, i)).filter((date) => timesOn(date).length > 0)
+  const dayLabel = (date: string) =>
+    date === today ? slots.today : date === addDays(today, 1) ? slots.tomorrow : formatReservationDate(date).replace(/ \d{4}$/, '')
+  const setTime = (time: string) => {
+    setWhen((previous) => ({ ...previous, time }))
+    setErrors((previous) => ({ ...previous, time: undefined }))
+  }
 
   useEffect(() => {
     if (draft) previewRef.current?.focus()
@@ -155,29 +165,33 @@ export function Reservation({ id, formId, content, concierge, open = true, child
             />
             {errorText('contact')}
           </div>
-          <div className={styles.field}>
-            <label htmlFor={`${fieldId}-party`} className={cx('type-label-sm', styles.label)}>
-              {fields.partySize.label}
-            </label>
-            <select id={`${fieldId}-party`} name="partySize" className={cx('type-body-sm', styles.control)}>
-              {fields.partySize.options.map((option) => (
-                <option key={option}>{option}</option>
+          <div className={styles.wide}>
+            <ChoiceChips
+              legend={fields.partySize.label}
+              name="partySize"
+              options={fields.partySize.options}
+              value={party}
+              onChange={setParty}
+            />
+          </div>
+
+          <div className={styles.wide} role="group" aria-label={fields.date.label}>
+            <p className={cx('type-label-sm', styles.label, styles.legend)}>{fields.date.label}</p>
+            <div className={styles.days}>
+              {days.map((date) => (
+                <button
+                  key={date}
+                  type="button"
+                  className={cx('type-label-md', styles.day)}
+                  aria-pressed={when.date === date}
+                  onClick={() => pick(date)}
+                >
+                  {dayLabel(date)}
+                </button>
               ))}
-            </select>
-          </div>
-          <div className={styles.shortcuts}>
-            {tonight && (
-              <Button type="button" variant="secondary" size="sm" aria-pressed={when.date === today} onClick={() => pick(today, tonight)}>
-                <span>{slots.today}</span>
-              </Button>
-            )}
-            <Button type="button" variant="secondary" size="sm" aria-pressed={when.date === addDays(today, 1)} onClick={() => pick(addDays(today, 1), when.time)}>
-              <span>{slots.tomorrow}</span>
-            </Button>
-          </div>
-          <div className={styles.field}>
-            <label htmlFor={`${fieldId}-date`} className={cx('type-label-sm', styles.label)}>
-              {fields.date.label}
+            </div>
+            <label htmlFor={`${fieldId}-date`} className={cx('type-label-sm', styles.label, styles.later)}>
+              {slots.otherDate}
             </label>
             <input
               id={`${fieldId}-date`}
@@ -187,40 +201,71 @@ export function Reservation({ id, formId, content, concierge, open = true, child
               min={today}
               value={when.date}
               onChange={(event) => setDate(event.target.value)}
-              className={cx('type-body-sm', styles.control)}
+              className={cx('type-body-sm', styles.control, styles.dateInput)}
             />
             {errorText('date')}
           </div>
-          <div className={styles.field}>
-            <label htmlFor={`${fieldId}-time`} className={cx('type-label-sm', styles.label)}>
-              {slots.label}
-            </label>
-            <select
-              id={`${fieldId}-time`}
-              name="timeSlot"
-              {...invalid('time')}
-              value={when.time}
-              onChange={(event) => setWhen({ ...when, time: event.target.value })}
-              className={cx('type-body-sm', styles.control)}
-            >
-              <TimeOptions groups={bookingTimes(slots.periods, when.date, slots.afterMidnight)} none={slots.none} />
-            </select>
+
+          <div className={styles.wide}>
+            {groups.length > 0 ? (
+              <>
+                <div className={styles.periods}>
+                  {groups.map((group) => (
+                    <button
+                      key={group.period}
+                      type="button"
+                      className={cx('type-label-md', styles.period)}
+                      aria-pressed={group === period}
+                      onClick={() => {
+                        setDraft(null)
+                        setSent(false)
+                        setTime(group.times[0])
+                      }}
+                    >
+                      {group.period}
+                    </button>
+                  ))}
+                </div>
+                <ChoiceChips
+                  key={`${when.date}-${period.period}`}
+                  id={`${fieldId}-time`}
+                  legend={slots.label}
+                  name="timeSlot"
+                  options={period.times}
+                  value={when.time}
+                  onChange={setTime}
+                  invalid={Boolean(errors.time)}
+                  describedBy={errors.time ? `${fieldId}-time-error` : undefined}
+                  scroll
+                />
+              </>
+            ) : (
+              <p id={`${fieldId}-time`} tabIndex={-1} className={cx('type-body-md', styles.label)}>
+                {slots.none}
+              </p>
+            )}
             {errorText('time')}
           </div>
-          <div className={styles.field}>
-            <label htmlFor={`${fieldId}-preference`} className={cx('type-label-sm', styles.label)}>
-              {fields.preference.label}
-            </label>
-            <select
-              id={`${fieldId}-preference`}
+
+          <div className={styles.wide}>
+            <ChoiceChips
+              legend={fields.preference.label}
               name="preference"
-              className={cx('type-body-sm', styles.control)}
-            >
-              {fields.preference.options.map((option) => (
-                <option key={option}>{option}</option>
-              ))}
-            </select>
+              options={fields.preference.options}
+              value={seating}
+              onChange={setSeating}
+            />
           </div>
+
+          <p className={cx(styles.wide, styles.ticket)} aria-live="polite">
+            <span className={cx('type-label-eyebrow', styles.ticketLabel)}>{content.summaryLabel}</span>
+            <span className="type-headline-sm">
+              {party} · {when.date ? dayLabel(when.date) : ''} · {when.time}
+            </span>
+            <span className={cx('type-body-sm', styles.label)}>
+              {when.date ? formatReservationDate(when.date) : ''} · {seating}
+            </span>
+          </p>
 
           <div className={styles.formFooter}>
             <p className={cx('type-label-sm', styles.note)}>

@@ -134,7 +134,8 @@ export interface SiteInfo {
   /** Exact position of the restaurant (given by the owner), for the map and search engines. */
   geo: { latitude: number; longitude: number }
   /** Short readable table for the footer. Keep in step with `openingSchedule` and `publicHolidayWindow`. */
-  hoursTable: Array<{ label: string; hours: string }>
+  /** `days` (0 = Sunday) marks the rows that can be highlighted as today. */
+  hoursTable: Array<{ label: string; hours: string; days?: number[] }>
   /** Shown under the hours until the client says what is served late. */
   lateHoursNote: string
   /** Confirmed opening windows in Sharjah time. `close` past 1440 runs into the next morning. */
@@ -394,7 +395,6 @@ export interface DispatchContent {
   eyebrow: IconLabel
   title: string
   description: string
-  cta: WhatsAppAction
   offers: DispatchOffer[]
 }
 
@@ -456,12 +456,16 @@ export interface ReservationContent {
       periods: BookingPeriod[]
       afterMidnight: string
       today: string
+      /** Above the date field, for days further off than the chips show. */
+      otherDate: string
       tomorrow: string
       /** Shown when the chosen date has no time left. */
       none: string
     }
     preference: { label: string; options: string[] }
   }
+  /** Heading of the live summary of the request. */
+  summaryLabel: string
   note: IconLabel
   submit: IconLabel
   /**
@@ -556,6 +560,8 @@ export interface EventsContent {
     eyebrow: IconLabel
     title: string
     intro: string
+    /** The estimate's three short steps and the one-tap guest counts. */
+    builder: { steps: [string, string, string]; guestPicks: string[]; guests: string; back: string; next: string }
     fields: {
       name: string
       contact: string
@@ -644,16 +650,24 @@ export interface StoryContent {
   actions: Array<{ icon: IconName; label: string; href: string }>
 }
 
+export type FaqAction = 'menu' | 'order' | 'reserve' | 'events' | 'visit' | 'directions' | 'ask'
+
 export interface FaqPageContent {
   searchLabel: string
   searchPlaceholder: string
   noMatch: string
   ask: string
-  groups: Array<{ id: string; title: string; items: Array<{ question: string; answer: string } & Claim> }>
+  groups: Array<{
+    id: string
+    title: string
+    /** Where an answer in this topic leads, unless the question says otherwise. */
+    action: FaqAction
+    items: Array<{ question: string; answer: string; action?: FaqAction } & Claim>
+  }>
 }
 
 export interface VisitContent {
-  status: { open: string; closed: string }
+  status: { open: string; closed: string; closesIn: string; opensIn: string; today: string }
   hours: { icon: IconName; title: string; note: string }
   address: { icon: IconName; title: string }
   parking: { icon: IconName; title: string; text: string }
@@ -761,6 +775,12 @@ export interface FindUsContent {
 }
 
 export interface PrivacyContent {
+  /** How the sections are drawn: numbered clauses, checklist steps, or a ledger of entries. */
+  layout?: 'clauses' | 'steps' | 'ledger'
+  /** The short version, shown before the sections. */
+  summary?: string[]
+  /** The picture at the top of the page. */
+  art?: { kind: 'path' | 'clock' | 'places'; steps: Array<{ icon: IconName; title: string; text: string }> }
   sections: Array<{ icon: IconName; title: string; intro?: string; items: string[]; outro?: string }>
   /** The callout on top, with WhatsApp and call buttons. */
   allergen?: { icon: IconName; title: string; text: string; ask: string; call: string }

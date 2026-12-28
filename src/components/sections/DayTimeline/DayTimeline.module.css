@@ -1,0 +1,144 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.title {
+  margin-top: var(--space-xs);
+  color: var(--color-on-surface);
+}
+
+.rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  min-height: 4rem;
+  color: var(--color-on-surface-variant);
+}
+
+/* The thread through the day: gold as far as the chosen hour. */
+.stop::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  inset-inline: -50% 50%;
+  height: 2px;
+  background: var(--color-divider-strong);
+}
+
+li:first-child .stop::before {
+  display: none;
+}
+
+.past::before,
+.stop[aria-pressed='true']::before {
+  background: var(--color-accent);
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-container-low);
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.stop[aria-pressed='true'] {
+  color: var(--color-on-surface);
+}
+
+.stop[aria-pressed='true'] .dot {
+  background: var(--color-accent);
+  transform: scale(1.3);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.heading {
+  color: var(--color-on-surface);
+}
+
+.text {
+  max-width: var(--container-prose);
+  color: var(--color-on-surface-variant);
+}
+
+.dishes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 34rem;
+}
+
+.dish {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Small round plates: some photos are only good at this size. */
+.plate {
+  width: 100%;
+  max-width: 7rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: var(--border-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-container);
+}
+
+.plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  color: var(--color-on-surface);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: rise var(--duration-slow) var(--ease-out);
+  }
+
+  .dot[data-now] {
+    animation: now 2.4s ease-out infinite;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-md));
+  }
+}
+
+@keyframes now {
+  from {
+    box-shadow: 0 0 0 0 var(--color-accent);
+  }
+  to {
+    box-shadow: 0 0 0 var(--space-md) transparent;
+  }
+}

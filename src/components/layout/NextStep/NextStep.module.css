@@ -1,0 +1,24 @@
+.band {
+  padding: var(--space-xl) var(--gutter);
+  border-top: var(--border-accent);
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--ac-burgundy) 28%, transparent), transparent 70%), var(--color-surface-container-low);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.line {
+  color: var(--color-on-surface);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}

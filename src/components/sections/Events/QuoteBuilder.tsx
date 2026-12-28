@@ -1,10 +1,12 @@
 import { useId, useMemo, useState } from 'react'
+import { flushSync } from 'react-dom'
 import type { EventsContent } from '../../../data/types'
 import { cx } from '../../../utils/cx'
 import { useWhatsApp } from '../../../features/whatsapp/WhatsAppContext'
 import { proformaRows, proformaText, quoteErrors, type QuoteField, type QuoteRequest } from '../../../utils/quote'
 import { todayInTimeZone } from '../../../utils/reservation'
 import { Button } from '../../ui/Button/Button'
+import { ChoiceChips } from '../../ui/ChoiceChips/ChoiceChips'
 import { Eyebrow } from '../../ui/Eyebrow/Eyebrow'
 import { Icon } from '../../ui/Icon/Icon'
 import { Container } from '../../ui/Section/Container'
@@ -13,7 +15,7 @@ import styles from './Events.module.css'
 
 export interface DishGroup {
   label: string
-  dishes: Array<{ id: string; name: string }>
+  dishes: Array<{ id: string; name: string; image?: string }>
 }
 
 interface QuoteBuilderProps {
@@ -22,6 +24,9 @@ interface QuoteBuilderProps {
   eventTypes: string[]
   dishGroups: DishGroup[]
   timeZone: string
+  /** Held by the page, so the occasion cards above can set it. */
+  occasion: string
+  onOccasion: (occasion: string) => void
 }
 
 const EMPTY: Omit<QuoteRequest, 'dishes'> = { name: '', contact: '', eventType: '', date: '', guests: '', location: '', notes: '' }
@@ -30,17 +35,22 @@ const EMPTY: Omit<QuoteRequest, 'dishes'> = { name: '', contact: '', eventType: 
  * Proforma estimate for an event. Nothing is stored or sent by this website: the guest sends the
  * written estimate on WhatsApp, prints it, or copies it. It always says it is an estimate.
  */
-export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone }: QuoteBuilderProps) {
+/** Which step holds each field that can be wrong. */
+const STEP_OF: Record<string, number> = { eventType: 0, date: 0, guests: 0, name: 2, contact: 2, location: 2 }
+
+export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, occasion, onOccasion }: QuoteBuilderProps) {
   const whatsapp = useWhatsApp()
   const fieldId = useId()
-  const [fields, setFields] = useState(EMPTY)
+  const [stored, setFields] = useState(EMPTY)
+  const fields = { ...stored, eventType: occasion }
+  const [step, setStep] = useState(0)
   const [picked, setPicked] = useState<Set<string>>(new Set())
   const [copied, setCopied] = useState(false)
   const today = todayInTimeZone(timeZone)
   // A field's error shows once the guest has left it, or has tried to send.
   const [touched, setTouched] = useState<Partial<Record<QuoteField, boolean>>>({})
   const [attempted, setAttempted] = useState(false)
-  const { fields: labels, proforma, actions } = content
+  const { fields: labels, proforma, actions, builder } = content
 
   const names = useMemo(() => {
     const byId = new Map(dishGroups.flatMap((group) => group.dishes.map((dish) => [dish.id, dish.name] as const)))
@@ -60,7 +70,10 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone }: 
     const found = Object.keys(quoteErrors(request, todayInTimeZone(timeZone), content.errors))
     if (found.length === 0) return action()
     setAttempted(true)
-    document.getElementById(`${fieldId}-${found[0]}`)?.focus()
+    const first = Math.min(...found.map((key) => STEP_OF[key]))
+    // The step is drawn before the field can take focus.
+    flushSync(() => setStep(first))
+    document.getElementById(`${fieldId}-${found.find((key) => STEP_OF[key] === first)}`)?.focus()
   }
 
   const set = (key: keyof typeof EMPTY) => (event: { target: { value: string } }) => {
@@ -83,6 +96,17 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone }: 
       setCopied(false)
     }
   }
+
+  const goTo = (next: number) => {
+    setStep(next)
+    document.getElementById(`${fieldId}-steps`)?.scrollIntoView({ block: 'nearest' })
+  }
+  const summary = [
+    fields.eventType || labels.eventTypePlaceholder,
+    rows.find((row) => row.label === labels.date)?.value,
+    fields.guests && `${fields.guests} ${builder.guests}`,
+    picked.size > 0 && `${picked.size} ${picked.size === 1 ? 'dish' : 'dishes'}`,
+  ].filter((part) => part && part !== proforma.empty)
 
   const input = (key: keyof typeof EMPTY, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div className={styles.field}>
@@ -122,69 +146,119 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone }: 
 
         <div className={styles.builder}>
           <form className={styles.form} onSubmit={(event) => event.preventDefault()} data-print="hide">
-            <div className={styles.fieldGrid}>
-              {input('name', labels.name, { autoComplete: 'name', required: true })}
-              {input('contact', labels.contact, { type: 'tel', autoComplete: 'tel', required: true })}
-              <div className={styles.field}>
-                <label htmlFor={`${fieldId}-eventType`} className={cx('type-label-sm', styles.label)}>
-                  {labels.eventType}
-                </label>
-                <select
-                  id={`${fieldId}-eventType`}
-                  value={fields.eventType}
-                  onChange={set('eventType')}
-                  className={cx('type-body-sm', styles.control)}
-                >
-                  <option value="">{labels.eventTypePlaceholder}</option>
-                  {eventTypes.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
+            <ol id={`${fieldId}-steps`} className={styles.stepper}>
+              {builder.steps.map((label, index) => (
+                <li key={label}>
+                  <button
+                    type="button"
+                    className={cx('type-label-md', styles.stepTab, index < step && styles.stepDone)}
+                    aria-current={index === step ? 'step' : undefined}
+                    onClick={() => goTo(index)}
+                  >
+                    {index + 1}. {label}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <p className={cx('type-label-md', styles.running)} aria-live="polite">
+              <Icon name="villa" size="md" tone="accent" />
+              <span>{summary.join(' · ')}</span>
+            </p>
+
+            <div className={styles.pane} hidden={step !== 0}>
+              <ChoiceChips
+                id={`${fieldId}-eventType`}
+                legend={labels.eventType}
+                name="eventType"
+                options={eventTypes}
+                value={occasion}
+                onChange={(value) => {
+                  setCopied(false)
+                  onOccasion(value)
+                }}
+              />
+              <div className={styles.fieldGrid}>
+                {input('date', labels.date, { type: 'date', min: today, required: true })}
+                {input('guests', labels.guests, { type: 'number', min: 1, inputMode: 'numeric', required: true })}
               </div>
-              {input('date', labels.date, { type: 'date', min: today, required: true })}
-              {input('guests', labels.guests, { type: 'number', min: 1, inputMode: 'numeric', required: true })}
-              {input('location', labels.location, { placeholder: labels.locationPlaceholder })}
+              <div className={styles.picks}>
+                {builder.guestPicks.map((count) => (
+                  <button
+                    key={count}
+                    type="button"
+                    className={cx('type-label-md', styles.pick)}
+                    aria-pressed={fields.guests === count}
+                    onClick={() => set('guests')({ target: { value: count } })}
+                  >
+                    {count} {builder.guests}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <fieldset className={styles.menu}>
-              <legend className={cx('type-label-md', styles.label)}>{labels.menu}</legend>
-              <p className={cx('type-body-sm', styles.muted)}>{labels.menuHint}</p>
-              {dishGroups.map((group) => (
-                <details key={group.label} className={styles.group}>
-                  <summary className={cx('type-label-md', styles.groupSummary)}>
-                    {group.label}
-                    {group.dishes.some((dish) => picked.has(dish.id)) && (
-                      <span className={styles.count}>{group.dishes.filter((dish) => picked.has(dish.id)).length}</span>
-                    )}
-                  </summary>
-                  <ul className={styles.dishList}>
-                    {group.dishes.map((dish) => (
-                      <li key={dish.id}>
-                        <label className={cx('type-body-sm', styles.check)}>
-                          <input type="checkbox" checked={picked.has(dish.id)} onChange={() => toggle(dish.id)} />
-                          <span>{dish.name}</span>
-                        </label>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ))}
-            </fieldset>
+            <div className={styles.pane} hidden={step !== 1}>
+              <fieldset className={styles.menu}>
+                <legend className={cx('type-label-md', styles.label)}>{labels.menu}</legend>
+                <p className={cx('type-body-sm', styles.muted)}>{labels.menuHint}</p>
+                {dishGroups.map((group) => (
+                  <details key={group.label} className={styles.group}>
+                    <summary className={cx('type-label-md', styles.groupSummary)}>
+                      {group.label}
+                      {group.dishes.some((dish) => picked.has(dish.id)) && (
+                        <span className={styles.count}>{group.dishes.filter((dish) => picked.has(dish.id)).length}</span>
+                      )}
+                    </summary>
+                    <ul className={styles.dishList}>
+                      {group.dishes.map((dish) => (
+                        <li key={dish.id}>
+                          <label className={cx('type-body-sm', styles.check)}>
+                            <input type="checkbox" checked={picked.has(dish.id)} onChange={() => toggle(dish.id)} />
+                            {dish.image && <img src={dish.image} alt="" loading="lazy" className={styles.thumb} />}
+                            <span>{dish.name}</span>
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+              </fieldset>
+            </div>
 
-            <div className={styles.field}>
-              <label htmlFor={`${fieldId}-notes`} className={cx('type-label-sm', styles.label)}>
-                {labels.notes}
-              </label>
-              <textarea
-                id={`${fieldId}-notes`}
-                rows={3}
-                value={fields.notes}
-                onChange={set('notes')}
-                placeholder={labels.notesPlaceholder}
-                className={cx('type-body-sm', styles.control, styles.textarea)}
-              />
+            <div className={styles.pane} hidden={step !== 2}>
+              <div className={styles.fieldGrid}>
+                {input('name', labels.name, { autoComplete: 'name', required: true })}
+                {input('contact', labels.contact, { type: 'tel', autoComplete: 'tel', required: true })}
+                {input('location', labels.location, { placeholder: labels.locationPlaceholder })}
+              </div>
+              <div className={styles.field}>
+                <label htmlFor={`${fieldId}-notes`} className={cx('type-label-sm', styles.label)}>
+                  {labels.notes}
+                </label>
+                <textarea
+                  id={`${fieldId}-notes`}
+                  rows={3}
+                  value={fields.notes}
+                  onChange={set('notes')}
+                  placeholder={labels.notesPlaceholder}
+                  className={cx('type-body-sm', styles.control, styles.textarea)}
+                />
+              </div>
+            </div>
+
+            <div className={styles.stepNav}>
+              {step > 0 && (
+                <Button type="button" variant="secondary" onClick={() => goTo(step - 1)}>
+                  <span>{builder.back}</span>
+                </Button>
+              )}
+              {step < builder.steps.length - 1 && (
+                <Button type="button" onClick={() => goTo(step + 1)}>
+                  <span>
+                    {builder.next}: {builder.steps[step + 1].toLowerCase()}
+                  </span>
+                  <Icon name="arrow_forward" size="md" tone="accent" />
+                </Button>
+              )}
             </div>
           </form>
 
