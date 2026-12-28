@@ -100,6 +100,13 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
   }
 
   const goTo = (next: number) => {
+    // The date is asked before the guest moves on: the kitchen cannot quote without it.
+    if (next > 0 && errors.date) {
+      setTouched((before) => ({ ...before, date: true }))
+      flushSync(() => setStep(0))
+      document.getElementById(`${fieldId}-date`)?.focus()
+      return
+    }
     setStep(next)
     document.getElementById(`${fieldId}-steps`)?.scrollIntoView({ block: 'nearest' })
   }
@@ -108,7 +115,7 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
     rows.find((row) => row.label === labels.date)?.value,
     fields.guests && `${fields.guests} ${builder.guests}`,
     picked.size > 0 && `${picked.size} ${picked.size === 1 ? 'dish' : 'dishes'}`,
-  ].filter((part) => part && part !== proforma.empty)
+  ].filter(Boolean)
 
   const input = (key: keyof typeof stored, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div className={styles.field}>
@@ -202,8 +209,8 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
               <fieldset className={styles.menu}>
                 <legend className={cx('type-label-md', styles.label)}>{labels.menu}</legend>
                 <p className={cx('type-body-sm', styles.muted)}>{labels.menuHint}</p>
-                {dishGroups.map((group) => (
-                  <details key={group.label} className={styles.group}>
+                {dishGroups.map((group, index) => (
+                  <details key={group.label} className={styles.group} open={index === 0 || undefined}>
                     <summary className={cx('type-label-md', styles.groupSummary)}>
                       {group.label}
                       {group.dishes.some((dish) => picked.has(dish.id)) && (
@@ -261,6 +268,12 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
                   <Icon name="arrow_forward" size="md" tone="accent" />
                 </Button>
               )}
+              {step === builder.steps.length - 1 && (
+                <Button type="button" variant="whatsapp" size="lg" onClick={when(() => whatsapp.send(text))}>
+                  <Icon name="chat" size="md" />
+                  <span>{actions.whatsapp}</span>
+                </Button>
+              )}
             </div>
           </form>
 
@@ -291,10 +304,6 @@ export function QuoteBuilder({ id, content, eventTypes, dishGroups, timeZone, oc
             <p className={cx('type-body-sm', styles.disclaimer)}>{proforma.disclaimer}</p>
 
             <div className={styles.actions} data-print="hide">
-              <Button type="button" variant="whatsapp" size="lg" onClick={when(() => whatsapp.send(text))}>
-                <Icon name="chat" size="md" />
-                <span>{actions.whatsapp}</span>
-              </Button>
               <Button type="button" variant="secondary" size="lg" onClick={when(() => window.print())}>
                 <span>{actions.print}</span>
               </Button>

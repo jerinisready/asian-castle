@@ -11,28 +11,25 @@ import styles from './DishRow.module.css'
 
 interface DishRowProps {
   dish: Dish
-  /** Set when a time is picked and the dish is not served then. */
-  later?: string
+  /** True when a time is picked and the dish is not served then: its hours are shown. */
+  later?: boolean
   /** Set when a time is picked and the dish is served then ("until 12 PM"). */
   until?: string
   /** The same dish in more than one size, smallest price first: one row with a price button each. */
   sizes?: Dish[]
-  /** True while nothing can be added, e.g. before opening. */
-  closed?: boolean
   onAdd: (dish: Dish) => void
 }
 
 /** One dish as a menu line: photo, name, price, Add; its hours only when they limit the order. Tapping the line opens the dish. */
-export function DishRow({ dish, later, until, sizes, closed, onAdd }: DishRowProps) {
+export function DishRow({ dish, later, until, sizes, onAdd }: DishRowProps) {
   const onRequest = dish.price === 'ask'
   const row = useRef<HTMLLIElement>(null)
   const opener = useRef<HTMLButtonElement>(null)
   /** Where the row was when tapped; the dish sheet grows out of it. Null while closed. */
   const [origin, setOrigin] = useState<DOMRect | null>(null)
-  const canAdd = !later && !closed
   // A dish served till closing needs no words; one that stops earlier does.
-  // With no time picked in the menu, the row still says if the dish cannot be had right now.
-  const hoursText = later ?? notServedNow(dish.id) ?? until ?? (dish.window && dish.window.to <= 1440 ? windowLabel(dish.window) : null)
+  // A dish that cannot be had right now says what time "+" orders it for.
+  const hoursText = notServedNow(dish.id) ?? until ?? (dish.window && (later || dish.window.to <= 1440) ? windowLabel(dish.window) : null)
   return (
     <li ref={row} className={styles.row} data-flip={dish.id}>
       {dish.image && (
@@ -56,7 +53,7 @@ export function DishRow({ dish, later, until, sizes, closed, onAdd }: DishRowPro
           <span className={styles.sizes}>
             {sizes.map((size) => {
               const label = `${size.name.match(SIZE)?.[1]} · ${size.price === 'ask' ? '?' : priceNumber(size.price)}`
-              return canAdd ? (
+              return (
                 <AddButton
                   key={size.id}
                   className={cx('type-label-md', styles.size)}
@@ -67,10 +64,6 @@ export function DishRow({ dish, later, until, sizes, closed, onAdd }: DishRowPro
                 >
                   <span>{label}</span>
                 </AddButton>
-              ) : (
-                <span key={size.id} className={cx('type-label-md', styles.price)}>
-                  {label}
-                </span>
               )
             })}
           </span>
@@ -88,7 +81,7 @@ export function DishRow({ dish, later, until, sizes, closed, onAdd }: DishRowPro
             )}
           </span>
           <span className={styles.action} data-print="hide">
-            {canAdd && !onRequest && (
+            {!onRequest && (
               <AddButton className={styles.add} itemKey={dish.id} label={`Add ${dish.name} to your table order`} onAdd={() => onAdd(dish)} />
             )}
           </span>
@@ -100,7 +93,6 @@ export function DishRow({ dish, later, until, sizes, closed, onAdd }: DishRowPro
           sizes={sizes}
           origin={origin}
           onAdd={onAdd}
-          canAdd={canAdd}
           onClose={() => {
             setOrigin(null)
             requestAnimationFrame(() => opener.current?.focus())

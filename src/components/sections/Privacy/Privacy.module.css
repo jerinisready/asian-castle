@@ -166,3 +166,7 @@
     white-space: normal;
   }
 }
+
+:global([data-theme='day']) .steps .item {
+  border: var(--border-accent);
+}

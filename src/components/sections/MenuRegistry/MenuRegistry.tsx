@@ -3,7 +3,7 @@ import type { Dish, MenuCategoryId, MenuRegistryContent } from '../../../data/ty
 import { useFlip } from '../../../hooks/useFlip'
 import { useActiveSection } from '../../../hooks/useActiveSection'
 import { cx } from '../../../utils/cx'
-import { availability, SIZE, laterLabel } from '../../../utils/menu'
+import { availability, SIZE } from '../../../utils/menu'
 import { matchesDish, searchTerms } from '../../../utils/menuSearch'
 import { reducedMotion } from '../../../utils/motion'
 import { changeoverLine, shortTime } from '../../../utils/moments'
@@ -69,11 +69,6 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
   const isReady = (dish: Dish) => at === undefined || !dish.window || availability(dish.window, at).now
 
   const timeText = (template: string, time: number) => template.replace('{time}', shortTime(time % 1440))
-
-  const laterText = (dish: Dish): string | undefined => {
-    if (at === undefined || isReady(dish) || !dish.window) return undefined
-    return laterLabel(dish.window, picked === 'now' && !shut && availability(dish.window, at).tomorrow)
-  }
 
   const untilText = (dish: Dish): string | undefined => {
     if (at === undefined || !isReady(dish) || !dish.window) return undefined
@@ -286,9 +281,8 @@ export function MenuRegistry({ id, content, onAddDish, minute, hours }: MenuRegi
                               key={dish.id}
                               dish={dish}
                               sizes={sizes.length > 1 ? sizes : undefined}
-                              later={laterText(dish)}
+                              later={!isReady(dish)}
                               until={untilText(dish)}
-                              closed={shut}
                               onAdd={onAddDish}
                             />
                           )

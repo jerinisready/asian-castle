@@ -291,11 +291,15 @@
   --color-surface-dim: var(--ac-ivory);
   --color-surface-container-lowest: color-mix(in oklab, var(--ac-ivory) 90%, white);
   --color-surface-container-low: color-mix(in oklab, var(--ac-ivory) 95%, var(--ac-champagne));
-  --color-surface-container: color-mix(in oklab, var(--ac-ivory) 88%, var(--ac-champagne));
+  --color-surface-container: color-mix(in oklab, var(--ac-ivory) 90%, var(--ac-card));
   --color-surface-container-high: color-mix(in oklab, var(--ac-ivory) 80%, var(--ac-champagne));
   --color-surface-container-highest: color-mix(in oklab, var(--ac-ivory) 72%, var(--ac-champagne));
   --color-surface-bright: color-mix(in oklab, var(--ac-ivory) 60%, var(--ac-champagne));
   --color-surface-variant: var(--color-surface-container-highest);
+
+  /* Cards are edged in warm brown by day: the gold hairline vanishes on ivory. */
+  --color-border-accent: color-mix(in srgb, var(--ac-card) 40%, transparent);
+  --color-border-accent-strong: color-mix(in srgb, var(--ac-card) 60%, transparent);
 
   --color-on-surface: var(--ac-ink);
   --color-on-surface-variant: color-mix(in oklab, var(--ac-ink) 80%, var(--ac-ivory));

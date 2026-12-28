@@ -39,23 +39,24 @@ export interface ProformaRow {
 
 /** The proforma as labelled rows. The preview, the WhatsApp message and the printout all read this. */
 export function proformaRows(request: QuoteRequest, template: Template, prepared: string, labels: Record<string, string>): ProformaRow[] {
-  const given = (value: string) => value.trim() || template.empty
-  return [
+  const rows: ProformaRow[] = [
     { label: template.preparedLabel, value: formatReservationDate(prepared) },
-    { label: labels.name, value: given(request.name) },
-    { label: labels.contact, value: given(request.contact) },
-    { label: labels.eventType, value: given(request.eventType) },
-    { label: labels.date, value: request.date ? formatReservationDate(request.date) : template.empty },
-    { label: labels.guests, value: given(request.guests) },
-    { label: labels.location, value: given(request.location) },
+    { label: labels.name, value: request.name.trim() },
+    { label: labels.contact, value: request.contact.trim() },
+    { label: labels.eventType, value: request.eventType.trim() },
+    { label: labels.date, value: request.date ? formatReservationDate(request.date) : '' },
+    { label: labels.guests, value: request.guests.trim() },
+    { label: labels.location, value: request.location.trim() },
     {
       label: template.menuLabel,
       value: request.dishes.length ? '' : template.menuOpen,
       list: request.dishes.length ? request.dishes : undefined,
     },
-    ...(request.notes.trim() ? [{ label: labels.notes, value: request.notes.trim() }] : []),
+    { label: labels.notes, value: request.notes.trim() },
     { label: template.priceLabel, value: template.priceValue },
   ]
+  // Only what has been filled in.
+  return rows.filter((row) => row.value || row.list)
 }
 
 /** Plain text for WhatsApp and the clipboard. Starts with the reference code so the owner can see where it came from. */

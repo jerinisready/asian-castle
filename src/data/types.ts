@@ -547,6 +547,8 @@ export interface EventsContent {
     eyebrow: IconLabel
     title: string
     intro: string
+    /** Dish groups shown first: a label, and which dishes (name and category) belong. */
+    leadGroups: Array<{ label: string; match: RegExp }>
     /** The estimate's three short steps and the one-tap guest counts. */
     builder: { steps: [string, string, string]; guestPicks: string[]; guests: string; back: string; next: string }
     fields: {
@@ -579,7 +581,6 @@ export interface EventsContent {
       priceLabel: string
       priceValue: string
       closing: string
-      empty: string
     }
     actions: { whatsapp: string; print: string; copy: string; copied: string }
   }
