@@ -55,7 +55,7 @@ export function Hero({ id, content, hours, minute, moment, onAddDish }: HeroProp
   })
   const [step, setStep] = useState(0)
   const [held, setHeld] = useState(false)
-  // Once the guest picks a plate it stays.
+  // Once the guest touches, clicks or tabs into the hero, the plate they see stays.
   const [chosen, setChosen] = useState(false)
   const { pill, headline, plates, status, rating } = content
   const dishes = platesFor(content, minute, hours.open)
@@ -72,7 +72,13 @@ export function Hero({ id, content, hours, minute, moment, onAddDish }: HeroProp
   }, [held, chosen])
 
   return (
-    <section id={id} className={cx(styles.hero, intro && styles.intro)} aria-labelledby={`${id}-title`}>
+    <section
+      id={id}
+      className={cx(styles.hero, intro && styles.intro)}
+      aria-labelledby={`${id}-title`}
+      onPointerDown={() => setChosen(true)}
+      onFocus={() => setChosen(true)}
+    >
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.glowBurgundy} aria-hidden="true" />
       <div className={styles.glowBrass} aria-hidden="true" />
@@ -133,8 +139,6 @@ export function Hero({ id, content, hours, minute, moment, onAddDish }: HeroProp
           className={styles.showcase}
           onPointerEnter={() => setHeld(true)}
           onPointerLeave={() => setHeld(false)}
-          onFocus={() => setHeld(true)}
-          onBlur={() => setHeld(false)}
         >
           <figure className={cx(styles.arch, 'slow-drift')}>
             {dishes.map((plate) => (
@@ -176,10 +180,7 @@ export function Hero({ id, content, hours, minute, moment, onAddDish }: HeroProp
                 className={cx(styles.pick, plate.id === current.id && styles.pickOn)}
                 aria-pressed={plate.id === current.id}
                 aria-label={plate.name}
-                onClick={() => {
-                  setStep(index)
-                  setChosen(true)
-                }}
+                onClick={() => setStep(index)}
               >
                 <img src={plate.image?.src} alt="" loading="lazy" decoding="async" />
               </button>
