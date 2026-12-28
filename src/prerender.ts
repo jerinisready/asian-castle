@@ -137,7 +137,8 @@ export function pageSchemas(id: string): object[] {
   const page = pages.find((candidate) => candidate.id === id)!
   const restaurant = {
     ...restaurantSchema,
-    image: [`${siteUrl}/${shareImages.home.file}`, `${siteUrl}/menu/chicken%20biriyani.jpeg`, `${siteUrl}/menu/shappu%20meen%20curry.jpeg`],
+    // The three shapes Google asks for (local business guide).
+    image: ['1x1', '4x3', '16x9'].map((shape) => `${siteUrl}/og/restaurant-${shape}.jpg`),
     logo: `${siteUrl}/apple-touch-icon.png`,
     priceRange: `AED ${Math.min(...prices)} - ${Math.max(...prices)}`,
     hasMenu: addressOf('/menu'),
