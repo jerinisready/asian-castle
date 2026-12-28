@@ -139,3 +139,7 @@
   box-shadow: inset 3px 0 0 var(--color-accent);
   font-weight: var(--weight-semibold);
 }
+
+:global([data-theme='day']) .map {
+  border: var(--border-accent);
+}

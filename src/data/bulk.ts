@@ -37,6 +37,12 @@ export const events: EventsContent = {
     title: 'Build Your Estimate',
     intro: 'A proforma estimate to start the conversation. Nothing is stored or sent by this website.',
     builder: { steps: ['Occasion', 'Dishes', 'Your details'], guestPicks: ['100', '500', '1000', '2000'], guests: 'guests', back: 'Back', next: 'Next' },
+    /** Shown first in the dish step: what events usually order. The rest of the menu follows by chapter. */
+    leadGroups: [
+      { label: 'Biryani', match: /biriyani/i },
+      { label: 'Grills', match: /grill/i },
+      { label: 'Curries', match: /curry/i },
+    ],
     fields: {
       name: 'Your name',
       contact: 'Phone or WhatsApp',
@@ -70,7 +76,6 @@ export const events: EventsContent = {
       priceLabel: 'Price',
       priceValue: 'Quote on confirmation',
       closing: 'Please reply with a confirmed quote.',
-      empty: 'Not given',
     },
     actions: { whatsapp: 'Send on WhatsApp', print: 'Print', copy: 'Copy', copied: 'Copied' },
   },

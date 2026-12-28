@@ -80,6 +80,11 @@
   color: var(--color-on-surface);
 }
 
+/* By day the champagne fill is close to the ivory page, so the button is drawn with a burgundy line. */
+:global([data-theme='day']) .secondary {
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-primary);
+}
+
 .ghost {
   background: transparent;
   border: var(--border-width) solid var(--color-border-accent-strong);

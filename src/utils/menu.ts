@@ -68,10 +68,10 @@ export function servedLabel(window: { from: number; to: number }): string {
 /** "Charcoal Grill Half" → "Charcoal Grill" and "Half". */
 export const SIZE = / (Half|Full)$/
 
-/** The one label of a dish that cannot be had now: "Lunch dish · from 12 PM tomorrow". */
-export function laterLabel(window: { from: number; to: number }, tomorrow: boolean): string {
+/** The one label of a dish that cannot be had now: "Lunch dish · for tomorrow 12 PM". `time` is a slot the order can take. */
+export function laterLabel(window: { from: number; to: number }, time: string, tomorrow: boolean): string {
   const { later } = ui
   const meal = window.to <= 12 * 60 ? later.breakfast : window.to <= 18 * 60 ? later.lunch : window.from >= 16 * 60 ? later.evening : null
-  const when = (tomorrow ? later.tomorrow : later.from).replace('{time}', shortLabel(window.from))
+  const when = (tomorrow ? later.tomorrow : later.today).replace('{time}', time.replace(':00', ''))
   return meal ? `${meal} · ${when}` : when.charAt(0).toUpperCase() + when.slice(1)
 }

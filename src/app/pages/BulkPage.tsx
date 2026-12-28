@@ -16,12 +16,21 @@ import { sectionIds, site } from '../../data/site'
 import { useWhatsApp } from '../../features/whatsapp/WhatsAppContext'
 import { ui } from '../../data/ui'
 
-const dishGroups: DishGroup[] = menuChapters.map((chapter) => ({
-  label: chapter.label,
-  dishes: menuItems
-    .filter((item) => item.chapter === chapter.id)
-    .map((item) => ({ id: item.id, name: item.name, image: dish(item.id).image?.src })),
+const toChoice = (item: (typeof menuItems)[number]) => ({ id: item.id, name: item.name, image: dish(item.id).image?.src })
+const leads = events.quote.leadGroups.map((group) => ({
+  label: group.label,
+  dishes: menuItems.filter((item) => group.match.test(`${item.name} ${item.category}`)).map(toChoice),
 }))
+const led = new Set(leads.flatMap((group) => group.dishes.map((choice) => choice.id)))
+const dishGroups: DishGroup[] = [
+  ...leads,
+  ...menuChapters
+    .map((chapter) => ({
+      label: chapter.label,
+      dishes: menuItems.filter((item) => item.chapter === chapter.id && !led.has(item.id)).map(toChoice),
+    }))
+    .filter((group) => group.dishes.length),
+]
 
 /** Bulk orders and events: calm introduction, the proforma estimate, and questions. */
 export function BulkPage() {

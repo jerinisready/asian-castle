@@ -22,14 +22,12 @@ interface DishDetailProps {
   /** Where the card was on screen: the detail grows out of it and returns to it. */
   origin: DOMRect
   onAdd: (dish: Dish) => void
-  /** False where the dish cannot be ordered at the hour shown. */
-  canAdd?: boolean
   /** Called once the detail has closed (after it has shrunk back into the card). */
   onClose: () => void
 }
 
 /** A dish card opened into its details, from its own position. Mount it to open; it calls `onClose` when done. */
-export function DishDetail({ dish, sizes, origin, onAdd, canAdd = true, onClose }: DishDetailProps) {
+export function DishDetail({ dish, sizes, origin, onAdd, onClose }: DishDetailProps) {
   const photo = dish.image && !dish.image.captioned ? dish.image : null
   const served = dish.note ?? (dish.window ? servedLabel(dish.window) : null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -99,7 +97,7 @@ export function DishDetail({ dish, sizes, origin, onAdd, canAdd = true, onClose 
           {choices.map((choice) => {
             if (choice.price === 'ask') return null
             const quantity = lines.find((line) => line.key === choice.id)?.quantity ?? 0
-            const control = !canAdd ? null : quantity > 0 ? (
+            const control = quantity > 0 ? (
               <QuantityStepper
                 className={styles.stepper}
                 name={choice.name}

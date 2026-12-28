@@ -54,3 +54,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+:global([data-theme='day']) .link {
+  border: var(--border-accent);
+}

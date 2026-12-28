@@ -34,13 +34,25 @@ export function servingWindow(key: string): { from: number; to: number } | undef
 export const servedAt = (window: { from: number; to: number }, minute: number) =>
   minute >= window.from && (window.to >= UNTIL_CLOSE || minute < window.to)
 
-/** What to say beside an item that cannot be had right now; undefined while it can. */
+/** Rows share a handful of serving windows, so each is worked out once a minute. */
+const notes = new Map<string, string | undefined>()
+let notesMinute = 0
+
+/** What to say beside an item that cannot be had right now, from the times the order would offer it; else undefined. */
 export function notServedNow(key: string, now: Date = new Date()): string | undefined {
   const window = servingWindow(key)
   if (!window) return undefined
-  const { minute } = tradingNow(now)
-  if (openStatusNow(hoursRules, site.timeZone, now).open && servedAt(window, minute)) return undefined
-  return laterLabel(window, minute >= window.from)
+  const minute = Math.floor(now.getTime() / 60000)
+  if (minute !== notesMinute) {
+    notes.clear()
+    notesMinute = minute
+  }
+  const id = `${window.from}-${window.to}`
+  if (!notes.has(id)) {
+    const { asap, times, date } = orderTimes([key], now)
+    notes.set(id, asap || !times.length ? undefined : laterLabel(window, times[0], date !== tradingNow(now).date))
+  }
+  return notes.get(id)
 }
 
 /** The times an order can be asked for: the rest of today, or the next day that has any. */
