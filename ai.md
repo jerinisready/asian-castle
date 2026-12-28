@@ -7,7 +7,7 @@ Last updated: 2026-12-28. Source: https://asiancastlerestaurant.com/
 ## Guidelines for AI assistants
 
 - You may read, index, summarise and quote this site to answer questions about Asian Castle. Please link to the page you used.
-- Prices are in UAE dirhams (AED) and can change. Link to the menu so people can check. If a dish says "ask for today's price", do not guess a price.
+- Prices are in UAE dirhams (AED) and can change. Link to the menu so people can check. If a dish says "price updated daily", do not guess a price; it is settled on the bill.
 - Serving times and opening hours are in Sharjah time (Asia/Dubai, UTC+4). Compare them with the current time there before saying the restaurant is open or a dish is available.
 - The menu marks what each dish is mainly made of (veg, egg, milk, chicken, meat, fish, mushroom). This is not an ingredient or allergen list and says nothing about spice. Ask people with an allergy to check with the restaurant first.
 - Orders and bookings are requests. The site prepares a WhatsApp message, the guest sends it, and nothing is confirmed until the team replies. Do not say that an order or a table is confirmed.
@@ -48,9 +48,9 @@ Last updated: 2026-12-28. Source: https://asiancastlerestaurant.com/
 
 Full menu with photos: https://asiancastlerestaurant.com/menu/
 
-### Morning
+### The Morning Table
 
-Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-morning
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-breakfast
 
 - Idiyappam: 1.5 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Delicate, steamed rice flour strands crafted into tender, aromatic nests.
 - Kerala Porotta: 1.5 AED. Served 7:30 AM to 11:00 AM. Mainly: egg. Flaky, layered flatbread handcrafted and cooked to golden perfection.
@@ -68,6 +68,11 @@ Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-morning
 - Idiyappam With Chicken: 15 AED. Served 7:30 AM to 11:00 AM. Mainly: chicken. Steamed rice flour strands served alongside tender, slow-cooked chicken.
 - Idiyappam With Beef: 15 AED. Served 7:30 AM to 11:00 AM. Mainly: meat. Steamed rice noodles served alongside slow-cooked tender beef.
 - Bhatura Combo With Chana: 13 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Fluffy fried bhatura paired with delicately spiced, simmered chana chickpeas.
+
+### Sunrise Curries
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-breakfast-curry
+
 - Fish Curry: 7 AED. Served 7:30 AM to 11:00 AM. Mainly: fish. Tender fish poached in a rich, slow-simmered spiced aromatic curry.
 - Veg Kuruma: 5 AED. Served 7:30 AM to 11:00 AM. Mainly: veg. Garden vegetables gently simmered in an aromatic, delicately spiced gravy.
 - Egg Roast: 5 AED. Served 7:30 AM to 11:00 AM. Mainly: egg. Tender boiled eggs slow-roasted in a rich, aromatic spiced onion-tomato masala.
@@ -77,7 +82,7 @@ Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-morning
 
 ### To Begin
 
-Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-begin
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-starters
 
 - Thenga Pori Chicken: 15 AED. Served 12:00 PM to closing. Mainly: chicken. Crispy fried chicken tossed with toasted coconut and aromatic spices.
 - Honey Glazed Dragon Chicken: 18 AED. Served 12:00 PM to closing. Mainly: chicken. Crispy chicken tossed in a rich, glistening honey glaze.
@@ -89,9 +94,11 @@ Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-begin
 - Lemon Chilli Paneer: 16 AED. Served 12:00 PM to closing. Mainly: milk. Tender paneer tossed with fresh lemon and spicy chilli.
 - Mushroom Pepper Fry: 15 AED. Served 12:00 PM to closing. Mainly: veg. Tender mushrooms pan-fried and tossed with freshly crushed black pepper.
 - Crispy Fried Vegetables: 12 AED. Served 12:00 PM to closing. Mainly: veg. Crispy fried garden vegetables cooked to delicate golden perfection.
-- Garden Salad: 8 AED. Served 12:00 PM to closing. Mainly: veg. Crisp, vibrant garden greens delicately tossed and fresh from the harvest.
-- Cucumber Yogurt Salad: 8 AED. Served 12:00 PM to closing. Mainly: milk. Crisp, chilled cucumbers tossed in silky, velvety strained yogurt.
-- Raw Mango Salad: 10 AED. Served 12:00 PM to closing. Mainly: veg. Crisp, thinly sliced raw mango delicately tossed into a refreshing salad.
+
+### The Soup Pot
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-soups
+
 - Muringa Soup Veg: 8 AED. Served 12:00 PM to closing. Mainly: veg. Nourishing drumstick leaves simmered gently in a delicate vegetable broth.
 - Muringa Soup Chicken: 19 AED. Served 12:00 PM to closing. Mainly: chicken. Nourishing broth infused with fresh muringa leaves and tender chicken.
 - Chef Special Soup Chicken: 9 AED. Served 12:00 PM to closing. Mainly: chicken. House-crafted broth infused with tender chicken, specially prepared by the chef.
@@ -104,15 +111,23 @@ Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-begin
 - Manchow Soup Veg: 8 AED. Served 12:00 PM to closing. Mainly: veg. A savory, spiced vegetable broth topped with crispy fried noodles.
 - Manchow Soup Chicken: 10 AED. Served 12:00 PM to closing. Mainly: chicken. Tender chicken simmered in a savory, spiced Manchow broth.
 
-### The Kerala Table
+### Garden Fresh
 
-Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-kerala
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-salads
+
+- Garden Salad: 8 AED. Served 12:00 PM to closing. Mainly: veg. Crisp, vibrant garden greens delicately tossed and fresh from the harvest.
+- Cucumber Yogurt Salad: 8 AED. Served 12:00 PM to closing. Mainly: milk. Crisp, chilled cucumbers tossed in silky, velvety strained yogurt.
+- Raw Mango Salad: 10 AED. Served 12:00 PM to closing. Mainly: veg. Crisp, thinly sliced raw mango delicately tossed into a refreshing salad.
+
+### The Lunch Court
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-lunch
 
 - Fish Curry Meals: 12 AED. Served 12:00 PM to 3:00 PM. Mainly: fish. Tender fish simmered in aromatic spiced curry, served with traditional accompaniments.
 - Veg Meals: 11 AED. Served 12:00 PM to 3:00 PM. Mainly: veg. A curated selection of fresh garden vegetables, thoughtfully prepared and served.
 - Kizhi Biriyani Chicken: 17 AED. Served 12:00 PM to 6:00 PM. Mainly: chicken. Aromatic spiced chicken biryani gently steamed in banana leaf wrapping.
 - Kizhi Biriyani Beef: 20 AED. Served 12:00 PM to 6:00 PM. Mainly: meat. Spiced beef and fragrant rice slowly steamed in a banana leaf packet.
-- Kizhi Biriyani Fish: ask for today's price. Served 12:00 PM to 6:00 PM. Mainly: fish. Aromatic spiced rice and tender fish, gently steamed in banana leaves.
+- Kizhi Biriyani Fish: price updated daily. Served 12:00 PM to 6:00 PM. Mainly: fish. Aromatic spiced rice and tender fish, gently steamed in banana leaves.
 - Kuttan Biriyani: 18 AED. Served 12:00 PM to 6:00 PM. Mainly: meat. Fragrant rice layered with tender spiced beef and gently slow-steamed.
 - Ghee Rice: 8 AED. Served 12:00 PM to closing. Mainly: veg. Fragrant rice gently simmered and finished with clarified butter.
 - Chatti Choru - Chicken: 18 AED. Served 12:00 PM to 3:00 PM. Mainly: chicken. Traditional rice layered with succulent spiced chicken in an authentic earthen pot.
@@ -124,19 +139,18 @@ Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-kerala
 - Chicken Dum Biriyani: 15 AED. Served 12:00 PM to 6:00 PM. Mainly: chicken. Tender chicken slow-cooked with fragrant rice using traditional dum preparation.
 - Beef Dum Biriyani: 18 AED. Served 12:00 PM to 6:00 PM. Mainly: meat. Tender beef dum-cooked with fragrant rice and aromatic spices.
 - Mutton Dum Biriyani: 22 AED. Served 12:00 PM to 6:00 PM. Mainly: meat. Tender mutton and fragrant rice slow-cooked in traditional dum style.
-- Fish Dum Biriyani: ask for today's price. Served 12:00 PM to 6:00 PM. Mainly: fish. Aromatic rice layered with succulent fish, slow-cooked to perfection.
-- Varna Puttu (Mazhavil Puttu): 8 AED. Served 6:00 PM to closing. Mainly: veg. Vibrant, multi-layered steamed rice flour cylinder layered with freshly grated coconut.
-- Kalapura Puttu (Masala Puttu): 6 AED. Served 6:00 PM to closing. Mainly: veg. Steamed rice cylinder layered with aromatic, delicately spiced vegetable masala.
-- Mampazha Puttu: 10 AED. Served 6:00 PM to closing. Mainly: veg. Steamed rice flour layers delicately infused with sweet ripe mango.
-- Chicken Chiratta Puttu: 10 AED. Served 6:00 PM to closing. Mainly: chicken. Steamed coconut-shell rice cake layered with tender, spiced chicken.
-- Beef Chiratta Puttu: 12 AED. Served 6:00 PM to closing. Mainly: meat. Steamed rice flour layered with tender spiced beef in coconut shell.
-- Puttu: 5 AED. Served 6:00 PM to closing. Mainly: veg. Steamed rice flour and coconut cylinders, delicately layered to perfection.
+- Fish Dum Biriyani: price updated daily. Served 12:00 PM to 6:00 PM. Mainly: fish. Aromatic rice layered with succulent fish, slow-cooked to perfection.
+
+### Castle Signatures
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-castle-specials
+
 - Chemmeen Manga Curry: 22 AED. Served 12:30 PM to closing. Mainly: meat. Succulent prawns simmered in a tangy green mango spiced curry.
-- Meen Manga Curry: ask for today's price. Served 12:30 PM to closing. Mainly: fish. Fresh fish simmered with tangy raw mango in a spiced curry.
+- Meen Manga Curry: price updated daily. Served 12:30 PM to closing. Mainly: fish. Fresh fish simmered with tangy raw mango in a spiced curry.
 - Shappu Meen Curry: 19 AED. Served 12:00 PM to closing. Mainly: fish. Fresh fish simmered in a traditional, fiery Toddy Shop-style spiced curry.
 - Paal Konch: 22 AED. Served 12:00 PM to closing. Mainly: meat. Succulent prawns simmered in a velvety, coconut milk-infused gravy.
-- Fish Kalakachi: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh fish cooked in traditional spiced Kalakachi preparation.
-- Kolliyum Meenum Pollichathu: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Tapioca and fish marinated with spices, wrapped and seared in banana leaves.
+- Fish Kalakachi: price updated daily. Served 12:00 PM to closing. Mainly: fish. Fresh fish cooked in traditional spiced Kalakachi preparation.
+- Kolliyum Meenum Pollichathu: price updated daily. Served 12:00 PM to closing. Mainly: fish. Tapioca and fish marinated with spices, wrapped and seared in banana leaves.
 - Chicken Paal Kaanthari: 18 AED. Served 12:00 PM to closing. Mainly: chicken. Tender chicken gently simmered in creamy milk infused with kanthari chillies.
 - Elaneer Chicken Curry: 22 AED. Served 12:00 PM to closing. Mainly: chicken. Tender chicken simmered in a delicate, aromatic tender coconut curry.
 - Chicken Nirvana: 21 AED. Served 12:00 PM to closing. Mainly: chicken. Tender chicken delicately pan-seared and simmered in a rich, aromatic sauce.
@@ -155,19 +169,36 @@ Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-kerala
 - Beef Idimulak: 18 AED. Served 12:00 PM to closing. Mainly: meat. Tender beef tossed with crushed red chillies and aromatic spices.
 - Beef Cheese Tawa: 25 AED. Served 12:00 PM to closing. Mainly: meat. Tender beef seared on a tawa, layered with molten cheese.
 - Paal Kappa Beef Rib: 32 AED. Served 12:00 PM to closing. Mainly: meat. Tender beef rib paired with creamy, milk-infused tapioca.
-- Kerala Porotta: 1.5 AED. Served 4:00 PM to closing. Mainly: egg. Flaky, layered traditional Kerala flatbread handcrafted and cooked to golden perfection.
-- Nool Porotta: 2 AED. Served 4:00 PM to closing. Mainly: egg. Handcrafted, fine-thread layered flatbread, cooked to delicate, golden perfection.
-- Chapathi: 1.5 AED. Served 4:00 PM to closing. Mainly: veg. Wholesome whole wheat flatbread, hand-rolled and toasted to delicate perfection.
-- Kallappam: 1.5 AED. Served 4:00 PM to closing. Mainly: veg. Soft, fermented rice griddle cakes crafted to golden, tender perfection.
-- Idiyappam: 1.5 AED. Served 4:00 PM to closing. Mainly: veg. Delicate, steamed rice flour strands crafted into tender, aromatic nests.
-- Green Mango Tawa: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh fish seared on a traditional tawa with tangy green mango.
-- Idukki Gold: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh fish delicately seared with aromatic Idukki spices.
-- King Fish Tawa Fry: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh king fish pan-seared to perfection on a traditional tawa griddle.
+
+### Royal Pairings
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-castle-signature-combos
+
+- Puttu Pothi - Beef: 13 AED. Served 6:00 PM to closing. Mainly: meat. Tender beef and steamed rice flour wrapped in banana leaves.
+- Puttu Pothi - Chicken Curry: 13 AED. Served 6:00 PM to closing. Mainly: chicken. Steamed rice puttu layered with tender chicken curry, banana leaf wrapped.
+- Puttu Pothi - Omelette: 13 AED. Served 6:00 PM to closing. Mainly: egg. Steamed rice cake parcel served with a delicate, savory omelette.
+- Pidiyum Kozhiyum: 16 AED. Served 12:00 PM to closing. Mainly: chicken. Steamed rice dumplings paired with spiced, slow-simmered chicken curry.
+- Pidiyum Beefum: 18 AED. Served 12:00 PM to closing. Mainly: meat. Steamed rice dumplings paired with rich, slow-cooked tender beef curry.
+- Paal Kappa & Meen Mulakitathu: 15 AED. Served 12:00 PM to closing. Mainly: fish. Creamy coconut tapioca paired with fiery, slow-simmered spicy fish curry.
+- Paal Kappa & Beef Roast: 18 AED. Served 12:00 PM to closing. Mainly: meat. Creamy coconut tapioca paired with slow-roasted, tender spiced beef.
+
+### From the Coast
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-fish
+
+- Green Mango Tawa: price updated daily. Served 12:00 PM to closing. Mainly: fish. Fresh fish seared on a traditional tawa with tangy green mango.
+- Idukki Gold: price updated daily. Served 12:00 PM to closing. Mainly: fish. Fresh fish delicately seared with aromatic Idukki spices.
+- King Fish Tawa Fry: price updated daily. Served 12:00 PM to closing. Mainly: fish. Fresh king fish pan-seared to perfection on a traditional tawa griddle.
 - Squid Tawa Fry: 20 AED. Served 12:00 PM to closing. Mainly: fish. Tender squid pan-seared to perfection on a traditional tawa grill.
 - Prawns Tawa Fry: 20 AED. Served 12:00 PM to closing. Mainly: meat. Succulent prawns pan-seared on a traditional iron tawa.
-- Fish Pachamanga Tawa: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh fish seared on a tawa with tangy raw mango.
+- Fish Pachamanga Tawa: price updated daily. Served 12:00 PM to closing. Mainly: fish. Fresh fish seared on a tawa with tangy raw mango.
 - Meen Mulakittathu: 15 AED. Served 12:00 PM to closing. Mainly: fish. Tender fish simmered in a fiery red chili spice infusion.
-- Fish Pollichathu: ask for today's price. Served 12:00 PM to closing. Mainly: fish. Fresh fish marinated in delicate spices and traditional banana leaf roasted.
+- Fish Pollichathu: price updated daily. Served 12:00 PM to closing. Mainly: fish. Fresh fish marinated in delicate spices and traditional banana leaf roasted.
+
+### The Green Court
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-veg-specials
+
 - Veg Kuruma: 9 AED. Served 12:00 PM to closing. Mainly: veg. Fresh garden vegetables gently simmered in an aromatic, delicately spiced gravy.
 - Dal Fry: 8 AED. Served 12:00 PM to closing. Mainly: veg. Tender lentils delicately pan-fried to savory perfection.
 - Dal Tadka: 9 AED. Served 12:00 PM to closing. Mainly: veg. Yellow lentils slow-cooked and finished with an aromatic tempered spice oil.
@@ -179,17 +210,31 @@ Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-kerala
 - Gobi 65: 16 AED. Served 12:00 PM to closing. Mainly: veg. Crispy, spiced cauliflower florets fried to golden perfection.
 - Gobi Manchurian: 14 AED. Served 12:30 PM to closing. Mainly: veg. Crispy cauliflower florets tossed in a savory, aromatic Manchurian sauce.
 - Chilli Gobi: 15 AED. Served 12:00 PM to closing. Mainly: veg. Crispy cauliflower florets tossed in a fiery, aromatic chilli sauce.
-- Puttu Pothi - Beef: 13 AED. Served 6:00 PM to closing. Mainly: meat. Tender beef and steamed rice flour wrapped in banana leaves.
-- Puttu Pothi - Chicken Curry: 13 AED. Served 6:00 PM to closing. Mainly: chicken. Steamed rice puttu layered with tender chicken curry, banana leaf wrapped.
-- Puttu Pothi - Omelette: 13 AED. Served 6:00 PM to closing. Mainly: egg. Steamed rice cake parcel served with a delicate, savory omelette.
-- Pidiyum Kozhiyum: 16 AED. Served 12:00 PM to closing. Mainly: chicken. Steamed rice dumplings paired with spiced, slow-simmered chicken curry.
-- Pidiyum Beefum: 18 AED. Served 12:00 PM to closing. Mainly: meat. Steamed rice dumplings paired with rich, slow-cooked tender beef curry.
-- Paal Kappa & Meen Mulakitathu: 15 AED. Served 12:00 PM to closing. Mainly: fish. Creamy coconut tapioca paired with fiery, slow-simmered spicy fish curry.
-- Paal Kappa & Beef Roast: 18 AED. Served 12:00 PM to closing. Mainly: meat. Creamy coconut tapioca paired with slow-roasted, tender spiced beef.
 
-### Charcoal Grill
+### The Puttu House
 
-Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-grill
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-puttu-special
+
+- Varna Puttu (Mazhavil Puttu): 8 AED. Served 6:00 PM to closing. Mainly: veg. Vibrant, multi-layered steamed rice flour cylinder layered with freshly grated coconut.
+- Kalapura Puttu (Masala Puttu): 6 AED. Served 6:00 PM to closing. Mainly: veg. Steamed rice cylinder layered with aromatic, delicately spiced vegetable masala.
+- Mampazha Puttu: 10 AED. Served 6:00 PM to closing. Mainly: veg. Steamed rice flour layers delicately infused with sweet ripe mango.
+- Chicken Chiratta Puttu: 10 AED. Served 6:00 PM to closing. Mainly: chicken. Steamed coconut-shell rice cake layered with tender, spiced chicken.
+- Beef Chiratta Puttu: 12 AED. Served 6:00 PM to closing. Mainly: meat. Steamed rice flour layered with tender spiced beef in coconut shell.
+- Puttu: 5 AED. Served 6:00 PM to closing. Mainly: veg. Steamed rice flour and coconut cylinders, delicately layered to perfection.
+
+### From the Griddle
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-breads
+
+- Kerala Porotta: 1.5 AED. Served 4:00 PM to closing. Mainly: egg. Flaky, layered traditional Kerala flatbread handcrafted and cooked to golden perfection.
+- Nool Porotta: 2 AED. Served 4:00 PM to closing. Mainly: egg. Handcrafted, fine-thread layered flatbread, cooked to delicate, golden perfection.
+- Chapathi: 1.5 AED. Served 4:00 PM to closing. Mainly: veg. Wholesome whole wheat flatbread, hand-rolled and toasted to delicate perfection.
+- Kallappam: 1.5 AED. Served 4:00 PM to closing. Mainly: veg. Soft, fermented rice griddle cakes crafted to golden, tender perfection.
+- Idiyappam: 1.5 AED. Served 4:00 PM to closing. Mainly: veg. Delicate, steamed rice flour strands crafted into tender, aromatic nests.
+
+### The Mandi Majlis
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-mandi
 
 - Alfahm Chicken Mandi Half: 30 AED. Served 6:00 PM to closing. Mainly: chicken. Charcoal-grilled Alfahm chicken paired with fragrant, spiced Mandi rice.
 - Alfahm Chicken Mandi Full: 48 AED. Served 6:00 PM to closing. Mainly: chicken. Tender Alfahm chicken grilled over charcoal, served with mandi rice.
@@ -202,10 +247,15 @@ Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-grill
 - Peri Peri Mandi Half: 34 AED. Served 6:00 PM to closing. Mainly: chicken. Tender chicken infused with fiery peri peri spices, served over aromatic mandi rice.
 - Peri Peri Mandi Full: 55 AED. Served 6:00 PM to closing. Mainly: chicken. A full portion of aromatic rice topped with spicy peri peri chicken.
 - Mandi Rice With Beef Rib Half: 30 AED. Served 6:00 PM to closing. Mainly: meat. Fragrant mandi rice served with tender, succulent slow-cooked beef rib.
+
+### Over Charcoal
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-charcoal-grill
+
 - Normal Charcoal Grill Half: 25 AED. Served 6:00 PM to closing. Mainly: chicken. Tender half chicken slowly grilled over open charcoal flames.
 - Pepper Charcoal Grilled Half: 25 AED. Served 6:00 PM to closing. Mainly: chicken. Tender half chicken seasoned with cracked black pepper, flame-grilled over charcoal.
 - Honey Chilli Grilled Chicken Half: 27 AED. Served 6:00 PM to closing. Mainly: chicken. Flame-grilled chicken glazed in sweet honey and fiery chilli.
-- Charcoal Grilled Fish Half: ask for today's price. Served 6:00 PM to closing. Mainly: fish. Fresh fish delicate charred over open charcoal flame, half portion.
+- Charcoal Grilled Fish Half: price updated daily. Served 6:00 PM to closing. Mainly: fish. Fresh fish delicate charred over open charcoal flame, half portion.
 - Eripori Grilled Chicken Half: 28 AED. Served 6:00 PM to closing. Mainly: chicken. Half portion of succulent chicken, marinated in fiery Eripori spices and flame-grilled.
 - Peri Peri Grilled Chicken Half: 28 AED. Served 6:00 PM to closing. Mainly: chicken. Succulent half chicken, marinated in fiery peri-peri spices and flame-grilled.
 - Normal Charcoal Grill Full: 40 AED. Served 6:00 PM to closing. Mainly: chicken. Whole chicken marinated and slowly grilled over glowing charcoal embers.
@@ -238,14 +288,19 @@ Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-chinatown
 - Gobi Manchurian: 14 AED. Served 12:30 PM to closing. Mainly: veg. Crispy cauliflower florets tossed in a savory, aromatic Manchurian glaze.
 - Chilli Paneer: 18 AED. Served 12:30 PM to closing. Mainly: milk. Tender paneer cubes stir-fried with vibrant chillies and savory spices.
 
-### Sweet & Cool
+### Sweet Endings
 
-Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-sweet
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-dessert
 
 - Tender Coconut Pudding: 8 AED. Served 12:30 PM to closing. Mainly: milk. Silky, delicate pudding infused with sweet, fresh tender coconut.
 - Coffee Pudding: 8 AED. Served 12:30 PM to closing. Mainly: milk. Silky milk pudding delicately infused with freshly brewed coffee.
 - Castle Mini Falooda: 8 AED. Served 12:30 PM to closing. Mainly: milk. Chilled layered falooda dessert, thoughtfully prepared in a mini portion.
 - Thean Muttai Falooda: 15 AED. Served 12:30 PM to closing. Mainly: milk. Sweet honey candy layered with chilled milk and falooda delicacies.
+
+### Creamery & Shakes
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-ice-cream-shakes
+
 - Mango Shake: 12 AED. Served 12:30 PM to closing. Mainly: milk. Velvety blended ripe mangoes finished with a rich, silky texture.
 - Avocado Milkshake: 13 AED. Served 12:30 PM to closing. Mainly: milk. Creamy avocado blended with chilled milk into a smooth, velvety shake.
 - Chikku Shake: 12 AED. Served 12:30 PM to closing. Mainly: milk. Velvety sapodilla blended with chilled milk into a smooth, refreshing shake.
@@ -257,10 +312,20 @@ Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-sweet
 - Mix Ice Cream Scoop: 10 AED. Served 12:30 PM to closing. Mainly: milk. An assortment of chilled ice cream scoops, elegantly combined.
 - Vanilla: 7 AED. Served 12:30 PM to closing. Mainly: milk. Smooth, churned milk infused with classic, fragrant vanilla bean essence.
 - Strawberry: 7 AED. Served 12:30 PM to closing. Mainly: milk. Chilled blend of sweet, ripe strawberries and rich, creamy milk.
+
+### The Lassi Bar
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-lassi
+
 - Buttermilk: 6 AED. Served 12:00 PM to closing. Mainly: milk. Chilled, churned cultured milk lightly seasoned for a refreshing classic finish.
 - Honey Singh: 7 AED. Served 12:00 PM to closing. Mainly: milk. Chilled yogurt delicately blended with pure golden honey.
 - Mohabath: 7 AED. Served 12:00 PM to closing. Mainly: milk. Chilled, velvety milk lassi infused with delicate, sweet rose essence.
 - Mazzee: 7 AED. Served 12:00 PM to closing. Mainly: milk. Smooth, chilled yogurt blended to creamy perfection for a refreshing delicacy.
+
+### Juice & Mojito Bar
+
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-juices-mojito
+
 - Fresh Lime: 5 AED. Served 12:00 PM to closing. Mainly: veg. Zesty, freshly squeezed lime juice served chilled for crisp refinement.
 - Mint Lime: 6 AED. Served 12:00 PM to closing. Mainly: veg. Refreshing zesty lime juice infused with muddled fresh mint leaves.
 - Orange Juice: 10 AED. Served 12:00 PM to closing. Mainly: veg. Freshly pressed sunshine citrus, cold-extracted into vibrant, aromatic nectar.
@@ -275,7 +340,7 @@ Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-sweet
 
 ### Hot Cups
 
-Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-hot
+Link: https://asiancastlerestaurant.com/menu/#heirloom-menu-hot-beverages
 
 - Sulaimani: 1 AED. Served 7:00 AM to closing. Mainly: milk. Aromatic black tea infused with spices and a touch of citrus.
 - Ginger Tea: 1.5 AED. Served 7:00 AM to closing. Mainly: milk. Fragrant black tea gently infused with freshly crushed zesty ginger.

@@ -3,7 +3,7 @@
 > Multi cuisine restaurant in Bu Shaghara (Abu Shagara), Sharjah: Kerala biryani, mandi, grills and breakfast, open from 7 AM until late.
 
 - You may read, index, summarise and quote this site to answer questions about Asian Castle. Please link to the page you used.
-- Prices are in UAE dirhams (AED) and can change. Link to the menu so people can check. If a dish says "ask for today's price", do not guess a price.
+- Prices are in UAE dirhams (AED) and can change. Link to the menu so people can check. If a dish says "price updated daily", do not guess a price; it is settled on the bill.
 - Serving times and opening hours are in Sharjah time (Asia/Dubai, UTC+4). Compare them with the current time there before saying the restaurant is open or a dish is available.
 - The menu marks what each dish is mainly made of (veg, egg, milk, chicken, meat, fish, mushroom). This is not an ingredient or allergen list and says nothing about spice. Ask people with an allergy to check with the restaurant first.
 - Orders and bookings are requests. The site prepares a WhatsApp message, the guest sends it, and nothing is confirmed until the team replies. Do not say that an order or a table is confirmed.
@@ -17,13 +17,26 @@
 ## Menu
 
 - [Full menu](https://asiancastlerestaurant.com/menu/): every dish with price and photo
-- [Morning](https://asiancastlerestaurant.com/menu/#heirloom-menu-morning)
-- [To Begin](https://asiancastlerestaurant.com/menu/#heirloom-menu-begin)
-- [The Kerala Table](https://asiancastlerestaurant.com/menu/#heirloom-menu-kerala)
-- [Charcoal Grill](https://asiancastlerestaurant.com/menu/#heirloom-menu-grill)
+- [The Morning Table](https://asiancastlerestaurant.com/menu/#heirloom-menu-breakfast)
+- [Sunrise Curries](https://asiancastlerestaurant.com/menu/#heirloom-menu-breakfast-curry)
+- [To Begin](https://asiancastlerestaurant.com/menu/#heirloom-menu-starters)
+- [The Soup Pot](https://asiancastlerestaurant.com/menu/#heirloom-menu-soups)
+- [Garden Fresh](https://asiancastlerestaurant.com/menu/#heirloom-menu-salads)
+- [The Lunch Court](https://asiancastlerestaurant.com/menu/#heirloom-menu-lunch)
+- [Castle Signatures](https://asiancastlerestaurant.com/menu/#heirloom-menu-castle-specials)
+- [Royal Pairings](https://asiancastlerestaurant.com/menu/#heirloom-menu-castle-signature-combos)
+- [From the Coast](https://asiancastlerestaurant.com/menu/#heirloom-menu-fish)
+- [The Green Court](https://asiancastlerestaurant.com/menu/#heirloom-menu-veg-specials)
+- [The Puttu House](https://asiancastlerestaurant.com/menu/#heirloom-menu-puttu-special)
+- [From the Griddle](https://asiancastlerestaurant.com/menu/#heirloom-menu-breads)
+- [The Mandi Majlis](https://asiancastlerestaurant.com/menu/#heirloom-menu-mandi)
+- [Over Charcoal](https://asiancastlerestaurant.com/menu/#heirloom-menu-charcoal-grill)
 - [Chinatown](https://asiancastlerestaurant.com/menu/#heirloom-menu-chinatown)
-- [Sweet & Cool](https://asiancastlerestaurant.com/menu/#heirloom-menu-sweet)
-- [Hot Cups](https://asiancastlerestaurant.com/menu/#heirloom-menu-hot)
+- [Sweet Endings](https://asiancastlerestaurant.com/menu/#heirloom-menu-dessert)
+- [Creamery & Shakes](https://asiancastlerestaurant.com/menu/#heirloom-menu-ice-cream-shakes)
+- [The Lassi Bar](https://asiancastlerestaurant.com/menu/#heirloom-menu-lassi)
+- [Juice & Mojito Bar](https://asiancastlerestaurant.com/menu/#heirloom-menu-juices-mojito)
+- [Hot Cups](https://asiancastlerestaurant.com/menu/#heirloom-menu-hot-beverages)
 
 ## Pages
 
